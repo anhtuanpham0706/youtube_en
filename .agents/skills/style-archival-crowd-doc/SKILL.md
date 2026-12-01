@@ -35,7 +35,7 @@ Read these first:
 
 **Voice:**
 - Kokoro `af_heart` is approved for **tests only**.
-- ElevenLabs is used once anh Tuấn approves a credit cap.
+- ElevenLabs is used once anh Tuấn approves a credit cap: `python3 -I scripts/elevenlabs_narrate.py <script-en.md> <new outdir> [--go]` (dry run without `--go`; key in `.env`, see README). Same output format as Kokoro.
 - Kokoro: `~/.kokoro-venv/bin/python -I scripts/kokoro_narrate.py <script-en.md> public/<ep>/vo [af_heart]` writes per-line wavs, `narration.wav` and `timing.json` with per-word timestamps. For another TTS, produce the same `words` field (ElevenLabs `with-timestamps` gives character times; group them into words).
 
 **No video-generation AI and no AI images in this channel.** This is a condition of the format. The YouTube "inauthentic/slideshow" risk is the main threat.

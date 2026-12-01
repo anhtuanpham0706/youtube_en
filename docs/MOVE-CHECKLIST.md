@@ -41,6 +41,7 @@ Chuyển vào Thùng rác, chưa xóa vĩnh viễn.
 1. `npm install`
 2. Tải `public/en-ep01/vo/`, `public/en02/vo/`, `public/en-fx/sfx/` từ Drive `Youtube Chanel En` vào đúng chỗ (sfx tạo lại được bằng `python3 scripts/make_en_sfx.py`)
 3. Nếu ffmpeg báo `permission denied`: `chmod +x node_modules/@remotion/compositor-darwin-arm64/{ffmpeg,ffprobe}`
-4. Kiểm: `npx tsc --noEmit -p .` rồi `npx remotion compositions src/index.ts`, phải ra 3 composition (`EN-EP01-Miller` 25909 khung)
+4. Chỉ khi dùng ElevenLabs: chép `.env.example` thành `.env`, dán key (lấy từ trình quản lý mật khẩu, không lưu trên Drive chung)
+5. Kiểm: `npx tsc --noEmit -p .` rồi `npx remotion compositions src/index.ts`, phải ra 3 composition (`EN-EP01-Miller` 25909 khung)
 
 Việc kênh (nhạc nền, tạo kênh YouTube, duyệt tập 1 v4) nằm ở `docs/STATE.md`.

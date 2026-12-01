@@ -85,7 +85,7 @@ $FD/ffmpeg -y -i $O/$V.mp4 -i $O/norm64.m4a -map 0:v -map 1:a -vf scale=1280:720
 | `src/episodes/EN02Pilot*.tsx` | Bản pilot Florida (EN02) |
 | `public/en-ep01/` | `raw/` (trang sách Train p125–154, báo PA, ảnh LoC/NYPL/Harper's), `vo/` (giọng và `timing.json`), `data/` (`marks-spec.json` → `marks.json`) |
 | `public/en-fx/sfx/` | Hiệu ứng âm thanh tự tạo |
-| `scripts/` | `kokoro_narrate.py` (giọng), `ocr_rects.py` (tọa độ chữ từ djvu/ALTO), `en_stills.mjs` + `en_sheet.py` (still, contact sheet), `make_en_sfx.py`, `en_grid.py` |
+| `scripts/` | `kokoro_narrate.py`, `elevenlabs_narrate.py` (giọng; ElevenLabs dùng `elevenlabs_api.py`, `studio_env.py`), `ocr_rects.py` (tọa độ chữ từ djvu/ALTO), `en_stills.mjs` + `en_sheet.py` (still, contact sheet), `make_en_sfx.py`, `en_grid.py` |
 | `out/en-ep01/` | Bản v3, bản điện thoại, `.srt`, contact sheet v1 |
 | `out/en02/` (không vào git) | Các bản pilot EN02 |
 
@@ -94,6 +94,12 @@ $FD/ffmpeg -y -i $O/$V.mp4 -i $O/norm64.m4a -map 0:v -map 1:a -vf scale=1280:720
 - **Kokoro:** venv `~/.kokoro-venv`.
   - Chạy: `python3 scripts/kokoro_narrate.py`, đọc `script-en.md` (các dòng `S### | ...`).
   - Script tự bỏ tag `[...]` và đọc `gaps.json`.
+- **ElevenLabs** (sẵn sàng, chưa dùng; chỉ chạy `--go` khi anh Tuấn duyệt hạn mức credit):
+  - Cài: chép `.env.example` thành `.env`, điền `ELEVENLABS_API_KEY` và `ELEVENLABS_VOICE_ID`. `.env` không vào git; agent không đọc file này.
+  - Kiểm key: `python3 -I scripts/elevenlabs_narrate.py --check` (không tốn credit).
+  - Đếm credit (không gọi mạng): `python3 -I scripts/elevenlabs_narrate.py <script-en.md> <thư mục mới>`. Tập 1 khoảng 12.100 ký tự.
+  - Đọc thật: thêm `--go`. Xuất giống Kokoro: `Sxx.wav`, `narration.wav`, `timing.json` có mốc từng chữ. Câu đã đọc được lưu trong `.el-cache/`, chạy lại chỉ trả tiền câu đổi.
+  - Script không cho ghi đè `timing.json` có sẵn (trừ `--force`): đổi giọng thì mọi `cue()` của tập phải kiểm lại.
 - **Tọa độ OCR:**
   - Sách: archive.org `truestoriesofcri00trai`. Leaf = trang + 19; ảnh 1706×2813.
   - Báo: ALTO của Pennsylvania Newspaper Archive.
