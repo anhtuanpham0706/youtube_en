@@ -1,11 +1,11 @@
 # T-EN01 — Khảo sát kênh tiếng Anh: video biên tập từ tư liệu thật + giọng dẫn (không hoạt hình, không video AI sinh)
-**Chủ:** Antigravity. **Giao bởi:** Claude Code, 29/11/2026, sau khi anh Tuấn chốt kênh tiếp theo là **view tiếng Anh**. Căn cứ quyết định: `research/vn-vs-en-channel-decision-2026-11-29.md`.
+**Chủ:** Antigravity. **Giao bởi:** Claude Code, 29/11/2026, sau khi anh Tuấn chốt kênh tiếp theo là **view tiếng Anh**. Căn cứ quyết định: `research/background/vn-vs-en-channel-decision-2026-11-29.md`.
 **Tiền:** 0đ (không NOV AI, không tạo tài khoản, không nạp tiền). **Xuất:** `research/en-01/`. **Nhánh:** `task/T-EN01-english-survey`.
 **Thời hạn:** không có. Ưu tiên chắc chắn. Được làm từng phase và nghỉ giữa các phase, nhưng **không gộp và không bỏ bước kiểm bằng mắt**.
 **Thay thế T-VN06:** T-VN06 (bản tiếng Việt) **tạm dừng**. Kênh Việt chỉ còn là phương án dự phòng.
 
 **Đọc trước:**
-- `research/vn-vs-en-channel-decision-2026-11-29.md`
+- `research/background/vn-vs-en-channel-decision-2026-11-29.md`
 - `handoff/tasks/T-VN06-antigravity-mega-survey-edited-footage-format.md`: cấu trúc P0–P9 ở đây lấy từ T-VN06.
 - `handoff/reviews/T-VN02-claude-review.md`, `T-VN03-claude-review.md`, `T-VN04-05-claude-review.md`: các lỗi phương pháp từng mắc, **không được lặp lại**.
 

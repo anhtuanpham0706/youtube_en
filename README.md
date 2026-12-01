@@ -70,6 +70,7 @@ $FD/ffmpeg -y -i $O/$V.mp4 -i $O/norm64.m4a -map 0:v -map 1:a -vf scale=1280:720
 | `docs/en-channel-concept.md` | Concept kênh (gộp A+B; chốt 30/11/2026) |
 | `docs/tasks/` | Task T-EN01 đến T-EN04 |
 | `docs/reviews/` | Cut-review EN02 (v1–v5) và tập 1 (v1–v3), kèm ảnh soi lỗi |
+| `research/background/` | Quyết định mở kênh EN, nghiên cứu nhân vật tiền bạc, gói Black Tuesday 1929 |
 | `research/en-01/ep-lineup-4.md` | 4 tập đầu: 1 Miller, 2 Snake oil (Clark Stanley), 3 Ponzi, 4 "Send a Dime". Tập 5: Florida |
 | `research/en-01/ep01-miller/` | Dàn ý, kịch bản VI và EN (`script-en.md`, nguồn từng câu), `fact-check.md`, `sources.md` (sổ nguồn để đưa vào mô tả YouTube), `gaps.json`, OCR sách Train |
 | `research/en-01/ep01-ponzi/` | Hồ sơ Ponzi, dùng cho tập 3 |
