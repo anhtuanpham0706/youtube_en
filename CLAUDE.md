@@ -1,6 +1,6 @@
 # Bắt buộc mỗi session mới
 
-Đọc `AGENTS.md`, rồi `README.md` (trạng thái tập và việc đang dở).
+Đọc `docs/STATE.md` (việc đang giao), rồi `AGENTS.md`, rồi `README.md` (trạng thái tập, lệnh render).
 
 # Khi chạy trong Claude Code
 

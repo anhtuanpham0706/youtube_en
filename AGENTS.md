@@ -1,6 +1,8 @@
 # Sold to the Crowd: luật làm việc (mọi agent)
 
-Đọc `README.md` trước (trạng thái tập, lệnh render, bản đồ thư mục), rồi `docs/context-en-channel.md`.
+Đọc `docs/STATE.md` trước (việc đang giao cho từng agent), rồi `README.md` (trạng thái tập, lệnh render, bản đồ thư mục) và `docs/context-en-channel.md`.
+
+Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md." Mở dòng tên mình trong bảng "Việc đang giao", làm theo file task, xong thì cập nhật STATE.
 
 ## Vai trò
 
