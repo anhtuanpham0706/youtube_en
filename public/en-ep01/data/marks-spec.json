@@ -1,0 +1,732 @@
+{
+ "pages": {
+  "p125": {
+   "img": "../raw/train/p125.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 144
+  },
+  "p126": {
+   "img": "../raw/train/p126.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 145
+  },
+  "p127": {
+   "img": "../raw/train/p127.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 146
+  },
+  "p128": {
+   "img": "../raw/train/p128.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 147
+  },
+  "p129": {
+   "img": "../raw/train/p129.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 148
+  },
+  "p130": {
+   "img": "../raw/train/p130.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 149
+  },
+  "p131": {
+   "img": "../raw/train/p131.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 150
+  },
+  "p132": {
+   "img": "../raw/train/p132.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 151
+  },
+  "p133": {
+   "img": "../raw/train/p133.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 152
+  },
+  "p134": {
+   "img": "../raw/train/p134.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 153
+  },
+  "p135": {
+   "img": "../raw/train/p135.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 154
+  },
+  "p136": {
+   "img": "../raw/train/p136.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 155
+  },
+  "p137": {
+   "img": "../raw/train/p137.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 156
+  },
+  "p138": {
+   "img": "../raw/train/p138.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 157
+  },
+  "p139": {
+   "img": "../raw/train/p139.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 158
+  },
+  "p140": {
+   "img": "../raw/train/p140.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 159
+  },
+  "p141": {
+   "img": "../raw/train/p141.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 160
+  },
+  "p142": {
+   "img": "../raw/train/p142.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 161
+  },
+  "p143": {
+   "img": "../raw/train/p143.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 162
+  },
+  "p144": {
+   "img": "../raw/train/p144.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 163
+  },
+  "p145": {
+   "img": "../raw/train/p145.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 164
+  },
+  "p146": {
+   "img": "../raw/train/p146.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 165
+  },
+  "p147": {
+   "img": "../raw/train/p147.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 166
+  },
+  "p148": {
+   "img": "../raw/train/p148.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 167
+  },
+  "p149": {
+   "img": "../raw/train/p149.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 168
+  },
+  "p150": {
+   "img": "../raw/train/p150.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 169
+  },
+  "p151": {
+   "img": "../raw/train/p151.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 170
+  },
+  "p152": {
+   "img": "../raw/train/p152.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 171
+  },
+  "p153": {
+   "img": "../raw/train/p153.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 172
+  },
+  "p154": {
+   "img": "../raw/train/p154.jpg",
+   "djvu": "research/en-01/ep01-miller/ocr/train_djvu.xml",
+   "leaf": 173
+  },
+  "col": {
+   "img": "../raw/news/pa-sn83032011-1899-11-30-p2.jpg",
+   "alto": "video-studio/public/en-ep01/raw/news/pa-sn83032011-1899-11-30-p2.alto.xml"
+  },
+  "scr": {
+   "img": "../raw/news/pa-sn84026355-1899-11-28-p1.jpg",
+   "alto": "video-studio/public/en-ep01/raw/news/pa-sn84026355-1899-11-28-p1.alto.xml"
+  },
+  "star": {
+   "img": "../raw/news/pa-sn87078321-1899-11-29-p6.jpg",
+   "alto": "video-studio/public/en-ep01/raw/news/pa-sn87078321-1899-11-29-p6.alto.xml"
+  },
+  "epl0802": {
+   "img": "../raw/news/pa-evening-public-ledger-1920-08-02-p2-miller-interview.jpg",
+   "alto": "video-studio/public/en-ep01/raw/news/pa-evening-public-ledger-1920-08-02-p2-miller-interview.alto.xml"
+  },
+  "epl0812": {
+   "img": "../raw/news/pa-evening-public-ledger-1920-08-12-p1-ponzi.jpg",
+   "alto": "video-studio/public/en-ep01/raw/news/pa-evening-public-ledger-1920-08-12-p1-ponzi.alto.xml"
+  },
+  "epl0814": {
+   "img": "../raw/news/pa-evening-public-ledger-1920-08-14-p8-miller-grocery.jpg",
+   "alto": "video-studio/public/en-ep01/raw/news/pa-evening-public-ledger-1920-08-14-p8-miller-grocery.alto.xml"
+  }
+ },
+ "marks": {
+  "o_fridays": [
+   "p131",
+   "Fridays the public stormed the house en masse"
+  ],
+  "o_stoop": [
+   "p131",
+   "The crush was so enormous that the stoop broke down"
+  ],
+  "o_steps": [
+   "p131",
+   "People struggling to get up the steps"
+  ],
+  "o_sat": [
+   "p131",
+   "There he sat, behind a desk, at the top of the stoop"
+  ],
+  "o_thrown": [
+   "p131",
+   "emnly taking the money thrown down before him"
+  ],
+  "o_noplace": [
+   "p131",
+   "There was no place to put the money"
+  ],
+  "o_floor": [
+   "p131",
+   "so it was shoved on to the floor behind him"
+  ],
+  "o_knee": [
+   "p131",
+   "Miller and his clerks waded through it, knee high"
+  ],
+  "col_head": [
+   "col",
+   "THE FRANKLIN SYNDICATE."
+  ],
+  "col_ten": [
+   "col",
+   "dividends of 10 per cent a week"
+  ],
+  "col_520": [
+   "col",
+   "or 520 per cent per annum"
+  ],
+  "n_520": [
+   "p127",
+   "\"520 per cent. Miller,\" had fled to Canada"
+  ],
+  "p1_boy": [
+   "p128",
+   "a mere boy of twenty-one"
+  ],
+  "p1_sick": [
+   "p128",
+   "burdened with a sick wife and baby"
+  ],
+  "p1_unfit": [
+   "p128",
+   "unfitted by training or ability for any sort of lucrative employment"
+  ],
+  "p1_bucket": [
+   "p128",
+   "a hanger-on of bucket shops"
+  ],
+  "p1_beat": [
+   "p152",
+   "he could beat the market"
+  ],
+  "p1_inside": [
+   "p128",
+   "claiming \"inside information\" of large \"deals\""
+  ],
+  "p1_tenweek": [
+   "p128",
+   "paying ten per cent, per week"
+  ],
+  "p1_receipt": [
+   "p129",
+   "taken his receipt for ten dollars"
+  ],
+  "p1_monday": [
+   "p129",
+   "received one dollar every Monday morning"
+  ],
+  "p1_pedler": [
+   "p129",
+   "he had tramped round, like a pedler, delivering the dividends him"
+  ],
+  "p1_out": [
+   "p128",
+   "paying this interest out of the principal"
+  ],
+  "m_feb": [
+   "p129",
+   "This was in February, 1899."
+  ],
+  "m_four": [
+   "p129",
+   "He hired four more employees and the whole top floor of the house"
+  ],
+  "m_floyd": [
+   "p129",
+   "a small two-story house at 144 Floyd Street, Brooklyn"
+  ],
+  "m_name": [
+   "p129",
+   "He began to call himself \"The Franklin Syndicate,\""
+  ],
+  "m_way": [
+   "p129",
+   "\"the way to wealth is as plain as the road to the market.\""
+  ],
+  "m_circ": [
+   "p129",
+   "scattered circulars and \"weekly letters\" over the country"
+  ],
+  "m_manitoba": [
+   "p129",
+   "exciting the rural mind in distant Manitoba and Louisiana"
+  ],
+  "m_franklin": [
+   "p149",
+   "most practical philosopher, whose only receipt"
+  ],
+  "m_clerks": [
+   "p130",
+   "required the exclusive attention of several clerks"
+  ],
+  "m_stamp": [
+   "p130",
+   "by means of a rubber stamp"
+  ],
+  "m_human": [
+   "p130",
+   "No human hand could have signed them all"
+  ],
+  "c_house": [
+   "p131",
+   "He rented the whole house and hired fifty clerks"
+  ],
+  "c_parlor": [
+   "p131",
+   "from the parlor to the pantry, the clothes closet or the bath-room"
+  ],
+  "c_fridays": [
+   "p131",
+   "since the money must be deposited on that day to draw interest for the following week"
+  ],
+  "c_stoop": [
+   "p131",
+   "the stoop broke down"
+  ],
+  "c_books": [
+   "p131",
+   "There was no pretense of bookkeeping"
+  ],
+  "c_fifty": [
+   "p131",
+   "receive less than fifty dollars at one time"
+  ],
+  "l_agent": [
+   "p133",
+   "retain a professional agent"
+  ],
+  "l_papers": [
+   "p133",
+   "when the newspapers began to make unpleasant comments"
+  ],
+  "l_office": [
+   "p133",
+   "Guenther took Miller to Ammon's office in the Bennett Building in Nassau Street"
+  ],
+  "l_ammon": [
+   "p125",
+   "Robert A. Ammon, a member of the New York bar"
+  ],
+  "l_wall": [
+   "p126",
+   "\"Bob\" Ammon had been a familiar figure in the Wall Street district of New York"
+  ],
+  "l_bull": [
+   "p126",
+   "Tall, strong as a bull"
+  ],
+  "l_swindlers": [
+   "p126",
+   "the legal adviser of swindlers and confidence men"
+  ],
+  "l_send": [
+   "p126",
+   "Send them to me. I'll talk to them!"
+  ],
+  "l_police": [
+   "p126",
+   "He could talk a police inspector or a city magistrate into a state of vacuous credulity"
+  ],
+  "l_hundred": [
+   "p133",
+   "Ammon accepted a hundred dollars from Miller"
+  ],
+  "l_incrim": [
+   "p133",
+   "he said they were \"incriminating.\""
+  ],
+  "l_puppet": [
+   "p134",
+   "Miller became a mere puppet; Ammon twitched the wire."
+  ],
+  "b_post": [
+   "p134",
+   "The Post (of Boston) said the whole thing was a miserable swindle."
+  ],
+  "b_postname": [
+   "p134",
+   "The Post (of Boston)"
+  ],
+  "b_satchel": [
+   "p134",
+   "carrying a satchel which contained fifty thousand dollars in greenbacks"
+  ],
+  "b_police": [
+   "p134",
+   "The pair also visited Watts, the chief of police."
+  ],
+  "b_bag": [
+   "p134",
+   "He showed Watts the bag of money"
+  ],
+  "b_offer": [
+   "p135",
+   "allow any customer who so desired to withdraw his deposit"
+  ],
+  "b_yellow": [
+   "p135",
+   "his paper was a \"yellow paper, had never amounted to anything, and never would.\""
+  ],
+  "b_timid": [
+   "p135",
+   "Some timid souls took courage and redeposited their money."
+  ],
+  "b_cost": [
+   "p135",
+   "cost Ammon and Miller about twenty-eight thousand dollars"
+  ],
+  "b_fee": [
+   "p135",
+   "Ammon took five thousand dollars cash as a fee"
+  ],
+  "b_restored": [
+   "p135",
+   "But confidence had been temporarily restored."
+  ],
+  "r_advice": [
+   "p135",
+   "He advised stimulating deposits and laying hands"
+  ],
+  "r_tel1": [
+   "p136",
+   "We have inside information of a big transaction"
+  ],
+  "r_tel2": [
+   "p136",
+   "Big profits. Remit at once"
+  ],
+  "r_thousand": [
+   "p136",
+   "A thousand or so were returned, the depositors having refused to pay the charges."
+  ],
+  "r_rest": [
+   "p136",
+   "The rest of the customers in large measure responded."
+  ],
+  "r_schl": [
+   "p136",
+   "Schlessinger scuttled away for the last time with a bag of money on the evening of Tuesday, November 21st"
+  ],
+  "r_175": [
+   "p141",
+   "Schlessinger, who got away with one hundred and seventy-five thousand dollars in cash, fled to Europe"
+  ],
+  "r_race": [
+   "p141",
+   "frequenting the race tracks and gaming tables"
+  ],
+  "r_traced": [
+   "p141",
+   "The money which he took has never been traced."
+  ],
+  "r_satchel": [
+   "p136",
+   "placed thirty thousand five hundred dollars in bills in a satchel"
+  ],
+  "r_likewise": [
+   "p136",
+   "where he found Schlessinger likewise with a satchel"
+  ],
+  "r_jig": [
+   "p136",
+   "\"The jig's up,\" announced Schlessinger."
+  ],
+  "r_billy": [
+   "p136",
+   "\"Billy, I think you'll have to make a run for"
+  ],
+  "r_canada": [
+   "p137",
+   "\"The best thing for you is to go to Canada.\""
+  ],
+  "r_creditors": [
+   "p137",
+   "The money should be all turned over to him, and none of the creditors would ever see it again."
+  ],
+  "r_neither": [
+   "p137",
+   "He did not deem it necessary to suggest that neither would Miller."
+  ],
+  "r_245": [
+   "p138",
+   "two hundred and forty-five thousand five hundred dollars"
+  ],
+  "r_crowd": [
+   "p138",
+   "finding a great crowd of people waiting outside"
+  ],
+  "r_followed": [
+   "p138",
+   "he was being followed by a man whom he took to be a detective"
+  ],
+  "r_streetcar": [
+   "p138",
+   "he boarded a street car, dodged through a drug store and a Chinese laundry"
+  ],
+  "r_elevated": [
+   "p138",
+   "finally made the elevated railroad"
+  ],
+  "r_indicted": [
+   "p138",
+   "Miller had been indicted in Kings County for conspiracy to defraud"
+  ],
+  "r_wife": [
+   "p138",
+   "he did not want to go unless he could take his wife and baby with him"
+  ],
+  "r_promise": [
+   "p138",
+   "he would send them to Canada later in charge of his own wife"
+  ],
+  "r_hats": [
+   "p138",
+   "Miller exchanged hats with some one in Ammon's office and started for Canada"
+  ],
+  "r_defunct": [
+   "scr",
+   "temporary receiver of the defunct Franklin syndicate bank"
+  ],
+  "r_nowhere": [
+   "star",
+   "Nowhere was there any denunciation of the vanished Miller."
+  ],
+  "r_reappear": [
+   "star",
+   "looking forward to the day when they expect him to reappear and pay their claims"
+  ],
+  "k_chuckle": [
+   "p139",
+   "How the wily colonel must have chuckled"
+  ],
+  "k_sheep": [
+   "p139",
+   "like a sheep leaving his fleece behind him"
+  ],
+  "k_custody": [
+   "p139",
+   "not in the custody of the police, but of Ammon himself"
+  ],
+  "k_string": [
+   "p140",
+   "string and brought Miller back into the jurisdiction"
+  ],
+  "k_clark": [
+   "p140",
+   "Hon. John F. Clark, District Attorney of King's County"
+  ],
+  "k_jail": [
+   "p140",
+   "Two weeks later Miller was safely ensconced without bail in Raymond Street Jail."
+  ],
+  "k_notsent": [
+   "p141",
+   "Miller's wife and child were not sent to Montreal by Ammon, nor did the latter secure bail"
+  ],
+  "k_counsel": [
+   "p141",
+   "among the counsel representing Miller upon his trial was Ammon himself"
+  ],
+  "k_five": [
+   "p137",
+   "paying Mrs. Miller her miserable pittance of five dollars per week"
+  ],
+  "k_owed": [
+   "p137",
+   "he was giving her that out of his own money, and that her husband owed him"
+  ],
+  "k_billy": [
+   "p143",
+   "\"Now, Billy, you don't want to be shooting off your mouth up here,\""
+  ],
+  "k_forty": [
+   "p143",
+   "the stipend was increased to the munificent sum of forty dollars per month"
+  ],
+  "k_link": [
+   "p143",
+   "Only one man in the world, as Ammon had foreseen, could supply this last necessary link"
+  ],
+  "k_ward": [
+   "p144",
+   "transferred to the hosptial ward"
+  ],
+  "k_swindler": [
+   "p145",
+   "he was a miserable swindler and thief"
+  ],
+  "k_tears": [
+   "p145",
+   "Miller, whose eyes filled with tears, but who made no response"
+  ],
+  "k_alone": [
+   "p145",
+   "asked permission to speak to the District Attorney alone"
+  ],
+  "k_thief": [
+   "p145",
+   "\"I am a thief; I did rob all those poor"
+  ],
+  "k_starve": [
+   "p146",
+   "the only thing that stands between my wife and baby and starvation is my keeping silence"
+  ],
+  "k_pardon": [
+   "p146",
+   "I cannot promise you a pardon if you testify against Ammon"
+  ],
+  "k_forty2": [
+   "p146",
+   "I cannot even promise that your wife will receive forty dollars a month"
+  ],
+  "k_word": [
+   "p147",
+   "The next day Miller sent word that he had determined to tell the truth and take the stand"
+  ],
+  "k_stopped": [
+   "p147",
+   "the monthly payment to his wife instantly stopped"
+  ],
+  "v_nott": [
+   "p126",
+   "heard Assistant District Attorney Nott call William F. Miller, convict, to the stand to testify against him"
+  ],
+  "v_25": [
+   "p126",
+   "the emaciated youth of twenty-five"
+  ],
+  "v_cough": [
+   "p126",
+   "coughing, hollow-cheeked, insignificant"
+  ],
+  "v_glare": [
+   "p126",
+   "the swaggering athlete who glared at him from the bar"
+  ],
+  "v_counsel": [
+   "p149",
+   "That Ammon was acting only as Miller's counsel, and hence was immune"
+  ],
+  "v_rule": [
+   "p149",
+   "I know of no rule of law that will permit counsel to advise how a crime can be committed"
+  ],
+  "v_june": [
+   "p125",
+   "convicted, after a long trial, on the 17th of June, 1903, of receiving stolen goods"
+  ],
+  "v_four": [
+   "p125",
+   "not less than four years at hard labor in Sing Sing"
+  ],
+  "v_half": [
+   "p150",
+   "can only receive half the punishment which may be meted out to the thief himself"
+  ],
+  "v_eclat": [
+   "p152",
+   "Ammon arrived in Sing Sing with a degree of eclat. He found numerous old friends and clients among the inmates."
+  ],
+  "v_sixty": [
+   "p147",
+   "some sixty thousand dollars of the stolen money"
+  ],
+  "v_greater": [
+   "p150",
+   "Yet who was the greater criminal"
+  ],
+  "v_weak": [
+   "p150",
+   "the weak, ignorant, poverty-stricken clerk"
+  ],
+  "v_shrewd": [
+   "p150",
+   "or the shrewd, experienced lawyer who preyed upon his client"
+  ],
+  "v_pardon": [
+   "p152",
+   "Miller a broken man, received his pardon, and went back to his wife and child."
+  ],
+  "z_head": [
+   "epl0802",
+   "520 PER CENT MILLER WOULD NOT BE PONZI"
+  ],
+  "z_grocery": [
+   "epl0802",
+   "the owner of a little country grocery store"
+  ],
+  "z_sought": [
+   "epl0802",
+   "Miller was sought for his views on the get-rich-quick Ponzi developments in Boston"
+  ],
+  "z_jam": [
+   "epl0802",
+   "I got into a bad jam some twenty years ago"
+  ],
+  "z_italian": [
+   "epl0802",
+   "I wouldn't take $10,000,000 and be in that young Italian's place"
+  ],
+  "z_dense": [
+   "epl0802",
+   "I may be rather dense, but I can not understand how Ponzi made so much money in so short a time"
+  ],
+  "z_arrest": [
+   "epl0812",
+   "PONZI IS ARRESTED ON FRAUD CHARGE; GIVES HIMSELF UP"
+  ],
+  "m_franklin2": [
+   "p149",
+   "had been frugality and industry"
+  ],
+  "k_tainted": [
+   "p140",
+   "who could hint that the money was even"
+  ]
+ }
+}

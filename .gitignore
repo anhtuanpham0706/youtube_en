@@ -1,0 +1,22 @@
+# Dependencies, build output
+node_modules/
+out/
+build/
+.remotion/
+
+# Secrets
+.env
+.env.*
+
+# Media (giữ ngoài git; sao lưu riêng)
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.aac
+
+# Hệ thống
+.DS_Store
+__pycache__/
+*.pyc

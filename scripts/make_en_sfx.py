@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Synthesise the small SFX kit for the English archival channel (no third-party audio, no licence issue).
+
+Output: public/en-fx/sfx/{whoosh,paper,thud,pen,tick,pop}.wav  (48 kHz mono, peak -6 dBFS)
+Run:    python3 scripts/make_en_sfx.py
+"""
+import os, wave, struct, math, random
+
+SR = 48000
+OUT = os.path.join(os.path.dirname(__file__), "..", "public", "en-fx", "sfx")
+os.makedirs(OUT, exist_ok=True)
+rng = random.Random(7)
+
+
+def write(name, xs):
+    peak = max(1e-9, max(abs(x) for x in xs))
+    g = 0.5 / peak  # -6 dBFS
+    with wave.open(os.path.join(OUT, name + ".wav"), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(b"".join(struct.pack("<h", int(max(-1, min(1, x * g)) * 32767)) for x in xs))
+
+
+def noise(n):
+    return [rng.uniform(-1, 1) for _ in range(n)]
+
+
+def onepole(xs, a):  # low-pass, a in (0,1): higher = darker
+    y, out = 0.0, []
+    for x in xs:
+        y = a * y + (1 - a) * x
+        out.append(y)
+    return out
+
+
+def env(n, attack, release_pow=2.0):
+    a = int(attack * SR)
+    return [(i / a if i < a else (1 - (i - a) / max(1, n - a)) ** release_pow) for i in range(n)]
+
+
+# whoosh: noise with a sweeping low-pass, bell envelope
+n = int(0.55 * SR); xs = noise(n); y = 0.0; out = []
+for i, x in enumerate(xs):
+    t = i / n
+    a = 0.98 - 0.25 * math.sin(math.pi * t)
+    y = a * y + (1 - a) * x
+    out.append(y * math.sin(math.pi * t) ** 1.5)
+write("whoosh", out)
+
+# paper: short bursts of brighter noise (slide / rustle)
+n = int(0.45 * SR); xs = noise(n); hp = [xs[i] - (xs[i - 1] if i else 0) for i in range(n)]
+e = env(n, 0.02, 1.5)
+mod = [0.6 + 0.4 * math.sin(i / SR * 2 * math.pi * 23) for i in range(n)]
+write("paper", [hp[i] * e[i] * mod[i] for i in range(n)])
+
+# thud: stamp / impact, low sine drop + click
+n = int(0.35 * SR); out = []
+for i in range(n):
+    t = i / SR
+    f = 120 * math.exp(-t * 9) + 45
+    out.append(math.sin(2 * math.pi * f * t) * math.exp(-t * 14) + (rng.uniform(-1, 1) * math.exp(-t * 300) * 0.6))
+write("thud", out)
+
+# pen: marker stroke, band-limited noise with scratchy amplitude
+n = int(0.5 * SR); xs = onepole(noise(n), 0.55); e = env(n, 0.04, 0.8)
+write("pen", [xs[i] * e[i] * (0.5 + 0.5 * abs(math.sin(i / SR * 2 * math.pi * 11))) for i in range(n)])
+
+# tick: typewriter / counter tick
+n = int(0.06 * SR)
+write("tick", [math.sin(2 * math.pi * 2200 * i / SR) * math.exp(-i / SR * 120) + rng.uniform(-1, 1) * math.exp(-i / SR * 400) * 0.5 for i in range(n)])
+
+# pop: flash / reveal accent, soft
+n = int(0.25 * SR)
+write("pop", [math.sin(2 * math.pi * (300 + 500 * math.exp(-i / SR * 30)) * i / SR) * math.exp(-i / SR * 18) for i in range(n)])
+
+print("wrote", sorted(os.listdir(OUT)))

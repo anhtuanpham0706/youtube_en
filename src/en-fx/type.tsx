@@ -1,0 +1,114 @@
+// Text graphics: tags, lower thirds, quotes, big numbers, chapter cards, keyword stacks.
+import React from "react";
+import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
+import {C, EASE, FONT, FPS} from "./theme";
+
+const fade = (f: number, at: number, d = 8) => interpolate(f, [at * FPS, at * FPS + d], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+
+/** Source credit, top-left, always readable. Required on every third-party image. */
+export const SourceTag: React.FC<{text: string}> = ({text}) => (
+  <div style={{position: "absolute", top: 32, left: 40, fontFamily: FONT.serif, fontSize: 24, color: C.paper, letterSpacing: 0.5,
+    backgroundColor: "rgba(12,10,7,.7)", padding: "6px 14px", borderRadius: 4}}>{text}</div>
+);
+
+/** Place / date stamp, top-left above the source tag area (e.g. "MIAMI · 1925"). Types on letter by letter. */
+export const DateTag: React.FC<{text: string; at?: number}> = ({text, at = 0.2}) => {
+  const f = useCurrentFrame();
+  const n = Math.floor(interpolate(f, [at * FPS, at * FPS + text.length * 1.5], [0, text.length], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
+  return (
+    <div style={{position: "absolute", top: 96, left: 40, fontFamily: FONT.sans, fontWeight: 700, fontSize: 30, letterSpacing: 8,
+      color: "#fff", textShadow: "0 2px 10px rgba(0,0,0,.9)", backgroundColor: n > 0 ? "rgba(12,10,7,.75)" : "transparent", padding: "4px 14px", borderRadius: 4}}>
+      <span style={{color: C.red}}>■ </span>{text.slice(0, n)}
+    </div>
+  );
+};
+
+/** Name / role plate, lower-left (people, places, publications). */
+export const LowerThird: React.FC<{title: string; sub?: string; at?: number; hold?: number}> = ({title, sub, at = 0.3, hold}) => {
+  const f = useCurrentFrame();
+  const pin = EASE(interpolate(f, [at * FPS, at * FPS + 12], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
+  const p = hold === undefined ? pin : Math.min(pin, interpolate(f, [(at + hold) * FPS, (at + hold) * FPS + 10], [1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
+  return (
+    <div style={{position: "absolute", left: 80, bottom: 230, opacity: p, transform: `translateX(${(1 - p) * -40}px)`,
+      backgroundColor: "rgba(12,10,7,.8)", padding: "16px 28px 18px", borderRadius: 4}}>
+      <div style={{width: 80 * p, height: 5, backgroundColor: C.red, marginBottom: 12}}/>
+      <div style={{fontFamily: FONT.serif, fontSize: 52, color: "#fff", textShadow: "0 3px 12px rgba(0,0,0,.9)"}}>{title}</div>
+      {sub ? <div style={{fontFamily: FONT.serif, fontStyle: "italic", fontSize: 30, color: C.paperDim, marginTop: 6,
+        textShadow: "0 2px 8px rgba(0,0,0,.9)"}}>{sub}</div> : null}
+    </div>
+  );
+};
+
+/** Pull-quote over a darkened image: words appear in time with the narration. */
+export const PullQuote: React.FC<{text: string; who?: string; at?: number; perWord?: number; children?: React.ReactNode}> =
+  ({text, who, at = 0.2, perWord = 0.18, children}) => {
+    const f = useCurrentFrame();
+    const words = text.split(" ");
+    return (
+      <AbsoluteFill>
+        {children}
+        <AbsoluteFill style={{background: "linear-gradient(0deg, rgba(10,8,5,.85) 0%, rgba(10,8,5,.55) 60%, rgba(10,8,5,.35) 100%)"}}/>
+        <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
+          <div style={{width: 1400, fontFamily: FONT.serif, fontSize: 76, lineHeight: 1.25, color: "#fff", textAlign: "center"}}>
+            <span style={{color: C.red}}>“</span>
+            {words.map((w, i) => <span key={i} style={{opacity: fade(f, at + i * perWord, 6)}}>{w} </span>)}
+            <span style={{color: C.red, opacity: fade(f, at + words.length * perWord)}}>”</span>
+            {who ? <div style={{fontSize: 34, fontStyle: "italic", marginTop: 26, color: C.paperDim, opacity: fade(f, at + words.length * perWord)}}>— {who}</div> : null}
+          </div>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  };
+
+/** Big number that counts up, with a label. Use for the one figure the sentence is about. */
+export const BigNumber: React.FC<{value: number; label: string; prefix?: string; suffix?: string; at?: number; dur?: number; color?: string; bg?: string}> =
+  ({value, label, prefix = "", suffix = "", at = 0.1, dur = 1.2, color = C.ink, bg = C.paper}) => {
+    const f = useCurrentFrame();
+    const p = EASE(interpolate(f, [at * FPS, (at + dur) * FPS], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
+    const k = 1 + 0.04 * interpolate(f, [0, 6 * FPS], [0, 1], {extrapolateRight: "clamp"});
+    return (
+      <AbsoluteFill style={{backgroundColor: bg, alignItems: "center", justifyContent: "center", fontFamily: FONT.serif, color}}>
+        <div style={{transform: `scale(${k})`, textAlign: "center"}}>
+          <div style={{fontSize: 220, fontWeight: 700, letterSpacing: -4}}>{prefix}{Math.round(value * p).toLocaleString("en-US")}{suffix}</div>
+          <div style={{fontSize: 44, marginTop: 10, opacity: fade(f, at + dur * 0.6)}}>{label}</div>
+        </div>
+      </AbsoluteFill>
+    );
+  };
+
+/** Chapter card between acts. Number + title, paper background, red rule draws. */
+export const ChapterCard: React.FC<{n: string; title: string}> = ({n, title}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const s = spring({frame: f, fps, config: {damping: 18}});
+  const rule = EASE(interpolate(f, [8, 30], [0, 1], {extrapolateRight: "clamp"}));
+  return (
+    <AbsoluteFill style={{backgroundColor: C.paper, alignItems: "center", justifyContent: "center", fontFamily: FONT.serif, color: C.ink}}>
+      <div style={{fontSize: 34, letterSpacing: 12, opacity: s * 0.7}}>PART {n}</div>
+      <div style={{fontSize: 110, fontWeight: 700, marginTop: 18, transform: `translateY(${(1 - s) * 30}px)`, opacity: s}}>{title}</div>
+      <div style={{width: 600 * rule, height: 5, backgroundColor: C.red, marginTop: 30}}/>
+    </AbsoluteFill>
+  );
+};
+
+/** Keyword stack: 2–4 short words appear one by one beside an image (causes, ingredients, list of reasons). */
+export const KeywordStack: React.FC<{words: string[]; at: number[]; x?: number; y?: number; size?: number}> = ({words, at, x = 1180, y = 360, size = 64}) => {
+  const f = useCurrentFrame();
+  return (
+    <div style={{position: "absolute", left: x, top: y}}>
+      {words.map((w, i) => {
+        const o = fade(f, at[i], 8);
+        return <div key={w} style={{fontFamily: FONT.serif, fontSize: size, color: "#fff", opacity: o, transform: `translateX(${(1 - o) * 30}px)`,
+          backgroundColor: "rgba(12,10,7,.75)", padding: "6px 22px", marginBottom: 16, width: "fit-content"}}>{w}</div>;
+      })}
+    </div>
+  );
+};
+
+/** Burned-in caption band (bottom). Feed it the cue for the current moment. */
+export const CaptionBand: React.FC<{text: string}> = ({text}) => (
+  <div style={{position: "absolute", bottom: 70, width: "100%", display: "flex", justifyContent: "center"}}>
+    <div style={{maxWidth: 1500, backgroundColor: "rgba(10,8,5,.72)", color: "#fff", fontFamily: FONT.sans, fontSize: 40, lineHeight: 1.3,
+      padding: "10px 26px", borderRadius: 6, textAlign: "center"}}>{text}</div>
+  </div>
+);
