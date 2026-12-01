@@ -31,7 +31,8 @@
 5. Tự đo kỹ thuật (đây chưa phải nghiệm thu):
    - `ffprobe`: 1920×1080, 30 fps, khoảng 14:24.
    - Âm lượng khoảng −14 LUFS, đỉnh ≤ −1 dBTP.
-6. Ghi báo cáo `docs/reports/T-EN05-antigravity-report.md`: lệnh đã chạy, thời gian render, số đo, đường dẫn file. Cập nhật `docs/STATE.md`.
+6. Ghi báo cáo `docs/reports/T-EN05-antigravity-report.md` theo mẫu `docs/templates/report.md` (tối đa 40 dòng, không dán log). Ghi đường dẫn contact sheet `out/en-ep01/sheet-v4-*.jpg`.
+7. Cập nhật dòng Antigravity trong `docs/STATE.md` thành "Xong T-EN05, chờ Claude", commit + push (không media).
 
 ## Sau task
 

@@ -1,0 +1,77 @@
+# Quy trình kênh "Sold to the Crowd"
+
+Áp dụng từ 01/12/2026. Mục tiêu: **Claude Code lên phương án và gác cổng, Antigravity thực thi.** Quota Claude Code có hạn, nên mọi việc tốn thời gian máy (tải, OCR, đọc giọng, dựng, render, đo) đều giao Antigravity.
+
+## 1. Vai trò
+
+| Ai | Làm | Không làm |
+|---|---|---|
+| **Anh Tuấn** | Chốt đề, duyệt kịch bản VI, duyệt trần chi phí (ElevenLabs), xem bản dựng cuối, đăng YouTube, tải nhạc có giấy phép | — |
+| **Claude Code** (lên phương án) | Brief tập, kịch bản VI/EN, shotlist (phương án dựng), viết task cho Antigravity, gọi `fact-checker` và `cut-reviewer`, đọc báo cáo, ra danh sách sửa, tiêu đề/mô tả YouTube, commit tài liệu | Tải tư liệu hàng loạt, OCR, đọc giọng, dựng cả tập, render, chuẩn hóa âm lượng |
+| **Antigravity** (thực thi) | Tải tư liệu và ghi sổ nguồn, OCR tọa độ, đọc giọng, dựng code theo shotlist + skill, still/contact sheet, render, âm lượng, `.srt`, bản điện thoại, tự soát, sửa theo danh sách, thumbnail | Tự đổi kịch bản, tự đổi giọng, gọi dịch vụ trả phí khi chưa duyệt, tự chấm "đạt" |
+
+Người làm không tự chấm bài: bản dựng qua `cut-reviewer`, dữ kiện qua `fact-checker`.
+
+## 2. Các bước của một tập
+
+Mỗi tập một thư mục `research/en-01/epNN-<slug>/`. Mỗi bước sinh ra đúng một file đầu ra, bước sau chỉ đọc file đó.
+
+| Bước | Ai | Đầu vào | Đầu ra | Cổng |
+|---|---|---|---|---|
+| **B0 Brief** | Claude | `ep-lineup`, ý anh Tuấn | `brief.md` (mẫu `docs/templates/brief.md`) | ⛔ Anh chốt đề |
+| **B1 Tư liệu** | Anti | `brief.md` | `public/epNN/raw/`, `sources.md`, `notes.md` (trích dẫn có trang), `ocr/`, `public/epNN/contact-sheet-raw.jpg` | — |
+| **B2 Kịch bản** | Claude | `notes.md`, `brief.md` | `script-vi.md` + mục "Dữ kiện cần kiểm" | ⛔ Anh duyệt VI |
+| **B3 Kiểm + EN** | Claude (`fact-checker`) | `script-vi.md` | `fact-check.md`, `script-en.md`, `gaps.json` | Không còn mục Sai |
+| **B4 Giọng** | Anti | `script-en.md` | `public/epNN/vo/` (`timing.json` có mốc từng chữ) | Giọng theo STATE |
+| **B5 Shotlist** | Claude | `script-en.md`, `contact-sheet-raw.jpg`, `sources.md` | `shotlist.md` (mẫu `docs/templates/shotlist.md`) | — |
+| **B6 Dựng + render** | Anti | `shotlist.md`, skill dựng | `src/episodes/EnEpNN*.tsx`, `out/epNN/epNN-vK.mp4`, `-phone.mp4`, `.srt`, `sheet-vK-*.jpg`, báo cáo | Tự soát đủ checklist |
+| **B7 Soát** | Claude (`cut-reviewer`) | mp4 + sheet + shotlist | `docs/reviews/<task>-vK-cut-review.md` | 0 P0, 0 P1 |
+| **B8 Sửa** | Anti | danh sách sửa của Claude | bản `vK+1` | Quay lại B7 |
+| **B9 Duyệt** | Anh Tuấn | bản điện thoại | Đồng ý / sửa | ⛔ |
+| **B10 Đóng gói** | Claude + Anti | `sources.md` | Claude: `publish.md` (tiêu đề, mô tả có nguồn, tag). Anti: thumbnail từ tư liệu thật | Anh đăng |
+
+Ghép bước để đỡ vòng qua lại: B4 và B5 chạy song song; B6 chỉ bắt đầu khi có cả hai.
+
+## 3. Giao việc
+
+- **Câu giao việc** (anh Tuấn nói với từng agent): "Làm việc tiếp theo của em trong docs/STATE.md."
+- **Claude** kết thúc mỗi lượt bằng: viết task cho Antigravity (mẫu `docs/templates/task.md`, tối đa 1 trang), cập nhật dòng của Antigravity trong STATE, commit + push.
+- **Antigravity** kết thúc mỗi task bằng: báo cáo (mẫu `docs/templates/report.md`, tối đa 40 dòng), cập nhật STATE, commit + push (không media).
+- Mã task tăng dần: `T-EN06`, `T-EN07`… Tên file `docs/tasks/T-ENxx-<agent>-<việc>.md`, báo cáo `docs/reports/T-ENxx-<agent>-report.md`.
+- Làm thẳng trên `main`, mỗi task ít commit, tiêu đề commit có mã task. Không commit media (`.gitignore` đã chặn).
+
+## 4. Luật tiết kiệm context và token
+
+**Claude Code**
+1. Mỗi phiên chỉ đọc `docs/STATE.md`, rồi đúng file task/báo cáo mà STATE trỏ tới. README, skill dựng, review cũ chỉ đọc khi việc cần.
+2. Không đọc nguồn gốc dài (sách, báo, OCR). Antigravity rút ra `notes.md`; Claude viết kịch bản từ đó.
+3. Ảnh: chỉ xem contact sheet thu nhỏ (rộng ≤ 1600 px). Khung đơn chỉ khi soi lỗi P0/P1.
+4. Không chạy lệnh dài (render, npm install). Chỉ chạy `npx tsc --noEmit -p .` khi chính Claude sửa code.
+5. Subagent cũng tốn quota: gọi `fact-checker` một lần mỗi kịch bản, `cut-reviewer` một lần mỗi bản dựng. Đưa đường dẫn và tiêu chí, không đưa ý định người làm.
+6. Gộp sửa: một danh sách sửa cho mỗi bản, Antigravity sửa hết trong một lượt. P2 gom lại báo anh Tuấn một lần.
+7. Báo cáo cho anh Tuấn ngắn: kết quả, việc của anh, một câu hỏi nếu cần.
+
+**Antigravity**
+1. Báo cáo theo mẫu, có số đo, không dán log. Log để trong `out/` (không commit).
+2. Contact sheet cho Claude: `node scripts/en_stills.mjs` + `python3 scripts/en_sheet.py`, mỗi tờ ≤ 1600 px.
+3. Gặp chỗ kịch bản/shotlist không làm được: ghi vào báo cáo mục "Cần Claude quyết", không tự đổi.
+
+**Chung**
+- STATE ngắn (≤ 60 dòng): bảng việc đang giao, trạng thái tập, quyết định đang treo. Nhật ký dài chuyển sang `docs/LOG.md`.
+- Tài liệu hết hiệu lực chuyển vào `docs/archive/`, không xóa.
+- Bối cảnh kênh (concept, định dạng, giọng) nằm một chỗ: `docs/CHANNEL.md`.
+
+## 5. Chi phí
+
+- Mặc định 0đ: tư liệu public domain, giọng Kokoro, không ảnh/video AI.
+- ElevenLabs: chỉ chạy `scripts/elevenlabs_narrate.py --go` khi anh Tuấn duyệt hạn mức trong task. Luôn chạy bản đếm (không `--go`) trước và ghi số ký tự vào báo cáo.
+
+## 6. Tài liệu chuẩn
+
+| File | Dùng khi |
+|---|---|
+| `docs/STATE.md` | Mọi phiên, đọc đầu tiên |
+| `docs/CHANNEL.md` | Viết brief, kịch bản, tiêu đề |
+| `.agents/skills/style-archival-crowd-doc/SKILL.md` | Antigravity dựng; Claude viết shotlist |
+| `README.md` | Lệnh render, lưu ý kỹ thuật |
+| `docs/templates/` | Mẫu brief, shotlist, task, báo cáo |

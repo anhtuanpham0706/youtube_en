@@ -68,11 +68,14 @@ $FD/ffmpeg -y -i $O/$V.mp4 -i $O/norm64.m4a -map 0:v -map 1:a -vf scale=1280:720
 |---|---|
 | `src/Root.tsx`, `src/index.ts` | Đăng ký composition: `EN-EP01-Miller`, `EN02-Pilot-Kokoro`, `EN02-Pilot-Kokoro-v3` |
 | `.claude/agents/` | `cut-reviewer`, `fact-checker` (người làm không tự chấm bài) |
-| `docs/context-en-channel.md` | Bối cảnh kênh và nhật ký quyết định |
-| `docs/en-channel-concept.md` | Concept kênh (gộp A+B; chốt 30/11/2026) |
-| `docs/STATE.md` | Việc đang giao cho từng agent, trạng thái các tập |
-| `docs/MOVE-CHECKLIST.md` | Các bước chuyển project, sao lưu media, cài đặt |
-| `docs/tasks/` | Task T-EN01 đến T-EN05 (T-EN05: Antigravity render v4) |
+| `docs/STATE.md` | Việc đang giao cho từng agent, trạng thái các tập (đọc đầu tiên) |
+| `docs/WORKFLOW.md` | Quy trình: vai trò, các bước B0–B10, luật tiết kiệm token |
+| `docs/CHANNEL.md` | Bối cảnh kênh đã chốt: concept, định dạng, giọng, nguồn tư liệu |
+| `docs/templates/` | Mẫu brief, shotlist, task, báo cáo |
+| `docs/LOG.md` | Nhật ký quyết định |
+| `docs/MOVE-CHECKLIST.md` | Việc còn lại để setup dự án mới, cách clone sang máy khác |
+| `docs/tasks/`, `docs/reports/` | Task đang dùng (T-EN04, T-EN05) và báo cáo |
+| `docs/archive/` | Tài liệu hết hiệu lực (khảo sát T-EN01, T-EN02, ngữ cảnh cũ) |
 | `docs/reviews/` | Cut-review EN02 (v1–v5) và tập 1 (v1–v3), kèm ảnh soi lỗi |
 | `research/background/` | Quyết định mở kênh EN, nghiên cứu nhân vật tiền bạc, gói Black Tuesday 1929 |
 | `research/en-01/ep-lineup-4.md` | 4 tập đầu: 1 Miller, 2 Snake oil (Clark Stanley), 3 Ponzi, 4 "Send a Dime". Tập 5: Florida |

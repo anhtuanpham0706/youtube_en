@@ -1,6 +1,6 @@
 # T-EN04 — Dựng tập 1 kênh "Sold to the Crowd": "The Ponzi Scheme Before Ponzi" (520% Miller)
 
-- **Chủ:** Claude Code.
+- **Chủ:** Claude Code. **Ghi chú 01/12/2026:** từ T-EN05, render giao Antigravity; phần còn lại của task này là B7–B9 trong `docs/WORKFLOW.md`.
 - **Giao:** anh Tuấn chốt ngày 01/12/2026:
   - Tập 1 là Miller.
   - Đã duyệt kịch bản VI và EN.
