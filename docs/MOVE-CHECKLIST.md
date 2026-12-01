@@ -6,17 +6,17 @@
 
 **Đã xong (Claude Code kiểm 01/12):** mọi code, script, media, tài liệu EN đã có ở MỚI. `npm install`, `tsc`, `remotion compositions` chạy đúng. Đường dẫn trong tài liệu đã sửa. Ảnh review EN02 đã chép. Repo đã push.
 
-## 1. Sao lưu media (gấp)
+## 1. Sao lưu media (✅ xong 01/12/2026)
 
-Giọng đọc **chỉ còn một bản ở MỚI**, git không chứa. Chép ra ổ ngoài hoặc Google Drive, giữ nguyên cấu trúc:
+Bản sao lưu: Google Drive, thư mục **`Youtube Chanel En`** (gồm `public/` và `out/`). Claude Code đã so dung lượng các file chính, khớp từng byte.
 
-- [ ] `public/en-ep01/vo/` (168 MB). **Bắt buộc**: tạo lại sẽ lệch mốc chữ.
-- [ ] `public/en02/vo/` (11 MB)
-- [ ] `out/` (1,5 GB): bản dựng v3, `.srt`, các bản EN02
+- [x] `public/en-ep01/vo/` (168 MB). Tạo lại sẽ lệch mốc chữ, nên đây là bản phải giữ.
+- [x] `public/en02/vo/` (11 MB) và `public/en-fx/sfx/`
+- [x] `out/`: bản trên Drive là `out` của CŨ (có thêm v1, v2, file raw, log)
 
 Chép vào một thư mục khác trong project không tính là sao lưu.
 
-## 2. Dọn project CŨ (sau bước 1)
+## 2. Dọn project CŨ (việc còn lại)
 
 Chuyển vào Thùng rác, chưa xóa vĩnh viễn.
 
@@ -39,7 +39,7 @@ Chuyển vào Thùng rác, chưa xóa vĩnh viễn.
 ## Khi clone sang máy khác
 
 1. `npm install`
-2. Chép `public/en-ep01/vo/`, `public/en02/vo/`, `public/en-fx/sfx/` từ bản sao lưu vào đúng chỗ (sfx tạo lại được bằng `python3 scripts/make_en_sfx.py`)
+2. Tải `public/en-ep01/vo/`, `public/en02/vo/`, `public/en-fx/sfx/` từ Drive `Youtube Chanel En` vào đúng chỗ (sfx tạo lại được bằng `python3 scripts/make_en_sfx.py`)
 3. Nếu ffmpeg báo `permission denied`: `chmod +x node_modules/@remotion/compositor-darwin-arm64/{ffmpeg,ffprobe}`
 4. Kiểm: `npx tsc --noEmit -p .` rồi `npx remotion compositions src/index.ts`, phải ra 3 composition (`EN-EP01-Miller` 25909 khung)
 
