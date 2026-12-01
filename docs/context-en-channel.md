@@ -1,7 +1,6 @@
 # Ngữ cảnh nén — kênh tiếng Anh "Sold to the Crowd" (tới 01/12/2026)
 
-Session mới: đọc file này sau `handoff/WORKFLOW.md` và `handoff/STATE.md`, rồi làm tiếp.
-Nhánh hiện tại: `task/T-VN04-concept-survey`. **Chưa commit gì** của phần dưới đây.
+Session mới: đọc file này sau `docs/STATE.md` và `AGENTS.md`, rồi làm tiếp.
 
 ## 1. Đã chốt
 
@@ -13,7 +12,7 @@ Nhánh hiện tại: `task/T-VN04-concept-survey`. **Chưa commit gì** của ph
 - **Nghiên cứu:**
   - `research/en-01/`: file Gemini trong `gemini/`, `CHECKLOG.md`, `6-matrix.md`, `kenh-can-theo-doi.md`.
   - `research/en-01/edit-reference.md`: phân tích storyboard 8 kênh.
-- **T-EN02** (`handoff/tasks/T-EN02-claude-code-pilot-tupperware.md`, tập thử Tupperware 8–10 phút): **chưa duyệt trần**. Anh Tuấn bảo "Để sau", nên chưa làm.
+- **T-EN02** (`docs/tasks/T-EN02-claude-code-pilot-tupperware.md`, tập thử Tupperware 8–10 phút): **chưa duyệt trần**. Anh Tuấn bảo "Để sau", nên chưa làm.
 
 ## 2. Video thử 2 phút (Kokoro, cơn sốt đất Florida 1925)
 
@@ -24,8 +23,8 @@ Nhánh hiện tại: `task/T-VN04-concept-survey`. **Chưa commit gì** của ph
   - Bằng chứng bảng số trên bản đồ: `evidence-map-table-loc2010592715.jpg`.
 - **Giọng:**
   - Kokoro `af_heart`, venv `~/.kokoro-venv`.
-  - Lệnh: `video-studio/scripts/kokoro_narrate.py`. Xuất `public/en02/vo/{narration.wav,timing.json}`; `timing.json` có mốc từng chữ.
-- **Tư liệu:** `video-studio/public/en02/raw/`, 16 ảnh.
+  - Lệnh: `scripts/kokoro_narrate.py`. Xuất `public/en02/vo/{narration.wav,timing.json}`; `timing.json` có mốc từng chữ.
+- **Tư liệu:** `public/en02/raw/`, 16 ảnh.
   - Ảnh homesite là CC BY 2.0 của "Richard": `homesite_1` = flickr.com/photos/rich701/10280380246, `homesite_3` = …/10280314504.
   - Còn lại là public domain: LoC, NOAA, bưu thiếp.
 - **Composition:**
@@ -35,8 +34,8 @@ Nhánh hiện tại: `task/T-VN04-concept-survey`. **Chưa commit gì** của ph
   | v1/v2 | `EN02-Pilot-Kokoro` | `src/episodes/EN02Pilot.tsx` | Chứa các đồ họa riêng: binder, biểu đồ dân số, dòng thời gian, thẻ nguồn |
   | v3–v5 | `EN02-Pilot-Kokoro-v3` | `src/episodes/EN02PilotV3.tsx` | Dùng thư viện en-fx; đây là bản mẫu |
 
-- **Bản mới nhất:** `video-studio/out/en02/en02-kokoro-v5.mp4`, bản nén `-v5-small.mp4`. Dài 131 s, −14,1 LUFS.
-- **Review** (`handoff/reviews/EN02-kokoro-pilot-*-cut-review.md`): v5 có 0 P0, 0 P1, 10 P2. Đạt để xem nội bộ, chưa đăng được.
+- **Bản mới nhất:** `out/en02/en02-kokoro-v5.mp4`, bản nén `-v5-small.mp4`. Dài 131 s, −14,1 LUFS.
+- **Review** (`docs/reviews/EN02-kokoro-pilot-*-cut-review.md`): v5 có 0 P0, 0 P1, 10 P2. Đạt để xem nội bộ, chưa đăng được.
 - **P2 còn lại:**
   - chưa có nhạc nền có giấy phép;
   - chưa có `.srt`, số trong phụ đề viết bằng chữ;
@@ -49,7 +48,7 @@ Nhánh hiện tại: `task/T-VN04-concept-survey`. **Chưa commit gì** của ph
 ## 3. Skill dựng cho Antigravity
 
 - **Skill:** `.agents/skills/style-archival-crowd-doc/SKILL.md`, đã đăng ký trong `AGENTS.md`.
-- **Thư viện:** `video-studio/src/en-fx/`. Các file: `theme`, `camera`, `marks`, `desk`, `type`, `film`, `episode`. Có `makeWordClock` để hiện hình theo đúng chữ được đọc.
+- **Thư viện:** `src/en-fx/`. Các file: `theme`, `camera`, `marks`, `desk`, `type`, `film`, `episode`. Có `makeWordClock` để hiện hình theo đúng chữ được đọc.
 - **Script phụ:**
   - `scripts/make_en_sfx.py` → `public/en-fx/sfx/*.wav` (âm thanh tự tổng hợp);
   - `scripts/en_grid.py` (lưới tọa độ ảnh).

@@ -3,7 +3,7 @@ name: style-archival-crowd-doc
 description: >-
   Edits English-language archival documentary episodes for the "Sold to the Crowd" channel
   (money manias, bubbles, frauds, old advertising) from REAL public-domain documents, photos and maps
-  plus an AI narration track, using the Remotion effect library video-studio/src/en-fx
+  plus an AI narration track, using the Remotion effect library src/en-fx
   (multi-point image camera, highlighter/circle/underline/box marks, prints and torn clippings on a desk,
   date tags, lower thirds, pull quotes, big numbers, timelines, whip/slide/flash/dip transitions,
   film grain, self-made SFX). Use whenever you cut, re-cut or review an episode of this channel.
@@ -11,16 +11,16 @@ description: >-
 
 # Style: Archival Crowd Documentary ("Sold to the Crowd")
 
-> Tóm tắt tiếng Việt: skill dựng video kênh tiếng Anh. Tư liệu thật + giọng AI. Mỗi 2–4 giây phải có một "sự kiện hình". Dùng thư viện `video-studio/src/en-fx`. Tham khảo bản mẫu `EN02-Pilot-Kokoro-v3`. Bắt buộc qua `cut-reviewer` trước khi giao.
+> Tóm tắt tiếng Việt: skill dựng video kênh tiếng Anh. Tư liệu thật + giọng AI. Mỗi 2–4 giây phải có một "sự kiện hình". Dùng thư viện `src/en-fx`. Tham khảo bản mẫu `EN02-Pilot-Kokoro-v3`. Bắt buộc qua `cut-reviewer` trước khi giao.
 
-**Reference cut:** composition `EN02-Pilot-Kokoro-v3` → `video-studio/src/episodes/EN02PilotV3.tsx`, rendered as `out/en02/en02-kokoro-v5.mp4` (2:11, Florida land boom 1925). Reviews of v1/v3/v4 in `handoff/reviews/EN02-kokoro-pilot-*` list every mistake already made once.
+**Reference cut:** composition `EN02-Pilot-Kokoro-v3` → `src/episodes/EN02PilotV3.tsx`, rendered as `out/en02/en02-kokoro-v5.mp4` (2:11, Florida land boom 1925). Reviews of v1/v3/v4 in `docs/reviews/EN02-kokoro-pilot-*` list every mistake already made once.
 Open it before you start. Every pattern below is used there.
 **Why it looks like this:** `research/en-01/edit-reference.md` (frames from 8 channels in the niche, what we borrow, what we refuse).
 
 ## 0. Before you edit
 
 Read these first:
-- `handoff/WORKFLOW.md`
+- `AGENTS.md` and `docs/STATE.md`
 - The task file you were given
 - `research/en-01/R1_bao_cao.md` §8 (channel concept)
 
@@ -29,14 +29,14 @@ Read these first:
 | Input | Path pattern | Notes |
 |---|---|---|
 | Script with line ids | `research/en-01/<ep>/script-en.md` | Lines `Sxx \| text` |
-| Narration + timing | `video-studio/public/<ep>/vo/narration.wav`, `timing.json` | `timing.json` = `{lines:[{id,text,start,dur,words:[{w,t0,t1}]}], total}`. **`words` is required**: every mark is timed to a word |
-| Images | `video-studio/public/<ep>/raw/` | Each listed in the source ledger with licence |
+| Narration + timing | `public/<ep>/vo/narration.wav`, `timing.json` | `timing.json` = `{lines:[{id,text,start,dur,words:[{w,t0,t1}]}], total}`. **`words` is required**: every mark is timed to a word |
+| Images | `public/<ep>/raw/` | Each listed in the source ledger with licence |
 | Fact-check result | `research/en-01/<ep>/fact-check.md` | Never show an image the fact-check rejected |
 
 **Voice:**
 - Kokoro `af_heart` is approved for **tests only**.
 - ElevenLabs is used once anh Tuấn approves a credit cap.
-- Kokoro: `~/.kokoro-venv/bin/python -I video-studio/scripts/kokoro_narrate.py <script-en.md> video-studio/public/<ep>/vo [af_heart]` writes per-line wavs, `narration.wav` and `timing.json` with per-word timestamps. For another TTS, produce the same `words` field (ElevenLabs `with-timestamps` gives character times; group them into words).
+- Kokoro: `~/.kokoro-venv/bin/python -I scripts/kokoro_narrate.py <script-en.md> public/<ep>/vo [af_heart]` writes per-line wavs, `narration.wav` and `timing.json` with per-word timestamps. For another TTS, produce the same `words` field (ElevenLabs `with-timestamps` gives character times; group them into words).
 
 **No video-generation AI and no AI images in this channel.** This is a condition of the format. The YouTube "inauthentic/slideshow" risk is the main threat.
 
@@ -59,7 +59,7 @@ A *visual event* is one of:
 | Same image twice in an episode | Only as a deliberate callback, with a different crop and treatment (see S18 in v3) |
 
 **Every camera move must go TO something the narration names.** A move toward nothing is a slideshow move. Use
-`python3 video-studio/scripts/en_grid.py <image> [out] --crop x,y,w,h` to read exact source-pixel rects, then view the small output.
+`python3 scripts/en_grid.py <image> [out] --crop x,y,w,h` to read exact source-pixel rects, then view the small output.
 
 ## 2. Beat → effect map (pick by what the sentence DOES)
 
@@ -96,7 +96,7 @@ A *visual event* is one of:
 - Put transitions in a pause between phrases, never in the middle of a phrase. Check with `words`.
 - `dip` takes 16 frames: the outgoing scene fades to black, then the incoming scene fades up. Do not hard-cut to black.
 
-## 4. Library API — `video-studio/src/en-fx`
+## 4. Library API — `src/en-fx`
 
 Import everything from `../en-fx`.
 - **Coordinates:** rects are `[x, y, width, height]` in the **source image's own pixels**.
@@ -146,7 +146,7 @@ Import everything from `../en-fx`.
 - `EpisodeTrack {scenes, narration, lines, captions, film, sfxVolume, music}`. It handles transitions, auto SFX, per-scene `sfx: [{at, name}]` and burned-in captions.
 
 **SFX** (`whoosh`, `paper`, `thud`, `pen`, `tick`, `pop`)
-- Self-synthesised by `python3 video-studio/scripts/make_en_sfx.py`, so there is no licence issue.
+- Self-synthesised by `python3 scripts/make_en_sfx.py`, so there is no licence issue.
 - Default level 0.35 × a per-sound gain in `episode.tsx` (`SFX_GAIN`). Pop and whoosh carry low gains because they read loud.
 - Under speech, an SFX must sit about 6 dB below the voice: use `vol: 0.5–0.6` on a thud or pen that lands on a word.
 - Put `pen` on marks, `thud` on stamps and resale beats, `tick` on counters.
@@ -187,8 +187,8 @@ s.push({from: t("S09"), to: t("S11"), transition: "slide", el: (
 
 ## 6. Build, check, deliver
 
-1. Register the composition in `video-studio/src/Root.tsx` inside the channel's `Folder`.
-2. Run `npx tsc --noEmit -p .` in `video-studio`. It must print nothing for your files.
+1. Register the composition in `src/Root.tsx` inside the channel's `Folder`.
+2. Run `npx tsc --noEmit -p .` at the project root. It must print nothing for your files.
 3. **Stills before the full render:**
    - Command: `npx remotion still <id> out/<ep>/still-<t>.png --frame=<n>`
    - Take them at: every mark, every transition midpoint, every text card.
@@ -196,9 +196,10 @@ s.push({from: t("S09"), to: t("S11"), transition: "slide", el: (
 4. Render: `npx remotion render <id> out/<ep>/<ep>-vN-raw.mp4`.
 5. Loudness. The bundled ffmpeg needs its library path:
    ```bash
-   FD=video-studio/node_modules/@remotion/compositor-darwin-arm64; export DYLD_LIBRARY_PATH=$FD
-   $FD/ffmpeg -i raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k final.mp4
+   FD=node_modules/@remotion/compositor-darwin-arm64; export DYLD_LIBRARY_PATH=$FD
+   $FD/ffmpeg -i raw.mp4 -vn -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 norm.wav
    ```
+   This build has no `aac` encoder: encode `norm.wav` with `afconvert` and mux it back with `-c copy`. Full commands in `README.md` (render section).
    Measure with `-af loudnorm=print_format=summary`. This build has no `ebur128`. Target −14 LUFS ±1, true peak ≤ −1 dBTP.
 6. For phone review, make a copy under 30 MB: `-c:v libx264 -crf 26`.
 7. **Review:** subagent `cut-reviewer` (Claude Code) or a separate reviewer.

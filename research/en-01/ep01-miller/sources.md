@@ -1,8 +1,8 @@
 # EP01 Miller — sổ nguồn tư liệu và shotlist (01/12/2026)
 
-- **Thư mục tư liệu:** `video-studio/public/en-ep01/raw/`. Báo nằm trong `raw/news/`, mỗi trang báo có kèm file `.alto.xml` ghi tọa độ từng dòng chữ để dựng khung gạch chân.
-- **Contact sheet:** `video-studio/public/en-ep01/contact-sheet-raw.jpg`.
-- **Giọng nháp:** `video-studio/public/en-ep01/vo/`.
+- **Thư mục tư liệu:** `public/en-ep01/raw/`. Báo nằm trong `raw/news/`, mỗi trang báo có kèm file `.alto.xml` ghi tọa độ từng dòng chữ để dựng khung gạch chân.
+- **Contact sheet:** `public/en-ep01/contact-sheet-raw.jpg`.
+- **Giọng nháp:** `public/en-ep01/vo/`.
   - Kokoro `af_heart`, 111 câu, 14:20.
   - `narration.wav` (gốc, −25,4 LUFS).
   - `narration-16lufs.wav` (đã chuẩn hóa).
@@ -32,7 +32,7 @@
 
 ## 2. Shotlist sơ bộ
 
-> Ghi chú 01/12: tên `train-pXXX-*.jpg` bên dưới là tên cũ; file thật là `raw/train/pXXX.jpg`. Bản dựng thật nằm ở `video-studio/src/episodes/EnEp01Miller.tsx` (mỗi cảnh ghi rõ trang và câu). (dựng theo skill `style-archival-crowd-doc`)
+> Ghi chú 01/12: tên `train-pXXX-*.jpg` bên dưới là tên cũ; file thật là `raw/train/pXXX.jpg`. Bản dựng thật nằm ở `src/episodes/EnEp01Miller.tsx` (mỗi cảnh ghi rõ trang và câu). (dựng theo skill `style-archival-crowd-doc`)
 
 | Câu | Hình | Kỹ thuật (thư viện en-fx) |
 |---|---|---|

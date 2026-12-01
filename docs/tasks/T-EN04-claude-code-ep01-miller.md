@@ -7,8 +7,8 @@
   - Giữ giọng Kokoro.
 - **Nhánh:** `task/T-EN04-ep01-miller`. Không commit media.
 - **Xuất:**
-  - `video-studio/out/en-ep01/` (media)
-  - báo cáo `handoff/reports/T-EN04-claude-code-report.md`
+  - `out/en-ep01/` (media)
+  - báo cáo `docs/reports/T-EN04-claude-code-report.md`
 
 ## Trần chi phí
 
@@ -23,8 +23,8 @@
 - Kịch bản: `research/en-01/ep01-miller/script-en.md`, 111 câu.
 - Fact-check: `research/en-01/ep01-miller/fact-check.md`, mục A–F.
 - Sổ nguồn và shotlist: `research/en-01/ep01-miller/sources.md`.
-- Giọng và mốc thời gian từng chữ: `video-studio/public/en-ep01/vo/`.
-- Tư liệu: `video-studio/public/en-ep01/raw/`.
+- Giọng và mốc thời gian từng chữ: `public/en-ep01/vo/`.
+- Tư liệu: `public/en-ep01/raw/`.
 - Skill dựng: `.agents/skills/style-archival-crowd-doc/SKILL.md`, bản mẫu `EN02PilotV3.tsx`.
 
 ## Việc

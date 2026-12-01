@@ -16,4 +16,4 @@ Ngày 30/11/2026, anh Tuấn chọn **gộp mô hình A + B** trong `research/en
 - Giọng kể sử, không tư vấn tài chính (chính sách YouTube về AI personas).
 - Mỗi tập có sổ nguồn tư liệu.
 - Mọi dữ kiện qua `fact-checker`.
-- Ngữ cảnh đầy đủ (01/12/2026): `handoff/context-en-channel.md`. Skill dựng: `.agents/skills/style-archival-crowd-doc/SKILL.md`, thư viện `video-studio/src/en-fx/`. Video mẫu v5 đạt nội bộ (0 P1). T-EN02 chờ duyệt trần.
+- Ngữ cảnh đầy đủ (01/12/2026): `docs/context-en-channel.md`. Skill dựng: `.agents/skills/style-archival-crowd-doc/SKILL.md`, thư viện `src/en-fx/`. Video mẫu v5 đạt nội bộ (0 P1). T-EN02 chờ duyệt trần.
