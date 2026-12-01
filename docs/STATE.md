@@ -8,9 +8,15 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File task | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | Render tập 1 bản v4 | `docs/tasks/T-EN05-antigravity-render-ep01-v4.md` | Chờ làm |
+| **Antigravity** | Render tập 1 bản v4 | `docs/tasks/T-EN05-antigravity-render-ep01-v4.md` | **Giao 01/12, làm ngay** |
 | **Claude Code** | Sau khi có v4: gửi `cut-reviewer`, sửa đến khi còn 0 P0/0 P1, viết báo cáo T-EN04, gửi anh Tuấn duyệt | `docs/tasks/T-EN04-claude-code-ep01-miller.md` | Chờ T-EN05 |
-| **Anh Tuấn** | Chuyển project (`docs/MOVE-CHECKLIST.md`), sao lưu media, tải nhạc nền có giấy phép | — | Đang làm |
+| **Anh Tuấn** | Dọn project cũ (bước 2 trong `docs/MOVE-CHECKLIST.md`); chọn giọng ElevenLabs cho kênh (Voice ID); tải nhạc nền có giấy phép | — | Đang làm |
+
+## Quyết định đang treo: giọng của kênh
+
+- **Một giọng cho cả kênh.** Hiện là Kokoro `af_heart`. Anh Tuấn định chuyển sang ElevenLabs, chưa chọn giọng.
+- **Đã sẵn sàng:** key ElevenLabs trong `.env` (gói Starter, đã dùng 16.509/40.000 credit ngày 01/12), script `scripts/elevenlabs_narrate.py` (xem README). Chỉ chạy `--go` khi anh Tuấn duyệt.
+- **Ảnh hưởng tập 1:** v4 vẫn render bằng Kokoro để soát hình. Nếu chốt ElevenLabs, trước khi đăng phải đọc lại tập 1 (khoảng 12.100 credit), dựng lại theo `timing.json` mới, kiểm lại mọi `cue()` và chạy lại `cut-reviewer`.
 
 ## Trạng thái kênh
 
@@ -28,4 +34,5 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 ## Nhật ký
 
+- **01/12/2026 (tối):** chuyển project xong, media đã sao lưu lên Drive `Youtube Chanel En`. Sửa đường dẫn cũ trong tài liệu. Thêm sẵn ElevenLabs (script, `.env.example`), key đã kiểm. Giao T-EN05 cho Antigravity.
 - **01/12/2026:** tách khỏi repo "Build Youtube Chanel" sang repo riêng. Dừng ở v3 của tập 1 do hết hạn mức tuần của Claude Code. Từ nay render giao Antigravity.

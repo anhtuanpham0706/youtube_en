@@ -4,6 +4,8 @@
 - **Giao:** 01/12/2026, theo lệnh anh Tuấn: từ nay việc render do Antigravity làm.
 - **Nhánh:** `task/T-EN05-render-ep01-v4`. Không commit media.
 - **Trần chi phí:** 0đ. Không gọi dịch vụ trả phí, không tạo ảnh hoặc video AI.
+  - **Không chạy `scripts/elevenlabs_narrate.py --go`** (tốn credit). Không đọc, không sửa `.env`.
+  - Giọng của v4 là Kokoro `af_heart` hiện có trong `public/en-ep01/vo/`. Không đọc lại giọng.
 
 ## Bối cảnh
 
@@ -17,7 +19,8 @@
    - `npm install`
    - `npx tsc --noEmit -p .`
    - `npx remotion compositions src/index.ts`
-2. Kiểm media có đủ không: `public/en-ep01/vo/` phải có `timing.json` và các file wav. Thiếu thì dừng, báo anh Tuấn chép lại từ bản sao lưu.
+   - Nếu ffmpeg báo `permission denied`: `chmod +x node_modules/@remotion/compositor-darwin-arm64/{ffmpeg,ffprobe}`
+2. Kiểm media có đủ không: `public/en-ep01/vo/` phải có `timing.json` và 111 file `S*.wav` (115 mục tính cả `narration*`, `timing.json`). Thiếu thì dừng, báo anh Tuấn tải lại từ Google Drive, thư mục `Youtube Chanel En/public/en-ep01/vo/`.
 3. Soát nhanh trước khi render cả tập:
    - `node scripts/en_stills.mjs EN-EP01-Miller out/en-ep01/stills-v4 0.25 every:6`
    - `python3 scripts/en_sheet.py out/en-ep01/stills-v4 out/en-ep01/sheet-v4`
