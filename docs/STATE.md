@@ -9,14 +9,14 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
 | **Antigravity** | T-EN13: review kịch bản EN tập 1 như video YouTube (độ giữ chân), trước khi đọc lại bằng George | `docs/tasks/T-EN13-antigravity-ep01-script-en-review.md` | Chờ làm |
-| **Claude Code** | 1) Khi T-EN13 xong: sửa `script-en.md` tập 1 (ghép lời v5 + đề xuất review), rồi shotlist v5 + task T-EN08 (đọc giọng George) 2) Shotlist tập 2 (B5) | `research/en-01/ep01-miller/script-en.md`, `v5-plan.md` | Chờ T-EN13 |
-| **Anh Tuấn** | Cân nhắc lên gói ElevenLabs Creator trước khi đọc giọng tập 1 + 2; sao lưu phim lên Drive (`public/en-ep01/film/` 100 MB, `public/en-ep02/film/` 52 MB); (tùy) tải tay LoC/Chronicling America theo báo cáo T-EN07, T-EN09; dọn project cũ; nhạc nền | `docs/reports/T-EN07-antigravity-report.md`, `T-EN09-…` | Đang làm |
+| **Claude Code** | 1) Khi T-EN13 xong: sửa `script-en.md` tập 1 (ghép lời v5 + đề xuất review), rồi shotlist v5 + task T-EN08 (đọc giọng George) 2) Tập 2 làm sau khi tập 1 xong | `research/en-01/ep01-miller/script-en.md`, `v5-plan.md` | Chờ T-EN13 |
+| **Anh Tuấn** | Nâng gói ElevenLabs sau khi tập 1 xong (trước tập 2); sao lưu phim lên Drive (`public/en-ep01/film/` 100 MB, `public/en-ep02/film/` 52 MB); (tùy) tải tay LoC/Chronicling America theo báo cáo T-EN07, T-EN09; dọn project cũ; nhạc nền | `docs/reports/T-EN07-antigravity-report.md`, `T-EN09-…` | Đang làm |
 
 ## Giọng của kênh (đã chốt 02/12/2026)
 
 - **ElevenLabs George** `JBFqnCBsd6RMkjVDRZzb` (nam, giọng Anh), model `eleven_multilingual_v2`, speed 1.0. Mẫu: T-EN12. Chỉ chạy `--go` theo task đã giao.
 - **Tập 1:** sửa lời xong (T-EN13) mới đọc lại cả tập bằng George (~12.100 credit), dựng lại theo `timing.json` mới, kiểm lại mọi `cue()`, chạy lại `cut-reviewer`.
-- **Credit:** gói Starter 40.000/tháng, đã dùng khoảng 19.000. Tập 1 + tập 2 cần khoảng 23.000 → có thể phải lên gói Creator (100.000).
+- **Credit:** gói Starter 40.000/tháng, đã dùng khoảng 19.000. Tập 1 cần khoảng 12.100–13.000 → gói Starter còn đủ. Làm xong tập 1 trước; anh Tuấn nâng gói ElevenLabs trước khi đọc tập 2.
 - **Lịch:** kênh đang nuôi tương tác, không gấp ra tập; ưu tiên làm lời cho tốt trước khi đọc giọng.
 
 ## Trạng thái tập

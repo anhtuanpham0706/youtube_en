@@ -28,3 +28,4 @@ Mới nhất ở trên. STATE chỉ giữ dòng gần nhất.
 - **Giao T-EN12** (anh Tuấn yêu cầu, 02/12): Anti tạo giọng mẫu bằng đoạn mở đầu tập 2 (S01–S08), 6–8 giọng ElevenLabs + 3 Kokoro, trần 6.000 credit (giữ đủ credit đọc lại tập 1).
 - **Anh Tuấn chốt giọng kênh: ElevenLabs George** `JBFqnCBsd6RMkjVDRZzb` (02/12, sau T-EN12). Kênh đang nuôi tương tác, không gấp ra tập.
 - **Giao T-EN13:** Anti review kịch bản EN tập 1 theo kiểu độ giữ chân (như T-EN11), thêm mục đề xuất cắt (tập dài ~14 phút) và mục hợp giọng George. Review tính cả lời v5 đã duyệt. Sửa lời xong mới đọc giọng.
+- **Ưu tiên tập 1** (anh Tuấn, 02/12): làm xong hẳn tập 1 (T-EN13 → sửa lời → shotlist v5 → T-EN08 đọc George + dựng → cut-reviewer) rồi mới sang tập 2; anh nâng gói ElevenLabs sau đó. Tập 1 dùng credit gói Starter còn lại.
