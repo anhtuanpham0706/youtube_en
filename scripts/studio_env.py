@@ -1,4 +1,4 @@
-"""Load ElevenLabs settings from .env at the project root without replacing exported values."""
+"""Load ElevenLabs and nov.ai.vn settings from .env at the project root without replacing exported values."""
 
 import os
 from pathlib import Path
@@ -6,7 +6,7 @@ import re
 
 STUDIO = Path(__file__).resolve().parent.parent
 SETTING = re.compile(
-    r"""^\s*(?:export\s+)?(ELEVENLABS_API_KEY|ELEVENLABS_VOICE_ID|ELEVENLABS_MODEL_ID)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^#"'\r\n]*))\s*(?:#.*)?$"""
+    r"""^\s*(?:export\s+)?(ELEVENLABS_API_KEY|ELEVENLABS_VOICE_ID|ELEVENLABS_MODEL_ID|NOVAI_API_KEY)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^#"'\r\n]*))\s*(?:#.*)?$"""
 )
 
 

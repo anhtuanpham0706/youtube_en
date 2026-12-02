@@ -8,9 +8,9 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | T-EN14: thử đọc George qua API nov.ai.vn (≤ 2.000đ; cần anh Tuấn thêm `NOVAI_API_KEY` vào `.env`; mục 1 điều khoản làm được ngay) | `docs/tasks/T-EN14-antigravity-novai-voice-trial.md` | Chờ làm (T-EN13 đạt review 02/12) |
-| **Claude Code** | 1) Shotlist v5 tập 1 theo `script-en.md` v3 (số câu mới, `id-map-v3.json`) + task T-EN08 (đọc George + dựng) 2) Tập 2 làm sau khi tập 1 xong | `research/en-01/ep01-miller/script-en.md`, `v5-plan.md` | Sẵn sàng |
-| **Anh Tuấn** | Tạo API key nov.ai.vn, tự thêm `NOVAI_API_KEY=` vào `.env` (cho T-EN14); chưa cần nâng gói ElevenLabs, chờ kết quả T-EN14; sao lưu phim lên Drive (`public/en-ep01/film/` 100 MB, `public/en-ep02/film/` 52 MB); (tùy) tải tay LoC/Chronicling America theo báo cáo T-EN07, T-EN09; dọn project cũ; nhạc nền | `docs/reports/T-EN07-antigravity-report.md`, `T-EN09-…` | Đang làm |
+| **Antigravity** | 1) **T-EN08: đọc giọng George (≤ 14.000 credit) + dựng tập 1 v5** 2) T-EN14: thử API nov.ai.vn (key đã có, Claude kiểm 02/12: số dư 34.909đ) | `docs/tasks/T-EN08-antigravity-ep01-v5-build.md`, `T-EN14-antigravity-novai-voice-trial.md` | Chờ làm |
+| **Claude Code** | 1) Khi T-EN08 xong: `cut-reviewer` tập 1 v5 → bàn giao anh Tuấn 2) Review T-EN14 3) Tập 2 sau khi tập 1 xong | `research/en-01/ep01-miller/shotlist-v5.md` | Chờ T-EN08 |
+| **Anh Tuấn** | Chưa cần nâng gói ElevenLabs (chờ T-EN14); sao lưu phim lên Drive (`public/en-ep01/film/` 100 MB, `public/en-ep02/film/` 52 MB); (tùy) tải tay LoC/Chronicling America theo báo cáo T-EN07, T-EN09; dọn project cũ; nhạc nền | `docs/reports/T-EN07-antigravity-report.md`, `T-EN09-…` | Đang làm |
 
 ## Giọng của kênh (đã chốt 02/12/2026)
 
@@ -25,7 +25,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube ch
 
 | Tập | Chủ đề | Thư mục | Bước | Ghi chú |
 |---|---|---|---|---|
-| 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | `script-en.md` v3 (109 câu, 2.140 từ ≈ 13,8 phút, đã soát độ giữ chân T-EN13); tiếp: shotlist v5 → T-EN08 | v4 đạt (0 P0/0 P1/11 P2, 02/12); v5: thêm hình, hiệu ứng, 3 câu hỏi mở (lời đã duyệt), bỏ tên kênh (`v5-plan.md`). Shotlist nằm trong `sources.md` và code |
+| 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | `script-en.md` v3 (109 câu, 2.140 từ ≈ 13,8 phút, đã soát độ giữ chân T-EN13); shotlist v5 xong (`shotlist-v5.md`); chờ T-EN08 (đọc George + dựng) | v4 đạt (0 P0/0 P1/11 P2, 02/12); v5: thêm hình, hiệu ứng, 3 câu hỏi mở (lời đã duyệt), bỏ tên kênh (`v5-plan.md`). Shotlist nằm trong `sources.md` và code |
 | 2 | Snake oil (Clark Stanley), "The Real Snake Oil Salesman" | `research/en-01/ep02-snake-oil/` | B3 xong; `script-en.md` v3 (85 câu, 1.700 từ ≈ 11 phút, đã soát độ giữ chân T-EN11); chờ shotlist (B5) rồi đọc giọng George (B4) | Brief chốt 02/12; tư liệu + notes đạt 02/12 |
 | 3 | Ponzi | `research/en-01/ep01-ponzi/` | Có hồ sơ | Thư mục mang tên cũ "ep01" |
 | 4 | "Send a Dime" (chain letter) | — | Chưa B0 | |
