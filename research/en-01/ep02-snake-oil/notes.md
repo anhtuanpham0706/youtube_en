@@ -36,7 +36,7 @@ Tài liệu nền để Claude Code viết kịch bản (B2). Mọi trích dẫn
 - **Lưu ý nguồn:** Đây là kiến thức phổ biến hiện đại, **chưa có tài liệu đương thời thế kỷ 19 trong kho OCR** xác nhận trực tiếp chuỗi liên hệ giữa công nhân đường sắt và Clark Stanley. Nên cân nhắc hoặc bỏ hẳn, hoặc chỉ nhắc rất gọn 1 câu theo đúng hướng dẫn trong `brief.md`.
 
 ### Câu 7: Doanh thu, quy mô của Stanley (có số liệu đương thời không?)
-- **Không thấy nguồn số liệu doanh thu chính xác.** Chỉ có các chỉ dấu gián tiếp: giá bán **50 cents/chai** (sách Stanley 1897, leaf 63 & 75; lưu ý `brief.md` nháp ghi "a dollar a bottle" cần sửa thành **fifty cents**), giá sách 10 cents, có nhà máy ở Beverly rồi chuyển sang nhà máy lớn hơn ở Providence (tr. 26), và quảng cáo xuất hiện trên nhiều tờ báo địa phương tận Pennsylvania từ năm 1899 đến 1919 (`pa-sn83031981-1899-09-01`, `pa-sn86081854-1901-01-31`, `pa-sn85038411-1919-03-14`).
+- **Không thấy nguồn số liệu doanh thu chính xác.** Chỉ có các chỉ dấu gián tiếp: giá bán **50 cents/chai** (sách Stanley 1897, leaf 63 & 75; lưu ý `brief.md` nháp ghi "a dollar a bottle" cần sửa thành **fifty cents**), giá sách 10 cents, có nhà máy ở Beverly rồi chuyển sang nhà máy lớn hơn ở Providence (tr. 26), và quảng cáo xuất hiện trên nhiều tờ báo địa phương tận Pennsylvania từ năm 1899 đến 1919 (`pa-sn83031981-1899-09-01`, `pa-sn86081854-1901-01-31`, `pa-sn85038411-1919-03-14`). **SAI (T-EN10): 3 trang này không có quảng cáo Stanley.**
 
 ### Câu 8: Số liệu về quảng cáo thuốc patent chiếm bao nhiêu doanh thu báo khoảng 1900–1905?
 - **Tổng chi tiêu thuốc patent tại Mỹ (~1905):** Samuel Hopkins Adams viết mở đầu *The Great American Fraud* (in lại từ *Collier's*, 1906, tr. 3): *"Gullible America will spend this year some seventy-five millions of dollars in the purchase of patent medicines."* (75 triệu USD/năm!).
@@ -72,7 +72,7 @@ Tài liệu nền để Claude Code viết kịch bản (B2). Mọi trích dẫn
 | 1881 | Thị trấn Abilene, TX mới được thành lập (mâu thuẫn lời tự nhận sinh ở đây) | Lịch sử địa phương TX (cần `fact-checker` chốt) |
 | 1893 | World's Columbian Exposition, Chicago; Stanley kể đã mổ hàng trăm con rắn làm thuốc trước đám đông | Sách Stanley (1897), tr. 26 |
 | 1897 | Stanley tự xuất bản *The Life and Adventures of the American Cow-Boy* (giá 10 xu) kèm quảng cáo Snake Oil Liniment (50 xu/chai), đặt xưởng ở Providence, R.I. | Sách Stanley (1897), leaf 0, 2, 45, 75 |
-| 1899–1901 | Quảng cáo *Stanley's Snake Oil* xuất hiện trên báo địa phương tận Pennsylvania | *Democratic Watchman* (01/09/1899), *Republican News Item* (31/01/1901) |
+| ~~1899–1901~~ | **SAI (T-EN10):** 3 trang báo PA không có quảng cáo Stanley, chỉ khớp nhầm chữ "Stanley". ~~Quảng cáo *Stanley's Snake Oil* xuất hiện trên báo địa phương tận Pennsylvania | *Democratic Watchman* (01/09/1899), *Republican News Item* (31/01/1901) |
 | 1902–1904 | TS. Harvey W. Wiley lập nhóm "Poison Squad" tại USDA Bureau of Chemistry thử nghiệm hóa chất thực phẩm | FDA History (`FDA004`, `FDA012`) |
 | 10/1905 – 1906 | Samuel Hopkins Adams đăng loạt bài *The Great American Fraud* trên *Collier's*, bìa *Death's Laboratory* (E. W. Kemble) | *Collier's* (1905), *The Great American Fraud* (1906) |
 | 30/06/1906 | Quốc hội Mỹ thông qua **Pure Food and Drug Act** (có hiệu lực 1907) | Luật Liên bang Mỹ (USDA / FDA) |

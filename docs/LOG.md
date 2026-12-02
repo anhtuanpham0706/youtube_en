@@ -18,3 +18,5 @@ Mới nhất ở trên. STATE chỉ giữ dòng gần nhất.
 - **T-EN07 đạt:** 20 ảnh, 4 phim. Ảnh khác năm/nơi (p3 1927, p4 1920s, p0 áp phích kịch 1896, phim Buffalo 1901, phim hài 1904) phải gắn nhãn "(illustrative)". Phim `1901-csmha-000015.mp4` trùng `en-ep02/film/pan-american-expo-1901.mp4`.
 
 - **Anh Tuấn chốt** avatar **A** (dấu đỏ "CL") và thumbnail tập 1 **T1** ("10% A WEEK"), 02/12/2026.
+
+- **T-EN10 (Anti soát kịch bản VI tập 2) đạt**, phát hiện đúng 4 P0 (Claude kiểm lại OCR): báo PA khớp nhầm "Stanley", sách không có "bao tải/nấu", luật 1906 có kẽ hở (Johnson 1911, Sherley 1912), sai file hình S17. Kịch bản lên v2. Cách cho Anti soát trước B2 hiệu quả, nên giữ.
