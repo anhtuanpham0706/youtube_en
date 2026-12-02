@@ -8,7 +8,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN15: sửa tập 1 v5 → v5b** theo cut-review (1 P0 ảnh Broad St hiện đại, 5 P1: thẻ câu hỏi hiện sớm, trang chữ 66,6 % → ≤ 50 %, …). Không đọc lại giọng (trừ ≤ 500 credit nếu S22/S30/S87 bị xén) | `docs/tasks/T-EN15-antigravity-ep01-v5b-fixes.md` | Chờ làm (T-EN08, T-EN14 đạt review 02/12) |
+| **Antigravity** | **T-EN15: sửa tập 1 v5 → v5b** theo cut-review (1 P0 ảnh Broad St hiện đại, 5 P1: thẻ câu hỏi hiện sớm, trang chữ 66,6 % → ≤ 50 %, …). Không đọc lại giọng (trừ ≤ 500 credit nếu S22/S30/S87 bị xén) | `docs/tasks/T-EN15-antigravity-ep01-v5b-fixes.md` | Xong T-EN15, chờ Claude (cut-reviewer v5b) |
 | **Claude Code** | 1) Khi T-EN15 xong: `cut-reviewer` v5b → bàn giao anh Tuấn 2) Tập 2: shotlist (B5), đọc giọng qua nov.ai.vn (`scripts/novai_narrate.py`) | `docs/reviews/T-EN08-ep01-v5-cut-review.md` | Chờ T-EN15 |
 | **Anh Tuấn** | Không cần nâng gói ElevenLabs (từ tập 2 đọc qua nov.ai.vn, ~25–30 nghìn đ/tập; số dư 33.267đ); sao lưu phim lên Drive (`public/en-ep01/film/` 100 MB, `public/en-ep02/film/` 52 MB); (tùy) tải tay LoC/Chronicling America theo báo cáo T-EN07, T-EN09; dọn project cũ; nhạc nền | `docs/reports/T-EN07-antigravity-report.md`, `T-EN09-…` | Đang làm |
 
