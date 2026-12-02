@@ -1,6 +1,6 @@
 # STATE: The Crowd Ledger (tên làm việc cũ: Sold to the Crowd)
 
-Cập nhật: 01/12/2026. Đọc file này đầu tiên. Quy trình: `docs/WORKFLOW.md`. Giữ file ≤ 60 dòng; nhật ký ghi ở `docs/LOG.md`.
+Cập nhật: 02/12/2026. Đọc file này đầu tiên. Quy trình: `docs/WORKFLOW.md`. Giữ file ≤ 60 dòng; nhật ký ghi ở `docs/LOG.md`.
 
 ## Việc đang giao
 
