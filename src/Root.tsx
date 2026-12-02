@@ -1,8 +1,17 @@
 import React from "react";
-import {Composition, Folder} from "remotion";
+import {Composition, Folder, Still} from "remotion";
 import {EN02Pilot, EN02_DURATION} from "./episodes/EN02Pilot";
 import {EN02PilotV3, EN02_V3_DURATION} from "./episodes/EN02PilotV3";
 import {EnEp01Miller, EN_EP01_DURATION} from "./episodes/EnEp01Miller";
+import {
+  BrandAvatarA,
+  BrandAvatarB,
+  BrandAvatarC,
+  BrandBanner,
+  BrandWatermark,
+  ThumbEp01T1,
+  ThumbEp01T2,
+} from "./brand/Brand";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -15,6 +24,15 @@ export const RemotionRoot: React.FC = () => (
         fps={30} width={1920} height={1080}/>
       <Composition id="EN02-Pilot-Kokoro-v3" component={EN02PilotV3} durationInFrames={EN02_V3_DURATION}
         fps={30} width={1920} height={1080}/>
+    </Folder>
+    <Folder name="Brand">
+      <Still id="Brand-Avatar-A" component={BrandAvatarA} width={800} height={800}/>
+      <Still id="Brand-Avatar-B" component={BrandAvatarB} width={800} height={800}/>
+      <Still id="Brand-Avatar-C" component={BrandAvatarC} width={800} height={800}/>
+      <Still id="Brand-Banner" component={BrandBanner} width={2560} height={1440}/>
+      <Still id="Brand-Watermark" component={BrandWatermark} width={150} height={150}/>
+      <Still id="Thumb-EP01-T1" component={ThumbEp01T1} width={1280} height={720}/>
+      <Still id="Thumb-EP01-T2" component={ThumbEp01T2} width={1280} height={720}/>
     </Folder>
   </>
 );

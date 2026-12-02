@@ -1,0 +1,502 @@
+import React from "react";
+import {AbsoluteFill, Img, staticFile} from "remotion";
+import {loadFont as loadPlayfair} from "@remotion/google-fonts/PlayfairDisplay";
+import {loadFont as loadOswald} from "@remotion/google-fonts/Oswald";
+import {loadFont as loadOldStandard} from "@remotion/google-fonts/OldStandardTT";
+import {C} from "../en-fx/theme";
+
+const playfair = loadPlayfair("normal", {weights: ["700", "900"], subsets: ["latin"]});
+const oswald = loadOswald("normal", {weights: ["700"], subsets: ["latin"]});
+const oldStandardItalic = loadOldStandard("italic", {weights: ["400"], subsets: ["latin"]});
+const oldStandard = loadOldStandard("normal", {weights: ["400", "700"], subsets: ["latin"]});
+
+const FONT_DISPLAY = playfair.fontFamily;
+const FONT_THUMB = oswald.fontFamily;
+const FONT_SUB_ITALIC = oldStandardItalic.fontFamily;
+const FONT_SUB = oldStandard.fontFamily;
+
+/** Reusable 19th-century ruled ledger paper background. */
+const LedgerPaper: React.FC<{
+  lineGap?: number;
+  marginLeft?: number;
+  marginRight?: number;
+  children?: React.ReactNode;
+  style?: React.CSSProperties;
+}> = ({lineGap = 44, marginLeft = 72, marginRight = 72, children, style}) => (
+  <div
+    style={{
+      position: "relative",
+      width: "100%",
+      height: "100%",
+      backgroundColor: C.paper,
+      backgroundImage: `
+        radial-gradient(ellipse at 50% 45%, rgba(255,250,238,0.45) 0%, rgba(168,144,104,0.22) 100%),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent ${lineGap - 1.5}px,
+          rgba(78, 118, 146, 0.24) ${lineGap - 1.5}px,
+          rgba(78, 118, 146, 0.24) ${lineGap}px
+        )
+      `,
+      overflow: "hidden",
+      ...style,
+    }}
+  >
+    {/* Subtle paper grain */}
+    <svg
+      style={{position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.14, pointerEvents: "none"}}
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <filter id="paperGrain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#paperGrain)" />
+    </svg>
+    {/* Left double red ledger column lines */}
+    <div style={{position: "absolute", top: 0, bottom: 0, left: marginLeft, width: 2, backgroundColor: "rgba(194,59,46,0.38)"}} />
+    <div style={{position: "absolute", top: 0, bottom: 0, left: marginLeft + 8, width: 2, backgroundColor: "rgba(194,59,46,0.38)"}} />
+    {/* Right double red ledger column lines */}
+    <div style={{position: "absolute", top: 0, bottom: 0, right: marginRight, width: 2, backgroundColor: "rgba(194,59,46,0.38)"}} />
+    <div style={{position: "absolute", top: 0, bottom: 0, right: marginRight + 8, width: 2, backgroundColor: "rgba(194,59,46,0.38)"}} />
+    {children}
+  </div>
+);
+
+/** Circular rubber stamp "CL" (used in Avatar A, Avatar C, and Watermark). */
+const CircularStampCL: React.FC<{
+  size: number;
+  withRingText?: boolean;
+  angle?: number;
+  idSuffix?: string;
+}> = ({size, withRingText = true, angle = -6, idSuffix = "a"}) => {
+  const cx = 400;
+  const cy = 400;
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 800 800"
+      style={{transform: `rotate(${angle}deg)`, overflow: "visible"}}
+    >
+      <defs>
+        <filter id={`inkRough-${idSuffix}`} x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <path id={`ringTop-${idSuffix}`} d="M 140,400 A 260,260 0 1,1 660,400" />
+        <path id={`ringBot-${idSuffix}`} d="M 660,400 A 260,260 0 1,1 140,400" />
+      </defs>
+      <g filter={`url(#inkRough-${idSuffix})`}>
+        {/* Outer double border */}
+        <circle cx={cx} cy={cy} r={345} fill="none" stroke={C.red} strokeWidth={24} />
+        <circle cx={cx} cy={cy} r={312} fill="none" stroke={C.red} strokeWidth={8} />
+        {withRingText && (
+          <>
+            <circle cx={cx} cy={cy} r={224} fill="none" stroke={C.red} strokeWidth={6} />
+            <text
+              fill={C.red}
+              fontFamily={FONT_SUB}
+              fontWeight={700}
+              fontSize={44}
+              letterSpacing={10}
+            >
+              <textPath href={`#ringTop-${idSuffix}`} startOffset="50%" textAnchor="middle">
+                THE CROWD LEDGER
+              </textPath>
+            </text>
+            <text
+              fill={C.red}
+              fontFamily={FONT_SUB}
+              fontWeight={700}
+              fontSize={40}
+              letterSpacing={12}
+            >
+              <textPath href={`#ringBot-${idSuffix}`} startOffset="50%" textAnchor="middle">
+                • ARCHIVAL RECORD •
+              </textPath>
+            </text>
+          </>
+        )}
+        {/* Big bold CL monogram */}
+        <text
+          x={cx}
+          y={withRingText ? cy + 92 : cy + 128}
+          textAnchor="middle"
+          fill={C.red}
+          fontFamily={FONT_DISPLAY}
+          fontWeight={900}
+          fontSize={withRingText ? 268 : 375}
+          letterSpacing={-8}
+        >
+          CL
+        </text>
+      </g>
+    </svg>
+  );
+};
+
+/** Avatar A (800x800): Red circular stamp "CL" + ring text on ledger paper. */
+export const BrandAvatarA: React.FC = () => (
+  <AbsoluteFill>
+    <LedgerPaper lineGap={52} marginLeft={88} marginRight={88}>
+      <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
+        <div style={{mixBlendMode: "multiply", opacity: 0.94}}>
+          <CircularStampCL size={690} withRingText={true} angle={-5} idSuffix="avA" />
+        </div>
+      </AbsoluteFill>
+    </LedgerPaper>
+  </AbsoluteFill>
+);
+
+/** Avatar B (800x800): Ink "CL" Playfair Display + double red ledger total rule. */
+export const BrandAvatarB: React.FC = () => (
+  <AbsoluteFill>
+    <LedgerPaper lineGap={52} marginLeft={88} marginRight={88}>
+      <AbsoluteFill style={{alignItems: "center", justifyContent: "center", flexDirection: "column"}}>
+        <div
+          style={{
+            fontFamily: FONT_DISPLAY,
+            fontWeight: 900,
+            fontSize: 380,
+            lineHeight: 0.9,
+            color: C.ink,
+            letterSpacing: -14,
+            marginTop: -24,
+          }}
+        >
+          CL
+        </div>
+        {/* Double red ledger total lines */}
+        <div style={{width: 520, marginTop: 28, display: "flex", flexDirection: "column", gap: 14}}>
+          <div style={{height: 16, backgroundColor: C.red, borderRadius: 2}} />
+          <div style={{height: 16, backgroundColor: C.red, borderRadius: 2}} />
+        </div>
+      </AbsoluteFill>
+    </LedgerPaper>
+  </AbsoluteFill>
+);
+
+/** Avatar C (800x800): Real 19th-c open ledger photo + small red CL stamp in corner. */
+export const BrandAvatarC: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: C.deskDark}}>
+    <Img
+      src={staticFile("brand/raw/avatar-ledger-page.jpg")}
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        objectPosition: "52% 18%",
+        filter: "contrast(1.12) sepia(0.18) brightness(0.95)",
+      }}
+    />
+    {/* Subtle dark vignette for circular framing */}
+    <AbsoluteFill
+      style={{
+        background: "radial-gradient(circle at 50% 50%, transparent 45%, rgba(22,18,13,0.45) 100%)",
+      }}
+    />
+    {/* Red CL stamp tucked in bottom-right */}
+    <div
+      style={{
+        position: "absolute",
+        right: 52,
+        bottom: 52,
+        width: 360,
+        height: 360,
+        borderRadius: "50%",
+        backgroundColor: "rgba(239, 230, 210, 0.88)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        boxShadow: "0 10px 30px rgba(0,0,0,0.45)",
+      }}
+    >
+      <CircularStampCL size={330} withRingText={false} angle={-10} idSuffix="avC" />
+    </div>
+  </AbsoluteFill>
+);
+
+/** Watermark (150x150): Transparent background, red circular CL stamp without ring text. */
+export const BrandWatermark: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "transparent", alignItems: "center", justifyContent: "center"}}>
+    <CircularStampCL size={138} withRingText={false} angle={-4} idSuffix="wm" />
+  </AbsoluteFill>
+);
+
+/** Banner (2560x1440): 1884 Wall Street panic engraving duotone + centered ledger strip inside 1546x423 safe area. */
+export const BrandBanner: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: C.ink}}>
+    {/* Duotone engraving background */}
+    <Img
+      src={staticFile("brand/raw/banner-1884-nyse-panic.jpg")}
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        objectPosition: "50% 62%",
+        filter: "grayscale(1) contrast(1.22) brightness(0.88)",
+        opacity: 0.52,
+      }}
+    />
+    {/* Paper-ink duotone tint */}
+    <AbsoluteFill
+      style={{
+        backgroundColor: C.paper,
+        mixBlendMode: "multiply",
+        opacity: 0.72,
+      }}
+    />
+    <AbsoluteFill
+      style={{
+        background:
+          "radial-gradient(ellipse at 50% 50%, rgba(22,18,13,0.18) 0%, rgba(22,18,13,0.72) 100%)",
+      }}
+    />
+
+    {/* Safe area (1546x423 centered): horizontal ledger paper strip */}
+    <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
+      <div
+        style={{
+          width: 1420,
+          height: 344,
+          boxShadow: "0 24px 64px rgba(0,0,0,0.65), 0 0 0 3px rgba(22,18,13,0.85)",
+          borderRadius: 3,
+          overflow: "hidden",
+        }}
+      >
+        <LedgerPaper lineGap={38} marginLeft={68} marginRight={68}>
+          <AbsoluteFill
+            style={{
+              alignItems: "center",
+              justifyContent: "center",
+              flexDirection: "column",
+              padding: "0 90px",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: FONT_DISPLAY,
+                fontWeight: 900,
+                fontSize: 112,
+                lineHeight: 1.02,
+                color: C.ink,
+                letterSpacing: -1.5,
+                textAlign: "center",
+              }}
+            >
+              The Crowd Ledger
+            </div>
+            {/* Double red total rule */}
+            <div style={{width: 780, marginTop: 18, marginBottom: 18, display: "flex", flexDirection: "column", gap: 6}}>
+              <div style={{height: 5, backgroundColor: C.red}} />
+              <div style={{height: 5, backgroundColor: C.red}} />
+            </div>
+            <div
+              style={{
+                fontFamily: FONT_SUB_ITALIC,
+                fontStyle: "italic",
+                fontSize: 40,
+                color: C.ink,
+                opacity: 0.9,
+                letterSpacing: 0.4,
+                textAlign: "center",
+              }}
+            >
+              Manias, swindles and the ads that sold them.
+            </div>
+          </AbsoluteFill>
+        </LedgerPaper>
+      </div>
+    </AbsoluteFill>
+  </AbsoluteFill>
+);
+
+/** Reusable Thumbnail template (1280x720) for all episodes. */
+export interface ThumbProps {
+  imageSrc: string;
+  imageObjectPosition?: string;
+  imageScale?: number;
+  imageTranslateX?: number;
+  imageTranslateY?: number;
+  headline: string;
+  headlinePosition?: "top-left" | "bottom-left";
+  headlineAccent?: "ink" | "highlighter";
+  circle?: {x: number; y: number; rx: number; ry: number; rotate?: number};
+  highlightBox?: {x: number; y: number; w: number; h: number; rotate?: number};
+  stamp?: {text: string; x: number; y: number; rotate?: number; size?: number};
+}
+
+export const ThumbTemplate: React.FC<ThumbProps> = ({
+  imageSrc,
+  imageObjectPosition = "50% 50%",
+  imageScale = 1,
+  imageTranslateX = 0,
+  imageTranslateY = 0,
+  headline,
+  headlinePosition = "bottom-left",
+  headlineAccent = "ink",
+  circle,
+  highlightBox,
+  stamp,
+}) => (
+  <AbsoluteFill style={{backgroundColor: C.ink, overflow: "hidden"}}>
+    {/* Archival document full-bleed, high-contrast ink-sepia */}
+    <Img
+      src={staticFile(imageSrc)}
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        objectPosition: imageObjectPosition,
+        transform: `translate(${imageTranslateX}px, ${imageTranslateY}px) scale(${imageScale})`,
+        filter: "contrast(1.25) sepia(0.28) brightness(0.92)",
+      }}
+    />
+
+    {/* Optional yellow highlighter swipe on document */}
+    {highlightBox && (
+      <div
+        style={{
+          position: "absolute",
+          left: highlightBox.x,
+          top: highlightBox.y,
+          width: highlightBox.w,
+          height: highlightBox.h,
+          backgroundColor: "rgba(255, 214, 10, 0.68)",
+          mixBlendMode: "multiply",
+          borderRadius: 6,
+          transform: `rotate(${highlightBox.rotate ?? -0.8}deg)`,
+        }}
+      />
+    )}
+
+    {/* Subtle dark gradient to lift headline without covering bottom-right timestamp */}
+    <AbsoluteFill
+      style={{
+        background:
+          headlinePosition === "bottom-left"
+            ? "linear-gradient(15deg, rgba(22,18,13,0.78) 0%, rgba(22,18,13,0.28) 42%, rgba(22,18,13,0.08) 75%)"
+            : "linear-gradient(165deg, rgba(22,18,13,0.76) 0%, rgba(22,18,13,0.22) 45%, rgba(22,18,13,0.12) 100%)",
+      }}
+    />
+
+    {/* Optional hand-drawn red circle */}
+    {circle && (
+      <svg
+        style={{position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none"}}
+        viewBox="0 0 1280 720"
+      >
+        <g transform={`translate(${circle.x}, ${circle.y}) rotate(${circle.rotate ?? -4})`}>
+          <ellipse
+            cx={0}
+            cy={0}
+            rx={circle.rx}
+            ry={circle.ry}
+            fill="none"
+            stroke={C.red}
+            strokeWidth={14}
+            strokeLinecap="round"
+          />
+          <ellipse
+            cx={4}
+            cy={-3}
+            rx={circle.rx + 4}
+            ry={circle.ry - 2}
+            fill="none"
+            stroke={C.red}
+            strokeWidth={7}
+            strokeDasharray={`${Math.round(circle.rx * 3.5)} 999`}
+            strokeLinecap="round"
+            opacity={0.85}
+          />
+        </g>
+      </svg>
+    )}
+
+    {/* Optional red rubber stamp */}
+    {stamp && (
+      <div
+        style={{
+          position: "absolute",
+          left: stamp.x,
+          top: stamp.y,
+          transform: `translate(-50%, -50%) rotate(${stamp.rotate ?? -11}deg)`,
+          border: `10px solid ${C.red}`,
+          color: C.red,
+          backgroundColor: "rgba(239, 230, 210, 0.86)",
+          fontFamily: FONT_THUMB,
+          fontWeight: 700,
+          fontSize: stamp.size ?? 92,
+          letterSpacing: 6,
+          padding: "4px 28px",
+          lineHeight: 1.05,
+          boxShadow: "0 8px 24px rgba(0,0,0,0.35)",
+          whiteSpace: "nowrap",
+        }}
+      >
+        {stamp.text}
+      </div>
+    )}
+
+    {/* Big Oswald Bold headline (≤ 4 words), bottom-right always left clear */}
+    <div
+      style={{
+        position: "absolute",
+        left: 56,
+        ...(headlinePosition === "bottom-left" ? {bottom: 54} : {top: 52}),
+        backgroundColor: headlineAccent === "highlighter" ? "rgba(255, 214, 10, 0.92)" : C.ink,
+        padding: "14px 34px 18px 34px",
+        borderLeft: `14px solid ${C.red}`,
+        boxShadow: "0 14px 36px rgba(0,0,0,0.55)",
+      }}
+    >
+      <div
+        style={{
+          fontFamily: FONT_THUMB,
+          fontWeight: 700,
+          fontSize: 138,
+          lineHeight: 0.95,
+          letterSpacing: 2,
+          textTransform: "uppercase",
+          color: headlineAccent === "highlighter" ? C.ink : C.paper,
+          whiteSpace: "nowrap",
+        }}
+      >
+        {headline}
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** Thumbnail EP01 T1: Train book p127 ("520 per cent. Miller"), red circle on "520", "10% A WEEK". */
+export const ThumbEp01T1: React.FC = () => (
+  <ThumbTemplate
+    imageSrc="en-ep01/raw/train/p127.jpg"
+    imageObjectPosition="50% 37%"
+    imageScale={1.2}
+    imageTranslateX={80}
+    imageTranslateY={20}
+    headline="10% A WEEK"
+    headlinePosition="bottom-left"
+    headlineAccent="ink"
+    circle={{x: 152, y: 312, rx: 82, ry: 50, rotate: -5}}
+  />
+);
+
+/** Thumbnail EP01 T2: 1899-11-28 Scranton Tribune front page, yellow highlight on Franklin Syndicate headline, "BEFORE PONZI", red stamp "SWINDLE". */
+export const ThumbEp01T2: React.FC = () => (
+  <ThumbTemplate
+    imageSrc="en-ep01/raw/news/pa-sn84026355-1899-11-28-p1.jpg"
+    imageObjectPosition="50% 79.5%"
+    imageScale={2.9}
+    imageTranslateX={38}
+    imageTranslateY={0}
+    headline="BEFORE PONZI"
+    headlinePosition="bottom-left"
+    headlineAccent="ink"
+    highlightBox={{x: 385, y: 155, w: 470, h: 112, rotate: -0.4}}
+    stamp={{text: "SWINDLE", x: 980, y: 210, rotate: -10, size: 86}}
+  />
+);
