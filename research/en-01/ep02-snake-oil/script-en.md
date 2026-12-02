@@ -1,4 +1,4 @@
-# EP02 — "The Real Snake Oil Salesman" (script EN v1, 02/12/2026)
+# EP02 — "The Real Snake Oil Salesman" (script EN v2, 02/12/2026)
 
 - **Nguồn:** dựa trên `script-vi.md` v2 (anh Tuấn duyệt 02/12/2026) và `fact-check.md` (0 Sai; mọi đề xuất sửa đã áp dụng). Trích nguyên văn theo `docs/reviews/T-EN10-ep02-script-vi-check.md` mục 2.
 - **Nhãn nguồn:**
@@ -7,7 +7,7 @@
   - [NJ]: Notice of Judgment No. 4944, USDA Bureau of Chemistry (1917), p. 592.
   - [A p.N]: Samuel Hopkins Adams, *The Great American Fraud* (1906).
   - [FC]: kết luận trong `fact-check.md` (nguồn ngoài).
-- **Định dạng:** mỗi dòng là một câu đọc. Số và năm viết bằng chữ. Câu hỏi mở đánh dấu **Q**.
+- **Định dạng:** mỗi dòng là một câu đọc. Số và năm viết bằng chữ. Câu hỏi mở gắn nhãn [Q] (nhãn trong ngoặc vuông không được đọc).
 - **Không** nêu tên kênh, không hứa lịch.
 
 ## Cold open
@@ -41,60 +41,73 @@ S20 | "Then he sells the liniment." [BT]
 S21 | We only know that article because Stanley reprinted it in his own booklet. [FC]
 S22 | Picture yourself in that crowd. A real snake. A real cowboy. Real fat, right in front of you. Everything you saw was real.
 S23 | Everything except the bottle you took home.
-S24 | **Q** | So here's my question. If you'd been standing there, a real snake, a real cowboy, fifty cents a bottle... would you have bought one? Tell me in the comments.
+S24 | It's worth asking why that works so well. A demonstration answers your doubt before you've even said it out loud.
+S25 | You don't have to trust the man. You only have to trust your own eyes. And your eyes are telling the truth. About the snake.
+S26 | So here's my question. If you'd been standing there, a real snake, a real cowboy, fifty cents a bottle... would you have bought one? Tell me in the comments. [Q]
 
 ## Part three — The pitch
 
-S25 | Turn past the cowboy stories in Stanley's book, and the rest is advertising. Page after page.
-S26 | "Good for man and beast." Fifty cents a bottle. "For sale by all druggists." [S leaf 63]
-S27 | "The only known remedy that will cure Paralysis." [S leaf 66]
-S28 | "The most remarkable curative discovery ever made in any age or country." [S leaf 68]
-S29 | "A liniment that penetrates muscle, membrane and tissue to the very bone." [S leaf 68]
-S30 | And my favorite line. "You have heard about Lumbago 'cures' before. You tried them, and you've still got Lumbago." [S leaf 71]
-S31 | That line speaks to exactly one person. The one who's already been fooled once. Last time was the fake. This time is the real thing.
-S32 | And right beside those promises, this. It "promises only what it can do under proof." [S leaf 67]
-S33 | Stanley wasn't alone. By the end of the eighteen hundreds, America was flooded with patent medicines. Pretty bottles, secret formulas, sold by mail, in drugstores, and by traveling medicine shows that rolled from town to town.
-S34 | If your druggist didn't stock Stanley's oil, his ads told you to mail your money straight to Providence, Rhode Island. [S leaf 75]
-S35 | And the whole trade ran on one thing. Newspaper advertising.
+S27 | Turn past the cowboy stories in Stanley's book, and the rest is advertising. Page after page.
+S28 | "Good for man and beast." Fifty cents a bottle. "For sale by all druggists." [S leaf 63]
+S29 | "The only known remedy that will cure Paralysis." [S leaf 66]
+S30 | "The most remarkable curative discovery ever made in any age or country." [S leaf 68]
+S31 | "A liniment that penetrates muscle, membrane and tissue to the very bone." [S leaf 68]
+S32 | And my favorite line. "You have heard about Lumbago 'cures' before. You tried them, and you've still got Lumbago." [S leaf 71]
+S33 | That line speaks to exactly one person. The one who's already been fooled once. Last time was the fake. This time is the real thing.
+S34 | And right beside those promises, this. It "promises only what it can do under proof." [S leaf 67]
+S35 | So where did all that confidence come from? The answer was in every ad of the era. Testimonials.
+S36 | Samuel Hopkins Adams, a journalist we'll meet properly in a moment, explained how they worked. A sick man gets better on his own, credits the bottle, and writes a grateful letter. [A p.5–6]
+S37 | The man who dies in spite of the medicine, Adams wrote, "doesn't bear witness to what it did for him." [A p.5–6]
+S38 | So readers only ever saw the winners. And they thought, as Adams put it, "If that cured Mrs. Smith of Oshkosh it may cure me." [A p.5–6]
+S39 | Some testimonials were simply manufactured. Adams tells of a medicine agent who walked into a Chicago newspaper with a full-page ad, blank spaces in the middle, and asked for "good, strong testimonials to fill out with." [A p.6–7]
+S40 | Reporters went out and collected them from local politicians. Several later admitted they'd never tasted the stuff. They signed for the joy of appearing in print as "prominent citizens." [A p.6–7]
+S41 | Stanley wasn't alone. By the end of the eighteen hundreds, America was flooded with patent medicines. Pretty bottles, secret formulas, sold by mail, in drugstores, and by traveling medicine shows that rolled from town to town.
+S42 | If your druggist didn't stock Stanley's oil, his ads told you to mail your money straight to Providence, Rhode Island. [S leaf 75]
+S43 | And the whole trade ran on one thing. Newspaper advertising.
 
 ## Part four — The man who opened the bottle
 
-S36 | In October nineteen oh five, a journalist named Samuel Hopkins Adams began a series in Collier's magazine. He called it The Great American Fraud. [FC]
-S37 | His first line: "Gullible America will spend this year some seventy-five millions of dollars in the purchase of patent medicines." [A p.3]
-S38 | Adams showed why newspapers stayed quiet. Many medicine makers signed ad contracts with what he called the red clause. [A p.6]
-S39 | "This Contract is void, if any law is enacted by your State restricting or prohibiting the manufacture or sale of proprietary medicines." [A p.6]
-S40 | In other words, a paper that backed a new law would cancel its own income.
-S41 | If the press refused those ads, Adams wrote, the patent medicine business "in five years would be as scandalously historic as the South Sea Bubble." [A p.3]
-S42 | A few months earlier, Collier's had printed a drawing no one forgot. A skull, its teeth made of medicine bottles. Death's Laboratory. [FC]
-S43 | Meanwhile in Washington, a chemist named Harvey Wiley had been feeding young volunteers food laced with preservatives, to see how much harm they did. The papers called them the Poison Squad. [FC]
-S44 | On June thirtieth, nineteen oh six, President Theodore Roosevelt signed the Pure Food and Drug Act. Shipping mislabeled food or medicine across state lines, including lying about what was in the bottle, became a federal offense. [FC]
-S45 | But the law had a gap. In nineteen eleven, the Supreme Court ruled it covered lies about what was in a medicine, not lies about what it could cure. [FC]
-S46 | In nineteen twelve, Congress closed that gap. Now promising a cure falsely and fraudulently was against the law too. [FC]
-S47 | Three years later, it was Stanley's turn.
-S48 | On January ninth, nineteen fifteen, a shipment of Clark Stanley's Snake Oil Liniment crossed from Rhode Island into Massachusetts. Crossing that line put it within reach of federal law. [NJ]
-S49 | The Bureau of Chemistry, the agency Wiley had built, took a sample and ran the tests. [NJ] [FC]
-S50 | The result. Mostly a light mineral oil. A petroleum product. [NJ]
-S51 | About one percent fatty oil. Probably beef fat. [NJ]
-S52 | Red pepper. And possibly a trace of camphor and turpentine. [NJ]
-S53 | No snake.
-S54 | On May twentieth, nineteen sixteen, federal prosecutors in Rhode Island charged Clark Stanley. The label and the booklet that came with it, they said, had falsely and fraudulently claimed the oil was a remedy for all pain, for rheumatism, even for partial paralysis. [NJ]
-S55 | And it was not.
-S56 | On June fifteenth, nineteen sixteen, Stanley neither admitted nor denied it. In legal terms, nolo contendere. No contest. [NJ]
-S57 | The court fined him twenty dollars. [NJ]
-S58 | **Q** | Twenty dollars. Was that justice? Or the cheapest advertising deal he ever got?
+S44 | In October nineteen oh five, a journalist named Samuel Hopkins Adams began a series in Collier's magazine. He called it The Great American Fraud. [FC]
+S45 | His first line: "Gullible America will spend this year some seventy-five millions of dollars in the purchase of patent medicines." [A p.3]
+S46 | Adams showed why newspapers stayed quiet. Many medicine makers signed ad contracts with what he called the red clause. [A p.6]
+S47 | "This Contract is void, if any law is enacted by your State restricting or prohibiting the manufacture or sale of proprietary medicines." [A p.6]
+S48 | In other words, a paper that backed a new law would cancel its own income.
+S49 | If the press refused those ads, Adams wrote, the patent medicine business "in five years would be as scandalously historic as the South Sea Bubble." [A p.3]
+S50 | Adams also did what Stanley's customers never could. He looked at what was inside the bottles.
+S51 | The most famous medicine in the country was called Peruna. By the makers' own formula, its seven drugs added up to less than half of one percent of the bottle. [A p.12]
+S52 | The rest was water and alcohol, roughly three to one. [A p.12]
+S53 | And Peruna sold well to people who would never touch a drink. Adams quoted one patent medicine man explaining exactly why: "They have faith in Peruna. It gives them a gentle stimulant and so they get well." [A p.5–6]
+S54 | A few months earlier, Collier's had printed a drawing no one forgot. A skull, its teeth made of medicine bottles. Death's Laboratory. [FC]
+S55 | Meanwhile in Washington, a chemist named Harvey Wiley had been feeding young volunteers food laced with preservatives, to see how much harm they did. The papers called them the Poison Squad. [FC]
+S56 | On June thirtieth, nineteen oh six, President Theodore Roosevelt signed the Pure Food and Drug Act. Shipping mislabeled food or medicine across state lines, including lying about what was in the bottle, became a federal offense. [FC]
+S57 | But the law had a gap. In nineteen eleven, the Supreme Court ruled it covered lies about what was in a medicine, not lies about what it could cure. [FC]
+S58 | In nineteen twelve, Congress closed that gap. Now promising a cure falsely and fraudulently was against the law too. [FC]
+S59 | There was a catch. Prosecutors now had to show the promise was meant to deceive. That's a high bar. And it's worth remembering, a few minutes from now, when we read the charge against Stanley. [FC]
+S60 | Three years later, it was Stanley's turn.
+S61 | On January ninth, nineteen fifteen, a shipment of Clark Stanley's Snake Oil Liniment crossed from Rhode Island into Massachusetts. Crossing that line put it within reach of federal law. [NJ]
+S62 | The Bureau of Chemistry, the agency Wiley had built, took a sample and ran the tests. [NJ] [FC]
+S63 | The result. Mostly a light mineral oil. A petroleum product. [NJ]
+S64 | About one percent fatty oil. Probably beef fat. [NJ]
+S65 | Red pepper. And possibly a trace of camphor and turpentine. [NJ]
+S66 | No snake.
+S67 | On May twentieth, nineteen sixteen, federal prosecutors in Rhode Island charged Clark Stanley. The label and the booklet that came with it, they said, had falsely and fraudulently claimed the oil was a remedy for all pain, for rheumatism, even for partial paralysis. [NJ]
+S68 | And it was not.
+S69 | On June fifteenth, nineteen sixteen, Stanley neither admitted nor denied it. In legal terms, nolo contendere. No contest. [NJ]
+S70 | The court fined him twenty dollars. [NJ]
+S71 | Twenty dollars. Was that justice? Or the cheapest advertising deal he ever got? [Q]
 
 ## End
 
-S59 | We don't know how much money Stanley made. No figures have turned up.
-S60 | By his own account, he was already selling the oil before the eighteen ninety-three fair. And in nineteen fifteen, it was still crossing state lines. [S p.26] [NJ] [FC]
-S61 | What we do know is what he left behind. Two words. Snake oil.
-S62 | Today, in English, snake oil isn't a medicine. It's the name for anything sold with a promise bigger than the truth.
-S63 | Looking back, the bottle was never really the product. The product was the show. The cowboy, the secret healer, the snake cut open in front of a crowd.
-S64 | That crowd didn't pay fifty cents for mineral oil and red pepper. They paid for the feeling of having seen it with their own eyes.
-S65 | It's the same thing we saw last time. The people who handed their money to Miller in Brooklyn had seen it too. Real interest, paid by hand, every single week.
-S66 | Real proof, standing next to a false promise. It's the oldest formula in the business.
-S67 | Next time, we go to Boston, nineteen twenty, and meet the man the world named Miller's trick after. Charles Ponzi.
-S68 | **Q** | Every era has its snake oil. What's the one you've seen sold with the best show?
+S72 | We don't know how much money Stanley made. No figures have turned up.
+S73 | By his own account, he was already selling the oil before the eighteen ninety-three fair. And in nineteen fifteen, it was still crossing state lines. [S p.26] [NJ] [FC]
+S74 | What we do know is what he left behind. Two words. Snake oil.
+S75 | Today, in English, snake oil isn't a medicine. It's the name for anything sold with a promise bigger than the truth.
+S76 | Looking back, the bottle was never really the product. The product was the show. The cowboy, the secret healer, the snake cut open in front of a crowd.
+S77 | That crowd didn't pay fifty cents for mineral oil and red pepper. They paid for the feeling of having seen it with their own eyes.
+S78 | It's the same thing we saw last time. The people who handed their money to Miller in Brooklyn had seen it too. Real interest, paid by hand, every single week.
+S79 | Real proof, standing next to a false promise. It's the oldest formula in the business.
+S80 | Next time, we go to Boston, nineteen twenty, and meet the man the world named Miller's trick after. Charles Ponzi.
+S81 | Every era has its snake oil. What's the one you've seen sold with the best show? [Q]
 
 ---
 
@@ -104,7 +117,7 @@ S68 | **Q** | Every era has its snake oil. What's the one you've seen sold with 
 - S24, S58, S68 (câu hỏi): ngắt hơi trước câu hỏi, giọng hỏi thật, không đọc như quảng cáo.
 - S07, S53: một nhịp lặng trước câu.
 
-## Thay đổi so với `script-vi.md` theo `fact-check.md`
+## Thay đổi so với `script-vi.md` theo `fact-check.md` (số câu EN theo bản v1)
 
 | Câu VI | Câu EN | Sửa |
 |---|---|---|
@@ -121,4 +134,13 @@ S68 | **Q** | Every era has its snake oil. What's the one you've seen sold with 
 
 ## Thống kê
 
-- 68 câu, 1.325 từ đọc ≈ 9–10 phút ở nhịp tập 1 (ngắn hơn brief 11–13 phút).
+- v1: 68 câu, 1.325 từ (≈ 9–10 phút). **v2 (anh Tuấn yêu cầu kéo dài, 02/12):** 81 câu, 1.655 từ ≈ 11 phút.
+
+## Đoạn thêm ở v2 (chưa qua `fact-checker`, kiểm ở bước soát kế tiếp)
+
+| Câu | Nội dung | Nguồn | Cần kiểm |
+|---|---|---|---|
+| S24–S25 | Vì sao màn biểu diễn thuyết phục (bình luận, không dữ kiện) | — | — |
+| S35–S40 | Lời chứng: người khỏi bệnh viết thư, người chết im lặng; "Mrs. Smith of Oshkosh"; quảng cáo Paine's Celery Compound ở báo Chicago, chính khách ký mà chưa từng uống | `ocr/great-american-fraud-1906.txt` dòng 279–380 | Số trang (OCR: dòng 466 = tr. 8); OCR ghi "Oshgosh" |
+| S47–S50 | Peruna: 7 vị thuốc < 0,5 %, còn lại nước và cồn khoảng 3:1; bán cho người kiêng rượu; lời "They have faith in Peruna" | cùng file, dòng 272, 704–735 | Số trang (giữa tr. 11 và 13); ai nói câu "They have faith…" (Adams chỉ ghi "a certain prominent cure-all") |
+| S66 | Sherley Amendment buộc chứng minh ý định lừa | `fact-check.md` S36c | — |

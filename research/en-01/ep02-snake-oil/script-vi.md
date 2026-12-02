@@ -112,3 +112,10 @@
 - Bỏ "bao tải", "nấu", "xếp hàng mua" ở màn mở (S02–S04): sách Stanley không có.
 - Bỏ khẳng định quảng cáo Stanley trên báo Pennsylvania 1899–1919 (S28, S48): 3 trang báo tải về là khớp nhầm chữ "Stanley".
 - Thêm kẽ hở luật 1906 và tu chính án 1912 (S36b, S36c); lý do truy tố lấy nguyên văn NJ 4944 (S44).
+
+## Bổ sung khi kéo dài (02/12/2026, anh Tuấn yêu cầu; chi tiết ở `script-en.md` v2)
+
+- **Sau S18 (phần 2):** vì sao màn biểu diễn thuyết phục: nó trả lời nghi ngờ trước khi người xem kịp nói; mắt bạn nói thật, về con rắn.
+- **Sau S26 (phần 3), lời chứng:** theo Adams, người tự khỏi bệnh viết thư cảm ơn, người chết thì không lên tiếng; người đọc nghĩ "thuốc chữa được cho bà Smith ở Oshkosh thì chắc chữa được cho mình". Có hãng thuốc mang quảng cáo trống chỗ tới báo Chicago xin "lời chứng mạnh"; phóng viên đi xin chữ ký chính khách, vài người sau thừa nhận chưa từng uống thuốc, ký vì thích được in tên là "công dân nổi bật".
+- **Sau S33 (phần 4), Peruna:** thuốc nổi tiếng nhất nước; 7 vị thuốc chưa tới nửa phần trăm, còn lại là nước và cồn khoảng 3:1; bán chạy cả cho người kiêng rượu.
+- **Sau S36c:** luật 1912 buộc chứng minh ý định lừa, rào cản cao; vậy mà bản cáo trạng Stanley vẫn ghi "gian dối".

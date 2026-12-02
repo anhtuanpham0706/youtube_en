@@ -23,3 +23,4 @@ Mới nhất ở trên. STATE chỉ giữ dòng gần nhất.
 
 - **Anh Tuấn duyệt kịch bản VI tập 2 v2** (02/12/2026) → B3 fact-checker + bản EN.
 - **B3 tập 2 xong:** fact-check 0 Sai / 1 Không đủ nguồn / 9 Đúng một phần, đã sửa hết vào `script-en.md` v1 (1.325 từ ≈ 9–10 phút).
+- **Tập 2 kéo dài** (anh Tuấn yêu cầu): `script-en.md` v2, 81 câu, 1.655 từ ≈ 11 phút; thêm lời chứng giả và Peruna từ Adams 1906. Nhãn câu hỏi đổi thành `[Q]` (dạng `**Q** |` cũ sẽ bị đọc thành tiếng).
