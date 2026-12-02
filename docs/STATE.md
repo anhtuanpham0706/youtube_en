@@ -9,8 +9,8 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
 | **Antigravity** | Bộ nhận diện kênh: avatar A/B/C, banner, watermark, 2 thumbnail tập 1 | `docs/tasks/T-EN06-antigravity-brand-kit.md` | **Giao 02/12, làm ngay** |
-| **Claude Code** | Tập 1, B7: `cut-reviewer` đang soát v4 → còn P0/P1 thì viết task sửa T-EN07 cho Antigravity (làm trước T-EN06); hết thì báo anh Tuấn duyệt. Sau T-EN06: xem `brand-sheet.jpg` | `docs/reviews/T-EN05-ep01-v4-cut-review.md`, `docs/BRAND.md` | Đang soát |
-| **Anh Tuấn** | Dọn project cũ (bước 2, `docs/MOVE-CHECKLIST.md`); chọn giọng kênh (Voice ID); tải nhạc nền có giấy phép; xem phương án `docs/BRAND.md` (tên, tagline, lịch đăng) | — | Đang làm |
+| **Claude Code** | Sau T-EN06: xem `out/brand/brand-sheet.jpg`, sửa phương án nếu cần, báo anh Tuấn chọn mẫu. Khi anh Tuấn duyệt tập 1: gom P2 anh muốn sửa thành một task | `docs/BRAND.md` | Chờ T-EN06 |
+| **Anh Tuấn** | **Xem tập 1 v4** (`out/en-ep01/en-ep01-v4-phone.mp4`, B9) và chọn P2 muốn sửa (`docs/reviews/T-EN05-ep01-v4-cut-review.md`); xem `docs/BRAND.md`; chọn giọng kênh; dọn project cũ; tải nhạc nền | — | Đang làm |
 
 ## Quyết định đang treo: giọng của kênh
 
@@ -24,7 +24,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube ch
 
 | Tập | Chủ đề | Thư mục | Bước | Ghi chú |
 |---|---|---|---|---|
-| 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | B7 (soát v4) | v3: 0 P0, 1 P1 (đã sửa trong code). Shotlist nằm trong `sources.md` và code |
+| 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | B9 (chờ anh duyệt v4) | v4: 0 P0, 0 P1, 11 P2 (02/12). Shotlist nằm trong `sources.md` và code |
 | 2 | Snake oil (Clark Stanley) | — | Chưa B0 | |
 | 3 | Ponzi | `research/en-01/ep01-ponzi/` | Có hồ sơ | Thư mục mang tên cũ "ep01" |
 | 4 | "Send a Dime" (chain letter) | — | Chưa B0 | |
