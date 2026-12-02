@@ -8,7 +8,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | Tập 1, B6: render bản v4 | `docs/tasks/T-EN05-antigravity-render-ep01-v4.md` | **Giao 01/12, làm ngay** |
+| **Antigravity** | Tập 1, B6: render bản v4 | `docs/tasks/T-EN05-antigravity-render-ep01-v4.md` | Xong T-EN05, chờ Claude |
 | **Claude Code** | Tập 1, B7: đọc báo cáo T-EN05, gửi `cut-reviewer` bản v4. Còn P0/P1 thì viết task sửa (B8) cho Antigravity; hết thì báo anh Tuấn duyệt | `docs/reports/T-EN05-antigravity-report.md` | Chờ T-EN05 |
 | **Anh Tuấn** | Dọn project cũ (bước 2, `docs/MOVE-CHECKLIST.md`); chọn giọng kênh (Voice ID); tải nhạc nền có giấy phép | — | Đang làm |
 
