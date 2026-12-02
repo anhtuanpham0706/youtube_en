@@ -1,6 +1,6 @@
 # Nhận diện kênh "The Crowd Ledger"
 
-- **Người viết:** Claude Code, 02/12/2026 · **Trạng thái:** tên, tagline, lịch đăng đã chốt; chờ anh Tuấn chọn mẫu avatar/thumbnail
+- **Người viết:** Claude Code, 02/12/2026 · **Trạng thái:** đã chốt hết (avatar A, thumbnail T1 chốt 02/12/2026). File: `out/brand/*.png` (dựng lại: `npx remotion still <id>`)
 - **Tên làm việc cũ** "Sold to the Crowd" vẫn nằm trong tên repo/thư mục và tài liệu nội bộ; không xuất hiện ở đâu với người xem.
 - **Người dựng:** Antigravity (task `docs/tasks/T-EN06-antigravity-brand-kit.md`)
 - **Luật chung:** như video: chỉ tư liệu public domain thật, **không ảnh AI**, đồ họa tự dựng bằng Remotion.
@@ -56,7 +56,7 @@ Cài bằng `@remotion/google-fonts` cùng phiên bản Remotion (`4.0.242`).
 
 | Mẫu | Mô tả | Em đề xuất |
 |---|---|---|
-| **A** | Con dấu tròn đỏ chữ **"CL"** to ở giữa, vành chữ nhỏ "THE CROWD LEDGER", đặt trên giấy sổ cái kẻ dòng, mực hơi loang như dấu thật | ✅ Chọn A: rõ nhất ở cỡ nhỏ, dấu đỏ nối với các dấu trong video |
+| **A** | Con dấu tròn đỏ chữ **"CL"** to ở giữa, vành chữ nhỏ "THE CROWD LEDGER", đặt trên giấy sổ cái kẻ dòng, mực hơi loang như dấu thật | ✅ **Anh Tuấn chốt A** 02/12/2026: rõ nhất ở cỡ nhỏ, dấu đỏ nối với các dấu trong video |
 | B | Chữ **"CL"** Playfair Display màu mực trên giấy sổ cái, bên dưới **gạch đỏ đôi** như dòng "tổng cộng" cuối trang sổ | Sang, rất "sổ cái", nhưng kém nổi trên nền trắng YouTube |
 | C | Cuốn sổ cái mở (tranh khắc thật, public domain) thu gọn, một dấu đỏ nhỏ đè góc | Có hình thật, nhưng rối ở 48 px |
 
@@ -76,7 +76,7 @@ Cài bằng `@remotion/google-fonts` cùng phiên bản Remotion (`4.0.242`).
 - **Một dấu đỏ**: khoanh, gạch hoặc con dấu theo nội dung tập (ví dụ "SWINDLE", "PAID"), đặt lên chi tiết đắt giá (con số, khuôn mặt, dòng báo). Không đưa tên/logo kênh lên thumbnail.
 - **Con số lớn** khi tập có số (ví dụ "520%").
 - Chừa góc phải dưới (đồng hồ thời lượng của YouTube).
-- Thumbnail tập 1, hai mẫu để chọn:
+- Thumbnail tập 1: ✅ **anh Tuấn chốt T1** 02/12/2026 (`Thumb-EP01-T1`). T2 giữ làm dự phòng.
   - T1: trang sách Train có tên "520 Per Cent Miller" (`public/en-ep01/raw/train/p127.jpg`), khoanh đỏ quanh "520", chữ "10% A WEEK".
   - T2: trang nhất báo 28/11/1899 (`public/en-ep01/raw/news/pa-sn84026355-1899-11-28-p1.jpg`), bút dạ vàng trên dòng tít về Miller, chữ "BEFORE PONZI", dấu đỏ "SWINDLE".
   - Chưa có ảnh đám đông trước nhà Miller (Chronicling America chặn bot); nếu anh Tuấn tải tay được thì thêm mẫu T3.
