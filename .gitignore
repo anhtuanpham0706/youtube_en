@@ -16,6 +16,9 @@ build/
 *.mp3
 *.m4a
 *.aac
+*.webm
+*.ogv
+*.mkv
 .el-cache/
 
 # Hệ thống

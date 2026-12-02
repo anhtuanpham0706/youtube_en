@@ -74,7 +74,7 @@ Cài bằng `@remotion/google-fonts` cùng phiên bản Remotion (`4.0.242`).
 | Mục | Quy cách |
 |---|---|
 | Watermark (nút đăng ký) | 150×150, dấu "SOLD" đơn giản, nền trong |
-| Màn kết | Dùng `EpEndCard` đã có trong video (20 s, chừa chỗ 2 video gợi ý + nút đăng ký) |
+| Màn kết | Dùng `EpEndCard` đã có trong video (20 s, chừa chỗ 2 video gợi ý + nút đăng ký). **Không có tên kênh** trong video (`docs/CHANNEL.md`, luật nội dung) |
 | Mô tả kênh (About) | Mục 8 |
 | Lịch đăng | Đề xuất 1 tập / 2 tuần lúc đầu, chờ anh Tuấn chốt |
 

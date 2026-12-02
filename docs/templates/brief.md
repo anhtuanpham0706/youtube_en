@@ -21,6 +21,11 @@
 |---|---|---|---|
 | 1 | | archive.org / Wikimedia Commons / PA Newspaper Archive / LoC (tải tay) | |
 
+## Câu hỏi mở cho người xem (2–3)
+
+1. Giữa tập:
+2. Cuối tập:
+
 ## Câu hỏi cần nguồn
 
 1.

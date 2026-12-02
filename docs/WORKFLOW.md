@@ -20,7 +20,7 @@ Mỗi tập một thư mục `research/en-01/epNN-<slug>/`. Mỗi bước sinh r
 |---|---|---|---|---|
 | **B0 Brief** | Claude | `ep-lineup`, ý anh Tuấn | `brief.md` (mẫu `docs/templates/brief.md`) | ⛔ Anh chốt đề |
 | **B1 Tư liệu** | Anti | `brief.md` | `public/epNN/raw/`, `sources.md`, `notes.md` (trích dẫn có trang), `ocr/`, `public/epNN/contact-sheet-raw.jpg` | — |
-| **B2 Kịch bản** | Claude | `notes.md`, `brief.md` | `script-vi.md` + mục "Dữ kiện cần kiểm" | ⛔ Anh duyệt VI |
+| **B2 Kịch bản** | Claude | `notes.md`, `brief.md` | `script-vi.md` + mục "Dữ kiện cần kiểm" + 2–3 câu hỏi mở (luật nội dung, `docs/CHANNEL.md`) | ⛔ Anh duyệt VI |
 | **B3 Kiểm + EN** | Claude (`fact-checker`) | `script-vi.md` | `fact-check.md`, `script-en.md`, `gaps.json` | Không còn mục Sai |
 | **B4 Giọng** | Anti | `script-en.md` | `public/epNN/vo/` (`timing.json` có mốc từng chữ) | Giọng theo STATE |
 | **B5 Shotlist** | Claude | `script-en.md`, `contact-sheet-raw.jpg`, `sources.md` | `shotlist.md` (mẫu `docs/templates/shotlist.md`) | — |

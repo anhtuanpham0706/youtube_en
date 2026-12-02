@@ -8,9 +8,9 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | Bộ nhận diện kênh: avatar A/B/C, banner, watermark, 2 thumbnail tập 1 | `docs/tasks/T-EN06-antigravity-brand-kit.md` | **Giao 02/12, làm ngay** |
-| **Claude Code** | Sau T-EN06: xem `out/brand/brand-sheet.jpg`, sửa phương án nếu cần, báo anh Tuấn chọn mẫu. Khi anh Tuấn duyệt tập 1: gom P2 anh muốn sửa thành một task | `docs/BRAND.md` | Chờ T-EN06 |
-| **Anh Tuấn** | **Xem tập 1 v4** (`out/en-ep01/en-ep01-v4-phone.mp4`, B9) và chọn P2 muốn sửa (`docs/reviews/T-EN05-ep01-v4-cut-review.md`); xem `docs/BRAND.md`; chọn giọng kênh; dọn project cũ; tải nhạc nền | — | Đang làm |
+| **Antigravity** | 1) Bộ nhận diện kênh  2) Tập 1: tìm tư liệu hình bổ sung cho v5 | 1) `docs/tasks/T-EN06-antigravity-brand-kit.md` 2) `docs/tasks/T-EN07-antigravity-ep01-extra-visuals.md` | Làm lần lượt T-EN06 → T-EN07 |
+| **Claude Code** | Sau T-EN06: xem `out/brand/brand-sheet.jpg`. Sau T-EN07 + anh Tuấn duyệt lời: viết shotlist v5 tập 1 và task T-EN08 (dựng v5) | `research/en-01/ep01-miller/v5-plan.md`, `docs/BRAND.md` | Chờ Antigravity |
+| **Anh Tuấn** | **Chốt thông tin kênh** (`docs/BRAND.md`); **duyệt sửa lời tập 1** (S109, bỏ S111, 3 câu hỏi Q1–Q3: `v5-plan.md` mục 2); chọn giọng kênh; dọn project cũ; tải nhạc nền | — | Đang làm |
 
 ## Quyết định đang treo: giọng của kênh
 
@@ -24,7 +24,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube ch
 
 | Tập | Chủ đề | Thư mục | Bước | Ghi chú |
 |---|---|---|---|---|
-| 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | B9 (chờ anh duyệt v4) | v4: 0 P0, 0 P1, 11 P2 (02/12). Shotlist nằm trong `sources.md` và code |
+| 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | v5: B1 bổ sung (T-EN07) | v4 đạt (0 P0/0 P1/11 P2, 02/12); anh Tuấn muốn v5: thêm hình, hiệu ứng, câu hỏi mở, bỏ tên kênh (`v5-plan.md`). Shotlist nằm trong `sources.md` và code |
 | 2 | Snake oil (Clark Stanley) | — | Chưa B0 | |
 | 3 | Ponzi | `research/en-01/ep01-ponzi/` | Có hồ sơ | Thư mục mang tên cũ "ep01" |
 | 4 | "Send a Dime" (chain letter) | — | Chưa B0 | |

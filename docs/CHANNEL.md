@@ -21,6 +21,21 @@ Gộp từ `docs/archive/en-channel-concept.md` và `docs/archive/context-en-cha
 - **Âm thanh:** −14 LUFS, đỉnh ≤ −1 dBTP. Nhạc nền chỉ dùng nhạc có giấy phép do anh Tuấn tải (chưa có).
 - **Mỗi tập có:** sổ nguồn `sources.md` (đưa vào mô tả YouTube), `.srt`, bản điện thoại < 30 MB để duyệt.
 
+## Luật nội dung (anh Tuấn chốt 02/12/2026)
+
+- **Không nêu tên kênh trong video**: không trong lời đọc, không trên màn hình (thẻ tựa, màn kết). Lý do: có thể phải đổi tên kênh sau này. Tên kênh chỉ nằm ở avatar, banner, mô tả.
+- **Không hứa lịch** trong video ("next week", "tomorrow"). Dùng "next time" / "in a coming episode".
+- **Hình sinh động, không chỉ trang chữ:**
+  - Trang sách/báo (cảnh `doc()`) chiếm **tối đa 50 %** thời lượng.
+  - Mỗi phần (part) có ít nhất **2 hình không phải trang chữ**: ảnh, tranh khắc, bản đồ, quảng cáo, phim tư liệu, hoặc đồ họa tự dựng ghi "Illustration".
+  - Ưu tiên **phim tư liệu public domain** (trước 1931) cho cảnh mở và cảnh đông người.
+  - Ảnh minh họa không đúng sự kiện (cùng thời, khác nơi) phải có nhãn nhỏ, ví dụ "Bank run, New York, 1907 (illustrative)".
+- **Câu hỏi mở để người xem bình luận:**
+  - Mỗi tập **2–3 câu hỏi thật**: một câu ở giữa (ngay sau khi lộ ra cơ chế lừa), một câu ở cuối thay cho lời chào kênh.
+  - Câu hỏi đặt người xem vào chỗ nhân vật ("Would you have joined the line?") hoặc mời so sánh với hôm nay ("Where do you see this trick now?"). Có thể cho 2 lựa chọn để dễ trả lời.
+  - Không xin like/subscribe kiểu nài; không hỏi chung chung "What do you think?".
+  - Câu hỏi cuối lặp lại trong comment ghim (anh Tuấn ghim khi đăng).
+
 ## Lịch tập
 
 `research/en-01/ep-lineup-4.md`: 1 Miller (520%), 2 Snake oil (Clark Stanley), 3 Ponzi, 4 "Send a Dime", 5 Florida land boom.

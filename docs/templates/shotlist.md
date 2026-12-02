@@ -3,6 +3,8 @@
 - **Người viết:** Claude Code · **Dựa trên:** `script-en.md` (bản ...), `contact-sheet-raw.jpg`, `sources.md`
 - **Người dựng:** Antigravity, theo `.agents/skills/style-archival-crowd-doc/SKILL.md`
 - **Luật nhắc:** một sự kiện hình mỗi 2–4 s (dài nhất 5 s), khung tĩnh ≤ 1 s, một ảnh ≤ 8 s trừ khi máy đi ≥ 3 đích, không lặp ảnh trừ callback, chuyển cảnh không phải `cut` ≤ 40 %.
+- **Luật nội dung** (`docs/CHANNEL.md`): trang chữ ≤ 50 % thời lượng, mỗi phần ≥ 2 hình không phải trang chữ, không tên kênh, không "next week", có 2–3 câu hỏi mở (ghi số câu ở cột Câu).
+- **Tỷ lệ trang chữ của bản này:** ... %
 
 ## Cảnh
 

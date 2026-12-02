@@ -218,6 +218,9 @@ s.push({from: t("S09"), to: t("S11"), transition: "slide", el: (
 - Stacked effects on one beat: one mark per sentence; two only if the sentence names two things.
 - A `flash` + `thud` on a tragic beat (hurricane deaths, victims). Use `dip` and silence.
 - An on-screen quote card AND a caption with the same words for more than 1 s. Acceptable in v3; avoid in new work by hiding the caption band during `PullQuote`.
+- The channel name anywhere in the video (narration, title card, end card). The name may change. (owner rule, 02/12/2026)
+- "Next week" or any schedule promise. Say "next time".
+- More than 50 % of the runtime on text pages (`doc()` scenes). Every part needs at least 2 non-text visuals: photo, engraving, map, ad, archival film, or a labelled "Illustration". Period images from another place/year carry a small "(illustrative)" label. Full rules: `docs/CHANNEL.md`, "Luật nội dung".
 
 ## 8. Lessons from the EN02 reviews (do not repeat)
 
