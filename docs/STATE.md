@@ -8,7 +8,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | T-EN10: soát kịch bản VI tập 2 với tư liệu gốc (không sửa kịch bản) | `docs/tasks/T-EN10-antigravity-ep02-script-check.md` | Chờ làm |
+| **Antigravity** | T-EN10: soát kịch bản VI tập 2 với tư liệu gốc (không sửa kịch bản) | `docs/tasks/T-EN10-antigravity-ep02-script-check.md` | Xong T-EN10, chờ Claude |
 | **Claude Code** | 1) Sau T-EN10: sửa `script-vi.md` theo `docs/reviews/T-EN10-ep02-script-vi-check.md`, trình anh Tuấn duyệt 2) Shotlist v5 tập 1 (xem `out/en-ep01/extra-sheet-*.jpg`) + task T-EN08 | `research/en-01/ep02-snake-oil/script-vi.md`, `research/en-01/ep01-miller/v5-plan.md` | Chờ T-EN10 (shotlist v5 làm được ngay) |
 | **Anh Tuấn** | sao lưu phim lên Drive (`public/en-ep01/film/` 100 MB, `public/en-ep02/film/` 52 MB); tạo kênh @TheCrowdLedger; chọn giọng kênh; (tùy) tải tay LoC/Chronicling America theo báo cáo T-EN07, T-EN09; dọn project cũ; nhạc nền | `docs/reports/T-EN07-antigravity-report.md`, `T-EN09-…` | Đang làm |
 
