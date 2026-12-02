@@ -10,7 +10,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 |---|---|---|---|
 | **Antigravity** | Làm lần lượt: 1) T-EN06 bộ nhận diện **The Crowd Ledger** 2) T-EN09 tư liệu + ghi chú tập 2 3) T-EN07 tư liệu bổ sung tập 1 (v5) | `docs/tasks/T-EN06-antigravity-brand-kit.md`, `docs/tasks/T-EN09-antigravity-ep02-sources.md`, `docs/tasks/T-EN07-antigravity-ep01-extra-visuals.md` | Giao 02/12, làm ngay |
 | **Claude Code** | 1) Sau T-EN06: xem `out/brand/brand-sheet.jpg` 2) Sau T-EN09: kịch bản VI tập 2 (B2) từ `notes.md` 3) Sau T-EN07: shotlist v5 tập 1 + task T-EN08 | `research/en-01/ep02-snake-oil/`, `research/en-01/ep01-miller/v5-plan.md` | Chờ Antigravity |
-| **Anh Tuấn** | tạo kênh YouTube **The Crowd Ledger** (@TheCrowdLedger); chọn giọng kênh (Voice ID, nên trước khi dựng v5 tập 1); chọn avatar/thumbnail khi có `brand-sheet.jpg`; dọn project cũ; tải nhạc nền | — | Đang làm |
+| **Anh Tuấn** | Tạo kênh YouTube **The Crowd Ledger** (@TheCrowdLedger); chọn giọng kênh (Voice ID, nên trước khi dựng v5 tập 1); chọn avatar/thumbnail khi có `brand-sheet.jpg`; dọn project cũ; tải nhạc nền | — | Đang làm |
 
 ## Quyết định đang treo: giọng của kênh
 
