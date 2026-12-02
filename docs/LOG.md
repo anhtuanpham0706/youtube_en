@@ -26,3 +26,5 @@ Mới nhất ở trên. STATE chỉ giữ dòng gần nhất.
 - **Tập 2 kéo dài** (anh Tuấn yêu cầu): `script-en.md` v2, 81 câu, 1.655 từ ≈ 11 phút; thêm lời chứng giả và Peruna từ Adams 1906. Nhãn câu hỏi đổi thành `[Q]` (dạng `**Q** |` cũ sẽ bị đọc thành tiếng).
 - **T-EN11 đạt** (Anti review kịch bản EN tập 2 như video YouTube): móc 5 s 5/10, 30 s 7/10, 90 s 6,5/10. Đã sửa thành v3: cold open mới (vào thẳng "snake oil", gieo 2 vòng mở), phần 1 mở bằng mâu thuẫn Abilene, câu neo Stanley ở đoạn giữa, sửa trang Adams. Kiểu review "độ giữ chân" nên làm cho mọi tập.
 - **Giao T-EN12** (anh Tuấn yêu cầu, 02/12): Anti tạo giọng mẫu bằng đoạn mở đầu tập 2 (S01–S08), 6–8 giọng ElevenLabs + 3 Kokoro, trần 6.000 credit (giữ đủ credit đọc lại tập 1).
+- **Anh Tuấn chốt giọng kênh: ElevenLabs George** `JBFqnCBsd6RMkjVDRZzb` (02/12, sau T-EN12). Kênh đang nuôi tương tác, không gấp ra tập.
+- **Giao T-EN13:** Anti review kịch bản EN tập 1 theo kiểu độ giữ chân (như T-EN11), thêm mục đề xuất cắt (tập dài ~14 phút) và mục hợp giọng George. Review tính cả lời v5 đã duyệt. Sửa lời xong mới đọc giọng.
