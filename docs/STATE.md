@@ -8,7 +8,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | 1) **T-EN08: đọc giọng George (≤ 14.000 credit) + dựng tập 1 v5** 2) T-EN14: thử API nov.ai.vn (key đã có, Claude kiểm 02/12: số dư 34.909đ) | `docs/tasks/T-EN08-antigravity-ep01-v5-build.md`, `T-EN14-antigravity-novai-voice-trial.md` | Chờ làm |
+| **Antigravity** | 1) **T-EN08: đọc giọng George (≤ 14.000 credit) + dựng tập 1 v5** 2) T-EN14: thử API nov.ai.vn (key đã có, Claude kiểm 02/12: số dư 34.909đ) | `docs/tasks/T-EN08-antigravity-ep01-v5-build.md`, `T-EN14-antigravity-novai-voice-trial.md` | Xong T-EN08 và T-EN14, chờ Claude (`cut-reviewer`) |
 | **Claude Code** | 1) Khi T-EN08 xong: `cut-reviewer` tập 1 v5 → bàn giao anh Tuấn 2) Review T-EN14 3) Tập 2 sau khi tập 1 xong | `research/en-01/ep01-miller/shotlist-v5.md` | Chờ T-EN08 |
 | **Anh Tuấn** | Chưa cần nâng gói ElevenLabs (chờ T-EN14); sao lưu phim lên Drive (`public/en-ep01/film/` 100 MB, `public/en-ep02/film/` 52 MB); (tùy) tải tay LoC/Chronicling America theo báo cáo T-EN07, T-EN09; dọn project cũ; nhạc nền | `docs/reports/T-EN07-antigravity-report.md`, `T-EN09-…` | Đang làm |
 

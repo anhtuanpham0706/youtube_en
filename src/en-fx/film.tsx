@@ -1,7 +1,35 @@
 // Film look and transitions. Apply FilmLook ONCE on top of the whole episode, not per scene.
 import React from "react";
-import {AbsoluteFill, interpolate, random, useCurrentFrame} from "remotion";
+import {AbsoluteFill, OffthreadVideo, interpolate, random, useCurrentFrame} from "remotion";
 import {FPS} from "./theme";
+
+/** Archival silent film clip (muted, subtle archival grade, optional crop & playback rate). */
+export const FilmClip: React.FC<{
+  src: string;
+  from?: number;
+  to?: number;
+  rate?: number;
+  crop?: {scale?: number; pos?: string};
+  filter?: string;
+}> = ({src, from = 0, to, rate = 0.8, crop, filter = "grayscale(1) contrast(1.18) brightness(0.92)"}) => (
+  <AbsoluteFill style={{backgroundColor: "#0e0b08", overflow: "hidden"}}>
+    <OffthreadVideo
+      src={src}
+      muted
+      startFrom={Math.round(from * FPS)}
+      endAt={to !== undefined ? Math.round(to * FPS) : undefined}
+      playbackRate={rate}
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        objectPosition: crop?.pos ?? "50% 50%",
+        transform: crop?.scale ? `scale(${crop.scale})` : undefined,
+        filter,
+      }}
+    />
+  </AbsoluteFill>
+);
 
 /**
  * Grain + vignette + soft flicker + optional gate weave.

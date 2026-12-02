@@ -18,28 +18,103 @@ const Drift: React.FC<{children: React.ReactNode; dur: number; to?: number; orig
   return <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: origin}}>{children}</AbsoluteFill>;
 };
 
-/** S08: title + thesis words. */
-export const ThesisCard: React.FC<{dur: number; tTitle: number; tFirst: number; tGenius: number; tCrowd: number; tMoney: number}> = ({dur, tTitle, tFirst, tGenius, tCrowd, tMoney}) => {
+/** S07 (v5): blurred deposit-slip background + open-loop question (no channel name, no Ammon name). */
+export const ThesisCard: React.FC<{dur: number; bgSrc: string; tMoney: number; tWho: number}> = ({dur, bgSrc, tMoney, tWho}) => {
   const f = useCurrentFrame();
-  const strike = interpolate(f, [(tGenius + 0.5) * FPS, (tGenius + 0.9) * FPS], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   return (
-    <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT.serif, color: C.paper}}>
-      <Drift dur={dur} to={1.1}>
-        <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
-          <div style={{opacity: ap(f, tTitle, 14), textAlign: "center"}}>
-            <div style={{fontSize: 30, letterSpacing: 14, color: C.paperDim, opacity: ap(f, tFirst)}}>SOLD TO THE CROWD</div>
-            <div style={{fontSize: 104, fontWeight: 700, marginTop: 18}}>The Ponzi Scheme<br/>Before Ponzi</div>
-            <div style={{width: 520 * ap(f, tFirst + 0.3, 20), height: 5, backgroundColor: C.red, margin: "28px auto 0"}}/>
-          </div>
-          <div style={{display: "flex", gap: 90, marginTop: 70, fontSize: 60}}>
-            <div style={{opacity: ap(f, tGenius), position: "relative", color: C.paperDim}}>genius
-              <div style={{position: "absolute", left: -10, top: "52%", height: 6, width: `${strike * 112}%`, backgroundColor: C.red}}/></div>
-            <div style={{opacity: ap(f, tCrowd), color: "#fff", fontWeight: 700}}>a crowd</div>
-            <div style={{opacity: ap(f, tMoney), color: C.paper, fontStyle: "italic"}}>the money?</div>
+    <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT.serif, color: C.paper, overflow: "hidden"}}>
+      <Drift dur={dur} to={1.08}>
+        <Img
+          src={bgSrc}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "50% 45%",
+            transform: "scale(1.18)",
+            filter: "grayscale(1) blur(16px) brightness(0.32) contrast(1.15)",
+          }}
+        />
+      </Drift>
+      <AbsoluteFill style={{background: "radial-gradient(ellipse at center, rgba(16,12,8,0.28) 0%, rgba(16,12,8,0.82) 100%)"}}/>
+      <Drift dur={dur} to={1.06}>
+        <AbsoluteFill style={{alignItems: "center", justifyContent: "center", padding: "0 160px"}}>
+          <div style={{textAlign: "center"}}>
+            <div style={{fontSize: 108, fontWeight: 700, lineHeight: 1.15, opacity: ap(f, Math.min(tMoney, 0.25), 14),
+              transform: `translateY(${(1 - ap(f, Math.min(tMoney, 0.25), 14)) * 22}px)`}}>
+              Who ended up with the money?
+            </div>
+            <div style={{width: 560 * ap(f, Math.max(tWho, 0.5), 18), height: 6, backgroundColor: C.red, margin: "34px auto 0"}}/>
           </div>
         </AbsoluteFill>
       </Drift>
     </AbsoluteFill>
+  );
+};
+
+/** Open question card (Q1/Q2/Q3) with simple speech-bubble line icon. */
+export const QuestionCard: React.FC<{dur: number; question: string; at: number}> = ({dur, question, at}) => {
+  const f = useCurrentFrame();
+  const p = ap(f, Math.min(at, 0.35), 14);
+  const p2 = ap(f, at + 0.15, 16);
+  return (
+    <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT.serif, color: "#fff"}}>
+      <Drift dur={dur} to={1.05}>
+        <AbsoluteFill style={{alignItems: "center", justifyContent: "center", padding: "0 180px"}}>
+          <div style={{opacity: p, transform: `translateY(${(1 - p) * 20}px)`, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center"}}>
+            <svg width={88} height={80} viewBox="0 0 88 80" style={{marginBottom: 34, opacity: p}}>
+              <path d="M12 14 H76 Q82 14 82 20 V52 Q82 58 76 58 H36 L18 72 V58 H12 Q6 58 6 52 V20 Q6 14 12 14 Z"
+                fill="none" stroke={C.red} strokeWidth={4.5} strokeLinejoin="round"/>
+              <line x1={22} y1={31} x2={66} y2={31} stroke={C.paper} strokeWidth={3.5} strokeLinecap="round" opacity={0.85}/>
+              <line x1={22} y1={43} x2={52} y2={43} stroke={C.paper} strokeWidth={3.5} strokeLinecap="round" opacity={0.85}/>
+            </svg>
+            <div style={{fontSize: 88, fontWeight: 700, lineHeight: 1.2, maxWidth: 1460, color: C.paper}}>{question}</div>
+            <div style={{width: 420 * p2, height: 5, backgroundColor: C.red, marginTop: 36}}/>
+          </div>
+        </AbsoluteFill>
+      </Drift>
+    </AbsoluteFill>
+  );
+};
+
+/** D6 (S20–S23): MoneyFlow graphic (Illustration) replacing the arithmetic phase of MoneyMachine. */
+export type FlowT = {dollar: number; thousand: number; still: number; stock: number; line: number; longer: number};
+export const MoneyFlow: React.FC<{dur: number; t: FlowT}> = ({dur, t}) => {
+  const f = useCurrentFrame();
+  const s = f / FPS;
+  const GREEN = "#3f6b3a";
+  const qN = Math.floor(interpolate(s, [t.line, t.longer, Math.max(t.longer + 0.2, dur)], [4, 10, 18], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
+  return (
+    <Paper><Label text="Illustration"/>
+      <Drift dur={dur} to={1.03}>
+        <AbsoluteFill style={{alignItems: "center", paddingTop: 95}}>
+          <div style={{fontSize: 38, letterSpacing: 10, color: C.muted, opacity: ap(f, 0.1)}}>THE ARITHMETIC</div>
+          {/* Visual money flow row */}
+          <div style={{position: "relative", width: 1500, height: 240, marginTop: 26}}>
+            <Person x={220} y={120} o={ap(f, 0.15)} label="OLD ($10)"/>
+            <div style={{position: "absolute", left: 640, top: 48, width: 220, height: 130, border: `5px solid ${C.ink}`, display: "flex", alignItems: "center", justifyContent: "center",
+              fontSize: 36, fontWeight: 700, opacity: ap(f, 0.15)}}>MILLER</div>
+            <Arrow x1={630} x2={290} y={100} o={ap(f, t.dollar, 14)} text="$1 / week" color={GREEN} up/>
+            <Person x={1250} y={120} o={ap(f, t.dollar + 0.35)} label="NEW MONEY" color={C.red}/>
+            <Arrow x1={1180} x2={875} y={135} o={ap(f, t.dollar + 0.55, 16)} text="$10 in" color={C.red}/>
+          </div>
+          {/* $1,000 a week · just to stand still */}
+          <div style={{marginTop: 20, textAlign: "center"}}>
+            <div style={{fontSize: 74, fontWeight: 700, color: C.red, opacity: ap(f, t.thousand)}}>
+              $1,000 a week <span style={{color: C.ink, fontWeight: 400, fontStyle: "italic", fontSize: 56, opacity: ap(f, t.still)}}>· just to stand still</span>
+            </div>
+          </div>
+          {/* NOT the stock market -> the line at the door + growing queue */}
+          <div style={{position: "absolute", bottom: 130, left: 0, width: "100%", height: 220, opacity: ap(f, t.stock)}}>
+            <div style={{position: "absolute", left: 130, top: 36, fontSize: 42}}>
+              <span style={{textDecoration: s > t.stock + 0.5 ? "line-through" : "none", textDecorationColor: C.red, textDecorationThickness: 5, opacity: 0.7}}>NOT the stock market</span>
+            </div>
+            <div style={{position: "absolute", left: 130, top: 102, fontSize: 44, fontWeight: 700, color: C.red, opacity: ap(f, t.line)}}>the line at the door →</div>
+            {Array.from({length: qN}).map((_, i) => <Person key={i} x={610 + i * 72} y={125} o={1} size={0.78} color={i < 3 ? C.ink : C.muted}/>)}
+          </div>
+        </AbsoluteFill>
+      </Drift>
+    </Paper>
   );
 };
 
@@ -236,27 +311,22 @@ export const ClosingWords: React.FC<{src: string; dur: number; words: string[]; 
   );
 };
 
-/** End card: next episode + sources. */
-export const EpEndCard: React.FC<{dur: number; tNext: number; tTitle: number; tSnake: number; tPonzi: number; tLesson: number; tName: number}> = ({dur, tNext, tTitle, tSnake, tPonzi, tLesson, tName}) => {
+/** End card (v5): NEXT TIME + Snake Oil + sources (no channel name, no Ponzi line). */
+export const EpEndCard: React.FC<{dur: number; tNext: number; tTitle: number; tSnake: number}> = ({dur, tNext, tTitle, tSnake}) => {
   const f = useCurrentFrame();
   const out = interpolate(f, [(dur - 0.8) * FPS, dur * FPS], [1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   return (
     <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT.serif, color: C.paper}}>
-      <Drift dur={dur} to={1.1} origin="30% 35%">
-        <AbsoluteFill style={{padding: "120px 150px", opacity: out}}>
-          <div style={{fontSize: 44, letterSpacing: 12, color: C.paperDim, opacity: ap(f, tNext)}}>NEXT WEEK</div>
+      <Drift dur={dur} to={1.09} origin="30% 35%">
+        <AbsoluteFill style={{padding: "140px 150px", opacity: out}}>
+          <div style={{fontSize: 44, letterSpacing: 12, color: C.paperDim, opacity: ap(f, tNext)}}>NEXT TIME</div>
           <div style={{width: 300 * ap(f, tNext + 0.3, 20), height: 5, backgroundColor: C.red, margin: "18px 0 8px"}}/>
-          <div style={{fontSize: 96, fontWeight: 700, marginTop: 10, opacity: ap(f, tTitle), transform: `translateY(${(1 - ap(f, tTitle)) * 24}px)`}}>The Real Snake Oil Salesman</div>
-          <div style={{width: 760 * ap(f, tSnake, 16), height: 5, backgroundColor: C.red, marginTop: 6}}/>
-          <div style={{fontSize: 48, fontStyle: "italic", marginTop: 40, color: C.paperDim, opacity: ap(f, tPonzi), position: "relative", width: "fit-content"}}>
-            Coming: Charles Ponzi, who learned Miller's lesson.
-            <div style={{position: "absolute", left: 0, bottom: -10, height: 4, width: `${ap(f, tLesson, 16) * 100}%`, backgroundColor: C.red}}/>
-          </div>
-          <div style={{fontSize: 72, fontWeight: 700, marginTop: 90, opacity: ap(f, tName)}}>Sold to the Crowd</div>
-          <div style={{position: "absolute", left: 150, right: 150, bottom: 70, fontSize: 24, lineHeight: 1.55, opacity: 0.8 * ap(f, tName + 0.8)}}>
+          <div style={{fontSize: 102, fontWeight: 700, marginTop: 14, opacity: ap(f, tTitle), transform: `translateY(${(1 - ap(f, tTitle)) * 24}px)`}}>The Real Snake Oil Salesman</div>
+          <div style={{width: 780 * ap(f, tSnake, 16), height: 5, backgroundColor: C.red, marginTop: 12}}/>
+          <div style={{position: "absolute", left: 150, right: 150, bottom: 70, fontSize: 24, lineHeight: 1.55, opacity: 0.8 * ap(f, tSnake + 0.5)}}>
             Sources: Arthur Train, <i>True Stories of Crime From the District Attorney's Office</i> (1908), via Internet Archive · <i>People v. Miller</i>, 169 N.Y. 339 (1902) ·
             The Scranton Tribune, The Star (Reynoldsville), The Columbian (Bloomsburg), 1899, and Evening Public Ledger (Philadelphia), 1920, via the Pennsylvania Newspaper Archive ·
-            Library of Congress (Bain News Service) · NYPL · Harper's Weekly (1885). All images public domain. Narration: AI voice. Script and graphics: original.
+            Library of Congress · NYPL · Smithsonian · Harper's Weekly (1885) · Edison film (1901). All images public domain or CC0. Narration: AI voice. Script and graphics: original.
           </div>
         </AbsoluteFill>
       </Drift>
