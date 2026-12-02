@@ -10,3 +10,9 @@ Mới nhất ở trên. STATE chỉ giữ dòng gần nhất.
 - **01/12/2026 (tối):** chuyển project xong, media đã sao lưu lên Drive `Youtube Chanel En`. Sửa đường dẫn cũ trong tài liệu. Thêm sẵn ElevenLabs (script, `.env.example`), key đã kiểm (Starter, 16.509/40.000 credit). Giao T-EN05 cho Antigravity. Anh Tuấn: một giọng cho cả kênh, chọn Voice ID sau.
 - **01/12/2026:** tách khỏi repo "Build Youtube Chanel" sang repo riêng. Dừng ở v3 của tập 1 do hết hạn mức tuần của Claude Code. Từ nay render giao Antigravity. Tập 1 = Miller, kịch bản VI/EN đã duyệt, giữ Kokoro.
 - **30/11/2026:** chốt concept gộp A + B (`research/en-01/R1_bao_cao.md` §8–9).
+
+## 02/12/2026: review T-EN06, T-EN09, T-EN07 (Claude Code)
+
+- **T-EN06 đạt:** 7 Still Brand, tsc sạch, EN-EP01-Miller vẫn 25909 khung. Avatar C khó đọc ở 48 px; đề xuất A. Lỗi nhỏ: tiêu đề brand-sheet có ký tự lỗi (chỉ tờ xem, không ảnh hưởng PNG).
+- **T-EN09 đạt:** 29 ảnh, 2 phim, OCR sách Stanley + Notice of Judgment 4944. Sửa brief: giá 50 cents/chai. Màn mổ rắn Chicago 1893 chỉ có nguồn là sách Stanley. Tranh Puck/Kickapoo mang định kiến: chỉ dùng minh họa phần cơ chế, không làm thumbnail.
+- **T-EN07 đạt:** 20 ảnh, 4 phim. Ảnh khác năm/nơi (p3 1927, p4 1920s, p0 áp phích kịch 1896, phim Buffalo 1901, phim hài 1904) phải gắn nhãn "(illustrative)". Phim `1901-csmha-000015.mp4` trùng `en-ep02/film/pan-american-expo-1901.mp4`.
