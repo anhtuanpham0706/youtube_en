@@ -8,7 +8,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | T-EN13: review kịch bản EN tập 1 như video YouTube (độ giữ chân), trước khi đọc lại bằng George | `docs/tasks/T-EN13-antigravity-ep01-script-en-review.md` | Chờ làm |
+| **Antigravity** | T-EN13: review kịch bản EN tập 1 như video YouTube (độ giữ chân), trước khi đọc lại bằng George | `docs/tasks/T-EN13-antigravity-ep01-script-en-review.md` | Xong T-EN13, chờ Claude |
 | **Claude Code** | 1) Khi T-EN13 xong: sửa `script-en.md` tập 1 (ghép lời v5 + đề xuất review), rồi shotlist v5 + task T-EN08 (đọc giọng George) 2) Tập 2 làm sau khi tập 1 xong | `research/en-01/ep01-miller/script-en.md`, `v5-plan.md` | Chờ T-EN13 |
 | **Anh Tuấn** | Nâng gói ElevenLabs sau khi tập 1 xong (trước tập 2); sao lưu phim lên Drive (`public/en-ep01/film/` 100 MB, `public/en-ep02/film/` 52 MB); (tùy) tải tay LoC/Chronicling America theo báo cáo T-EN07, T-EN09; dọn project cũ; nhạc nền | `docs/reports/T-EN07-antigravity-report.md`, `T-EN09-…` | Đang làm |
 
