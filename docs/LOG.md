@@ -20,3 +20,6 @@ Mới nhất ở trên. STATE chỉ giữ dòng gần nhất.
 - **Anh Tuấn chốt** avatar **A** (dấu đỏ "CL") và thumbnail tập 1 **T1** ("10% A WEEK"), 02/12/2026.
 
 - **T-EN10 (Anti soát kịch bản VI tập 2) đạt**, phát hiện đúng 4 P0 (Claude kiểm lại OCR): báo PA khớp nhầm "Stanley", sách không có "bao tải/nấu", luật 1906 có kẽ hở (Johnson 1911, Sherley 1912), sai file hình S17. Kịch bản lên v2. Cách cho Anti soát trước B2 hiệu quả, nên giữ.
+
+- **Anh Tuấn duyệt kịch bản VI tập 2 v2** (02/12/2026) → B3 fact-checker + bản EN.
+- **B3 tập 2 xong:** fact-check 0 Sai / 1 Không đủ nguồn / 9 Đúng một phần, đã sửa hết vào `script-en.md` v1 (1.325 từ ≈ 9–10 phút).

@@ -1,6 +1,6 @@
 # Tập 2: "The Real Snake Oil Salesman" (kịch bản tiếng Việt v2, để duyệt)
 
-- **Ngày:** 02/12/2026 · **Người viết:** Claude Code · **Bước:** B2 (`docs/WORKFLOW.md`) · **Trạng thái:** v2 đã sửa theo soát T-EN10 (`docs/reviews/T-EN10-ep02-script-vi-check.md`), chờ anh Tuấn duyệt
+- **Ngày:** 02/12/2026 · **Người viết:** Claude Code · **Bước:** B2 (`docs/WORKFLOW.md`) · **Trạng thái:** v2 đã sửa theo soát T-EN10 (`docs/reviews/T-EN10-ep02-script-vi-check.md`), ✅ anh Tuấn duyệt 02/12/2026 → B3
 - **Độ dài đích:** khoảng 12 phút; bản tiếng Anh khoảng 1.750 từ.
 - **Đầu vào duy nhất:** `notes.md`, `brief.md`, `sources.md` cùng thư mục.
 - **Ký hiệu nguồn:**

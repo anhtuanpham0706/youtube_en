@@ -9,8 +9,8 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
 | **Antigravity** | Chờ task mới (T-EN10 đạt review 02/12) | — | Rảnh |
-| **Claude Code** | 1) Sau khi anh Tuấn duyệt `script-vi.md` v2: B3 (`fact-checker` + bản EN) 2) Shotlist v5 tập 1 (xem `out/en-ep01/extra-sheet-*.jpg`) + task T-EN08 | `research/en-01/ep02-snake-oil/script-vi.md`, `research/en-01/ep01-miller/v5-plan.md` | Chờ anh duyệt (shotlist v5 làm được ngay) |
-| **Anh Tuấn** | **Duyệt kịch bản VI tập 2 v2** (`research/en-01/ep02-snake-oil/script-vi.md`); sao lưu phim lên Drive (`public/en-ep01/film/` 100 MB, `public/en-ep02/film/` 52 MB); tạo kênh @TheCrowdLedger; chọn giọng kênh; (tùy) tải tay LoC/Chronicling America theo báo cáo T-EN07, T-EN09; dọn project cũ; nhạc nền | `docs/reports/T-EN07-antigravity-report.md`, `T-EN09-…` | Đang làm |
+| **Claude Code** | 1) Shotlist tập 2 (B5) từ `script-en.md` + contact sheet `public/en-ep02/` 2) Shotlist v5 tập 1 + task T-EN08 3) Khi anh chốt giọng: task đọc giọng tập 2 (B4) | `research/en-01/ep02-snake-oil/script-en.md`, `research/en-01/ep01-miller/v5-plan.md` | Sẵn sàng |
+| **Anh Tuấn** | **Chọn giọng kênh** (tập 2 chờ bước đọc giọng); sao lưu phim lên Drive (`public/en-ep01/film/` 100 MB, `public/en-ep02/film/` 52 MB); tạo kênh @TheCrowdLedger; chọn giọng kênh; (tùy) tải tay LoC/Chronicling America theo báo cáo T-EN07, T-EN09; dọn project cũ; nhạc nền | `docs/reports/T-EN07-antigravity-report.md`, `T-EN09-…` | Đang làm |
 
 ## Quyết định đang treo: giọng của kênh
 
@@ -26,7 +26,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube ch
 | Tập | Chủ đề | Thư mục | Bước | Ghi chú |
 |---|---|---|---|---|
 | 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | v5: B5 shotlist (Claude) | v4 đạt (0 P0/0 P1/11 P2, 02/12); v5: thêm hình, hiệu ứng, 3 câu hỏi mở (lời đã duyệt), bỏ tên kênh (`v5-plan.md`). Shotlist nằm trong `sources.md` và code |
-| 2 | Snake oil (Clark Stanley), "The Real Snake Oil Salesman" | `research/en-01/ep02-snake-oil/` | B2: v2 chờ anh duyệt | Brief chốt 02/12; tư liệu + notes đạt 02/12 |
+| 2 | Snake oil (Clark Stanley), "The Real Snake Oil Salesman" | `research/en-01/ep02-snake-oil/` | B3 xong: `script-en.md` (1.325 từ ≈ 9–10 phút); chờ giọng (B4) + shotlist (B5) | Brief chốt 02/12; tư liệu + notes đạt 02/12 |
 | 3 | Ponzi | `research/en-01/ep01-ponzi/` | Có hồ sơ | Thư mục mang tên cũ "ep01" |
 | 4 | "Send a Dime" (chain letter) | — | Chưa B0 | |
 | 5 | Florida land boom | `research/en-01/pilot-kokoro/` | Pilot 2 phút | Bản mẫu dựng |
