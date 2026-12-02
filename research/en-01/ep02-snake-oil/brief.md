@@ -1,6 +1,6 @@
 # Brief tập 2: "The Real Snake Oil Salesman"
 
-- **Người viết:** Claude Code · **Ngày:** 02/12/2026 · **Trạng thái:** chờ anh Tuấn chốt
+- **Người viết:** Claude Code · **Ngày:** 02/12/2026 · **Trạng thái:** ✅ anh Tuấn chốt 02/12/2026 → B1: `docs/tasks/T-EN09-antigravity-ep02-sources.md`
 - **Nhóm:** B (quảng cáo, tiêu dùng xưa) — tập B đầu tiên của kênh
 - **Thời lượng dự kiến:** 11–13 phút
 - **Tựa dự phòng:** "The Snake Oil Had No Snake" / "Snake Oil: The Ad Was the Medicine"

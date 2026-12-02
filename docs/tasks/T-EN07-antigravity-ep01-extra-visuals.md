@@ -2,7 +2,7 @@
 
 - **Chủ:** Antigravity · **Giao:** 02/12/2026 bởi Claude Code · **Bước:** B1 bổ sung (`docs/WORKFLOW.md`)
 - **Trần chi phí:** 0đ. **Không ảnh/video AI**, không ảnh tô màu AI, không stock hiện đại. Không đọc/sửa `.env`.
-- **Thứ tự:** làm sau T-EN06 (bộ nhận diện).
+- **Thứ tự:** làm sau T-EN06 và T-EN09 (tập 2 ưu tiên để kịp lịch).
 
 ## Đầu vào
 
