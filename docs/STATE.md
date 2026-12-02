@@ -1,4 +1,4 @@
-# STATE: Sold to the Crowd
+# STATE: The Crowd Ledger (tên làm việc cũ: Sold to the Crowd)
 
 Cập nhật: 01/12/2026. Đọc file này đầu tiên. Quy trình: `docs/WORKFLOW.md`. Giữ file ≤ 60 dòng; nhật ký ghi ở `docs/LOG.md`.
 
@@ -8,9 +8,9 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | 1) Bộ nhận diện kênh  2) Tập 1: tìm tư liệu hình bổ sung cho v5 | 1) `docs/tasks/T-EN06-antigravity-brand-kit.md` 2) `docs/tasks/T-EN07-antigravity-ep01-extra-visuals.md` | Làm lần lượt T-EN06 → T-EN07 |
-| **Claude Code** | Sau T-EN06: xem `out/brand/brand-sheet.jpg`. Sau T-EN07 + anh Tuấn duyệt lời: viết shotlist v5 tập 1 và task T-EN08 (dựng v5) | `research/en-01/ep01-miller/v5-plan.md`, `docs/BRAND.md` | Chờ Antigravity |
-| **Anh Tuấn** | **Chốt thông tin kênh** (`docs/BRAND.md`); **duyệt sửa lời tập 1** (S109, bỏ S111, 3 câu hỏi Q1–Q3: `v5-plan.md` mục 2); chọn giọng kênh; dọn project cũ; tải nhạc nền | — | Đang làm |
+| **Antigravity** | 1) Bộ nhận diện kênh **The Crowd Ledger** 2) Tập 1: tìm tư liệu hình bổ sung cho v5 | 1) `docs/tasks/T-EN06-antigravity-brand-kit.md` 2) `docs/tasks/T-EN07-antigravity-ep01-extra-visuals.md` | Giao 02/12, làm lần lượt T-EN06 → T-EN07 |
+| **Claude Code** | 1) Brief tập 2 (B0, Snake oil) vì lịch 1 tập/tuần 2) Sau T-EN06: xem `out/brand/brand-sheet.jpg` 3) Sau T-EN07: shotlist v5 tập 1 + task T-EN08 (lời đã duyệt) | `research/en-01/ep-lineup-4.md`, `research/en-01/ep01-miller/v5-plan.md` | Sẵn sàng |
+| **Anh Tuấn** | Tạo kênh YouTube **The Crowd Ledger** (@TheCrowdLedger); chọn giọng kênh (Voice ID, nên trước khi dựng v5 tập 1); chọn avatar/thumbnail khi có `brand-sheet.jpg`; dọn project cũ; tải nhạc nền | — | Đang làm |
 
 ## Quyết định đang treo: giọng của kênh
 
@@ -20,11 +20,11 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 ## Trạng thái tập
 
-Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube chưa tạo. Bối cảnh kênh: `docs/CHANNEL.md`.
+Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube chưa tạo. Lịch đăng: 1 tập/tuần. Bối cảnh kênh: `docs/CHANNEL.md`.
 
 | Tập | Chủ đề | Thư mục | Bước | Ghi chú |
 |---|---|---|---|---|
-| 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | v5: B1 bổ sung (T-EN07) | v4 đạt (0 P0/0 P1/11 P2, 02/12); anh Tuấn muốn v5: thêm hình, hiệu ứng, câu hỏi mở, bỏ tên kênh (`v5-plan.md`). Shotlist nằm trong `sources.md` và code |
+| 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | v5: B1 bổ sung (T-EN07) | v4 đạt (0 P0/0 P1/11 P2, 02/12); v5: thêm hình, hiệu ứng, 3 câu hỏi mở (lời đã duyệt), bỏ tên kênh (`v5-plan.md`). Shotlist nằm trong `sources.md` và code |
 | 2 | Snake oil (Clark Stanley) | — | Chưa B0 | |
 | 3 | Ponzi | `research/en-01/ep01-ponzi/` | Có hồ sơ | Thư mục mang tên cũ "ep01" |
 | 4 | "Send a Dime" (chain letter) | — | Chưa B0 | |

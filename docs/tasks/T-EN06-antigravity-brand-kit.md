@@ -1,8 +1,9 @@
 # T-EN06: Bộ nhận diện kênh (avatar, banner, watermark, thumbnail tập 1)
 
 - **Chủ:** Antigravity · **Giao:** 02/12/2026 bởi Claude Code · **Bước:** chuẩn bị kênh (ngoài B0–B10)
+- **Tên kênh đã chốt: The Crowd Ledger** (02/12/2026). Làm theo `docs/BRAND.md` bản mới nhất (avatar sổ cái + dấu "CL"), không dùng "Sold to the Crowd" hay dấu "SOLD".
 - **Trần chi phí:** 0đ. **Không ảnh AI**, không dịch vụ trả phí. Không đọc/sửa `.env`.
-- **Thứ tự:** nếu STATE có task sửa tập 1 (T-EN07) thì làm task đó trước.
+- **Thứ tự:** làm trước T-EN07 (tư liệu bổ sung tập 1).
 
 ## Đầu vào
 
@@ -40,7 +41,7 @@
 
 ## Tự soát trước khi báo xong
 
-- [ ] Avatar 48 px: đọc được chữ "SOLD"
+- [ ] Avatar 48 px: đọc được chữ "CL"
 - [ ] Banner: logo + tagline nằm trọn trong vùng an toàn
 - [ ] Thumbnail: ≤ 4 chữ, góc phải dưới trống, chữ đọc được khi thu còn 320×180
 - [ ] Mọi ảnh dùng có dòng trong `research/brand/sources.md`; không ảnh AI

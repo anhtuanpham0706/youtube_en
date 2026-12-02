@@ -16,7 +16,7 @@
 
 Nếu anh Tuấn chốt ElevenLabs trước bước 4 thì đọc lại cả tập bằng giọng mới trong cùng lượt (khoảng 12.100 credit + phần lời mới).
 
-## 2. Sửa lời (chờ anh Tuấn duyệt)
+## 2. Sửa lời (✅ anh Tuấn duyệt cả S109, bỏ S111, Q1–Q3, 02/12/2026)
 
 | Câu | Hiện tại | Đề xuất |
 |---|---|---|

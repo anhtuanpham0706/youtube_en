@@ -1,6 +1,7 @@
-# Nhận diện kênh "Sold to the Crowd"
+# Nhận diện kênh "The Crowd Ledger"
 
-- **Người viết:** Claude Code, 02/12/2026 · **Trạng thái:** phương án, chờ anh Tuấn chọn mẫu
+- **Người viết:** Claude Code, 02/12/2026 · **Trạng thái:** tên, tagline, lịch đăng đã chốt; chờ anh Tuấn chọn mẫu avatar/thumbnail
+- **Tên làm việc cũ** "Sold to the Crowd" vẫn nằm trong tên repo/thư mục và tài liệu nội bộ; không xuất hiện ở đâu với người xem.
 - **Người dựng:** Antigravity (task `docs/tasks/T-EN06-antigravity-brand-kit.md`)
 - **Luật chung:** như video: chỉ tư liệu public domain thật, **không ảnh AI**, đồ họa tự dựng bằng Remotion.
 
@@ -8,14 +9,26 @@
 
 | Mục | Chọn | Ghi chú |
 |---|---|---|
-| Tên kênh | **Sold to the Crowd** | Nói được cả nhóm A (bán giấc mơ làm giàu) lẫn B (quảng cáo). Khảo sát 30/11: không kênh trùng tên (`research/en-01/R1_bao_cao.md` §9b) |
-| Handle | **@SoldToTheCrowd** | 30/11 chưa có kênh. Dự phòng: `@SoldToTheCrowdTV`, `@SoldToTheCrowdHistory` |
+| Tên kênh | **The Crowd Ledger** ✅ anh Tuấn chốt 02/12/2026 | "Sổ cái của đám đông": mỗi tập là một trang sổ ghi lại một lần đám đông bị cuốn theo. Hợp phong cách tư liệu gốc |
+| Handle | **@TheCrowdLedger** | 02/12 chưa có kênh. Dự phòng: `@TheCrowdLedgerTV`, `@CrowdLedgerHistory` (đều trống 02/12) |
 | Chưa kiểm | Nhãn hiệu, tên miền | Kiểm khi tạo kênh, không chặn việc dựng |
+
+**Tên dự phòng** (anh Tuấn muốn xem thêm, 02/12/2026). Handle kiểm ngày 02/12: "trống" = trang `youtube.com/@handle` báo 404, chưa chắc YouTube cho đăng ký.
+
+| Tên | Handle | Trống? | Ghi chú |
+|---|---|---|---|
+| Sold to the Crowd | @SoldToTheCrowd | Trống | Đề xuất chính |
+| The Crowd Ledger | @TheCrowdLedger | Trống | "Sổ cái của đám đông": hợp phong cách tư liệu, nghe nghiêm túc |
+| Fools & Fortunes | @FoolsAndFortunes | Trống | Dễ nhớ, vần đầu; hơi giễu người bị lừa |
+| Swindle Archive | @SwindleArchive | Trống | Rõ nghĩa, nhưng hẹp (bỏ mảng quảng cáo). `@TheSwindleArchive` đã có kênh |
+| Easy Money Archive | @EasyMoneyArchive | Trống | Rõ chủ đề tiền; dễ nhầm kênh dạy kiếm tiền |
+| Paper Fortunes | — | Đã có kênh | Loại |
 
 ## 2. Câu định vị
 
-- **Tagline** (banner, ≤ 8 chữ): *Manias, swindles and the ads that sold them.*
+- **Tagline** (banner, ≤ 8 chữ): *Manias, swindles and the ads that sold them.* ✅ anh Tuấn chốt 02/12/2026
 - **Một câu** (mô tả ngắn): *True stories of crowds that were sold — money manias, frauds and old advertising — told from the original documents.*
+- Tagline vẫn hợp tên mới: tên nói "sổ ghi chép", tagline nói "ghi chép cái gì".
 
 ## 3. Màu và chữ
 
@@ -39,13 +52,13 @@ Cài bằng `@remotion/google-fonts` cùng phiên bản Remotion (`4.0.242`).
 
 ## 4. Avatar (800×800, hiện ở 48–98 px)
 
-Ý chính: **con dấu đỏ "SOLD"**, đúng con dấu dùng trong video (dấu `Stamp`). Ở cỡ 48 px vẫn đọc được, không phụ thuộc ảnh.
+Ý chính: **trang sổ cái cũ**: giấy ngà kẻ dòng xanh nhạt và cột đỏ đôi như sổ kế toán thế kỷ 19, mực đỏ. Ở cỡ 48 px chỉ cần đọc được một khối chữ lớn.
 
 | Mẫu | Mô tả | Em đề xuất |
 |---|---|---|
-| **A** | Dấu tròn đỏ "SOLD", vành chữ nhỏ "TO THE CROWD", nền giấy ngà có vân giấy, mực hơi loang như dấu thật | ✅ Chọn A: rõ nhất ở cỡ nhỏ |
-| B | Như A nhưng nền là một đám đông khắc gỗ (tư liệu thật) phủ màu mực, dấu đỏ đè lên | Đẹp ở cỡ lớn, rối ở 48 px |
-| C | Chữ "STC" lồng nhau kiểu monogram, đỏ trên giấy | Gọn nhưng ít nghĩa |
+| **A** | Con dấu tròn đỏ chữ **"CL"** to ở giữa, vành chữ nhỏ "THE CROWD LEDGER", đặt trên giấy sổ cái kẻ dòng, mực hơi loang như dấu thật | ✅ Chọn A: rõ nhất ở cỡ nhỏ, dấu đỏ nối với các dấu trong video |
+| B | Chữ **"CL"** Playfair Display màu mực trên giấy sổ cái, bên dưới **gạch đỏ đôi** như dòng "tổng cộng" cuối trang sổ | Sang, rất "sổ cái", nhưng kém nổi trên nền trắng YouTube |
+| C | Cuốn sổ cái mở (tranh khắc thật, public domain) thu gọn, một dấu đỏ nhỏ đè góc | Có hình thật, nhưng rối ở 48 px |
 
 ## 5. Banner (2560×1440; vùng an toàn giữa 1546×423)
 
@@ -53,19 +66,19 @@ Cài bằng `@remotion/google-fonts` cùng phiên bản Remotion (`4.0.242`).
   1. Phòng giao dịch vàng ngày "Black Friday" 1869 (Harper's Weekly hoặc Frank Leslie's).
   2. Cảnh rút tiền ồ ạt ở ngân hàng, hoảng loạn 1873 hoặc 1907.
   3. Đám đông ở sàn chứng khoán / Wall Street thế kỷ 19.
-- Trong vùng an toàn: logo chữ "Sold to the Crowd" (Playfair Display, màu giấy), dấu đỏ "SOLD" nghiêng đè một góc chữ, tagline (Old Standard TT Italic) bên dưới.
+- Trong vùng an toàn: dải giấy sổ cái (kẻ dòng, cột đỏ) đặt ngang giữa tranh; trên đó logo chữ "The Crowd Ledger" (Playfair Display, màu mực), gạch đỏ đôi bên dưới như dòng tổng cộng, tagline (Old Standard TT Italic) dưới cùng.
 - Ngoài vùng an toàn chỉ có tranh nền (TV hiện cả, điện thoại chỉ hiện giữa).
 
 ## 6. Thumbnail (1280×720) — hệ thống
 
 - **Một ảnh tư liệu** chiếm cả khung, tăng tương phản, ngả mực.
 - **Tối đa 4 chữ** Oswald viết hoa, màu giấy, có nền vệt bút dạ vàng hoặc dải mực.
-- **Một dấu đỏ**: khoanh, gạch hoặc con dấu "SOLD", đặt lên chi tiết đắt giá (con số, khuôn mặt, dòng báo).
+- **Một dấu đỏ**: khoanh, gạch hoặc con dấu theo nội dung tập (ví dụ "SWINDLE", "PAID"), đặt lên chi tiết đắt giá (con số, khuôn mặt, dòng báo). Không đưa tên/logo kênh lên thumbnail.
 - **Con số lớn** khi tập có số (ví dụ "520%").
 - Chừa góc phải dưới (đồng hồ thời lượng của YouTube).
 - Thumbnail tập 1, hai mẫu để chọn:
   - T1: trang sách Train có tên "520 Per Cent Miller" (`public/en-ep01/raw/train/p127.jpg`), khoanh đỏ quanh "520", chữ "10% A WEEK".
-  - T2: trang nhất báo 28/11/1899 (`public/en-ep01/raw/news/pa-sn84026355-1899-11-28-p1.jpg`), bút dạ vàng trên dòng tít về Miller, chữ "BEFORE PONZI", dấu "SOLD".
+  - T2: trang nhất báo 28/11/1899 (`public/en-ep01/raw/news/pa-sn84026355-1899-11-28-p1.jpg`), bút dạ vàng trên dòng tít về Miller, chữ "BEFORE PONZI", dấu đỏ "SWINDLE".
   - Chưa có ảnh đám đông trước nhà Miller (Chronicling America chặn bot); nếu anh Tuấn tải tay được thì thêm mẫu T3.
 - Dựng bằng Remotion (composition `Thumb-EP01`), xuất bằng `npx remotion still`, để mỗi tập sau chỉ đổi ảnh và chữ.
 
@@ -73,14 +86,14 @@ Cài bằng `@remotion/google-fonts` cùng phiên bản Remotion (`4.0.242`).
 
 | Mục | Quy cách |
 |---|---|
-| Watermark (nút đăng ký) | 150×150, dấu "SOLD" đơn giản, nền trong |
+| Watermark (nút đăng ký) | 150×150, dấu tròn đỏ "CL" như avatar A (bỏ vành chữ), nền trong |
 | Màn kết | Dùng `EpEndCard` đã có trong video (20 s, chừa chỗ 2 video gợi ý + nút đăng ký). **Không có tên kênh** trong video (`docs/CHANNEL.md`, luật nội dung) |
 | Mô tả kênh (About) | Mục 8 |
-| Lịch đăng | Đề xuất 1 tập / 2 tuần lúc đầu, chờ anh Tuấn chốt |
+| Lịch đăng | **1 tập / tuần** ✅ anh Tuấn chốt 02/12/2026. Cần làm song song 2 tập (một tập dựng, một tập viết) |
 
 ## 8. Mô tả kênh (About, tiếng Anh)
 
-> Sold to the Crowd tells the true stories of crowds that were sold something: get-rich-quick schemes, money manias, swindles, and the advertising that made people buy.
+> The Crowd Ledger keeps the record of crowds that were sold something: get-rich-quick schemes, money manias, swindles, and the advertising that made people buy.
 >
 > Every episode is built from original documents — newspapers, court records, books, photographs and ads from the time, all in the public domain. Sources are listed in each video's description.
 >

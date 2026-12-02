@@ -1,4 +1,6 @@
-# Kênh "Sold to the Crowd": bối cảnh đã chốt
+# Kênh "The Crowd Ledger": bối cảnh đã chốt
+
+Tên làm việc cũ "Sold to the Crowd" còn trong tên repo và tài liệu nội bộ.
 
 Gộp từ `docs/archive/en-channel-concept.md` và `docs/archive/context-en-channel.md` (01/12/2026). Đổi gì ở đây phải có anh Tuấn duyệt.
 
@@ -8,7 +10,7 @@ Gộp từ `docs/archive/en-channel-concept.md` và `docs/archive/context-en-cha
   - A, khoảng 60%: cơn sốt tiền bạc, bong bóng, lừa đảo, MLM.
   - B, khoảng 40%: quảng cáo và tiêu dùng xưa.
 - **Vì sao:** điểm cao nhất trong khảo sát (80/100, `research/en-01/R1_bao_cao.md` §8–9). Kênh lớn cùng mảng không làm chuyện tiền bạc trước 1990.
-- **Tên:** Sold to the Crowd, handle @SoldToTheCrowd (còn trống lúc khảo sát). Tránh "The Pitch".
+- **Tên:** **The Crowd Ledger**, handle @TheCrowdLedger (anh Tuấn chốt 02/12/2026, trước đó là "Sold to the Crowd"). Tagline: *Manias, swindles and the ads that sold them.* Lịch đăng: 1 tập/tuần. Chi tiết nhận diện: `docs/BRAND.md`.
 - **Giọng kể:** kể sử, không tư vấn tài chính (chính sách YouTube về AI persona).
 - **Kênh YouTube:** chưa tạo.
 
