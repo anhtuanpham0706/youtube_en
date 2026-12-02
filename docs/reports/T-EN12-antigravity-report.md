@@ -27,11 +27,11 @@
 | Đã tự nghe cả 11 file MP3 trong `listen/` | Đạt | Tất cả mở nghe rõ, không vấp chữ |
 | Đủ Voice ID, không commit media, không đọc/sửa `.env` | Đạt | Đã kiểm `git status` |
 
-## Top 3 đề xuất cho anh Tuấn
+## Quyết định của anh Tuấn (02/12/2026)
 
-1. **Brian** (`nPczCjzI2devNBz1zQrb`, `04-el-brian.mp3`) — 9,5/10 (US nam, trầm ấm chuẩn phim tài liệu)
-2. **George** (`JBFqnCBsd6RMkjVDRZzb`, `07-el-george.mp3`) — 9,0/10 (UK nam, kể chuyện sang, châm biếm nhẹ)
-3. **Matilda** (`XrExE9yKIg1WjnnlVkGX`, `09-el-matilda.mp3`) — 8,5/10 (US nữ, thông minh, rõ nét)
+- **Đã chốt giọng chung của kênh:** **George** — ElevenLabs `premade`, Voice ID `JBFqnCBsd6RMkjVDRZzb` (`07-el-george.mp3`, UK nam, `eleven_multilingual_v2`, speed `1.0`).
+- **Lý do anh Tuấn chọn:** trung hòa tốt hơn cho mọi đề tài của kênh (cả lừa đảo/tài chính lẫn quảng cáo xưa); Brian hơi già, nhiều khi không hợp toàn bộ khán giả.
+- **Đề xuất bước tiếp cho Claude:** cập nhật `docs/CHANNEL.md` & `docs/STATE.md`, giao task B4 đọc giọng tập 2 bằng George (credit còn `21.395 / 40.000`, đủ đọc tập 2 ~5.000–12.000 credit).
 
 ## Lệch so với task
 

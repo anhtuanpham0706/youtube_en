@@ -8,7 +8,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | T-EN12: tạo giọng đọc mẫu (6–8 ElevenLabs + 3 Kokoro, ≤ 6.000 credit) để anh Tuấn chọn | `docs/tasks/T-EN12-antigravity-voice-samples.md` | Xong T-EN12, chờ anh Tuấn nghe chọn giọng |
+| **Antigravity** | T-EN12: tạo giọng đọc mẫu (6–8 ElevenLabs + 3 Kokoro, ≤ 6.000 credit) để anh Tuấn chọn | `docs/tasks/T-EN12-antigravity-voice-samples.md` | Xong T-EN12 (anh Tuấn chốt **George** `JBFqnCBsd6RMkjVDRZzb`), chờ Claude |
 | **Claude Code** | 1) Shotlist tập 2 (B5) từ `script-en.md` + contact sheet `public/en-ep02/` 2) Shotlist v5 tập 1 + task T-EN08 3) Khi anh chốt giọng: task đọc giọng tập 2 (B4) | `research/en-01/ep02-snake-oil/script-en.md`, `research/en-01/ep01-miller/v5-plan.md` | Sẵn sàng |
 | **Anh Tuấn** | **Chọn giọng kênh** khi T-EN12 xong: nghe `public/voice-samples/listen/`, xem bảng `docs/reviews/T-EN12-voice-samples.md`; sao lưu phim lên Drive (`public/en-ep01/film/` 100 MB, `public/en-ep02/film/` 52 MB); tạo kênh @TheCrowdLedger; (tùy) tải tay LoC/Chronicling America theo báo cáo T-EN07, T-EN09; dọn project cũ; nhạc nền | `docs/reports/T-EN07-antigravity-report.md`, `T-EN09-…` | Đang làm |
 
