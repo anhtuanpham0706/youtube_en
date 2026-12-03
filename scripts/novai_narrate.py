@@ -17,6 +17,7 @@ Options: --voice ID (default ELEVENLABS_VOICE_ID or JBFqnCBsd6RMkjVDRZzb),
 Settings come from .env at the project root (NOVAI_API_KEY). The key is never printed.
 Cache: <outdir>/.novai-cache/ (mp3 + alignment json per line), so re-runs only pay for changed lines."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import os
@@ -166,7 +167,10 @@ def synthesize_line(text, voice, model, speed):
         sys.exit(f"nov.ai.vn returned no generation id: {res}")
     for _ in range(60):
         time.sleep(5)
-        st = api_req("GET", f"/v1/generations/{gid}", timeout=30)
+        try:
+            st = api_req("GET", f"/v1/generations/{gid}", timeout=45)
+        except (TimeoutError, urllib.error.URLError, OSError):
+            continue
         status = (st.get("status") or "").lower()
         if status in ("completed", "succeeded", "done"):
             files = (st.get("output") or {}).get("files") or []
@@ -196,6 +200,7 @@ def main():
     ap.add_argument("--voice")
     ap.add_argument("--model")
     ap.add_argument("--speed", type=float, default=1.0)
+    ap.add_argument("--workers", type=int, default=6)
     args = ap.parse_args()
 
     if args.check:
@@ -232,12 +237,21 @@ def main():
 
     cache.mkdir(parents=True, exist_ok=True)
     total_cost = 0
-    for i, (sid, txt) in enumerate(todo, 1):
-        k = keys[sid]
-        mp3_bytes, cost = synthesize_line(txt, voice, model, args.speed)
-        (cache / f"{k}.mp3").write_bytes(mp3_bytes)
-        total_cost += cost or 0
-        print(f"  {i}/{len(todo)} {sid} ({cost} VND)", flush=True)
+    if todo:
+        workers = max(1, min(args.workers, len(todo)))
+        def _job(item):
+            sid, txt = item
+            mp3_bytes, cost = synthesize_line(txt, voice, model, args.speed)
+            return sid, mp3_bytes, cost
+        done_n = 0
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            futs = [ex.submit(_job, item) for item in todo]
+            for fut in as_completed(futs):
+                sid, mp3_bytes, cost = fut.result()
+                (cache / f"{keys[sid]}.mp3").write_bytes(mp3_bytes)
+                total_cost += cost or 0
+                done_n += 1
+                print(f"  {done_n}/{len(todo)} {sid} ({cost} VND)", flush=True)
 
     gaps = {}
     gp = Path(args.script).parent / "gaps.json"

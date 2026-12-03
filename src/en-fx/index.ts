@@ -5,3 +5,4 @@ export * from "./desk";
 export * from "./type";
 export * from "./film";
 export * from "./episode";
+export * from "./cards";

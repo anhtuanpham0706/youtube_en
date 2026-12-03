@@ -8,7 +8,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN17: tập 2 đọc giọng George qua nov.ai.vn (≤ 28.000đ, thêm `--workers`) + dựng v1** theo `shotlist.md`; chuyển thẻ dùng chung sang `en-fx`, sửa `Circle` | `docs/tasks/T-EN17-antigravity-ep02-voice-build.md` | Chờ làm |
+| **Antigravity** | **T-EN17: tập 2 đọc giọng George qua nov.ai.vn (≤ 28.000đ, thêm `--workers`) + dựng v1** theo `shotlist.md`; chuyển thẻ dùng chung sang `en-fx`, sửa `Circle` | `docs/tasks/T-EN17-antigravity-ep02-voice-build.md` | Xong T-EN17, chờ Claude (cut-reviewer tập 2 v1) |
 | **Claude Code** | 1) Khi T-EN17 xong: `cut-reviewer` tập 2 v1 → danh sách sửa (một lượt) → bàn giao anh Tuấn (mục tiêu đăng 12–13/12) 2) Trong lúc chờ: tập 3 Ponzi B0–B2 (brief, kịch bản VI) | `research/en-01/ep02-snake-oil/shotlist.md`, `research/en-01/ep01-ponzi/` | Chờ T-EN17 |
 | **Anh Tuấn** | **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12)** theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
 

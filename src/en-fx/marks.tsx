@@ -36,8 +36,9 @@ export const Circle: React.FC<{rect: Rect; at: number; dur?: number; color?: str
   const f = useCurrentFrame();
   const p = prog(f, at, dur);
   const [x, y, w, h] = rect;
-  const pad = Math.max(w, h) * 0.12;
-  const rx = w / 2 + pad, ry = h / 2 + pad;
+  const padX = w * 0.06 + 12;
+  const padY = h * 0.35;
+  const rx = w / 2 + padX, ry = h / 2 + padY;
   const sw = Math.max(5, Math.min(w, h) * 0.06);
   const tilt = (random(`c${seed}`) - 0.5) * 8;
   // ~1.1 turns so the ends overlap
