@@ -8,9 +8,9 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN16: sửa tập 1 v5b → v5c** (7 P1: nét `Circle` lạc, `BigNumber` hiện $0, khoảng trống 4,5–8 s ở đồ họa mới S19/S50/S52/S58/S64/S79–S80; 10 P2). Tự soát khoảng trống ≤ 4 s trước khi render | `docs/tasks/T-EN16-antigravity-ep01-v5c-fixes.md` | Xong T-EN16, chờ Claude (cut-reviewer v5c) |
-| **Claude Code** | 1) Khi T-EN16 xong: `cut-reviewer` v5c (chỉ các cảnh đã đổi) → bàn giao anh Tuấn 2) Tập 2: shotlist (B5), đọc giọng qua nov.ai.vn | `docs/reviews/T-EN15-ep01-v5b-cut-review.md` | Chờ T-EN16 |
-| **Anh Tuấn** | Không cần nâng gói ElevenLabs (từ tập 2 đọc qua nov.ai.vn, ~25–30 nghìn đ/tập; số dư 33.267đ); sao lưu phim lên Drive (`public/en-ep01/film/` 100 MB, `public/en-ep02/film/` 52 MB); (tùy) tải tay LoC/Chronicling America theo báo cáo T-EN07, T-EN09; dọn project cũ; nhạc nền | `docs/reports/T-EN07-antigravity-report.md`, `T-EN09-…` | Đang làm |
+| **Antigravity** | Chờ task mới (T-EN16 đạt review 03/12). Ghi nhớ cho task dựng tập 2: sửa `Circle` pad trong `marks.tsx` (P2 review v5c) | — | Rảnh |
+| **Claude Code** | 1) Tập 2: shotlist (B5) theo `script-en.md` v3 + contact sheet (mở từng ảnh trước khi đưa vào) 2) Task đọc giọng tập 2 qua nov.ai.vn + dựng 3) Khi anh Tuấn duyệt tập 1: đóng gói đăng (B10) | `research/en-01/ep02-snake-oil/script-en.md` | Sẵn sàng |
+| **Anh Tuấn** | **Xem duyệt tập 1 v5c** (`out/en-ep01/en-ep01-v5c-phone.mp4`, nghe tên Ammon/Schlessinger/Manitoba); Không cần nâng gói ElevenLabs (từ tập 2 đọc qua nov.ai.vn, ~25–30 nghìn đ/tập; số dư 33.267đ); sao lưu phim lên Drive (`public/en-ep01/film/` 100 MB, `public/en-ep02/film/` 52 MB); (tùy) tải tay LoC/Chronicling America theo báo cáo T-EN07, T-EN09; dọn project cũ; nhạc nền | `docs/reports/T-EN07-antigravity-report.md`, `T-EN09-…` | Đang làm |
 
 ## Giọng của kênh (đã chốt 02/12/2026)
 
@@ -25,7 +25,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube ch
 
 | Tập | Chủ đề | Thư mục | Bước | Ghi chú |
 |---|---|---|---|---|
-| 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | `script-en.md` v3 (109 câu, 2.140 từ ≈ 13,8 phút, đã soát độ giữ chân T-EN13); v5b: review vòng 2 **không đạt** (0 P0/7 P1/10 P2; trang chữ 46,6 % đạt) → T-EN16 sửa thành v5c | v4 đạt (0 P0/0 P1/11 P2, 02/12); v5: thêm hình, hiệu ứng, 3 câu hỏi mở (lời đã duyệt), bỏ tên kênh (`v5-plan.md`). Shotlist nằm trong `sources.md` và code |
+| 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | v5c **đạt** cut-review vòng 3 (0 P0/0 P1 video; `.srt` Claude làm lại 03/12); chờ anh Tuấn duyệt (B8) | v4 đạt (0 P0/0 P1/11 P2, 02/12); v5: thêm hình, hiệu ứng, 3 câu hỏi mở (lời đã duyệt), bỏ tên kênh (`v5-plan.md`). Shotlist nằm trong `sources.md` và code |
 | 2 | Snake oil (Clark Stanley), "The Real Snake Oil Salesman" | `research/en-01/ep02-snake-oil/` | B3 xong; `script-en.md` v3 (85 câu, 1.700 từ ≈ 11 phút, đã soát độ giữ chân T-EN11); chờ shotlist (B5) rồi đọc giọng George (B4) | Brief chốt 02/12; tư liệu + notes đạt 02/12 |
 | 3 | Ponzi | `research/en-01/ep01-ponzi/` | Có hồ sơ | Thư mục mang tên cũ "ep01" |
 | 4 | "Send a Dime" (chain letter) | — | Chưa B0 | |
