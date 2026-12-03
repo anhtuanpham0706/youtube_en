@@ -263,13 +263,16 @@ const scenes = (): Scene[] => {
       stock: 9997, line: 9998, longer: 9999, longer2: 10000,
     }}/>
   ), {tr: "slide", sfx: [{at: cue("S17", "next") - t("S15") + 0.6, name: "paper", vol: 0.5}]}));
-  // D5 (P1): S19 Q1 with pre-lines timed to receipt / dollar / Monday, main question at "how"
+  // D5 (P1 v5c): S19 Q1 icon at "question", pre-lines friend / receipt / dollar / Monday, main question at "how"
   add(card(t("S19"), t("S20"), (
     <QuestionCard
       dur={t("S20") - t("S19")}
       question="How many Mondays would you wait?"
       at={cue("S19", "how") - t("S19")}
+      iconAt={cue("S19", "question") - t("S19")}
+      ruleAt={cue("S19", "ten") - t("S19")}
       pre={[
+        {text: "a friend", at: cue("S19", "friend") - t("S19")},
         {text: "a receipt", at: cue("S19", "receipt") - t("S19")},
         {text: "a real dollar", at: cue("S19", "dollar") - t("S19")},
         {text: "every Monday", at: cue("S19", "Monday") - t("S19")},
@@ -342,7 +345,7 @@ const scenes = (): Scene[] => {
   add(doc(t("S35"), t("S36"), "p131", [{id: "c_books", at: cue("S35", "books")}, {id: "c_fifty", at: cue("S35", "fifty")}]));
   add(card(t("S36"), t("S37"), (
     <>
-      <BigNumber value={430000} prefix="$" label="more in than out, in one month" at={cue("S36", "four") - t("S36")} dur={1.6}/>
+      <BigNumber value={430000} prefix="$" kicker="MONTH ENDING NOV. 16" label="more in than out, in one month" at={cue("S36", "four") - t("S36")} dur={1.6}/>
       <SourceTag text="Figure: Arthur Train, True Stories of Crime (1908)"/>
     </>
   ), {sfx: [{at: cue("S36", "four") - t("S36"), name: "tick"}]}));
@@ -396,17 +399,30 @@ const scenes = (): Scene[] => {
     extra: (from) => <Stamp x={1440} y={360} at={cue("S48", "swindle") - from} text="SWINDLE" size={86} angle={-11} hold={3}/>,
     sfx: [{at: cue("S48", "swindle") - t("S48"), name: "thud", vol: 0.45}],
   }));
-  // S50 (A5): NY -> Boston map ("satchel · $50,000")
+  // S50 (P1 v5c): NY -> Boston map + THE POST + POLICE + satchel flash
   add(card(t("S50"), t("S51"), (
-    <NYBostonMap dur={t("S51") - t("S50")} tBoston={cue("S50", "Boston") - t("S50")} tSatchel={cue("S50", "satchel") - t("S50")}/>
+    <NYBostonMap
+      dur={t("S51") - t("S50")}
+      tBoston={cue("S50", "Boston") - t("S50")}
+      tSatchel={cue("S50", "satchel") - t("S50")}
+      tPost={cue("S50", "newspaper's") - t("S50")}
+      tPolice={cue("S50", "police") - t("S50")}
+      tBag={cue("S50", "bag") - t("S50")}
+    />
   )));
   // S51 (A5): callback bank-run poster, grayscale, cropped to crowd on steps
   add(photoOverlay(t("S51"), t("S52"), BANKRUN.f, BANKRUN.w, BANKRUN.h, focus(880, 1080, 1450), focus(1380, 1020, 1300), BANKRUN.tag, {
     filter: "grayscale(1) contrast(1.18)",
   }));
-  // S52 (A5): BigNumber $28,000 then $5,000 fee
+  // S52 (P1 v5c): "some took it out" / "some put it back" then $28,000 -> $5,000 fee
   add(card(t("S52"), t("S53"), (
-    <RunCostCard dur={t("S53") - t("S52")} tRun={cue("S52", "twenty-eight") - t("S52")} tFee={cue("S52", "five") - t("S52")}/>
+    <RunCostCard
+      dur={t("S53") - t("S52")}
+      tTook={cue("S52", "took") - t("S52")}
+      tBack={cue("S52", "back") - t("S52")}
+      tRun={cue("S52", "twenty-eight") - t("S52")}
+      tFee={cue("S52", "five") - t("S52")}
+    />
   )));
   add(doc(t("S53"), t("S54"), "p135", [{id: "b_restored", at: cue("S53", "restored")}]));
 
@@ -414,10 +430,11 @@ const scenes = (): Scene[] => {
   const c5 = t("S54") + 2.0;
   add(chapter(t("S54"), c5, "FIVE", "The Run"));
   add(doc(c5, t("S55"), "p135", [{id: "r_advice", at: cue("S54", "pull")}]));
-  // S55 (A5): TelegramCard
+  // S55 (P2 v5c): TelegramCard with "TO: DEPOSITORS · COLLECT" at "collect"
   add(card(t("S55"), t("S56"), (
     <TelegramCard
       dur={t("S56") - t("S55")}
+      tCollect={cue("S55", "collect") - t("S55")}
       tInside={cue("S55", "inside") - t("S55")}
       tBig={cue("S55", "big", 1) - t("S55")}
       tRemit={cue("S55", "Remit") - t("S55")}
@@ -428,10 +445,20 @@ const scenes = (): Scene[] => {
     {id: "r_rest", at: cue("S56", "rest")},
     {id: "r_schl", at: cue("S57", "bag")},
   ], {date: {text: "TUESDAY, NOV. 21, 1899", at: cue("S57", "Tuesday")}}));
-  // S58 (A5): BigNumber $175,000
+  // S58 (P1 v5c): BigNumber $175,000 with 3 staged labels
   add(card(t("S58"), t("S59"), (
     <>
-      <BigNumber value={175000} prefix="$" label="→ Europe · never traced" at={cue("S58", "hundred") - t("S58")} dur={1.4}/>
+      <BigNumber
+        value={175000}
+        prefix="$"
+        at={cue("S58", "hundred") - t("S58")}
+        dur={1.4}
+        subLabels={[
+          {text: "→ Europe", at: cue("S58", "Europe") - t("S58")},
+          {text: "racetracks · gambling tables", at: cue("S58", "racetracks") - t("S58")},
+          {text: "never traced", at: cue("S58", "never") - t("S58"), red: true},
+        ]}
+      />
       <SourceTag text={`${TRAIN}, p. 142`}/>
     </>
   )));
@@ -450,10 +477,22 @@ const scenes = (): Scene[] => {
     {id: "r_creditors", at: cue("S62", "creditor")},
     {id: "r_neither", at: cue("S63", "either")},
   ]));
-  // S64 (A5): BigNumber $250,000
+  // S64 (P1 v5c): 4 asset lines on cue, then BigNumber $250,000
   add(card(t("S64"), t("S65"), (
     <>
-      <BigNumber value={250000} prefix="$" label="into the lawyer's name" at={cue("S64", "quarter") - t("S64")} dur={1.4}/>
+      <BigNumber
+        value={250000}
+        prefix="$"
+        label="into the lawyer's name"
+        at={cue("S64", "quarter") - t("S64")}
+        dur={1.4}
+        pre={[
+          {text: "cash", at: cue("S64", "Cash") - t("S64")},
+          {text: "bank certificates", at: cue("S64", "bank") - t("S64")},
+          {text: "government bonds", at: cue("S64", "government") - t("S64")},
+          {text: "railroad bonds", at: cue("S64", "railroad") - t("S64")},
+        ]}
+      />
       <SourceTag text={`${TRAIN}, p. 138`}/>
     </>
   )));
@@ -482,9 +521,16 @@ const scenes = (): Scene[] => {
     {id: "r_wife", at: cue("S68", "wife")},
     {id: "r_promise", at: cue("S68", "promised")},
   ]));
-  // S69 (A5): Brooklyn -> Montreal map + DateTag NOV. 24, 1899
+  // S69 (P2 v5c): Brooklyn -> Montreal map + DateTag + "hats swapped" + "escorted"
   add(card(t("S69"), t("S70"), (
-    <BrooklynMontrealMap dur={t("S70") - t("S69")} tCanada={cue("S69", "Canada") - t("S69")} dateText="NOV. 24, 1899" tDate={0.2}/>
+    <BrooklynMontrealMap
+      dur={t("S70") - t("S69")}
+      tCanada={cue("S69", "Canada") - t("S69")}
+      dateText="NOV. 24, 1899"
+      tDate={0.2}
+      tSwapped={cue("S69", "swapped") - t("S69")}
+      tEscorted={cue("S69", "escorted") - t("S69")}
+    />
   )));
   add(doc(t("S70"), t("S71"), "scr", [{id: "r_defunct", at: cue("S70", "shut")}], {start: focus(2610, 4600, 1800)}));
   add(doc(t("S71"), t("S72"), "star", [{id: "r_nowhere", at: cue("S71", "nowhere")}, {id: "r_reappear", at: cue("S71", "waiting")}], {
@@ -509,13 +555,17 @@ const scenes = (): Scene[] => {
     lower: {title: "Sing Sing Prison", sub: "later aerial view", at: cue("S77", "Sing")},
   }));
   add(doc(t("S78"), t("S79"), "p143", [{id: "k_counsel", at: cue("S78", "Ammon")}]));
-  // S79–S80 (A5): WifePayments mini MoneyFlow
+  // S79–S80 (P1 v5c): WifePayments with own-money pulse, Sing Sing last visit, quote at "Now"
   add(card(t("S79"), t("S81"), (
     <WifePayments
       dur={t("S81") - t("S79")}
+      tWife={cue("S79", "wife") - t("S79")}
       tFive={cue("S79", "five") - t("S79")}
+      tOwn={cue("S79", "own") - t("S79")}
+      tOwed={cue("S79", "owed") - t("S79")}
       tForty={cue("S80", "forty") - t("S79")}
-      tQuiet={cue("S80", "shooting") - t("S79")}
+      tSing={cue("S80", "Sing") - t("S79")}
+      tQuiet={cue("S80", "Now") - t("S79")}
     />
   )));
   // S81 (A5): MissingLinkDiagram
@@ -558,10 +608,11 @@ const scenes = (): Scene[] => {
     {id: "v_glare", at: cue("S89", "glared")},
   ]));
   add(doc(t("S90"), t("S91"), "p150", [{id: "v_counsel", at: cue("S90", "lawyer")}]));
-  // S91 (A5): CourtQuote (no Albany photo)
+  // S91 (P2 v5c): CourtQuote appears on cue "I" and "permit"
   add(card(t("S91"), t("S92"), (
     <CourtQuote dur={t("S92") - t("S91")} cite="Judge Newburger, June 1903 · Train (1908), p. 150" lines={[
-      {text: "I know of no rule of law that will permit counsel to advise how a crime can be committed.", at: cue("S91", "know") - t("S91")},
+      {text: "I know of no rule of law", at: cue("S91", "I") - t("S91")},
+      {text: "that will permit counsel to advise how a crime can be committed.", at: cue("S91", "permit") - t("S91")},
     ]}/>
   )));
   add(doc(t("S92"), t("S93"), "p125", [{id: "v_june", at: cue("S92", "June")}]));
@@ -569,26 +620,42 @@ const scenes = (): Scene[] => {
     <Sentences dur={t("S94") - t("S93")} tHalf={cue("S93", "half") - t("S93")}
       tFour={cue("S93", "four") - t("S93")} tTen={cue("S93", "ten") - t("S93")}/>
   )));
-  // S94 (A5): callback SING (crop 3: waterfront/hillside)
-  add(photoOverlay(t("S94"), t("S95"), SING.f, SING.w, SING.h, focus(1350, 1750, 2300), focus(1550, 1600, 1850), SING.tag, {
+  // S94 (P2 v5c): callback SING — tight waterfront crop, distinct from S82
+  add(photoOverlay(t("S94"), t("S95"), SING.f, SING.w, SING.h, focus(900, 2300, 1400), focus(1050, 2200, 1250), SING.tag, {
     filter: "grayscale(1) contrast(1.1)",
   }));
-  // S95 (A5): BigNumber $60,000
+  // S95 (P1 v5c): BigNumber $60,000 with kicker & staged subLabels
   add(card(t("S95"), t("S96"), (
     <>
-      <BigNumber value={60000} prefix="$" label="of more than $1,000,000" at={cue("S95", "sixty") - t("S95")} dur={1.4}/>
+      <BigNumber
+        value={60000}
+        prefix="$"
+        kicker="STOLEN MONEY TRACED"
+        at={cue("S95", "sixty") - t("S95")}
+        dur={1.4}
+        subLabels={[
+          {text: "of more than $1,000,000", at: cue("S95", "million") - t("S95")},
+          {text: "— a small fraction", at: cue("S95", "fraction") - t("S95"), red: true},
+        ]}
+      />
       <SourceTag text={`${TRAIN}, p. 148`}/>
     </>
   )));
-  // S96 + S97a (P1 fix): keep p151 (v_greater) until cue("S97","asking"), then dip to QuestionCard
-  const s97ask = cue("S97", "asking");
+  // S96 + S97a (P2 v5c): dip at 664.2 (after "you", before "The")
+  const s97ask = 664.2;
   add(doc(t("S96"), s97ask, "p151", [
     {id: "v_greater", at: cue("S96", "greater"), k: "ul"},
     {id: "v_weak", at: cue("S96", "weak")},
     {id: "v_shrewd", at: cue("S96", "shrewd")},
   ]));
   add(card(s97ask, t("S98"), (
-    <QuestionCard dur={t("S98") - s97ask} question="The clerk at the desk — or the lawyer behind him?" at={cue("S97", "clerk") - s97ask}/>
+    <QuestionCard
+      dur={t("S98") - s97ask}
+      question="The clerk at the desk — or the lawyer behind him?"
+      at={cue("S97", "clerk") - s97ask}
+      ruleAt={cue("S97", "lawyer") - s97ask}
+      post={{text: "Tell me in the comments.", at: cue("S97", "comments") - s97ask}}
+    />
   ), {tr: "dip"}));
   add(doc(t("S98"), t("S99"), "p153", [{id: "v_pardon", at: cue("S98", "pardoned")}]));
   add(doc(t("S99"), t("S100"), "col", [{id: "col_520", at: cue("S99", "Five"), k: "cam"}, {id: "col_520", at: cue("S99", "faded"), k: "ul"}], {
@@ -629,11 +696,11 @@ const scenes = (): Scene[] => {
   add(doc(t("S104"), t("S105"), "epl0812", [{id: "z_arrest", at: cue("S104", "surrendered"), k: "box", width: 1500}], {
     tr: "flash", start: focus(1630, 900, 2600), date: {text: "AUG. 12, 1920", at: t("S104") + 0.2}, sfx: [{at: 0, name: "thud", vol: 0.5}],
   }));
-  // S105 (P2 fix): grayscale p134, tighter crop on "miserable swindle", only one Circle
-  add(doc(t("S105"), t("S106"), "p134", [{id: "b_post", at: cue("S105", "miserable"), k: "circle"}], {
-    filter: "grayscale(1) contrast(1.18)", zoom: 1.38,
+  // S105 (P1+P2 v5c): circle exact "a miserable swindle." rect [238,1209,643,61], tight zoom 1.8
+  add(doc(t("S105"), t("S106"), "p134", [{rect: [238, 1209, 643, 61], at: cue("S105", "miserable"), k: "circle"}], {
+    filter: "grayscale(1) contrast(1.18)", zoom: 1.8,
   }));
-  // S106 (P1 fix): Underline under DON'T BE PONZIED at "Ponzi's", stop on body at "script", DateTag "1920"
+  // S106 (P2 v5c): focus y=330 so full "DON'T BE PONZIED" headline stays in frame
   const s106Start = t("S106");
   const s106Stop = cue("S106", "script") - s106Start;
   add({
@@ -643,8 +710,8 @@ const scenes = (): Scene[] => {
       <>
         <ImageCamera src={raw(PONZIED.f)} w={PONZIED.w} h={PONZIED.h} filter="contrast(1.1)"
           keys={[
-            {at: 0, rect: focus(433, 380, 866)},
-            {at: cue("S106", "Ponzi's") - s106Start + 0.3, rect: focus(433, 380, 866)},
+            {at: 0, rect: focus(433, 330, 866)},
+            {at: cue("S106", "Ponzi's") - s106Start + 0.3, rect: focus(433, 330, 866)},
             {at: s106Stop, rect: focus(433, 980, 866)},
           ]}>
           <Underline rect={[68, 275, 470, 80]} at={cue("S106", "Ponzi's") - s106Start}/>
@@ -694,8 +761,8 @@ export const EnEp01Miller: React.FC = () => (
       lines={LINES}
       hideCaptions={[
         [s11cap(), t("S12") - 0.05],
-        [t("S19"), t("S20") - 0.05],
-        [cue("S97", "asking"), t("S98") - 0.05],
+        [cue("S19", "how"), t("S20") - 0.05],
+        [664.2, t("S98") - 0.05],
         [t("S107"), LAST],
       ]}
     />

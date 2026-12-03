@@ -49,10 +49,12 @@ export const Circle: React.FC<{rect: Rect; at: number; dur?: number; color?: str
     pts.push(`${(rx * wob * Math.cos(a)).toFixed(1)},${(ry * wob * Math.sin(a)).toFixed(1)}`);
   }
   const len = Math.PI * (rx + ry) * turns * 1.05;
+  if (p <= 0) return null;
+  const dash = len * 1.25;
   return (
     <svg style={{position: "absolute", left: x + w / 2, top: y + h / 2, overflow: "visible", transform: `rotate(${tilt}deg)`}} width={1} height={1}>
       <polyline points={pts.join(" ")} stroke={color} strokeWidth={sw} fill="none" strokeLinecap="round" strokeLinejoin="round"
-        strokeDasharray={len} strokeDashoffset={len * (1 - p)}/>
+        strokeDasharray={`${dash} ${len * 3}`} strokeDashoffset={dash * (1 - p)}/>
     </svg>
   );
 };

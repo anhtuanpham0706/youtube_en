@@ -61,16 +61,50 @@ export const PullQuote: React.FC<{text: string; who?: string; at?: number; perWo
   };
 
 /** Big number that counts up, with a label. Use for the one figure the sentence is about. */
-export const BigNumber: React.FC<{value: number; label: string; prefix?: string; suffix?: string; at?: number; dur?: number; color?: string; bg?: string}> =
-  ({value, label, prefix = "", suffix = "", at = 0.1, dur = 1.2, color = C.ink, bg = C.paper}) => {
+export const BigNumber: React.FC<{
+  value: number;
+  label?: string;
+  prefix?: string;
+  suffix?: string;
+  at?: number;
+  dur?: number;
+  color?: string;
+  bg?: string;
+  kicker?: string;
+  pre?: {text: string; at: number}[];
+  subLabels?: {text: string; at: number; red?: boolean}[];
+}> =
+  ({value, label, prefix = "", suffix = "", at = 0.1, dur = 1.2, color = C.ink, bg = C.paper, kicker, pre = [], subLabels = []}) => {
     const f = useCurrentFrame();
     const p = EASE(interpolate(f, [at * FPS, (at + dur) * FPS], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
+    const numOp = fade(f, at, 6);
     const k = 1 + 0.04 * interpolate(f, [0, 6 * FPS], [0, 1], {extrapolateRight: "clamp"});
     return (
       <AbsoluteFill style={{backgroundColor: bg, alignItems: "center", justifyContent: "center", fontFamily: FONT.serif, color}}>
-        <div style={{transform: `scale(${k})`, textAlign: "center"}}>
-          <div style={{fontSize: 220, fontWeight: 700, letterSpacing: -4}}>{prefix}{Math.round(value * p).toLocaleString("en-US")}{suffix}</div>
-          <div style={{fontSize: 44, marginTop: 10, opacity: fade(f, at + dur * 0.6)}}>{label}</div>
+        <div style={{transform: `scale(${k})`, textAlign: "center", maxWidth: 1560}}>
+          {kicker ? <div style={{fontSize: 34, letterSpacing: 8, color: C.muted, marginBottom: 24, opacity: fade(f, 0.08, 8)}}>{kicker}</div> : null}
+          {pre.length > 0 ? (
+            <div style={{display: "flex", gap: 36, justifyContent: "center", flexWrap: "wrap", marginBottom: 26}}>
+              {pre.map((item, i) => (
+                <div key={i} style={{fontSize: 44, fontStyle: "italic", color: C.ink, opacity: fade(f, item.at, 8) * (1 - 0.35 * numOp)}}>
+                  {i > 0 ? "·  " : ""}{item.text}
+                </div>
+              ))}
+            </div>
+          ) : null}
+          <div style={{fontSize: 220, fontWeight: 700, letterSpacing: -4, opacity: numOp}}>
+            {prefix}{Math.round(value * p).toLocaleString("en-US")}{suffix}
+          </div>
+          {label ? <div style={{fontSize: 44, marginTop: 10, opacity: fade(f, at + dur * 0.6)}}>{label}</div> : null}
+          {subLabels.length > 0 ? (
+            <div style={{display: "flex", gap: 38, justifyContent: "center", flexWrap: "wrap", marginTop: 22}}>
+              {subLabels.map((sl, i) => (
+                <div key={i} style={{fontSize: 44, fontWeight: sl.red ? 700 : 400, color: sl.red ? C.red : color, opacity: fade(f, sl.at, 8)}}>
+                  {sl.text}
+                </div>
+              ))}
+            </div>
+          ) : null}
         </div>
       </AbsoluteFill>
     );

@@ -8,7 +8,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN16: sửa tập 1 v5b → v5c** (7 P1: nét `Circle` lạc, `BigNumber` hiện $0, khoảng trống 4,5–8 s ở đồ họa mới S19/S50/S52/S58/S64/S79–S80; 10 P2). Tự soát khoảng trống ≤ 4 s trước khi render | `docs/tasks/T-EN16-antigravity-ep01-v5c-fixes.md` | Chờ làm (T-EN15 xong, review v5b không đạt) |
+| **Antigravity** | **T-EN16: sửa tập 1 v5b → v5c** (7 P1: nét `Circle` lạc, `BigNumber` hiện $0, khoảng trống 4,5–8 s ở đồ họa mới S19/S50/S52/S58/S64/S79–S80; 10 P2). Tự soát khoảng trống ≤ 4 s trước khi render | `docs/tasks/T-EN16-antigravity-ep01-v5c-fixes.md` | Xong T-EN16, chờ Claude (cut-reviewer v5c) |
 | **Claude Code** | 1) Khi T-EN16 xong: `cut-reviewer` v5c (chỉ các cảnh đã đổi) → bàn giao anh Tuấn 2) Tập 2: shotlist (B5), đọc giọng qua nov.ai.vn | `docs/reviews/T-EN15-ep01-v5b-cut-review.md` | Chờ T-EN16 |
 | **Anh Tuấn** | Không cần nâng gói ElevenLabs (từ tập 2 đọc qua nov.ai.vn, ~25–30 nghìn đ/tập; số dư 33.267đ); sao lưu phim lên Drive (`public/en-ep01/film/` 100 MB, `public/en-ep02/film/` 52 MB); (tùy) tải tay LoC/Chronicling America theo báo cáo T-EN07, T-EN09; dọn project cũ; nhạc nền | `docs/reports/T-EN07-antigravity-report.md`, `T-EN09-…` | Đang làm |
 

@@ -61,22 +61,32 @@ export const QuestionCard: React.FC<{
   dur: number;
   question: string;
   at: number;
+  iconAt?: number;
+  ruleAt?: number;
   pre?: {text: string; at: number}[];
-}> = ({dur, question, at, pre = []}) => {
+  post?: {text: string; at: number};
+}> = ({dur, question, at, iconAt, ruleAt, pre = [], post}) => {
   const f = useCurrentFrame();
   const qOp = ap(f, at, 12);
-  const ruleOp = ap(f, at + 0.15, 14);
+  const iOp = ap(f, iconAt ?? at, 10);
+  const ruleOp = ap(f, ruleAt ?? (at + 0.15), 14);
   return (
     <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT.serif, color: "#fff"}}>
       <Drift dur={dur} to={1.05}>
         <AbsoluteFill style={{alignItems: "center", justifyContent: "center", padding: "0 180px"}}>
           <div style={{textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center"}}>
+            <svg width={88} height={80} viewBox="0 0 88 80" style={{marginBottom: 30, opacity: iOp, transform: `scale(${0.85 + 0.15 * iOp})`}}>
+              <path d="M12 14 H76 Q82 14 82 20 V52 Q82 58 76 58 H36 L18 72 V58 H12 Q6 58 6 52 V20 Q6 14 12 14 Z"
+                fill="none" stroke={C.red} strokeWidth={4.5} strokeLinejoin="round"/>
+              <line x1={22} y1={31} x2={66} y2={31} stroke={C.paper} strokeWidth={3.5} strokeLinecap="round" opacity={0.9}/>
+              <line x1={22} y1={43} x2={52} y2={43} stroke={C.paper} strokeWidth={3.5} strokeLinecap="round" opacity={0.9}/>
+            </svg>
             {pre.length > 0 ? (
-              <div style={{display: "flex", gap: 44, marginBottom: 42, flexWrap: "wrap", justifyContent: "center"}}>
+              <div style={{display: "flex", gap: 44, marginBottom: 40, flexWrap: "wrap", justifyContent: "center"}}>
                 {pre.map((item, i) => {
                   const p = ap(f, item.at, 10);
                   return (
-                    <div key={i} style={{fontSize: 44, color: C.paperDim, fontStyle: "italic", opacity: p * (1 - 0.35 * qOp),
+                    <div key={i} style={{fontSize: 46, color: C.paper, fontStyle: "italic", opacity: p * (1 - 0.12 * qOp),
                       transform: `translateY(${(1 - p) * 16}px)`}}>
                       {item.text}
                     </div>
@@ -84,17 +94,16 @@ export const QuestionCard: React.FC<{
                 })}
               </div>
             ) : null}
-            <svg width={88} height={80} viewBox="0 0 88 80" style={{marginBottom: 30, opacity: qOp}}>
-              <path d="M12 14 H76 Q82 14 82 20 V52 Q82 58 76 58 H36 L18 72 V58 H12 Q6 58 6 52 V20 Q6 14 12 14 Z"
-                fill="none" stroke={C.red} strokeWidth={4.5} strokeLinejoin="round"/>
-              <line x1={22} y1={31} x2={66} y2={31} stroke={C.paper} strokeWidth={3.5} strokeLinecap="round" opacity={0.85}/>
-              <line x1={22} y1={43} x2={52} y2={43} stroke={C.paper} strokeWidth={3.5} strokeLinecap="round" opacity={0.85}/>
-            </svg>
             <div style={{fontSize: 88, fontWeight: 700, lineHeight: 1.2, maxWidth: 1460, color: C.paper, opacity: qOp,
               transform: `translateY(${(1 - qOp) * 20}px)`}}>
               {question}
             </div>
             <div style={{width: 420 * ruleOp, height: 5, backgroundColor: C.red, marginTop: 34}}/>
+            {post ? (
+              <div style={{fontSize: 40, fontStyle: "italic", color: C.paperDim, marginTop: 28, opacity: ap(f, post.at, 10)}}>
+                {post.text}
+              </div>
+            ) : null}
           </div>
         </AbsoluteFill>
       </Drift>
@@ -189,7 +198,7 @@ export const CourtQuote: React.FC<{dur: number; lines: {text: string; at: number
           <div style={{width: 1400, backgroundColor: "#f7f1e2", boxShadow: "0 30px 60px rgba(0,0,0,.25)", padding: "70px 90px"}}>
             <div style={{fontFamily: "Courier New, monospace", fontSize: 28, color: C.muted, marginBottom: 30}}>{cite}</div>
             {lines.map((l, i) => (
-              <div key={i} style={{fontFamily: "Courier New, monospace", fontSize: 50, lineHeight: 1.35, marginBottom: 20, opacity: ap(f, Math.min(l.at, 0.3)),
+              <div key={i} style={{fontFamily: "Courier New, monospace", fontSize: 50, lineHeight: 1.35, marginBottom: 20, opacity: ap(f, l.at),
                 backgroundImage: `linear-gradient(${C.highlighter}, ${C.highlighter})`, backgroundRepeat: "no-repeat",
                 backgroundSize: `${ap(f, l.at + 0.2, 14) * 100}% 100%`}}>“…{l.text}…”</div>
             ))}
@@ -224,7 +233,7 @@ export type MachineT = {
   arith: number; one: number; owe: number; needs: number; ten: number; thousand: number; still: number;
   stock: number; line: number; longer: number; longer2: number;
 };
-/** S15–S18 (P2): scaled ×1.5 and centered. */
+/** S15–S18 (P2 v5c): scaled ×1.25 and centered within 160–1760 px so nothing clips. */
 export const MoneyMachine: React.FC<{dur: number; t: MachineT}> = ({dur, t}) => {
   const f = useCurrentFrame();
   const s = f / FPS;
@@ -232,7 +241,7 @@ export const MoneyMachine: React.FC<{dur: number; t: MachineT}> = ({dur, t}) => 
   return (
     <Paper><Label/>
       <Drift dur={dur} to={1.03}>
-        <AbsoluteFill style={{transform: "scale(1.5)", transformOrigin: "50% 52%"}}>
+        <AbsoluteFill style={{transform: "scale(1.25)", transformOrigin: "50% 52%"}}>
           <div style={{position: "absolute", top: 225, width: "100%", textAlign: "center", fontSize: 38, letterSpacing: 10, color: C.muted, opacity: ap(f, t.title)}}>
             HOW THE MONEY MOVED
           </div>
@@ -344,14 +353,14 @@ export const HouseFloorPlan: React.FC<{dur: number; tParlor: number; tPantry: nu
       <Paper><Label text="Illustration"/>
         <Drift dur={dur} to={1.04}>
           <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
-            <div style={{fontSize: 34, letterSpacing: 8, color: C.muted, marginBottom: 16}}>144 FLOYD STREET · FLOOR PLAN</div>
-            <svg width={1320} height={660} viewBox="0 0 1320 660">
+            <div style={{fontSize: 34, letterSpacing: 8, color: C.muted, marginBottom: 12}}>144 FLOYD STREET · FLOOR PLAN</div>
+            <svg width={1240} height={540} viewBox="0 0 1320 660" style={{marginBottom: 96}}>
               <rect x={40} y={40} width={1240} height={580} fill="none" stroke={C.ink} strokeWidth={8}/>
               {room(70, 70, 380, 520, "PARLOR", tParlor, 16)}
               {room(470, 70, 380, 520, "PANTRY", tPantry, 16)}
               {room(870, 70, 380, 520, "BATHROOM", tBath, 16)}
             </svg>
-            <div style={{position: "absolute", bottom: 72, fontSize: 64, fontWeight: 700, letterSpacing: 12, color: C.red, opacity: ap(f, tFriday, 10)}}>
+            <div style={{position: "absolute", bottom: 215, fontSize: 58, fontWeight: 700, letterSpacing: 10, color: C.red, opacity: ap(f, tFriday, 10)}}>
               FRIDAY · DEPOSIT DAY
             </div>
           </AbsoluteFill>
@@ -360,12 +369,24 @@ export const HouseFloorPlan: React.FC<{dur: number; tParlor: number; tPantry: nu
     );
   };
 
-/** S50: NY -> Boston map ("satchel · $50,000"). */
-export const NYBostonMap: React.FC<{dur: number; tBoston: number; tSatchel: number}> = ({dur, tBoston, tSatchel}) => {
+/** S50: NY -> Boston map ("satchel · $50,000", THE POST, POLICE, satchel flash). */
+export const NYBostonMap: React.FC<{
+  dur: number;
+  tBoston: number;
+  tSatchel: number;
+  tPost: number;
+  tPolice: number;
+  tBag: number;
+}> = ({dur, tBoston, tSatchel, tPost, tPolice, tBag}) => {
   const f = useCurrentFrame();
+  const s = f / FPS;
   const r = ap(f, Math.max(0.15, tBoston - 0.6), 18);
   const pB = ap(f, tBoston, 10);
   const pS = ap(f, tSatchel, 12);
+  const pPost = ap(f, tPost, 10);
+  const pPol = ap(f, tPolice, 10);
+  const bagOn = s >= tBag;
+  const bagPulse = bagOn ? 1 + 0.06 * Math.sin((s - tBag) * 14) * Math.exp(-(s - tBag) * 2.5) : 1;
   return (
     <Paper><Label text="Illustration"/>
       <Drift dur={dur} to={1.04}>
@@ -383,9 +404,20 @@ export const NYBostonMap: React.FC<{dur: number; tBoston: number; tSatchel: numb
               <circle cx={1060} cy={260} r={28} fill="none" stroke={C.red} strokeWidth={3}/>
               <text x={1100} y={268} fontFamily={FONT.serif} fontWeight={700} fontSize={44} fill={C.ink}>BOSTON</text>
             </g>
-            <g opacity={pS} transform="translate(650, 470)">
-              <rect x={0} y={0} width={440} height={110} fill="#f7f1e2" stroke={C.red} strokeWidth={4} rx={4}/>
-              <text x={220} y={68} textAnchor="middle" fontFamily={FONT.serif} fontWeight={700} fontSize={42} fill={C.red}>satchel · $50,000</text>
+            {/* Boston stops: THE POST & POLICE */}
+            <g opacity={pPost}>
+              <line x1={1060} y1={260} x2={1010} y2={355} stroke={C.ink} strokeWidth={3} strokeDasharray="6 5"/>
+              <circle cx={1010} cy={355} r={10} fill={C.ink}/>
+              <text x={1035} y={365} fontFamily={FONT.sans} fontWeight={700} fontSize={30} letterSpacing={3} fill={C.ink}>THE POST</text>
+            </g>
+            <g opacity={pPol}>
+              <line x1={1010} y1={355} x2={1070} y2={440} stroke={C.ink} strokeWidth={3} strokeDasharray="6 5"/>
+              <circle cx={1070} cy={440} r={10} fill={C.red}/>
+              <text x={1095} y={450} fontFamily={FONT.sans} fontWeight={700} fontSize={30} letterSpacing={3} fill={C.red}>POLICE</text>
+            </g>
+            <g opacity={pS} transform={`translate(780, 560) scale(${bagPulse}) translate(-220, -55)`}>
+              <rect x={0} y={0} width={440} height={110} fill={bagOn ? C.red : "#f7f1e2"} stroke={C.red} strokeWidth={5} rx={4}/>
+              <text x={220} y={68} textAnchor="middle" fontFamily={FONT.serif} fontWeight={700} fontSize={42} fill={bagOn ? "#fff" : C.red}>satchel · $50,000</text>
             </g>
           </svg>
         </AbsoluteFill>
@@ -394,17 +426,20 @@ export const NYBostonMap: React.FC<{dur: number; tBoston: number; tSatchel: numb
   );
 };
 
-/** S55: Western Union style telegram card ("INSIDE INFORMATION · BIG PROFITS · REMIT AT ONCE"). */
-export const TelegramCard: React.FC<{dur: number; tInside: number; tBig: number; tRemit: number}> = ({dur, tInside, tBig, tRemit}) => {
+/** S55: Western Union style telegram card ("TO: DEPOSITORS · COLLECT", "INSIDE INFORMATION · BIG PROFITS · REMIT AT ONCE"). */
+export const TelegramCard: React.FC<{dur: number; tCollect: number; tInside: number; tBig: number; tRemit: number}> = ({dur, tCollect, tInside, tBig, tRemit}) => {
   const f = useCurrentFrame();
   return (
     <Paper><Label text="Illustration"/>
       <Drift dur={dur}>
         <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
-          <div style={{width: 1320, backgroundColor: "#ead89b", border: `5px solid ${C.ink}`, boxShadow: "0 30px 60px rgba(0,0,0,.3)", padding: "54px 80px"}}>
-            <div style={{borderBottom: `3px solid ${C.ink}`, paddingBottom: 16, marginBottom: 34, display: "flex", justifyContent: "space-between", alignItems: "baseline"}}>
+          <div style={{width: 1320, backgroundColor: "#ead89b", border: `5px solid ${C.ink}`, boxShadow: "0 30px 60px rgba(0,0,0,.3)", padding: "50px 80px"}}>
+            <div style={{borderBottom: `3px solid ${C.ink}`, paddingBottom: 16, marginBottom: 24, display: "flex", justifyContent: "space-between", alignItems: "baseline"}}>
               <div style={{fontFamily: FONT.sans, fontWeight: 700, fontSize: 34, letterSpacing: 6}}>TELEGRAM · COLLECT</div>
               <div style={{fontFamily: "Courier New, monospace", fontSize: 26, color: C.muted}}>NOV. 1899 · BROOKLYN, N.Y.</div>
+            </div>
+            <div style={{fontFamily: "Courier New, monospace", fontSize: 34, fontWeight: 700, color: C.red, letterSpacing: 3, marginBottom: 28, opacity: ap(f, tCollect)}}>
+              TO: DEPOSITORS · COLLECT
             </div>
             <div style={{fontFamily: "Courier New, monospace", fontSize: 54, fontWeight: 700, lineHeight: 1.5}}>
               <div style={{opacity: ap(f, tInside)}}>INSIDE INFORMATION · BIG TRANSACTION.</div>
@@ -418,8 +453,15 @@ export const TelegramCard: React.FC<{dur: number; tInside: number; tBig: number;
   );
 };
 
-/** S61 & S69: Stylized map Brooklyn -> Montreal ("Canada"). */
-export const BrooklynMontrealMap: React.FC<{dur: number; tCanada: number; dateText?: string; tDate?: number}> = ({dur, tCanada, dateText, tDate = 0.2}) => {
+/** S61 & S69: Stylized map Brooklyn -> Montreal ("Canada") with optional S69 labels. */
+export const BrooklynMontrealMap: React.FC<{
+  dur: number;
+  tCanada: number;
+  dateText?: string;
+  tDate?: number;
+  tSwapped?: number;
+  tEscorted?: number;
+}> = ({dur, tCanada, dateText, tDate = 0.2, tSwapped, tEscorted}) => {
   const f = useCurrentFrame();
   const r = ap(f, Math.max(0.15, tCanada - 0.7), 20);
   const pC = ap(f, tCanada, 10);
@@ -437,6 +479,18 @@ export const BrooklynMontrealMap: React.FC<{dur: number; tCanada: number; dateTe
             <path d="M680,700 Q620,460 680,175" fill="none" stroke={C.red} strokeWidth={7} strokeDasharray={600} strokeDashoffset={600 * (1 - r)}/>
             <circle cx={680} cy={700} r={14} fill={C.ink}/>
             <text x={715} y={708} fontFamily={FONT.serif} fontWeight={700} fontSize={40} fill={C.ink}>BROOKLYN</text>
+            {tSwapped !== undefined ? (
+              <g opacity={ap(f, tSwapped, 10)}>
+                <rect x={720} y={560} width={290} height={58} fill="#f7f1e2" stroke={C.ink} strokeWidth={3} rx={4}/>
+                <text x={865} y={599} textAnchor="middle" fontFamily={FONT.serif} fontStyle="italic" fontSize={32} fill={C.ink}>hats swapped</text>
+              </g>
+            ) : null}
+            {tEscorted !== undefined ? (
+              <g opacity={ap(f, tEscorted, 10)}>
+                <rect x={720} y={445} width={290} height={58} fill="#f7f1e2" stroke={C.red} strokeWidth={3} rx={4}/>
+                <text x={865} y={484} textAnchor="middle" fontFamily={FONT.serif} fontWeight={700} fontSize={32} fill={C.red}>escorted</text>
+              </g>
+            ) : null}
             <g opacity={pC}>
               <circle cx={680} cy={175} r={16} fill={C.red}/>
               <circle cx={680} cy={175} r={32} fill="none" stroke={C.red} strokeWidth={3.5}/>
@@ -455,24 +509,43 @@ export const BrooklynMontrealMap: React.FC<{dur: number; tCanada: number; dateTe
   );
 };
 
-/** S79–S80: Mini MoneyFlow "Ammon -> Mrs. Miller: $5/week -> $40/month". */
-export const WifePayments: React.FC<{dur: number; tFive: number; tForty: number; tQuiet: number}> = ({dur, tFive, tForty, tQuiet}) => {
+/** S79–S80: Mini MoneyFlow "Ammon -> Mrs. Miller: $5/week -> $40/month" with own-money & Sing Sing beats. */
+export const WifePayments: React.FC<{
+  dur: number;
+  tWife?: number;
+  tFive: number;
+  tOwn: number;
+  tOwed?: number;
+  tForty: number;
+  tSing: number;
+  tQuiet: number;
+}> = ({dur, tWife = 0, tFive, tOwn, tOwed, tForty, tSing, tQuiet}) => {
   const f = useCurrentFrame();
   const s = f / FPS;
   const rose = s >= tForty;
+  const ownPulse = s >= tOwn && !rose ? 1 + 0.08 * Math.sin((s - tOwn) * 12) * Math.exp(-(s - tOwn) * 2.5) : 1;
   return (
     <Paper><Label text="Illustration"/>
       <Drift dur={dur} to={1.03}>
         <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
-          <div style={{fontSize: 38, letterSpacing: 10, color: C.muted, marginBottom: 60}}>KEEPING SILENCE</div>
+          <div style={{fontSize: 38, letterSpacing: 10, color: C.muted, marginBottom: 46}}>KEEPING SILENCE</div>
           <div style={{position: "relative", width: 1200, height: 260}}>
             <div style={{position: "absolute", left: 80, top: 60, width: 280, height: 140, border: `5px solid ${C.ink}`, display: "flex", alignItems: "center", justifyContent: "center",
               fontSize: 38, fontWeight: 700}}>AMMON</div>
-            <Person x={1020} y={130} o={1} label="MRS. MILLER"/>
-            <Arrow x1={380} x2={910} y={120} o={ap(f, tFive, 12)} text={rose ? "$40 / month" : "$5 / week"} color={rose ? C.red : "#3f6b3a"} up/>
+            <Person x={1020} y={130} o={tWife > 0 ? ap(f, tWife, 10) : 1} label="MRS. MILLER"/>
+            <div style={{position: "absolute", left: 0, top: 0, width: "100%", height: "100%", transform: `scale(${ownPulse})`, transformOrigin: "54% 46%"}}>
+              <Arrow x1={380} x2={910} y={120} o={ap(f, tFive, 12)} text={rose ? "$40 / month" : "$5 / week"} color={rose ? C.red : "#3f6b3a"} up/>
+            </div>
+            <div style={{position: "absolute", left: 380, width: 530, top: 148, textAlign: "center", fontSize: 32, fontStyle: "italic", color: C.muted, opacity: ap(f, tOwn, 10)}}>
+              “from his own money”
+              {tOwed !== undefined ? <span style={{opacity: ap(f, tOwed, 10)}}> — “because her husband owed him”</span> : null}
+            </div>
           </div>
-          <div style={{marginTop: 50, fontSize: 48, fontStyle: "italic", color: C.red, opacity: ap(f, tQuiet)}}>
-            “Don't be shooting off your mouth up here.”
+          <div style={{marginTop: 20, fontSize: 32, fontWeight: 700, letterSpacing: 6, color: C.ink, opacity: ap(f, tSing, 10)}}>
+            SING SING · LAST VISIT
+          </div>
+          <div style={{marginTop: 22, fontSize: 48, fontStyle: "italic", color: C.red, opacity: ap(f, tQuiet, 10)}}>
+            “Now, Billy, you don't want to be shooting off your mouth up here.”
           </div>
         </AbsoluteFill>
       </Drift>
@@ -510,19 +583,24 @@ export const MissingLinkDiagram: React.FC<{dur: number; tWithout: number; tProve
   );
 };
 
-/** S52: Double BigNumber ($28,000 run cost -> $5,000 fee in red). */
-export const RunCostCard: React.FC<{dur: number; tRun: number; tFee: number}> = ({dur, tRun, tFee}) => {
+/** S52: "some took it out" / "some put it back" then Double BigNumber ($28,000 run cost -> $5,000 fee). */
+export const RunCostCard: React.FC<{dur: number; tTook: number; tBack: number; tRun: number; tFee: number}> = ({dur, tTook, tBack, tRun, tFee}) => {
   const f = useCurrentFrame();
+  const runOp = ap(f, tRun, 10);
   return (
     <Paper><Label text="Illustration"/>
       <Drift dur={dur}>
         <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
-          <div style={{textAlign: "center", opacity: ap(f, tRun)}}>
-            <div style={{fontSize: 180, fontWeight: 700, color: C.ink}}>$28,000</div>
+          <div style={{display: "flex", gap: 60, marginBottom: 34, opacity: 1 - 0.35 * runOp}}>
+            <div style={{fontSize: 48, fontStyle: "italic", color: C.ink, opacity: ap(f, tTook, 10)}}>Some took it out.</div>
+            <div style={{fontSize: 48, fontStyle: "italic", color: C.red, opacity: ap(f, tBack, 10)}}>Some put it back.</div>
+          </div>
+          <div style={{textAlign: "center", opacity: runOp}}>
+            <div style={{fontSize: 176, fontWeight: 700, color: C.ink}}>$28,000</div>
             <div style={{fontSize: 42, color: C.muted}}>cost of the Boston run</div>
           </div>
-          <div style={{textAlign: "center", marginTop: 48, opacity: ap(f, tFee)}}>
-            <div style={{fontSize: 124, fontWeight: 700, color: C.red}}>$5,000 fee</div>
+          <div style={{textAlign: "center", marginTop: 40, opacity: ap(f, tFee)}}>
+            <div style={{fontSize: 120, fontWeight: 700, color: C.red}}>$5,000 fee</div>
             <div style={{fontSize: 38, color: C.ink}}>taken by Ammon</div>
           </div>
         </AbsoluteFill>
