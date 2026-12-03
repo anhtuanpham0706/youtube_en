@@ -93,6 +93,27 @@ Cài bằng `@remotion/google-fonts` cùng phiên bản Remotion (`4.0.242`).
 
 ## 8. Mô tả kênh (About, tiếng Anh)
 
+Bản đầy đủ (bổ sung 03/12/2026, khoảng 950 ký tự, dưới giới hạn 1.000 của YouTube). Chép nguyên khối dưới vào YouTube Studio → Tùy chỉnh → Thông tin cơ bản → Mô tả:
+
+```
+Manias, swindles and the ads that sold them.
+
+The Crowd Ledger tells true stories of crowds that were sold something — get-rich-quick schemes, money manias, medicine-show cures and the advertising that made people buy.
+
+A Brooklyn clerk who promised 10% a week, twenty years before Ponzi. A cowboy who sold snake oil with no snake in it. Chain letters, land booms, miracle tonics. The names change; the script stays the same.
+
+Every episode is built from original documents: newspapers, court records, books, photographs, films and ads from the time, all in the public domain. Every source is listed in the video description, so you can check it yourself.
+
+Each story ends with a question. Leave your answer in the comments — the best ones shape future episodes.
+
+History, not financial advice. Narrated with an AI voice.
+```
+
+- **Không thêm vào mô tả** cho tới khi anh Tuấn quyết: email liên hệ cho doanh nghiệp (YouTube có ô riêng, có thể để trống), câu về lịch đăng (CHANNEL.md tránh hứa lịch).
+- **Từ khóa kênh** (YouTube Studio → Cài đặt → Kênh → Từ khóa): `history, financial history, fraud, ponzi scheme, swindle, con artist, patent medicine, snake oil, gilded age, vintage advertising, true crime history, economic history, bubbles, manias`
+
+Bản ngắn cũ (02/12/2026), giữ để tham khảo:
+
 > The Crowd Ledger keeps the record of crowds that were sold something: get-rich-quick schemes, money manias, swindles, and the advertising that made people buy.
 >
 > Every episode is built from original documents — newspapers, court records, books, photographs and ads from the time, all in the public domain. Sources are listed in each video's description.
