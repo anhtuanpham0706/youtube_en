@@ -6,3 +6,4 @@ export * from "./type";
 export * from "./film";
 export * from "./episode";
 export * from "./cards";
+export * from "./wave1";

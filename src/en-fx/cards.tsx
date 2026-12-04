@@ -91,13 +91,19 @@ export const QuestionCard: React.FC<{
   ruleAt?: number;
   pre?: {text: string; at: number}[];
   post?: {text: string; at: number};
-}> = ({dur, question, at, iconAt, ruleAt, pre = [], post}) => {
+  bgSrc?: string;
+}> = ({dur, question, at, iconAt, ruleAt, pre = [], post, bgSrc}) => {
   const f = useCurrentFrame();
   const qOp = ap(f, at, 12);
   const iOp = ap(f, iconAt ?? at, 10);
   const ruleOp = ap(f, ruleAt ?? (at + 0.15), 14);
   return (
-    <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT.serif, color: "#fff"}}>
+    <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT.serif, color: "#fff", overflow: "hidden"}}>
+      {bgSrc ? (
+        <CardDrift dur={dur} to={1.07}>
+          <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) blur(8px) brightness(0.25)"}}/>
+        </CardDrift>
+      ) : null}
       <CardDrift dur={dur} to={1.05}>
         <AbsoluteFill style={{alignItems: "center", justifyContent: "center", padding: "0 180px"}}>
           <div style={{textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center"}}>
@@ -191,6 +197,7 @@ export const EpEndCard: React.FC<{
   thumbSrc?: string;
   thumbCaption?: string;
   thumbAt?: number;
+  bgSrc?: string;
   sources?: React.ReactNode;
 }> = ({
   dur, tNext, tTitle, tSnake,
@@ -200,6 +207,7 @@ export const EpEndCard: React.FC<{
   thumbSrc,
   thumbCaption,
   thumbAt,
+  bgSrc,
   sources,
 }) => {
   const f = useCurrentFrame();
@@ -234,6 +242,11 @@ export const EpEndCard: React.FC<{
   };
   return (
     <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT.serif, color: C.paper, overflow: "hidden"}}>
+      {bgSrc ? (
+        <CardDrift dur={dur} to={1.06}>
+          <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) blur(10px) brightness(0.22)"}}/>
+        </CardDrift>
+      ) : null}
       <CardDrift dur={dur} to={1.03} origin="50% 48%">
         <AbsoluteFill style={{padding: "130px 150px", opacity: out}}>
           <div style={{display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 50}}>

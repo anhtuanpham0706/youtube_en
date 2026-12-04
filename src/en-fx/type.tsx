@@ -1,6 +1,6 @@
 // Text graphics: tags, lower thirds, quotes, big numbers, chapter cards, keyword stacks.
 import React from "react";
-import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
+import {AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
 import {C, EASE, FONT, FPS} from "./theme";
 
 const fade = (f: number, at: number, d = 8) => interpolate(f, [at * FPS, at * FPS + d], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
@@ -11,10 +11,18 @@ export const SourceTag: React.FC<{text: string}> = ({text}) => (
     backgroundColor: "rgba(12,10,7,.7)", padding: "6px 14px", borderRadius: 4}}>{text}</div>
 );
 
-/** Place / date stamp, top-left above the source tag area (e.g. "MIAMI · 1925"). Types on letter by letter. */
-export const DateTag: React.FC<{text: string; at?: number}> = ({text, at = 0.2}) => {
+/** Place / date stamp, top-left above the source tag area (e.g. "MIAMI · 1925"). Types on letter by letter. `size="lg"` places a larger in-frame stamp. */
+export const DateTag: React.FC<{text: string; at?: number; size?: "sm" | "lg"}> = ({text, at = 0.2, size = "sm"}) => {
   const f = useCurrentFrame();
   const n = Math.floor(interpolate(f, [at * FPS, at * FPS + text.length * 1.5], [0, text.length], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
+  if (size === "lg") {
+    return (
+      <div style={{position: "absolute", top: 124, left: 72, fontFamily: FONT.sans, fontWeight: 700, fontSize: 64, letterSpacing: 10,
+        color: "#fff", textShadow: "0 4px 18px rgba(0,0,0,.95)", backgroundColor: n > 0 ? "rgba(12,10,7,.78)" : "transparent", padding: "10px 26px", borderRadius: 6}}>
+        <span style={{color: C.red}}>■ </span>{text.slice(0, n)}
+      </div>
+    );
+  }
   return (
     <div style={{position: "absolute", top: 96, left: 40, fontFamily: FONT.sans, fontWeight: 700, fontSize: 30, letterSpacing: 8,
       color: "#fff", textShadow: "0 2px 10px rgba(0,0,0,.9)", backgroundColor: n > 0 ? "rgba(12,10,7,.75)" : "transparent", padding: "4px 14px", borderRadius: 4}}>
@@ -91,14 +99,21 @@ export const BigNumber: React.FC<{
   kicker?: string;
   pre?: {text: string; at: number}[];
   subLabels?: {text: string; at: number; red?: boolean}[];
+  equiv?: {text: string; at: number};
 }> =
-  ({value, label, prefix = "", suffix = "", at = 0.1, dur = 1.2, color = C.ink, bg = C.paper, kicker, pre = [], subLabels = []}) => {
+  ({value, label, prefix = "", suffix = "", at = 0.1, dur = 1.2, color = C.ink, bg = C.paper, kicker, pre = [], subLabels = [], equiv}) => {
     const f = useCurrentFrame();
     const p = EASE(interpolate(f, [at * FPS, (at + dur) * FPS], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
     const numOp = fade(f, at, 6);
     const k = 1 + 0.04 * interpolate(f, [0, 6 * FPS], [0, 1], {extrapolateRight: "clamp"});
     return (
       <AbsoluteFill style={{backgroundColor: bg, alignItems: "center", justifyContent: "center", fontFamily: FONT.serif, color}}>
+        {equiv ? (
+          <div style={{position: "absolute", top: 32, left: 40, fontFamily: FONT.serif, fontStyle: "italic", fontSize: 24,
+            color: color === C.ink ? C.muted : C.paperDim, opacity: fade(f, equiv.at, 8)}}>
+            Illustration · CPI estimate
+          </div>
+        ) : null}
         <div style={{transform: `scale(${k})`, textAlign: "center", maxWidth: 1560}}>
           {kicker ? <div style={{fontSize: 34, letterSpacing: 8, color: color === C.ink ? C.muted : C.paperDim, marginBottom: 24, opacity: fade(f, 0.08, 8)}}>{kicker}</div> : null}
           {pre.length > 0 ? (
@@ -114,6 +129,12 @@ export const BigNumber: React.FC<{
             {prefix}{Math.round(value * p).toLocaleString("en-US")}{suffix}
           </div>
           {label ? <div style={{fontSize: 44, marginTop: 10, opacity: fade(f, at + dur * 0.6)}}>{label}</div> : null}
+          {equiv ? (
+            <div style={{display: "inline-block", marginTop: 26, padding: "10px 28px", border: `3px solid ${C.red}`, borderRadius: 4,
+              fontSize: 44, fontWeight: 700, color: C.red, opacity: fade(f, equiv.at, 8)}}>
+              {equiv.text}
+            </div>
+          ) : null}
           {subLabels.length > 0 ? (
             <div style={{display: "flex", gap: 38, justifyContent: "center", flexWrap: "wrap", marginTop: 22}}>
               {subLabels.map((sl, i) => (
@@ -128,12 +149,27 @@ export const BigNumber: React.FC<{
     );
   };
 
-/** Chapter card between acts. Number + title, paper background, red rule draws. */
-export const ChapterCard: React.FC<{n: string; title: string}> = ({n, title}) => {
+/** Chapter card between acts. Number + title, paper background (or optional darkened drifting bgSrc), red rule draws. */
+export const ChapterCard: React.FC<{n: string; title: string; bgSrc?: string; dur?: number}> = ({n, title, bgSrc, dur = 3}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const s = spring({frame: f, fps, config: {damping: 18}});
   const rule = EASE(interpolate(f, [8, 30], [0, 1], {extrapolateRight: "clamp"}));
+  if (bgSrc) {
+    const k = interpolate(f, [0, Math.max(1, dur * FPS)], [1, 1.06], {extrapolateRight: "clamp"});
+    return (
+      <AbsoluteFill style={{backgroundColor: C.ink, overflow: "hidden", fontFamily: FONT.serif, color: C.paper}}>
+        <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: "50% 50%"}}>
+          <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) blur(6px) brightness(0.25)"}}/>
+        </AbsoluteFill>
+        <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
+          <div style={{fontSize: 34, letterSpacing: 12, opacity: s * 0.85, color: C.paperDim}}>PART {n}</div>
+          <div style={{fontSize: 110, fontWeight: 700, marginTop: 18, transform: `translateY(${(1 - s) * 30}px)`, opacity: s, color: C.paper}}>{title}</div>
+          <div style={{width: 600 * rule, height: 5, backgroundColor: C.red, marginTop: 30}}/>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{backgroundColor: C.paper, alignItems: "center", justifyContent: "center", fontFamily: FONT.serif, color: C.ink}}>
       <div style={{fontSize: 34, letterSpacing: 12, opacity: s * 0.7}}>PART {n}</div>

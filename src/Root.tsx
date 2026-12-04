@@ -4,6 +4,7 @@ import {EN02Pilot, EN02_DURATION} from "./episodes/EN02Pilot";
 import {EN02PilotV3, EN02_V3_DURATION} from "./episodes/EN02PilotV3";
 import {EnEp01Miller, EN_EP01_DURATION} from "./episodes/EnEp01Miller";
 import {EnEp02SnakeOil, EN_EP02_DURATION} from "./episodes/EnEp02SnakeOil";
+import {FxLab, FX_LAB_DURATION} from "./episodes/FxLab";
 import {
   BrandAvatarA,
   BrandAvatarB,
@@ -24,6 +25,10 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Folder name="EN-EP02">
       <Composition id="EN-EP02-SnakeOil" component={EnEp02SnakeOil} durationInFrames={EN_EP02_DURATION}
+        fps={30} width={1920} height={1080}/>
+    </Folder>
+    <Folder name="FX">
+      <Composition id="FX-Lab" component={FxLab} durationInFrames={FX_LAB_DURATION}
         fps={30} width={1920} height={1080}/>
     </Folder>
     <Folder name="EN02">

@@ -81,26 +81,26 @@ A *visual event* is one of:
 | Article / clipping | `Clipping` (torn edge) on `Desk` + `Highlight` inside it | not in v3 |
 | Map route / location | `ImageCamera` on map + `Pin` + `Route` | not in v3 |
 
-### 2b. Scene type → effect (chosen 04/12/2026 from `research/fx-ref/fx-catalog.md`, T-EN20)
+### 2b. Scene type → effect (chosen 04/12/2026 from `research/fx-ref/fx-catalog.md`, T-EN20; wave 1 landed in T-EN25)
 
-Components marked *(T-EN25)* are being added in wave 1. Until they land, use the fallback in brackets. Max one "new" effect per 30 s, so the house look stays documents-first.
+All wave 1 components below are installed in `src/en-fx/`. Max one "new" effect per 30 s, so the house look stays documents-first.
 
 | Scene type | First choice | Also good | Avoid |
 |---|---|---|---|
-| Cold open | 3–4 PD film shots, 1–2 s each, cut on the hook line (`FilmClip`) → front page on `Desk`, punch into the headline + `Highlight` | Big place-year tag inside the picture (`DateTag size="lg"` *(T-EN25)*) | Opening on a still title card |
-| Introducing a person | `DossierCard` *(T-EN25)*: portrait left, Name / Born / Role typed on the words [`Print` + `LowerThird`] | `SplitCompare` for two people | The same `LowerThird` look for every person |
-| Long document read (`doc()`) | `ExcerptPopout` *(T-EN25)*: page dims, the 2–3 lines being read lift out 1.15× [`Spotlight` + `Highlight`] | `Clipping` stack on `Desk`, a highlight as each one lands | Full flat page held > 4 s with no mark |
-| Quote | `PullQuote` (drifts 1.00→1.04) over the source page | `DualQuote` *(T-EN25)*: the promise on top, the verdict/fact below, clash words in red | Quote card on plain black |
-| Promise vs reality (ad claim vs lab result / court record) | `DualQuote` *(T-EN25)* | `SplitCompare` | — |
-| Money / number | Number in the primary document: `Box`/`Highlight` it on its word | `BigNumber` + `equiv` "≈ $X today" *(T-EN25)*: **only with a CPI figure checked by `fact-checker`**, labelled "Illustration · CPI estimate" | Today's money without a source |
-| Comparing numbers | `BarCompare` *(T-EN25)* [hand-built chart in `Parts.tsx`] | — | Bars with no source label |
-| Growth then collapse over time (deposits, prices) | `PaperLineChart` *(T-EN25)*: the line draws on its words, red dot + date at the peak and the crash | Timeline | — |
+| Cold open | 3–4 PD film shots, 1–2 s each, cut on the hook line (`FilmClip`) → front page on `Desk`, punch into the headline + `Highlight` | Big place-year tag inside the picture (`DateTag size="lg"`, có) | Opening on a still title card |
+| Introducing a person | `DossierCard` (có): portrait left, Name / Born / Role typed on the words [`Print` + `LowerThird`] | `SplitCompare` for two people | The same `LowerThird` look for every person |
+| Long document read (`doc()`) | `ExcerptPopout` (có): page dims, the 2–3 lines being read lift out 1.15× [`Spotlight` + `Highlight`] | `Clipping` stack on `Desk`, a highlight as each one lands | Full flat page held > 4 s with no mark |
+| Quote | `PullQuote` (drifts 1.00→1.04) over the source page | `DualQuote` (có): the promise on top, the verdict/fact below, clash words in red | Quote card on plain black |
+| Promise vs reality (ad claim vs lab result / court record) | `DualQuote` (có) | `SplitCompare` | — |
+| Money / number | Number in the primary document: `Box`/`Highlight` it on its word | `BigNumber` + `equiv` "≈ $X today" (có): **only with a CPI figure checked by `fact-checker`**, labelled "Illustration · CPI estimate" | Today's money without a source |
+| Comparing numbers | `BarCompare` (có) [hand-built chart in `Parts.tsx`] | — | Bars with no source label |
+| Growth then collapse over time (deposits, prices) | `PaperLineChart` (có): the line draws on its words, red dot + date at the peak and the crash | Timeline | — |
 | Place / route | `ImageCamera` on a PD map + `Pin` + `Route` | 2.5D tilted dark map (wave 2) | Unlabelled self-made shapes (S44 lesson) |
-| Crowd | PD film full-bleed, then `FramedFilm` *(T-EN25)* (clip in a print frame on the desk) for the 2nd crowd shot | Darkened film + one big number on the left third | Same film segment twice; stock copies with watermarks |
+| Crowd | PD film full-bleed, then `FramedFilm` (có: clip in a print frame on the desk) for the 2nd crowd shot | Darkened film + one big number on the left third | Same film segment twice; stock copies with watermarks |
 | Court / verdict | Document page → `Stamp` / `Circle` on the sentence or fine | `DualQuote` (charge vs result) | — |
-| Chapter break | `ChapterCard` with `bgSrc` *(T-EN25)*: the chapter's key document, darkened, drifting | — | Plain paper card |
-| Viewer question | `QuestionCard` with `bgSrc` *(T-EN25)*: a blurred image from that scene, drifting | — | Plain black card (S75/S84 lessons) |
-| End card | `EpEndCard` with `bgSrc` + `midThumb`, an event every 2–3 s | — | > 2 s with nothing moving |
+| Chapter break | `ChapterCard` with `bgSrc` (có): the chapter's key document, darkened, drifting | — | Plain paper card |
+| Viewer question | `QuestionCard` with `bgSrc` (có): a blurred image from that scene, drifting | — | Plain black card (S75/S84 lessons) |
+| End card | `EpEndCard` with `bgSrc` (có) + `midThumb`, an event every 2–3 s | — | > 2 s with nothing moving |
 
 **Not adopted:** 2.5D portrait parallax (needs hand-cut layers), kinetic full-screen type, flip/odometer counters, particle snow/dust (they don't fit a documents-first look). **Wave 2, when an episode needs it:** `CalendarZoom` (many dates in one year), `Map25D`.
 
@@ -152,13 +152,22 @@ Import everything from `../en-fx`.
 
 **Type**
 - `SourceTag`: required on every third-party image.
-- `DateTag`: types on.
+- `DateTag {text, at?, size?: "sm" | "lg"}`: types on (`size="lg"` = large in-frame place/year tag).
 - `LowerThird {title,sub}`
-- `PullQuote {text,who}`
-- `BigNumber {value,label}`
-- `ChapterCard {n,title}`
+- `PullQuote {text,who?,sub?,subAt?,at?,perWord?,dur?}`
+- `BigNumber {value,label?,prefix?,suffix?,at?,dur?,equiv?: {text,at}}`: optional `equiv` shows CPI equivalent + "Illustration · CPI estimate".
+- `ChapterCard {n,title,bgSrc?,dur?}`: optional darkened drifting `bgSrc`.
 - `KeywordStack {words,at[]}`
 - `CaptionBand`
+
+**Wave 1 Archival FX (`wave1.tsx` + `cards.tsx` `bgSrc`)**
+- `ExcerptPopout {src, imgW, imgH, box: Rect, at, dur?, viewRect?, pad?}`: dims page 50%, lifts `box` 1.15× with shadow (`<ExcerptPopout src={...} imgW={2592} imgH={4282} box={[175,1210,2245,275]} at={1.1}/>`).
+- `DossierCard {src, title?, rows: {label,value,at}[], dur?, sourceTag?, bgSrc?}`: portrait left + typed rows right (`<DossierCard src={...} title="Charles Ponzi" rows={[{label:"Born",value:"1882",at:0.6}]}/>`).
+- `DualQuote {top: {text,source,at,clash?}, bottom: {text,source,at,clash?}, dur?, bgSrc?}`: top dims 60% when bottom appears; `clash` words turn red; hide captions like `PullQuote`.
+- `BarCompare {title?, bars: {label,value,at,accent?,display?}[], unit?, prefix?, sourceTag, dur?, dark?}`: 0.8 s animated bars + "Illustration" label.
+- `PaperLineChart {title?, points: {x,y,label?}[], marks?: {i,label,at,red?}[], sourceTag?, at?, drawDur?, dur?, desk?}`: progressive SVG line on paper over `Desk`.
+- `FramedFilm {src, from?, to?, rate?, tilt?, dur?, caption?, desk?, width?, height?}`: `FilmClip` inside white print frame on `Desk`, drifting.
+- `QuestionCard {..., bgSrc?}` & `EpEndCard {..., bgSrc?, midThumb?}`: optional darkened drifting `bgSrc` prevents static frames.
 
 **Film**
 - `FilmLook`: grain + vignette + soft flicker.
