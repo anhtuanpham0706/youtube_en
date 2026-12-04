@@ -9,7 +9,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
 | **Antigravity** | Xong T-EN22 (tập 2 v3) và T-EN20 (catalog hiệu ứng + phim PD). Chờ Claude giao việc mới | `docs/reports/T-EN22-…`, `docs/reports/T-EN20-…` | Chờ việc |
-| **Claude Code** | 1) Tập 2 B10: gói đăng (`publish.md`, thumbnail, `.srt`) theo mẫu tập 1 2) Tổng hợp T-EN20: chọn hiệu ứng theo loại cảnh → ghi vào skill style → giao task cài 3) Tập 3 Ponzi B0–B2: chờ anh Tuấn bảo | `research/en-01/fx-ref/` hoặc `research/fx-ref/` | Chờ anh Tuấn duyệt v3 |
+| **Claude Code** | 1) Tập 2 B10: gói đăng (`publish.md`, thumbnail, `.srt`) theo mẫu tập 1 2) Tổng hợp T-EN20: chọn hiệu ứng theo loại cảnh → ghi vào skill style → giao task cài 3) Tập 3 Ponzi B0–B2: chờ anh Tuấn bảo | `research/fx-ref/fx-catalog.md`, `research/fx-ref/stock-pd.md` | Chờ anh Tuấn duyệt v3 |
 | **Anh Tuấn** | **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12)** theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
