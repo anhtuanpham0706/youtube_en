@@ -1,7 +1,7 @@
 # Tập 2: gói đăng YouTube (B10)
 
 - **Người viết:** Claude Code, 04/12/2026 · **Bản dựng:** v3, đạt cut-review (`docs/reviews/T-EN23-ep02-v3-cut-review.md`) · **Anh Tuấn duyệt:** chưa
-- **Video:** `out/en-ep02/en-ep02-v3.mp4` (1080p, 10:39) · **Phụ đề:** `out/en-ep02/en-ep02.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP02-T1.png` (Claude đề xuất T1: mặt người + dấu đỏ "TESTED" đọc rõ ở cỡ điện thoại; T2 nhiều chữ nhỏ, khó đọc. Anh chốt)
+- **Video:** `out/en-ep02/en-ep02-v3.mp4` (1080p, 10:39) · **Phụ đề:** `out/en-ep02/en-ep02.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP02-N2.png` (anh Tuấn chốt 05/12/2026)
 - Phần tiếng Anh dưới đây **chép nguyên** vào YouTube Studio.
 - **Lịch:** đăng 12–13/12, sau tập 1 một tuần.
 
@@ -96,7 +96,7 @@ snake oil, clark stanley, rattlesnake king, snake oil salesman, patent medicine,
 ## Kiểm trước khi bấm đăng
 
 - [ ] Đã thay `[EP1 LINK]` hoặc đã xóa dòng "Previous episode"
-- [ ] Thumbnail đã chọn (`out/brand/Thumb-EP02-T1.png` hoặc `-T2`)
+- [ ] Thumbnail N2 (`out/brand/Thumb-EP02-N2.png`)
 - [ ] Chương hiện đúng trên thanh thời gian
 - [ ] Ghim bình luận câu hỏi
 - [ ] Bản 1080p `en-ep02-v3.mp4` + phim `public/en-ep02/film/` đã sao lưu Drive

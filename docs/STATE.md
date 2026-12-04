@@ -9,8 +9,8 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
 | **Antigravity** | **T-EN28: sửa hiệu ứng đợt 1 theo soát FX-Lab** (3 P1: BarCompare thang %, DualQuote đứng yên + câu demo không nguyên văn; PaperLineChart trục Y + trục thời gian cho tập 3), render FX-Lab v2. 0đ | `docs/tasks/T-EN28-antigravity-fx-wave1-fixes.md` | Chờ làm |
-| **Claude Code** | 1) Chờ anh Tuấn chốt thumbnail mới (đề xuất tập 1 N1 hoặc N3, tập 2 N2) → sửa `docs/BRAND.md` mục 6 theo hướng nền tối, chữ lớn 2) Khi T-EN28 xong: soát FX-Lab v2 3) Tập 3 Ponzi: chờ anh Tuấn bảo | `research/thumb-ref/thumb-survey.md`, `docs/reviews/T-EN27-fx-lab-review.md` | Chờ anh Tuấn |
-| **Anh Tuấn** | **Duyệt tập 2 v3** (`out/en-ep02/en-ep02-v3-phone.mp4`) + gói đăng `research/en-01/ep02-snake-oil/publish.md`, chọn thumbnail (mẫu mới T-EN26: `out/brand/Thumb-new-compare-small.jpg`; Claude đề xuất tập 1 N1/N3, tập 2 N2) → đăng 12–13/12. **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12)** theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
+| **Claude Code** | 1) Khi T-EN28 xong: soát FX-Lab v2 2) Tập 3 Ponzi: chờ anh Tuấn bảo (áp luật nghiên cứu sâu + thumbnail hệ mới `docs/BRAND.md` mục 6) | `docs/reviews/T-EN27-fx-lab-review.md` | Chờ T-EN28 |
+| **Anh Tuấn** | **Duyệt tập 2 v3** (`out/en-ep02/en-ep02-v3-phone.mp4`) + gói đăng `research/en-01/ep02-snake-oil/publish.md`, thumbnail **N2** (`out/brand/Thumb-EP02-N2.png`) → đăng 12–13/12. **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12), thumbnail N3** (`out/brand/Thumb-EP01-N3.png`) theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
 
@@ -40,6 +40,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 ## Nhật ký gần nhất
 
 - **05/12/2026:** T-EN26 xong (khảo sát 54 video/9 kênh + 6 mẫu thumbnail mới N1–N3 tập 1–2) & T-EN25 xong (6 FX mới + `FX-Lab` + zero-diff); chờ Claude chọn thumbnail & soát `FX-Lab`.
+- **05/12/2026 (tối):** anh Tuấn chốt thumbnail tập 1 N3, tập 2 N2; `docs/BRAND.md` mục 6 đổi sang hệ mới.
 - **05/12/2026 (chiều):** soát T-EN26 (6 thumbnail mới, tốt hơn hẳn; số liệu khảo sát chấm theo kênh) và FX-Lab T-EN27 (đạt có điều kiện, 3 P1) → giao T-EN28.
 - **05/12/2026:** luật mới "nghiên cứu sâu" từ tập 3 (`docs/WORKFLOW.md` 2a, `docs/CHANNEL.md`).
 - **05/12/2026:** anh Tuấn thấy thumbnail tập 1–2 chưa đủ nổi → giao T-EN26 khảo sát + làm lại (ưu tiên trước T-EN25).

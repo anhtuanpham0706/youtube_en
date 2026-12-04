@@ -71,16 +71,22 @@ Cài bằng `@remotion/google-fonts` cùng phiên bản Remotion (`4.0.242`).
 
 ## 6. Thumbnail (1280×720) — hệ thống
 
-- **Một ảnh tư liệu** chiếm cả khung, tăng tương phản, ngả mực.
-- **Tối đa 4 chữ** Oswald viết hoa, màu giấy, có nền vệt bút dạ vàng hoặc dải mực.
-- **Một dấu đỏ**: khoanh, gạch hoặc con dấu theo nội dung tập (ví dụ "SWINDLE", "PAID"), đặt lên chi tiết đắt giá (con số, khuôn mặt, dòng báo). Không đưa tên/logo kênh lên thumbnail.
-- **Con số lớn** khi tập có số (ví dụ "520%").
-- Chừa góc phải dưới (đồng hồ thời lượng của YouTube).
-- Thumbnail tập 1: ✅ **anh Tuấn chốt T1** 02/12/2026 (`Thumb-EP01-T1`). T2 giữ làm dự phòng.
-  - T1: trang sách Train có tên "520 Per Cent Miller" (`public/en-ep01/raw/train/p127.jpg`), khoanh đỏ quanh "520", chữ "10% A WEEK".
-  - T2: trang nhất báo 28/11/1899 (`public/en-ep01/raw/news/pa-sn84026355-1899-11-28-p1.jpg`), bút dạ vàng trên dòng tít về Miller, chữ "BEFORE PONZI", dấu đỏ "SWINDLE".
-  - Chưa có ảnh đám đông trước nhà Miller (Chronicling America chặn bot); nếu anh Tuấn tải tay được thì thêm mẫu T3.
-- Dựng bằng Remotion (composition `Thumb-EP01`), xuất bằng `npx remotion still`, để mỗi tập sau chỉ đổi ảnh và chữ.
+Đổi 05/12/2026 theo khảo sát 9 kênh cùng mảng (`research/thumb-ref/thumb-survey.md`, T-EN26). Anh Tuấn chốt mẫu N3 (tập 1) và N2 (tập 2). Hệ cũ (trang giấy sáng full khung, chữ trong hộp) bị bỏ vì quá chìm ở cỡ điện thoại.
+
+- **Nền tối sâu** (`#120e0a`–`#0e0b08`) hoặc chia đôi: một nửa ảnh tư liệu, một nửa nền tối cho chữ.
+- **Một chủ thể**, tối đa 2 điểm nhìn: khuôn mặt, đồ vật (chai, tờ tiền), hoặc đám đông, chiếm khoảng 40–55 % khung. Ảnh tư liệu thật, đen trắng hoặc màu gốc, tăng tương phản. **Không** tô màu, không ảnh AI.
+- **Không dùng trang chữ đặc** (sách, báo, biên bản) làm nền chính: thu nhỏ chỉ còn một mảng xám.
+- **Chữ 1–4 chữ, rất lớn** (khoảng 15–25 % chiều cao khung), Oswald Bold viết hoa, vàng `#ffd60a` hoặc giấy `#f4ecd8`, đổ bóng mạnh, **không nhốt trong hộp nhỏ**. Một nhãn phụ đỏ (`C.red`) nếu cần ("SWINDLE").
+- **Một dấu đỏ lớn** đọc được ở 320×180: gạch chéo, mũi tên, dấu. Khoanh nhỏ quanh chữ in là quá nhỏ.
+- **Chữ bổ sung cho tựa, không lặp tựa.** Tựa nói chủ đề, thumbnail tung cú sốc: con số, kết cục.
+- Chừa góc phải dưới (đồng hồ thời lượng). Không tên/logo kênh.
+- **Kiểm trước khi chốt:** xếp mẫu cạnh 4 thumbnail đối thủ ở 320×180 (`Thumb-new-compare-small.jpg` là mẫu).
+- Dựng bằng Remotion (`src/brand/Brand.tsx`), xuất bằng `npx remotion still`.
+
+| Tập | Đã chốt | Mô tả | Dự phòng |
+|---|---|---|---|
+| 1 | `Thumb-EP01-N3` (05/12/2026) | Áp phích "The War of Wealth: The Run on the Bank" (1896) nửa trái, nền tối nửa phải, "520%" vàng + nhãn đỏ "SWINDLE" | N1 (mặt Ponzi + "520%"), T1 cũ |
+| 2 | `Thumb-EP02-N2` (05/12/2026) | Hộp Snake Oil Liniment nổi trên nền tối, gạch chéo đỏ, "NO SNAKE" | N1 ("0% SNAKE"), T1 cũ |
 
 ## 7. Phần khác
 

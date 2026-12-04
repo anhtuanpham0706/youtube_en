@@ -1,7 +1,7 @@
 # Tập 1: gói đăng YouTube (B10)
 
 - **Người viết:** Claude Code, 03/12/2026 · **Anh Tuấn duyệt bản dựng:** v5c, 03/12/2026
-- **Video:** `out/en-ep01/en-ep01-v5c.mp4` (1080p, 12:38) · **Phụ đề:** `out/en-ep01/en-ep01.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP01-T1.png`
+- **Video:** `out/en-ep01/en-ep01-v5c.mp4` (1080p, 12:38) · **Phụ đề:** `out/en-ep01/en-ep01.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP01-N3.png` (anh Tuấn chốt 05/12/2026)
 - Phần tiếng Anh dưới đây **chép nguyên** vào YouTube Studio.
 
 ## Tiêu đề
@@ -85,7 +85,7 @@ ponzi scheme, 520 percent miller, william f miller, franklin syndicate, charles 
 ## Kiểm trước khi bấm đăng
 
 - [ ] Kênh @TheCrowdLedger đã tạo, có avatar A và banner (`out/brand/`)
-- [ ] Thumbnail T1 (`out/brand/Thumb-EP01-T1.png`)
+- [ ] Thumbnail N3 (`out/brand/Thumb-EP01-N3.png`). Nếu tập 1 đã đăng với T1 thì vào Studio đổi sang N3
 - [ ] Chương hiện đúng trên thanh thời gian
 - [ ] Ghim bình luận câu hỏi
 - [ ] Bản 1080p đã sao lưu Drive
