@@ -8,8 +8,8 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN20: tham khảo hiệu ứng 8 kênh + gom 20 phim PD** | `docs/tasks/T-EN20-antigravity-fx-research.md`, `docs/reports/T-EN20-antigravity-report.md` | Xong T-EN20, chờ Claude (tổng hợp hiệu ứng + soát nhanh v3 T-EN22) |
-| **Claude Code** | 1) Khi T-EN22 xong: soát nhanh v3 (1:34–1:42, 10:22–10:32) → bàn giao anh Tuấn (mục tiêu đăng 12–13/12) 2) Khi T-EN20 xong: tổng hợp catalog hiệu ứng → ghi hiệu ứng nào dùng cho loại cảnh nào → giao task cài 3) Tập 3 Ponzi B0–B2: chờ anh Tuấn bảo | `docs/reviews/T-EN21-ep02-v2-cut-review.md` | Chờ T-EN22 |
+| **Antigravity** | Xong T-EN22 (tập 2 v3) và T-EN20 (catalog hiệu ứng + phim PD). Chờ Claude giao việc mới | `docs/reports/T-EN22-…`, `docs/reports/T-EN20-…` | Chờ việc |
+| **Claude Code** | 1) Tập 2 B10: gói đăng (`publish.md`, thumbnail, `.srt`) theo mẫu tập 1 2) Tổng hợp T-EN20: chọn hiệu ứng theo loại cảnh → ghi vào skill style → giao task cài 3) Tập 3 Ponzi B0–B2: chờ anh Tuấn bảo | `research/en-01/fx-ref/` hoặc `research/fx-ref/` | Chờ anh Tuấn duyệt v3 |
 | **Anh Tuấn** | **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12)** theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
@@ -32,7 +32,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 | Tập | Chủ đề | Thư mục | Bước | Ghi chú |
 |---|---|---|---|---|
 | 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | ✅ anh Tuấn duyệt v5c (03/12); B10 gói đăng xong (`publish.md`, thumbnail T1, `.srt`) → anh đăng cuối tuần 05–06/12 | Giọng George, 12:38. Cut-review v5c đạt (`docs/reviews/T-EN16-…`); P2 còn lại sửa trong T-EN17 |
-| 2 | Snake oil (Clark Stanley), "The Real Snake Oil Salesman" | `research/en-01/ep02-snake-oil/` | B8: v3 dựng xong (T-EN22, đã sửa 2 P1 + 4 P2, `sheet-v3-fix.jpg`) → chờ Claude soát nhanh v3 | Kịch bản EN v3 (85 câu); fact-check `fact-check.md` |
+| 2 | Snake oil (Clark Stanley), "The Real Snake Oil Salesman" | `research/en-01/ep02-snake-oil/` | B9: **v3 đạt cut-review** (`docs/reviews/T-EN23-…`, còn 2 P2 không render lại) → anh Tuấn duyệt `out/en-ep02/en-ep02-v3-phone.mp4` → B10 | Đăng 12–13/12. P2 ghi cho tập sau: chú thích thumb S84 ngắt dòng; `EpEndCard` đẩy chậm 1,05 |
 | 3 | Ponzi | `research/en-01/ep01-ponzi/` | Có hồ sơ; **việc tiếp của Claude sau T-EN17**: brief + kịch bản (B0–B2) | Thư mục mang tên cũ "ep01" |
 | 4 | "Send a Dime" (chain letter) | — | Chưa B0 | |
 | 5 | Florida land boom | `research/en-01/pilot-kokoro/` | Pilot 2 phút | Bản mẫu dựng |
@@ -40,6 +40,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 ## Nhật ký gần nhất
 
 - **04/12/2026 (tối):** T-EN22 xong (tập 2 v3) và T-EN20 xong (`fx-catalog.md` 8 kênh + 20 phim PD `public/stock-pd/`); chờ Claude soát nhanh v3 & tổng hợp hiệu ứng.
+- **04/12/2026 (chiều):** T-EN22 xong → cut-review v3 đạt; chờ anh Tuấn duyệt.
 - **04/12/2026:** T-EN19 xong → cut-review v2 đạt có điều kiện; giao T-EN22 (v3). Giao T-EN20 (hiệu ứng + phim PD).
 - **03/12/2026 (tối):** T-EN17 xong; cut-review tập 2 v1 chưa đạt → giao T-EN19.
 - **03/12/2026:** tập 1 v5c duyệt + đóng gói; shotlist tập 2 + giao T-EN17; mô tả kênh. Chi tiết: `docs/LOG.md`.
