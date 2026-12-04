@@ -8,8 +8,8 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN19: sửa tập 2 theo cut-review v1 → dựng v2** (P0 watermark FRAMEPOOL ở S24/S81; P1 S45 mẩu báo sai, S43/S15/S39/S28 đầu cảnh trống, S83 thẻ đứng yên; 11 P2). Chi phí 0đ | `docs/tasks/T-EN19-antigravity-ep02-v2-fixes.md` | Chờ làm |
-| **Claude Code** | 1) Khi T-EN19 xong: `cut-reviewer` tập 2 v2 (chỉ 14 cảnh đã sửa) → bàn giao anh Tuấn (mục tiêu đăng 12–13/12) 2) Trong lúc chờ: tập 3 Ponzi B0–B2 (brief, kịch bản VI) | `docs/reviews/T-EN18-ep02-v1-cut-review.md`, `research/en-01/ep01-ponzi/` | Chờ T-EN19; tập 3 chờ anh Tuấn bảo bắt đầu |
+| **Antigravity** | **T-EN19: sửa tập 2 theo cut-review v1 → dựng v2** (P0 watermark FRAMEPOOL ở S24/S81; P1 S45 mẩu báo sai, S43/S15/S39/S28 đầu cảnh trống, S83 thẻ đứng yên; 11 P2). Chi phí 0đ | `docs/tasks/T-EN19-antigravity-ep02-v2-fixes.md` | Chờ làm. **Sau đó T-EN20**: tham khảo hiệu ứng dựng 6–8 kênh + gom 15–25 đoạn phim PD (`docs/tasks/T-EN20-antigravity-fx-research.md`) |
+| **Claude Code** | 1) Khi T-EN19 xong: `cut-reviewer` tập 2 v2 (chỉ 14 cảnh đã sửa) → bàn giao anh Tuấn (mục tiêu đăng 12–13/12) 2) Khi T-EN20 xong: tổng hợp catalog hiệu ứng → ghi hiệu ứng nào dùng cho loại cảnh nào (vào skill style) → giao task cài 3) Tập 3 Ponzi B0–B2: chờ anh Tuấn bảo | `docs/reviews/T-EN18-ep02-v1-cut-review.md`, `research/en-01/ep01-ponzi/` | Chờ T-EN19; tập 3 chờ anh Tuấn bảo bắt đầu |
 | **Anh Tuấn** | **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12)** theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
