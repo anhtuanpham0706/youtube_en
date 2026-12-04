@@ -1,7 +1,7 @@
 # Tập 2: gói đăng YouTube (B10)
 
 - **Người viết:** Claude Code, 04/12/2026 · **Bản dựng:** v3, đạt cut-review (`docs/reviews/T-EN23-ep02-v3-cut-review.md`) · **Anh Tuấn duyệt:** chưa
-- **Video:** `out/en-ep02/en-ep02-v3.mp4` (1080p, 10:39) · **Phụ đề:** `out/en-ep02/en-ep02.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP02-T1.png` (Anti dựng ở T-EN24, anh chọn T1/T2)
+- **Video:** `out/en-ep02/en-ep02-v3.mp4` (1080p, 10:39) · **Phụ đề:** `out/en-ep02/en-ep02.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP02-T1.png` (Claude đề xuất T1: mặt người + dấu đỏ "TESTED" đọc rõ ở cỡ điện thoại; T2 nhiều chữ nhỏ, khó đọc. Anh chốt)
 - Phần tiếng Anh dưới đây **chép nguyên** vào YouTube Studio.
 - **Lịch:** đăng 12–13/12, sau tập 1 một tuần.
 
