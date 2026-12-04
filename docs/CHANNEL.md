@@ -18,6 +18,7 @@ Gộp từ `docs/archive/en-channel-concept.md` và `docs/archive/context-en-cha
 
 - **Hình:** chỉ tư liệu public domain thật, trước 1931 (sách, báo, ảnh, bản đồ, quảng cáo). **Không ảnh/video AI.** Đồ họa tự dựng phải ghi "Illustration".
 - **Lời:** kịch bản tự viết, mỗi dữ kiện có nhãn nguồn, qua `fact-checker`.
+- **Nghiên cứu sâu** (anh Tuấn chốt 05/12/2026): mỗi tập tìm rộng tư liệu, phim về chính sự kiện và nguồn tham khảo trước khi viết, để người xem hình dung rõ sự kiện. Mức tối thiểu và cổng soát: `docs/WORKFLOW.md` mục 2a.
 - **Giọng:** một giọng cho cả kênh. Hiện Kokoro `af_heart`; đang cân nhắc ElevenLabs (xem STATE, "Quyết định đang treo").
 - **Nhịp dựng:** một sự kiện hình mỗi 2–4 s, chi tiết trong `.agents/skills/style-archival-crowd-doc/SKILL.md`.
 - **Âm thanh:** −14 LUFS, đỉnh ≤ −1 dBTP. Nhạc nền chỉ dùng nhạc có giấy phép do anh Tuấn tải (chưa có).

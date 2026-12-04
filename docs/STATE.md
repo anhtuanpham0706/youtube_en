@@ -33,13 +33,14 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 |---|---|---|---|---|
 | 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | ✅ anh Tuấn duyệt v5c (03/12); B10 gói đăng xong (`publish.md`, thumbnail T1, `.srt`) → anh đăng cuối tuần 05–06/12 | Giọng George, 12:38. Cut-review v5c đạt (`docs/reviews/T-EN16-…`); P2 còn lại sửa trong T-EN17 |
 | 2 | Snake oil (Clark Stanley), "The Real Snake Oil Salesman" | `research/en-01/ep02-snake-oil/` | B10: v3 đạt cut-review; **`publish.md` xong** (04/12); thumbnail T-EN24 → anh Tuấn duyệt + đăng 12–13/12 | P2 ghi cho tập sau: chú thích thumb S84 ngắt dòng; `EpEndCard` đẩy chậm 1,05 |
-| 3 | Ponzi | `research/en-01/ep01-ponzi/` | Có hồ sơ; **việc tiếp của Claude sau T-EN17**: brief + kịch bản (B0–B2) | Thư mục mang tên cũ "ep01" |
+| 3 | Ponzi | `research/en-01/ep01-ponzi/` | Có hồ sơ cũ; chờ anh Tuấn bảo bắt đầu. **Áp luật nghiên cứu sâu** (`docs/WORKFLOW.md` 2a): B1 tìm thêm báo nhiều tờ, phim Boston 1920, `refs.md` trước khi viết | Thư mục mang tên cũ "ep01" |
 | 4 | "Send a Dime" (chain letter) | — | Chưa B0 | |
 | 5 | Florida land boom | `research/en-01/pilot-kokoro/` | Pilot 2 phút | Bản mẫu dựng |
 
 ## Nhật ký gần nhất
 
 - **05/12/2026:** T-EN26 xong (khảo sát 54 video/9 kênh + 6 mẫu thumbnail mới N1–N3 tập 1–2) & T-EN25 xong (6 FX mới + `FX-Lab` + zero-diff); chờ Claude chọn thumbnail & soát `FX-Lab`.
+- **05/12/2026:** luật mới "nghiên cứu sâu" từ tập 3 (`docs/WORKFLOW.md` 2a, `docs/CHANNEL.md`).
 - **05/12/2026:** anh Tuấn thấy thumbnail tập 1–2 chưa đủ nổi → giao T-EN26 khảo sát + làm lại (ưu tiên trước T-EN25).
 - **05/12/2026:** soát T-EN24: 2 thumbnail tập 2 đạt, đề xuất T1.
 - **04/12/2026 (khuya):** tổng hợp T-EN20 → bảng "loại cảnh → hiệu ứng" (skill style 2b); giao T-EN25.

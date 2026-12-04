@@ -19,7 +19,7 @@ Mỗi tập một thư mục `research/en-01/epNN-<slug>/`. Mỗi bước sinh r
 | Bước | Ai | Đầu vào | Đầu ra | Cổng |
 |---|---|---|---|---|
 | **B0 Brief** | Claude | `ep-lineup`, ý anh Tuấn | `brief.md` (mẫu `docs/templates/brief.md`) | ⛔ Anh chốt đề |
-| **B1 Tư liệu** | Anti | `brief.md` | `public/epNN/raw/`, `sources.md`, `notes.md` (trích dẫn có trang), `ocr/`, `public/epNN/contact-sheet-raw.jpg` | — |
+| **B1 Tư liệu** | Anti | `brief.md` | `public/epNN/raw/`, `public/epNN/film/`, `sources.md`, `notes.md` (trích dẫn có trang), `ocr/`, `refs.md` (video/tài liệu tham khảo), `public/epNN/contact-sheet-raw.jpg` | Claude soát độ phủ (mục 2a) |
 | **B2 Kịch bản** | Claude | `notes.md`, `brief.md` | `script-vi.md` + mục "Dữ kiện cần kiểm" + 2–3 câu hỏi mở (luật nội dung, `docs/CHANNEL.md`) | ⛔ Anh duyệt VI |
 | **B3 Kiểm + EN** | Claude (`fact-checker`) | `script-vi.md` | `fact-check.md`, `script-en.md`, `gaps.json` | Không còn mục Sai |
 | **B4 Giọng** | Anti | `script-en.md` | `public/epNN/vo/` (`timing.json` có mốc từng chữ) | Giọng theo STATE |
@@ -29,6 +29,19 @@ Mỗi tập một thư mục `research/en-01/epNN-<slug>/`. Mỗi bước sinh r
 | **B8 Sửa** | Anti | danh sách sửa của Claude | bản `vK+1` | Quay lại B7 |
 | **B9 Duyệt** | Anh Tuấn | bản điện thoại | Đồng ý / sửa | ⛔ |
 | **B10 Đóng gói** | Claude + Anti | `sources.md` | Claude: `publish.md` (tiêu đề, mô tả có nguồn, tag). Anti: thumbnail từ tư liệu thật | Anh đăng |
+
+### 2a. Nghiên cứu sâu (anh Tuấn chốt 05/12/2026, áp dụng từ tập 3)
+
+Giữa hai tập có cả tuần, nên ưu tiên tập kỹ hơn tập nhanh. Người xem hiểu rõ sự kiện thì ở lại lâu hơn.
+
+- **B1 tìm rộng, không chỉ đủ dùng:**
+  - Nguồn gốc: sách, **nhiều tờ báo** (ít nhất 3 tờ, nhiều ngày khác nhau), hồ sơ tòa / chính phủ, quảng cáo, thư từ.
+  - **Phim về chính sự kiện:** newsreel, phim thời sự (LoC, NARA, Prelinger, Internet Archive). Không có thì tìm phim cùng nơi, cùng thời, ghi rõ "(illustrative)". Không dùng bản có watermark của hãng stock (Framepool, Getty, British Pathé…).
+  - Ảnh nhân vật, nơi chốn, bản đồ, đồ vật (chai, vé, tiền, hợp đồng).
+  - Nguồn thứ cấp để **hiểu** sự kiện: sách sử, bài học thuật, phim tài liệu, video YouTube khác về sự kiện. Mục đích là tìm góc kể, chi tiết bất ngờ, câu hỏi người xem hay thắc mắc. Ghi link vào `refs.md`, **không dùng hình hay lời của họ**.
+- **Mức tối thiểu trước B2:** ≥ 30 tư liệu hình dùng được, ≥ 3 đoạn phim (ưu tiên đúng sự kiện), ≥ 3 loại nguồn gốc độc lập. Trong `notes.md` có mục "Chi tiết đắt": 5–10 chi tiết lạ, cụ thể, có nguồn, để dùng làm móc giữ chân.
+- **Cổng mới:** trước khi viết kịch bản, Claude soát `notes.md` + `sources.md` + `refs.md`. Thiếu thì giao Anti tìm thêm (B1 lượt 2), không viết khi tư liệu còn mỏng.
+- **Lịch:** bắt đầu B0 của tập sau khi tập trước còn ít nhất 2 tuần nữa mới tới ngày đăng.
 
 Ghép bước để đỡ vòng qua lại: B4 và B5 chạy song song; B6 chỉ bắt đầu khi có cả hai.
 
