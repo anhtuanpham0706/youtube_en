@@ -13,8 +13,14 @@ import {
   BrandWatermark,
   ThumbEp01T1,
   ThumbEp01T2,
+  ThumbEp01N1,
+  ThumbEp01N2,
+  ThumbEp01N3,
   ThumbEp02T1,
   ThumbEp02T2,
+  ThumbEp02N1,
+  ThumbEp02N2,
+  ThumbEp02N3,
 } from "./brand/Brand";
 
 export const RemotionRoot: React.FC = () => (
@@ -45,8 +51,14 @@ export const RemotionRoot: React.FC = () => (
       <Still id="Brand-Watermark" component={BrandWatermark} width={150} height={150}/>
       <Still id="Thumb-EP01-T1" component={ThumbEp01T1} width={1280} height={720}/>
       <Still id="Thumb-EP01-T2" component={ThumbEp01T2} width={1280} height={720}/>
+      <Still id="Thumb-EP01-N1" component={ThumbEp01N1} width={1280} height={720}/>
+      <Still id="Thumb-EP01-N2" component={ThumbEp01N2} width={1280} height={720}/>
+      <Still id="Thumb-EP01-N3" component={ThumbEp01N3} width={1280} height={720}/>
       <Still id="Thumb-EP02-T1" component={ThumbEp02T1} width={1280} height={720}/>
       <Still id="Thumb-EP02-T2" component={ThumbEp02T2} width={1280} height={720}/>
+      <Still id="Thumb-EP02-N1" component={ThumbEp02N1} width={1280} height={720}/>
+      <Still id="Thumb-EP02-N2" component={ThumbEp02N2} width={1280} height={720}/>
+      <Still id="Thumb-EP02-N3" component={ThumbEp02N3} width={1280} height={720}/>
     </Folder>
   </>
 );

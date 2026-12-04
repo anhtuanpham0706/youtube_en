@@ -531,3 +531,215 @@ export const ThumbEp02T2: React.FC = () => (
     circle={{x: 722, y: 81, rx: 62, ry: 36, rotate: -5}}
   />
 );
+
+// ================= T-EN26: High-contrast redesigned thumbnails (N1–N3 for EP01 & EP02) =================
+const THUMB_SHADOW = "0 10px 28px rgba(0,0,0,0.92), 0 2px 6px rgba(0,0,0,0.95)";
+const YELLOW = "#ffd60a";
+const RED_POP = "#e5392b";
+
+/** EP01-N1: Close-up portrait right + huge "520%" yellow & "BEFORE PONZI" on deep dark bg. */
+export const ThumbEp01N1: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0e0b08", overflow: "hidden"}}>
+    {/* Subtle dark archival banknote texture behind left */}
+    <Img
+      src={staticFile("en-ep01/raw/extra/p1-10dollar-1880-note.jpg")}
+      style={{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 15%",
+        filter: "grayscale(1) contrast(1.3) brightness(0.22)", opacity: 0.55}}
+    />
+    {/* Close-up historical portrait on right half */}
+    <div style={{position: "absolute", right: 0, top: 0, width: 690, height: 720, overflow: "hidden"}}>
+      <Img
+        src={staticFile("en-ep01/raw/loc-bain-1915-ponzi.jpg")}
+        style={{width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 22%",
+          filter: "grayscale(1) contrast(1.28) brightness(0.95)"}}
+      />
+      <div style={{position: "absolute", inset: 0,
+        background: "linear-gradient(90deg, #0e0b08 0%, rgba(14,11,8,0.65) 22%, rgba(14,11,8,0.05) 55%, rgba(14,11,8,0.25) 100%)"}}/>
+    </div>
+    {/* Left dark vignette + huge text (3 words, bottom-right clear) */}
+    <div style={{position: "absolute", left: 60, top: 108, display: "flex", flexDirection: "column", alignItems: "flex-start"}}>
+      <div style={{fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 255, lineHeight: 0.88, color: YELLOW,
+        letterSpacing: -4, textShadow: THUMB_SHADOW}}>
+        520%
+      </div>
+      <div style={{marginTop: 22, paddingLeft: 18, borderLeft: `12px solid ${RED_POP}`, fontFamily: FONT_THUMB,
+        fontWeight: 700, fontSize: 82, lineHeight: 1.0, color: C.paper, letterSpacing: 2, textShadow: THUMB_SHADOW}}>
+        BEFORE PONZI
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** EP01-N2: 1880 $10 banknote floating on dark grid + bold red crash arrow + "10% A WEEK". */
+export const ThumbEp01N2: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0e0b08", overflow: "hidden"}}>
+    {/* Subtle dark grid */}
+    <AbsoluteFill style={{
+      backgroundImage: "linear-gradient(rgba(239,230,210,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(239,230,210,0.06) 1px, transparent 1px)",
+      backgroundSize: "48px 48px",
+    }}/>
+    {/* Real 1880 $10 United States Note tilted top-left */}
+    <div style={{
+      position: "absolute", left: 56, top: 44, width: 730, height: 345, overflow: "hidden",
+      transform: "rotate(-3.5deg)", border: `4px solid ${C.paper}`, boxShadow: "0 26px 60px rgba(0,0,0,0.85)",
+    }}>
+      <Img
+        src={staticFile("en-ep01/raw/extra/p1-10dollar-1880-note.jpg")}
+        style={{width: "100%", height: "205%", objectFit: "cover", objectPosition: "50% 0%", filter: "contrast(1.18) saturate(1.15)"}}
+      />
+    </div>
+    {/* Dramatic red crash chart line & arrowhead (leaves bottom-right clear) */}
+    <svg style={{position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none"}} viewBox="0 0 1280 720">
+      <defs>
+        <filter id="glowRed" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#000" floodOpacity="0.85"/>
+        </filter>
+      </defs>
+      <path d="M 600 410 L 790 290 L 940 120 L 1145 505" fill="none" stroke={RED_POP} strokeWidth={24}
+        strokeLinecap="round" strokeLinejoin="round" filter="url(#glowRed)"/>
+      <polygon points="1165,542 1176,455 1094,492" fill={RED_POP} filter="url(#glowRed)"/>
+    </svg>
+    {/* Huge text bottom-left (3 words) */}
+    <div style={{position: "absolute", left: 58, bottom: 48, display: "flex", alignItems: "baseline", gap: 22}}>
+      <span style={{fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 185, lineHeight: 0.9, color: YELLOW, textShadow: THUMB_SHADOW}}>
+        10%
+      </span>
+      <span style={{fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 132, lineHeight: 0.9, color: C.paper, textShadow: THUMB_SHADOW}}>
+        A WEEK
+      </span>
+    </div>
+  </AbsoluteFill>
+);
+
+/** EP01-N3: Split contrast — 1890s Bank Run crowd left vs deep crimson-black "520%" + "SWINDLE" right. */
+export const ThumbEp01N3: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#110a08", overflow: "hidden"}}>
+    {/* Left half: archival bank run poster crowd (cropped to scene, no poster border text) */}
+    <div style={{position: "absolute", left: 0, top: 0, width: 650, height: 720, overflow: "hidden"}}>
+      <Img
+        src={staticFile("en-ep01/raw/extra/p0-bank-run-poster.jpg")}
+        style={{width: "100%", height: "100%", objectFit: "cover", objectPosition: "42% 62%",
+          transform: "scale(1.38)", filter: "contrast(1.22) saturate(1.1) brightness(0.92)"}}
+      />
+      <div style={{position: "absolute", inset: 0,
+        background: "linear-gradient(90deg, rgba(17,10,8,0.12) 0%, rgba(17,10,8,0.08) 70%, #110a08 100%)"}}/>
+    </div>
+    {/* Right half: deep crimson gradient */}
+    <div style={{position: "absolute", right: 0, top: 0, width: 640, height: 720,
+      background: "radial-gradient(ellipse at 50% 35%, #42110e 0%, #110a08 82%)"}}/>
+    {/* Crisp vertical red divider */}
+    <div style={{position: "absolute", left: 636, top: 0, width: 8, height: 720, backgroundColor: RED_POP}}/>
+    {/* Right-side bold shock number + red stamp (bottom-right kept clean) */}
+    <div style={{position: "absolute", left: 676, top: 96, display: "flex", flexDirection: "column", alignItems: "flex-start"}}>
+      <div style={{fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 225, lineHeight: 0.88, color: YELLOW,
+        letterSpacing: -4, textShadow: THUMB_SHADOW}}>
+        520%
+      </div>
+      <div style={{
+        marginTop: 28, border: `9px solid ${RED_POP}`, color: C.paper, backgroundColor: "rgba(229,57,43,0.9)",
+        fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 78, letterSpacing: 6, padding: "4px 28px",
+        transform: "rotate(-4deg)", boxShadow: "0 12px 30px rgba(0,0,0,0.6)",
+      }}>
+        SWINDLE
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** EP02-N1: Close-up Clark Stanley cowboy portrait right + huge "0% SNAKE" left on deep dark bg. */
+export const ThumbEp02N1: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0e0b08", overflow: "hidden"}}>
+    {/* Close-up Clark Stanley portrait on right */}
+    <div style={{position: "absolute", right: 0, top: 0, width: 720, height: 720, overflow: "hidden"}}>
+      <Img
+        src={staticFile("en-ep02/raw/book/stanley-portrait.jpg")}
+        style={{width: "100%", height: "100%", objectFit: "cover", objectPosition: "48% 36%",
+          transform: "scale(1.85)", filter: "grayscale(1) contrast(1.38) brightness(0.95)"}}
+      />
+      <div style={{position: "absolute", inset: 0,
+        background: "linear-gradient(90deg, #0e0b08 0%, rgba(14,11,8,0.72) 22%, rgba(14,11,8,0.08) 58%, rgba(14,11,8,0.35) 100%)"}}/>
+    </div>
+    {/* Left huge shock headline (3 words, bottom-right clear) */}
+    <div style={{position: "absolute", left: 58, top: 68, display: "flex", flexDirection: "column", alignItems: "flex-start"}}>
+      <div style={{fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 255, lineHeight: 0.86, color: RED_POP,
+        letterSpacing: -4, textShadow: THUMB_SHADOW}}>
+        0%
+      </div>
+      <div style={{fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 160, lineHeight: 0.92, color: C.paper,
+        letterSpacing: 2, textShadow: THUMB_SHADOW, marginTop: 8}}>
+        SNAKE
+      </div>
+      <div style={{marginTop: 22, backgroundColor: YELLOW, color: C.ink, fontFamily: FONT_THUMB,
+        fontWeight: 700, fontSize: 44, letterSpacing: 4, padding: "4px 20px", boxShadow: "0 8px 20px rgba(0,0,0,0.65)"}}>
+        LAB TESTED
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** EP02-N2: Framed Snake Oil label floating on deep dark bg with bold red X over "SNAKE OIL" + huge "NO SNAKE" left. */
+export const ThumbEp02N2: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#100c09", overflow: "hidden"}}>
+    {/* Warm spotlight behind product */}
+    <AbsoluteFill style={{background: "radial-gradient(circle at 72% 48%, rgba(194,59,46,0.28) 0%, rgba(16,12,9,0.96) 62%)"}}/>
+    {/* Floating tilted archival bottle label on right */}
+    <div style={{
+      position: "absolute", right: 76, top: 44, width: 470, height: 615, padding: 12,
+      backgroundColor: "#f3ead6", transform: "rotate(2.8deg)", boxShadow: "0 28px 70px rgba(0,0,0,0.88)",
+    }}>
+      <Img
+        src={staticFile("en-ep02/raw/objects/stanley-snake-oil-bottle-1905-cc0.jpg")}
+        style={{width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 42%", filter: "contrast(1.18)"}}
+      />
+      {/* Bold red X slash across "SNAKE OIL" */}
+      <svg style={{position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none"}} viewBox="0 0 470 615">
+        <line x1={95} y1={390} x2={375} y2={520} stroke={RED_POP} strokeWidth={24} strokeLinecap="round"/>
+        <line x1={375} y1={390} x2={95} y2={520} stroke={RED_POP} strokeWidth={24} strokeLinecap="round"/>
+      </svg>
+    </div>
+    {/* Left huge 2-word headline */}
+    <div style={{position: "absolute", left: 60, top: 105, display: "flex", flexDirection: "column", alignItems: "flex-start"}}>
+      <div style={{fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 235, lineHeight: 0.88, color: RED_POP,
+        textShadow: THUMB_SHADOW}}>
+        NO
+      </div>
+      <div style={{fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 175, lineHeight: 0.92, color: C.paper,
+        textShadow: THUMB_SHADOW, marginTop: 10}}>
+        SNAKE
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** EP02-N3: Split contrast — Snake Oil bottle label left vs dark verdict "$20 FINE" + "0% SNAKE" right. */
+export const ThumbEp02N3: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0f0b08", overflow: "hidden"}}>
+    {/* Left half: bottle label close-up */}
+    <div style={{position: "absolute", left: 0, top: 0, width: 610, height: 720, overflow: "hidden"}}>
+      <Img
+        src={staticFile("en-ep02/raw/objects/stanley-snake-oil-bottle-1905-cc0.jpg")}
+        style={{width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 44%",
+          transform: "scale(1.15)", filter: "contrast(1.22) sepia(0.15)"}}
+      />
+      <div style={{position: "absolute", inset: 0,
+        background: "linear-gradient(90deg, rgba(15,11,8,0.12) 0%, rgba(15,11,8,0.05) 75%, #0f0b08 100%)"}}/>
+    </div>
+    {/* Vertical red split bar */}
+    <div style={{position: "absolute", left: 606, top: 0, width: 10, height: 720, backgroundColor: RED_POP}}/>
+    {/* Right half: dark contrast with "$20 FINE" + "0% SNAKE" badge (bottom-right clear) */}
+    <div style={{position: "absolute", left: 656, top: 76, display: "flex", flexDirection: "column", alignItems: "flex-start"}}>
+      <div style={{backgroundColor: RED_POP, color: "#fff", fontFamily: FONT_THUMB, fontWeight: 700,
+        fontSize: 52, letterSpacing: 4, padding: "4px 22px", marginBottom: 18, boxShadow: "0 8px 20px rgba(0,0,0,0.6)"}}>
+        0% SNAKE
+      </div>
+      <div style={{fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 245, lineHeight: 0.88, color: YELLOW,
+        letterSpacing: -4, textShadow: THUMB_SHADOW}}>
+        $20
+      </div>
+      <div style={{fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 150, lineHeight: 0.92, color: C.paper,
+        letterSpacing: 4, textShadow: THUMB_SHADOW, marginTop: 8}}>
+        FINE
+      </div>
+    </div>
+  </AbsoluteFill>
+);

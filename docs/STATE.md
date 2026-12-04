@@ -8,7 +8,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN26 (ưu tiên): khảo sát thumbnail 8–10 kênh cùng mảng + làm lại 3 mẫu/tập cho tập 1–2** → sau đó T-EN25 (hiệu ứng đợt 1 + `FX-Lab`). 0đ | `docs/tasks/T-EN26-antigravity-thumbnail-research.md`, `docs/tasks/T-EN25-antigravity-fx-wave1.md` | Chờ làm |
+| **Antigravity** | **T-EN26 (thumbnail) & T-EN25 (FX đợt 1 + `FX-Lab`)** | `docs/reports/T-EN26-antigravity-report.md`, `docs/reports/T-EN25-antigravity-report.md` | Xong T-EN26 + T-EN25, chờ Claude (chọn hướng thumbnail & soát `FX-Lab`) |
 | **Claude Code** | 1) Khi T-EN26 xong: chọn hướng thumbnail → sửa `docs/BRAND.md` mục 6 (nếu cần nới luật thì hỏi anh Tuấn) 2) Khi T-EN25 xong: soát `FX-Lab` 3) Tập 3 Ponzi B0–B2: chờ anh Tuấn bảo | `research/thumb-ref/thumb-survey.md` | Chờ T-EN26 |
 | **Anh Tuấn** | **Duyệt tập 2 v3** (`out/en-ep02/en-ep02-v3-phone.mp4`) + gói đăng `research/en-01/ep02-snake-oil/publish.md`, chọn thumbnail (anh Tuấn thấy T1/T2 tập 1–2 chưa đủ nổi → chờ mẫu mới T-EN26) → đăng 12–13/12. **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12)** theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
 
@@ -39,6 +39,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 
 ## Nhật ký gần nhất
 
+- **05/12/2026:** T-EN26 xong (khảo sát 54 video/9 kênh + 6 mẫu thumbnail mới N1–N3 tập 1–2) & T-EN25 xong (6 FX mới + `FX-Lab` + zero-diff); chờ Claude chọn thumbnail & soát `FX-Lab`.
 - **05/12/2026:** anh Tuấn thấy thumbnail tập 1–2 chưa đủ nổi → giao T-EN26 khảo sát + làm lại (ưu tiên trước T-EN25).
 - **05/12/2026:** soát T-EN24: 2 thumbnail tập 2 đạt, đề xuất T1.
 - **04/12/2026 (khuya):** tổng hợp T-EN20 → bảng "loại cảnh → hiệu ứng" (skill style 2b); giao T-EN25.
