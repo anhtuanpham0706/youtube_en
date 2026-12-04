@@ -500,3 +500,34 @@ export const ThumbEp01T2: React.FC = () => (
     stamp={{text: "SWINDLE", x: 980, y: 210, rotate: -10, size: 86}}
   />
 );
+
+/** Thumbnail EP02 T1: Clark Stanley Snake Oil bottle label full-bleed, "NO SNAKE", red rubber stamp "TESTED". */
+export const ThumbEp02T1: React.FC = () => (
+  <ThumbTemplate
+    imageSrc="en-ep02/raw/objects/stanley-snake-oil-bottle-1905-cc0.jpg"
+    imageObjectPosition="50% 42%"
+    imageScale={1.06}
+    imageTranslateX={0}
+    imageTranslateY={0}
+    headline="NO SNAKE"
+    headlinePosition="bottom-left"
+    headlineAccent="ink"
+    stamp={{text: "TESTED", x: 1015, y: 175, rotate: -11, size: 90}}
+  />
+);
+
+/** Thumbnail EP02 T2: USDA Notice of Judgment No. 4944, yellow highlight on "light mineral oil", red circle on "$20", "$20 FINE". */
+export const ThumbEp02T2: React.FC = () => (
+  <ThumbTemplate
+    imageSrc="en-ep02/raw/notice/fda-nj-4944-p592.jpg"
+    imageObjectPosition="50% 10.5%"
+    imageScale={1.0}
+    imageTranslateX={0}
+    imageTranslateY={0}
+    headline="$20 FINE"
+    headlinePosition="bottom-left"
+    headlineAccent="ink"
+    highlightBox={{x: 774, y: 479, w: 274, h: 40, rotate: -0.3}}
+    circle={{x: 722, y: 81, rx: 62, ry: 36, rotate: -5}}
+  />
+);

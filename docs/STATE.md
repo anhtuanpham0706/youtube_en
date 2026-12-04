@@ -8,7 +8,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN24: thumbnail tập 2 (2 mẫu)** → **T-EN25: cài 7 hiệu ứng mới + 2 prop vào `src/en-fx`, dựng demo `FX-Lab`** (không đổi tập 1–2), 0đ | `docs/tasks/T-EN24-antigravity-ep02-thumbnail.md`, `docs/tasks/T-EN25-antigravity-fx-wave1.md` | Chờ làm |
+| **Antigravity** | **T-EN24 (xong)** → **T-EN25: cài 7 hiệu ứng mới + 2 prop vào `src/en-fx`, dựng demo `FX-Lab`** (không đổi tập 1–2), 0đ | `docs/reports/T-EN24-antigravity-report.md`, `docs/tasks/T-EN25-antigravity-fx-wave1.md` | Xong T-EN24 (chờ anh Tuấn chọn thumbnail); đang làm T-EN25 |
 | **Claude Code** | 1) Khi T-EN25 xong: soát `FX-Lab` (cut-reviewer) 2) Tập 3 Ponzi B0–B2: chờ anh Tuấn bảo; shotlist tập 3 dùng bảng hiệu ứng ở skill style mục 2b | `.agents/skills/style-archival-crowd-doc/SKILL.md` | Chờ anh Tuấn |
 | **Anh Tuấn** | **Duyệt tập 2 v3** (`out/en-ep02/en-ep02-v3-phone.mp4`) + gói đăng `research/en-01/ep02-snake-oil/publish.md`, chọn thumbnail khi T-EN24 xong → đăng 12–13/12. **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12)** theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
 
