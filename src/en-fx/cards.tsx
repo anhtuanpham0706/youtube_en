@@ -179,7 +179,7 @@ export const CourtQuote: React.FC<{dur: number; lines: {text: string; at: number
     );
   };
 
-/** End card: NEXT TIME + next episode title + optional archival thumbnail + sources. */
+/** End card: NEXT TIME + next episode title + optional archival thumbnail(s) + sources. */
 export const EpEndCard: React.FC<{
   dur: number;
   tNext: number;
@@ -187,6 +187,7 @@ export const EpEndCard: React.FC<{
   tSnake: number;
   nextTitle?: string;
   nextSub?: string;
+  midThumb?: {src: string; caption?: string; at: number; imgW?: number; imgH?: number; crop?: [number, number, number, number]};
   thumbSrc?: string;
   thumbCaption?: string;
   thumbAt?: number;
@@ -195,6 +196,7 @@ export const EpEndCard: React.FC<{
   dur, tNext, tTitle, tSnake,
   nextTitle = "The Real Snake Oil Salesman",
   nextSub,
+  midThumb,
   thumbSrc,
   thumbCaption,
   thumbAt,
@@ -202,12 +204,39 @@ export const EpEndCard: React.FC<{
 }) => {
   const f = useCurrentFrame();
   const out = interpolate(f, [(dur - 0.8) * FPS, dur * FPS], [1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+  const midOp = midThumb ? ap(f, midThumb.at, 12) : 0;
   const thOp = ap(f, thumbAt ?? tSnake, 12);
+  const renderMidImg = () => {
+    if (!midThumb) return null;
+    if (midThumb.crop && midThumb.imgW && midThumb.imgH) {
+      const [cx, cy, cw, ch] = midThumb.crop;
+      const boxW = 332;
+      const boxH = Math.round((ch / cw) * boxW);
+      const scale = boxW / cw;
+      return (
+        <div style={{width: boxW, height: boxH, overflow: "hidden", position: "relative", backgroundColor: "#e8dfc8"}}>
+          <Img
+            src={midThumb.src}
+            style={{
+              position: "absolute",
+              left: -cx * scale,
+              top: -cy * scale,
+              width: midThumb.imgW * scale,
+              height: midThumb.imgH * scale,
+              maxWidth: "none",
+              filter: "sepia(.15) contrast(1.12)",
+            }}
+          />
+        </div>
+      );
+    }
+    return <Img src={midThumb.src} style={{width: "100%", height: 250, objectFit: "cover", filter: "sepia(.15) contrast(1.1)"}}/>;
+  };
   return (
-    <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT.serif, color: C.paper}}>
-      <CardDrift dur={dur} to={1.09} origin="30% 35%">
+    <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT.serif, color: C.paper, overflow: "hidden"}}>
+      <CardDrift dur={dur} to={1.03} origin="50% 48%">
         <AbsoluteFill style={{padding: "130px 150px", opacity: out}}>
-          <div style={{display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 70}}>
+          <div style={{display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 50}}>
             <div style={{flex: 1}}>
               <div style={{fontSize: 44, letterSpacing: 12, color: C.paperDim, opacity: ap(f, tNext)}}>NEXT TIME</div>
               <div style={{width: 300 * ap(f, tNext + 0.3, 20), height: 5, backgroundColor: C.red, margin: "18px 0 8px"}}/>
@@ -221,17 +250,30 @@ export const EpEndCard: React.FC<{
               ) : null}
               <div style={{width: 720 * ap(f, tSnake, 16), height: 5, backgroundColor: C.red, marginTop: 18}}/>
             </div>
-            {thumbSrc ? (
-              <div style={{width: 360, opacity: thOp, transform: `translateY(${(1 - thOp) * 20}px) rotate(1.5deg)`,
-                backgroundColor: C.paper, padding: "14px 14px 36px", boxShadow: "0 20px 50px rgba(0,0,0,.6)", flexShrink: 0}}>
-                <Img src={thumbSrc} style={{width: "100%", height: 420, objectFit: "cover", objectPosition: "50% 25%", filter: "grayscale(1) contrast(1.08)"}}/>
-                {thumbCaption ? (
-                  <div style={{fontFamily: FONT.serif, fontStyle: "italic", fontSize: 22, color: C.ink, textAlign: "center", marginTop: 10}}>
-                    {thumbCaption}
-                  </div>
-                ) : null}
-              </div>
-            ) : null}
+            <div style={{display: "flex", alignItems: "flex-start", gap: 28, flexShrink: 0}}>
+              {midThumb ? (
+                <div style={{width: 360, opacity: midOp, transform: `translateY(${(1 - midOp) * 20}px) rotate(-2deg)`,
+                  backgroundColor: C.paper, padding: "14px 14px 28px", boxShadow: "0 20px 50px rgba(0,0,0,.6)", marginTop: 40}}>
+                  {renderMidImg()}
+                  {midThumb.caption ? (
+                    <div style={{fontFamily: FONT.serif, fontStyle: "italic", fontSize: 22, color: C.ink, textAlign: "center", marginTop: 10}}>
+                      {midThumb.caption}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+              {thumbSrc ? (
+                <div style={{width: 360, opacity: thOp, transform: `translateY(${(1 - thOp) * 20}px) rotate(1.5deg)`,
+                  backgroundColor: C.paper, padding: "14px 14px 36px", boxShadow: "0 20px 50px rgba(0,0,0,.6)"}}>
+                  <Img src={thumbSrc} style={{width: "100%", height: 420, objectFit: "cover", objectPosition: "50% 25%", filter: "grayscale(1) contrast(1.08)"}}/>
+                  {thumbCaption ? (
+                    <div style={{fontFamily: FONT.serif, fontStyle: "italic", fontSize: 22, color: C.ink, textAlign: "center", marginTop: 10}}>
+                      {thumbCaption}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
           </div>
           <div style={{position: "absolute", left: 150, right: 150, bottom: 64, fontSize: 23, lineHeight: 1.55, opacity: 0.8 * ap(f, tSnake + 0.4)}}>
             {sources ?? (

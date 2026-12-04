@@ -64,8 +64,11 @@ export const PullQuote: React.FC<{
           <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
             <div style={{width: 1400, fontFamily: FONT.serif, fontSize: 76, lineHeight: 1.25, color: "#fff", textAlign: "center"}}>
               <span style={{color: C.red}}>“</span>
-              {words.map((w, i) => <span key={i} style={{opacity: fade(f, at + i * perWord, 6)}}>{w} </span>)}
-              <span style={{color: C.red, opacity: fade(f, at + words.length * perWord)}}>”</span>
+              {words.slice(0, -1).map((w, i) => <span key={i} style={{opacity: fade(f, at + i * perWord, 6)}}>{w} </span>)}
+              <span style={{whiteSpace: "nowrap"}}>
+                <span style={{opacity: fade(f, at + (words.length - 1) * perWord, 6)}}>{words[words.length - 1]}</span>
+                <span style={{color: C.red, opacity: fade(f, at + words.length * perWord)}}>”</span>
+              </span>
               {who ? <div style={{fontSize: 34, fontStyle: "italic", marginTop: 26, color: C.paperDim, opacity: fade(f, at + words.length * perWord)}}>— {who}</div> : null}
               {sub ? <div style={{fontSize: 40, fontStyle: "italic", marginTop: 28, color: C.paperDim, opacity: fade(f, subAt ?? (at + words.length * perWord), 8)}}>{sub}</div> : null}
             </div>

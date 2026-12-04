@@ -1,4 +1,4 @@
-// EN-EP02: "The Real Snake Oil Salesman" (Clark Stanley) — v2 (fixed per T-EN18 cut-review).
+// EN-EP02: "The Real Snake Oil Salesman" (Clark Stanley) — v3 (fixed per T-EN21 cut-review).
 // Narration: George via nov.ai.vn (85 lines, timing.json). Visuals: public-domain scans, photos, Edison films, and self-made illustrations.
 import React from "react";
 import {AbsoluteFill, Img, staticFile} from "remotion";
@@ -194,7 +194,7 @@ const SLOGAN   = {src: raw("lab/poison-squad-slogan-fda004.jpg"), w: 2048, h: 14
 const FILM_PAN = filmFile("pan-american-expo-1901.mp4");
 
 // Shared PullQuote start cuts (used by both scenes() and hideCaptions)
-const S15_Q = cue("S15", "The") - 0.15;
+const S15_Q = cue("S15", "The", 1) - 0.15;
 const S35_Q = cue("S35", "Last") - 0.3;
 const S39_Q = cue("S39", "doesn't") - 0.15;
 const S51_Q = cue("S51", "scandalously") - 0.3;
@@ -242,7 +242,7 @@ const scenes = (): Scene[] => {
   ]));
   add(card(t("S03"), t("S04"), (
     <>
-      <FilmClip src={FILM_PAN} from={28.5} rate={0.9} crop={{scale: 1.12, pos: "50% 45%"}}/>
+      <FilmClip src={FILM_PAN} from={54.5} rate={0.9} crop={{scale: 1.12, pos: "50% 45%"}}/>
       <KeywordStack words={["HUNDREDS"]} at={[cue("S03", "Hundreds") - t("S03")]} x={1100} y={400} size={96}/>
       <SourceTag text="Edison film, Buffalo, 1901 (illustrative)"/>
     </>
@@ -325,8 +325,8 @@ const scenes = (): Scene[] => {
     {id: "bio_secret", at: cue("S14", "secret")},
   ]));
 
-  // 15. S15: Keep p26 (highlight "Moki") until "The", then cut to PullQuote (no empty start)
-  add(doc(t("S15"), S15_Q, "p26", [{id: "bio_moki_name", at: cue("S15", "Hopi")}]));
+  // 15. S15: Keep p26 (highlight "Moki" at +0.3s) until "The only" (98.63s), then cut to PullQuote
+  add(doc(t("S15"), S15_Q, "p26", [{id: "bio_moki_name", at: t("S15") + 0.3}]));
   add(card(S15_Q, t("S16"), (
     <PullQuote
       text="The only source is his own sales booklet."
@@ -598,7 +598,7 @@ const scenes = (): Scene[] => {
         at={0.08}
         dur={t("S46") - t("S45")}
         from="left"
-        caption="Stanley's Snake Oil Liniment ad, 1897"
+        caption="Stanley's own ad page (booklet), 1897"
       />
       <KeywordStack words={["NEWSPAPER ADVERTISING"]} at={[cue("S45", "Newspaper") - t("S45")]} x={1020} y={420} size={62}/>
       <SourceTag text={`${STANLEY}, leaf 75`}/>
@@ -908,7 +908,7 @@ const scenes = (): Scene[] => {
     </PullQuote>
   )));
 
-  // 75. S84: EpEndCard — NEXT TIME · Boston, 1920 · Ponzi 1915 photo lands on "Ponzi"
+  // 75. S84: EpEndCard — NEXT TIME · Boston, 1920 · Ep1 520% clipping at "Miller's" + Ponzi photo at "Ponzi"
   add(card(t("S84"), t("S85"), (
     <EpEndCard
       dur={t("S85") - t("S84")}
@@ -917,6 +917,14 @@ const scenes = (): Scene[] => {
       tSnake={cue("S84", "Ponzi") - t("S84")}
       nextTitle="Boston, 1920"
       nextSub="Charles Ponzi"
+      midThumb={{
+        src: rawEp1("news/pa-sn83032011-1899-11-30-p2.jpg"),
+        caption: "The Columbian, 1899 (520% Miller)",
+        at: cue("S84", "Miller's") - t("S84"),
+        imgW: MK1.col.w,
+        imgH: MK1.col.h,
+        crop: [880, 460, 940, 680],
+      }}
       thumbSrc={rawEp1("loc-bain-1915-ponzi.jpg")}
       thumbCaption="Charles Ponzi, 1915 · Library of Congress"
       thumbAt={cue("S84", "Ponzi") - t("S84")}
