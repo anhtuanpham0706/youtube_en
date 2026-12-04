@@ -39,22 +39,37 @@ export const LowerThird: React.FC<{title: string; sub?: string; at?: number; hol
   );
 };
 
-/** Pull-quote over a darkened image: words appear in time with the narration. */
-export const PullQuote: React.FC<{text: string; who?: string; at?: number; perWord?: number; children?: React.ReactNode}> =
-  ({text, who, at = 0.2, perWord = 0.18, children}) => {
+/** Pull-quote over a darkened image: words appear in time with the narration, with gentle push-in drift. */
+export const PullQuote: React.FC<{
+  text: string;
+  who?: string;
+  sub?: string;
+  subAt?: number;
+  at?: number;
+  perWord?: number;
+  dur?: number;
+  children?: React.ReactNode;
+}> =
+  ({text, who, sub, subAt, at = 0.2, perWord = 0.18, dur, children}) => {
     const f = useCurrentFrame();
+    const {durationInFrames} = useVideoConfig();
     const words = text.split(" ");
+    const totalF = dur ? dur * FPS : durationInFrames;
+    const scale = interpolate(f, [0, Math.max(1, totalF)], [1, 1.04], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
     return (
-      <AbsoluteFill>
-        {children}
-        <AbsoluteFill style={{background: "linear-gradient(0deg, rgba(10,8,5,.85) 0%, rgba(10,8,5,.55) 60%, rgba(10,8,5,.35) 100%)"}}/>
-        <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
-          <div style={{width: 1400, fontFamily: FONT.serif, fontSize: 76, lineHeight: 1.25, color: "#fff", textAlign: "center"}}>
-            <span style={{color: C.red}}>“</span>
-            {words.map((w, i) => <span key={i} style={{opacity: fade(f, at + i * perWord, 6)}}>{w} </span>)}
-            <span style={{color: C.red, opacity: fade(f, at + words.length * perWord)}}>”</span>
-            {who ? <div style={{fontSize: 34, fontStyle: "italic", marginTop: 26, color: C.paperDim, opacity: fade(f, at + words.length * perWord)}}>— {who}</div> : null}
-          </div>
+      <AbsoluteFill style={{overflow: "hidden"}}>
+        <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: "50% 48%"}}>
+          {children}
+          <AbsoluteFill style={{background: "linear-gradient(0deg, rgba(10,8,5,.85) 0%, rgba(10,8,5,.55) 60%, rgba(10,8,5,.35) 100%)"}}/>
+          <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
+            <div style={{width: 1400, fontFamily: FONT.serif, fontSize: 76, lineHeight: 1.25, color: "#fff", textAlign: "center"}}>
+              <span style={{color: C.red}}>“</span>
+              {words.map((w, i) => <span key={i} style={{opacity: fade(f, at + i * perWord, 6)}}>{w} </span>)}
+              <span style={{color: C.red, opacity: fade(f, at + words.length * perWord)}}>”</span>
+              {who ? <div style={{fontSize: 34, fontStyle: "italic", marginTop: 26, color: C.paperDim, opacity: fade(f, at + words.length * perWord)}}>— {who}</div> : null}
+              {sub ? <div style={{fontSize: 40, fontStyle: "italic", marginTop: 28, color: C.paperDim, opacity: fade(f, subAt ?? (at + words.length * perWord), 8)}}>{sub}</div> : null}
+            </div>
+          </AbsoluteFill>
         </AbsoluteFill>
       </AbsoluteFill>
     );
@@ -82,7 +97,7 @@ export const BigNumber: React.FC<{
     return (
       <AbsoluteFill style={{backgroundColor: bg, alignItems: "center", justifyContent: "center", fontFamily: FONT.serif, color}}>
         <div style={{transform: `scale(${k})`, textAlign: "center", maxWidth: 1560}}>
-          {kicker ? <div style={{fontSize: 34, letterSpacing: 8, color: C.muted, marginBottom: 24, opacity: fade(f, 0.08, 8)}}>{kicker}</div> : null}
+          {kicker ? <div style={{fontSize: 34, letterSpacing: 8, color: color === C.ink ? C.muted : C.paperDim, marginBottom: 24, opacity: fade(f, 0.08, 8)}}>{kicker}</div> : null}
           {pre.length > 0 ? (
             <div style={{display: "flex", gap: 36, justifyContent: "center", flexWrap: "wrap", marginBottom: 26}}>
               {pre.map((item, i) => (

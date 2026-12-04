@@ -1,4 +1,4 @@
-// EN-EP02: "The Real Snake Oil Salesman" (Clark Stanley) — v1 (76 scenes per shotlist.md).
+// EN-EP02: "The Real Snake Oil Salesman" (Clark Stanley) — v2 (fixed per T-EN18 cut-review).
 // Narration: George via nov.ai.vn (85 lines, timing.json). Visuals: public-domain scans, photos, Edison films, and self-made illustrations.
 import React from "react";
 import {AbsoluteFill, Img, staticFile} from "remotion";
@@ -187,12 +187,18 @@ const FAIRVIEW = {src: raw("fair/chicago-1893-midway-views.jpg"), w: 2776, h: 20
 const PORTRAIT = {src: raw("book/stanley-portrait.jpg"), w: 3220, h: 5000, tag: `${STANLEY}, frontispiece`};
 const ROUNDUP  = {src: raw("book/stanley-p27-bio-rot.jpg"), w: 5000, h: 3154, tag: "From Stanley's booklet, 1897"};
 const TONICS   = {src: raw("shows/indian-tonics-fda180.jpg"), w: 3600, h: 2400};
-const COLLAD   = {src: raw("colliers/colliers-ad-dec-1905.jpg"), w: 1025, h: 1520, tag: "Collier's advertisement, Public Opinion, Dec. 1905"};
+const COLLAD   = {src: raw("colliers/colliers-ad-dec-1905.jpg"), w: 1025, h: 1520, tag: "Collier's ad, Dec. 1905 · Public Opinion"};
 const SKULL    = {src: raw("colliers/nostrum-menace-cartoon-fda019.jpg"), w: 5702, h: 7200, tag: "Collier's, June 3, 1905 · E. W. Kemble"};
 const POISONSQ = {src: raw("lab/wiley-poison-squad-fda012.jpg"), w: 2048, h: 1487, tag: "Harvey W. Wiley and the Poison Squad, c. 1902 · FDA History"};
 const SLOGAN   = {src: raw("lab/poison-squad-slogan-fda004.jpg"), w: 2048, h: 1409, tag: "Poison Squad dining-room slogan · FDA History"};
 const FILM_PAN = filmFile("pan-american-expo-1901.mp4");
-const FILM_CON = filmFile("coney-island-1903.mp4");
+
+// Shared PullQuote start cuts (used by both scenes() and hideCaptions)
+const S15_Q = cue("S15", "The") - 0.15;
+const S35_Q = cue("S35", "Last") - 0.3;
+const S39_Q = cue("S39", "doesn't") - 0.15;
+const S51_Q = cue("S51", "scandalously") - 0.3;
+const S55_Q = cue("S55", "They") - 0.3;
 
 const TRADE_CARDS = [
   raw("shows/patent-med-peculiar-medicine.jpg"),
@@ -211,7 +217,7 @@ const EP2_SOURCES = (
     Sources: Clark Stanley, <i>The Life and Adventures of the American Cow-Boy</i> (1897), via Internet Archive ·
     Samuel Hopkins Adams, <i>The Great American Fraud</i> (1906), via Internet Archive ·
     USDA Bureau of Chemistry, Notice of Judgment No. 4944 (1917) · FDA History · Boston Public Library ·
-    Pennsylvania Newspaper Archive · Wikimedia Commons · Edison films (1901, 1903). All images public domain or CC0. Narration: AI voice. Script and graphics: original.
+    Wikimedia Commons · Edison film (1901). All images public domain or CC0. Narration: AI voice. Script and graphics: original.
   </>
 );
 
@@ -236,7 +242,7 @@ const scenes = (): Scene[] => {
   ]));
   add(card(t("S03"), t("S04"), (
     <>
-      <FilmClip src={FILM_PAN} from={10} rate={0.9} crop={{scale: 1.12, pos: "50% 45%"}}/>
+      <FilmClip src={FILM_PAN} from={28.5} rate={0.9} crop={{scale: 1.12, pos: "50% 45%"}}/>
       <KeywordStack words={["HUNDREDS"]} at={[cue("S03", "Hundreds") - t("S03")]} x={1100} y={400} size={96}/>
       <SourceTag text="Edison film, Buffalo, 1901 (illustrative)"/>
     </>
@@ -319,12 +325,14 @@ const scenes = (): Scene[] => {
     {id: "bio_secret", at: cue("S14", "secret")},
   ]));
 
-  // 15. S15: PullQuote over blurred p26
-  add(card(t("S15"), t("S16"), (
+  // 15. S15: Keep p26 (highlight "Moki") until "The", then cut to PullQuote (no empty start)
+  add(doc(t("S15"), S15_Q, "p26", [{id: "bio_moki_name", at: cue("S15", "Hopi")}]));
+  add(card(S15_Q, t("S16"), (
     <PullQuote
       text="The only source is his own sales booklet."
-      at={cue("S15", "only") - t("S15")}
+      at={0.15}
       perWord={0.16}
+      dur={t("S16") - S15_Q}
     >
       <Img src={raw("book/stanley-p26-bio.jpg")} style={{width: "100%", height: "100%", objectFit: "cover", filter: "sepia(.35) blur(9px) brightness(.36)"}}/>
       <SourceTag text={`${STANLEY}, p. 26`}/>
@@ -404,16 +412,16 @@ const scenes = (): Scene[] => {
     </>
   )));
 
-  // 25. S24: Coney Island 1903 film + 4 check labels
+  // 25. S24: Edison Buffalo 1901 crowd film (parasols crowd) + 4 check labels
   add(card(t("S24"), t("S25"), (
     <>
-      <FilmClip src={FILM_CON} from={4} rate={0.9} crop={{scale: 1.08, pos: "50% 45%"}}/>
+      <FilmClip src={FILM_PAN} from={32} rate={0.9} crop={{scale: 1.08, pos: "50% 45%"}}/>
       <KeywordStack
         words={["REAL SNAKE ✓", "REAL COWBOY ✓", "REAL FAT ✓", "EVERYTHING YOU SAW WAS REAL"]}
         at={[cue("S24", "snake"), cue("S24", "cowboy"), cue("S24", "fat"), cue("S24", "Everything")].map((x) => x - t("S24"))}
         x={960} y={280} size={56}
       />
-      <SourceTag text="Edison film, Coney Island, 1903 (illustrative)"/>
+      <SourceTag text="Edison film, Buffalo, 1901 (illustrative)"/>
     </>
   ), {tr: "whip"}));
 
@@ -445,7 +453,7 @@ const scenes = (): Scene[] => {
       iconAt={cue("S28", "question") - t("S28")}
       ruleAt={cue("S28", "bought") - t("S28")}
       pre={[
-        {text: "a real snake", at: cue("S28", "snake") - t("S28")},
+        {text: "a real snake", at: cue("S28", "Standing") - t("S28")},
         {text: "cut open", at: cue("S28", "cut") - t("S28")},
         {text: "50¢", at: cue("S28", "fifty") - t("S28")},
       ]}
@@ -498,13 +506,13 @@ const scenes = (): Scene[] => {
   ]));
 
   // 35. S35: Keep ad71 until "Last" - 0.3, then cut to PullQuote (no empty start)
-  const s35q = cue("S35", "Last") - 0.3;
-  add(doc(t("S35"), s35q, "ad71", [{id: "ad71_lum2", at: cue("S35", "fooled"), k: "ul"}]));
-  add(card(s35q, t("S36"), (
+  add(doc(t("S35"), S35_Q, "ad71", [{id: "ad71_lum2", at: cue("S35", "fooled"), k: "ul"}]));
+  add(card(S35_Q, t("S36"), (
     <PullQuote
       text="Last time was the fake. This time is the real thing."
       at={0.25}
       perWord={0.18}
+      dur={t("S36") - S35_Q}
     >
       <Img src={raw("book/stanley-ad-lumbago.jpg")} style={{width: "100%", height: "100%", objectFit: "cover", filter: "sepia(.3) blur(8px) brightness(.36)"}}/>
       <SourceTag text={`${STANLEY}, leaf 71`}/>
@@ -514,35 +522,26 @@ const scenes = (): Scene[] => {
   // 36. S36: ad67 Circle "promises only what it can do under proof"
   add(doc(t("S36"), t("S37"), "ad67", [{id: "ad67_proof", at: cue("S36", "proof"), k: "circle"}]));
 
-  // 37. S37: 3 trade cards PrintStack + TESTIMONIALS
-  add(card(t("S37"), t("S38"), (
-    <>
-      <Desk kind="wood"/>
-      <PrintStack
-        dur={t("S38") - t("S37")}
-        items={[
-          {src: TRADE_CARDS[0], h: 580, x: 520, y: 540, tilt: -5, at: 0.08},
-          {src: TRADE_CARDS[1], h: 580, x: 820, y: 520, tilt: 2, at: 1.2},
-          {src: TRADE_CARDS[2], h: 580, x: 1100, y: 540, tilt: -3, at: Math.max(1.6, cue("S37", "answer") - t("S37"))},
-        ]}
-      />
-      <KeywordStack words={["TESTIMONIALS"]} at={[cue("S37", "Testimonials") - t("S37")]} x={1120} y={400} size={80}/>
-      <SourceTag text="Trade cards, 1880s–90s · Boston Public Library (illustrative)"/>
-    </>
-  )));
+  // 37. S37: Adams p. 4 testimonials column + TESTIMONIALS (keeps trade cards for S43)
+  add(doc(t("S37"), t("S38"), "gaf4", [{id: "gaf4_test", at: cue("S37", "Testimonials"), k: "box"}], {
+    start: focus(1236, 1500, 2200),
+    extra: (from) => <KeywordStack words={["TESTIMONIALS"]} at={[cue("S37", "Testimonials") - from]} x={1120} y={400} size={80}/>,
+  }));
 
   // 38. S38: Adams p. 4 + LowerThird Samuel Hopkins Adams
   add(doc(t("S38"), t("S39"), "gaf4", [{id: "gaf4_test", at: cue("S38", "Adams")}], {
     lower: {title: "Samuel Hopkins Adams", sub: "journalist, Collier's", at: cue("S38", "Adams")},
   }));
 
-  // 39. S39: PullQuote Adams 1906
-  add(card(t("S39"), t("S40"), (
+  // 39. S39: Keep Adams p. 4 (highlight "As to Testimonials") until "doesn't", then cut to PullQuote
+  add(doc(t("S39"), S39_Q, "gaf4", [{id: "gaf4_test", at: cue("S39", "medicine")}]));
+  add(card(S39_Q, t("S40"), (
     <PullQuote
       text="…doesn't bear witness to what it did for him."
       who="Samuel Hopkins Adams, 1906"
-      at={cue("S39", "doesn't") - t("S39")}
+      at={0.15}
       perWord={0.17}
+      dur={t("S40") - S39_Q}
     >
       <Img src={raw("colliers/gaf-1906-p04-testimonials.jpg")} style={{width: "100%", height: "100%", objectFit: "cover", filter: "sepia(.3) blur(8px) brightness(.36)"}}/>
       <SourceTag text={`${ADAMS}, p. 4`}/>
@@ -564,9 +563,9 @@ const scenes = (): Scene[] => {
       <PrintStack
         dur={s43show - t("S43")}
         items={[
-          {src: TRADE_CARDS[0], h: 620, x: 540, y: 540, tilt: -5, at: Math.max(0.1, cue("S43", "flooded") - t("S43")), caption: "Hood's Sarsaparilla"},
-          {src: TRADE_CARDS[1], h: 620, x: 960, y: 520, tilt: 1, at: Math.max(0.5, cue("S43", "bottles") - t("S43")), caption: "Tarrant's Seltzer"},
-          {src: TRADE_CARDS[2], h: 620, x: 1380, y: 540, tilt: 4, at: Math.max(0.9, cue("S43", "mail") - t("S43")), caption: "Thorn's Cough Cure"},
+          {src: TRADE_CARDS[0], h: 620, x: 540, y: 540, tilt: -5, at: cue("S43", "alone") - t("S43"), caption: "Hood's Sarsaparilla"},
+          {src: TRADE_CARDS[1], h: 620, x: 960, y: 520, tilt: 1, at: cue("S43", "bottles") - t("S43"), caption: "Tarrant's Seltzer"},
+          {src: TRADE_CARDS[2], h: 620, x: 1380, y: 540, tilt: 4, at: cue("S43", "formulas") - t("S43"), caption: "Thorn's Cough Cure"},
         ]}
       />
       <DateTag text="LATE 1800s · PATENT MEDICINES" at={cue("S43", "eighteen") - t("S43")}/>
@@ -586,28 +585,25 @@ const scenes = (): Scene[] => {
     />
   )));
 
-  // 44. S45: 2 PA newspaper clippings (1899 & 1901)
-  const s45mid = t("S45") + (t("S46") - t("S45")) * 0.52;
-  add(card(t("S45"), s45mid, (
+  // 44. S45: Stanley leaf 75 ad print on Desk (fallback per T-EN18: PA papers had no Stanley ad)
+  add(card(t("S45"), t("S46"), (
     <>
       <Desk kind="mat"/>
-      <Clipping src={raw("ads/pa-sn83031981-1899-09-01-seq-6.jpg")} imgW={MK.pa99.w} imgH={MK.pa99.h}
-        crop={[Math.max(0, MK.pa99_stanley.box[0] - 260), Math.max(0, MK.pa99_stanley.box[1] - 240), 620, 560]}
-        width={900} at={0.1} tilt={-1.5}/>
-      <DateTag text="SEPT. 1, 1899" at={0.2}/>
-      <SourceTag text="Democratic Watchman (Bellefonte, PA), Sept. 1, 1899"/>
+      <Print
+        src={raw("book/stanley-ad-pain-destroying.jpg")}
+        h={740}
+        x={640}
+        y={540}
+        tilt={-2}
+        at={0.08}
+        dur={t("S46") - t("S45")}
+        from="left"
+        caption="Stanley's Snake Oil Liniment ad, 1897"
+      />
+      <KeywordStack words={["NEWSPAPER ADVERTISING"]} at={[cue("S45", "Newspaper") - t("S45")]} x={1020} y={420} size={62}/>
+      <SourceTag text={`${STANLEY}, leaf 75`}/>
     </>
   )));
-  add(card(s45mid, t("S46"), (
-    <>
-      <Desk kind="mat"/>
-      <Clipping src={raw("ads/pa-sn86081854-1901-01-31-seq-1.jpg")} imgW={MK.pa01.w} imgH={MK.pa01.h}
-        crop={[Math.max(0, MK.pa01_stanley.box[0] - 260), Math.max(0, MK.pa01_stanley.box[1] - 260), 660, 540]}
-        width={920} at={0.1} tilt={1.5}/>
-      <DateTag text="JAN. 31, 1901" at={0.2}/>
-      <SourceTag text="Republican News Item (Laporte, PA), Jan. 31, 1901"/>
-    </>
-  ), {tr: "whip"}));
 
   // ============== PART FOUR — The Man Who Opened the Bottle (Scenes 45–67: S46–S75) ==============
   // 45. S46a: ChapterCard FOUR
@@ -650,14 +646,14 @@ const scenes = (): Scene[] => {
   )));
 
   // 50. S51: Keep gaf3 until "scandalously" - 0.3, then cut to PullQuote (no empty start)
-  const s51q = cue("S51", "scandalously") - 0.3;
-  add(doc(t("S51"), s51q, "gaf3", [{id: "gaf3_gull", at: cue("S51", "press"), k: "cam"}]));
-  add(card(s51q, t("S52"), (
+  add(doc(t("S51"), S51_Q, "gaf3", [{id: "gaf3_gull", at: cue("S51", "press"), k: "cam"}]));
+  add(card(S51_Q, t("S52"), (
     <PullQuote
       text="…as scandalously historic as the South Sea Bubble."
       who="Samuel Hopkins Adams, 1906"
       at={0.25}
       perWord={0.16}
+      dur={t("S52") - S51_Q}
     >
       <Img src={raw("colliers/gaf-1906-p03-gullible.jpg")} style={{width: "100%", height: "100%", objectFit: "cover", filter: "sepia(.3) blur(8px) brightness(.36)"}}/>
       <SourceTag text={`${ADAMS}, p. 3`}/>
@@ -681,18 +677,18 @@ const scenes = (): Scene[] => {
   )));
 
   // 53. S55: Keep Adams p. 12 until "They" - 0.3, then cut to PullQuote (no empty start)
-  const s55q = cue("S55", "They") - 0.3;
-  add(photoOverlay(t("S55"), s55q, raw("colliers/gaf-1906-p12-peruna.jpg"), MK.gaf12.w, MK.gaf12.h,
+  add(photoOverlay(t("S55"), S55_Q, raw("colliers/gaf-1906-p12-peruna.jpg"), MK.gaf12.w, MK.gaf12.h,
     focus(1236, 1500, 2100), focus(1236, 1100, 1650), `${ADAMS}, p. 12`, {
       filter: "sepia(.2) contrast(1.06)",
       extra: (from) => <KeywordStack words={["SOLD TO TEETOTALERS"]} at={[cue("S55", "drink") - from]} x={140} y={760} size={58}/>,
     }));
-  add(card(s55q, t("S56"), (
+  add(card(S55_Q, t("S56"), (
     <PullQuote
       text="They have faith in Peruna. It gives them a gentle stimulant and so they get well."
       who="Quoted by S. H. Adams, 1906"
       at={0.25}
       perWord={0.17}
+      dur={t("S56") - S55_Q}
     >
       <Img src={raw("colliers/gaf-1906-p12-peruna.jpg")} style={{width: "100%", height: "100%", objectFit: "cover", filter: "sepia(.3) blur(8px) brightness(.36)"}}/>
       <SourceTag text={`${ADAMS}, p. 4`}/>
@@ -766,10 +762,10 @@ const scenes = (): Scene[] => {
     />
   )));
 
-  // 61. S66: Callback Poison Squad (tighter crop) -> NJ 4944
+  // 61. S66: Callback Poison Squad (tight crop on left dining table, grayscale) -> NJ 4944
   const s66test = cue("S66", "tests") - 0.3;
-  add(photoOverlay(t("S66"), s66test, POISONSQ.src, POISONSQ.w, POISONSQ.h, focus(1200, 680, 1400), focus(1050, 660, 1200), POISONSQ.tag, {
-    filter: "grayscale(1) contrast(1.12)",
+  add(photoOverlay(t("S66"), s66test, POISONSQ.src, POISONSQ.w, POISONSQ.h, focus(460, 780, 960), focus(500, 740, 840), POISONSQ.tag, {
+    filter: "grayscale(1) contrast(1.15)",
     extra: (from) => <KeywordStack words={["BUREAU OF CHEMISTRY"]} at={[cue("S66", "Bureau") - from]} x={140} y={760} size={56}/>,
   }));
   add(doc(s66test, t("S67"), "nj", [{id: "nj_mineral", at: s66test + 0.1, k: "cam"}]));
@@ -821,14 +817,14 @@ const scenes = (): Scene[] => {
     extra: (from) => <KeywordStack words={["NO CONTEST"]} at={[cue("S73", "contest") - from]} x={1220} y={380} size={72}/>,
   }));
 
-  // 66. S74: BigNumber $20 over blurred NJ
+  // 66. S74: BigNumber $20 (cream on darkened NJ background for high contrast)
   add(card(t("S74"), t("S75"), (
-    <>
-      <Img src={raw("notice/fda-nj-4944-p592.jpg")} style={{width: "100%", height: "100%", objectFit: "cover", filter: "sepia(.3) blur(10px) brightness(.85)", opacity: 0.25}}/>
+    <AbsoluteFill style={{backgroundColor: "#16120d"}}>
+      <Img src={raw("notice/fda-nj-4944-p592.jpg")} style={{width: "100%", height: "100%", objectFit: "cover", filter: "sepia(.25) blur(6px) brightness(.6)", opacity: 0.55}}/>
       <BigNumber value={20} prefix="$" kicker="FEDERAL FINE · JUNE 15, 1916" label="U.S. v. Clark Stanley (N.J. 4944)"
-        at={cue("S74", "twenty") - t("S74")} dur={0.9} bg="transparent"/>
+        at={cue("S74", "twenty") - t("S74")} dur={0.9} color="#efe6d2" bg="transparent"/>
       <SourceTag text={FDA_NJ}/>
-    </>
+    </AbsoluteFill>
   ), {sfx: [{at: cue("S74", "twenty") - t("S74"), name: "thud", vol: 0.45}]}));
 
   // 67. S75: QuestionCard #2
@@ -840,6 +836,7 @@ const scenes = (): Scene[] => {
       iconAt={0.15}
       ruleAt={cue("S75", "cheapest") - t("S75")}
       pre={[{text: "$20 fine.", at: cue("S75", "Twenty") - t("S75")}]}
+      post={{text: "Tell me in the comments.", at: cue("S75", "got") - t("S75")}}
     />
   ), {tr: "dip"}));
 
@@ -877,16 +874,16 @@ const scenes = (): Scene[] => {
   add(photoOverlay(s80s, t("S81"), TONICS.src, TONICS.w, TONICS.h, focus(920, 1100, 1450), focus(920, 1020, 1250),
     "Puck, 'The Indian Medicine Show' (illustrative) · FDA History"));
 
-  // 72. S81: Coney Island film (different segment) + KeywordStack
+  // 72. S81: Edison Buffalo 1901 crowd film (esplanade walk) + KeywordStack
   add(card(t("S81"), t("S82"), (
     <>
-      <FilmClip src={FILM_CON} from={24} rate={0.9} crop={{scale: 1.1, pos: "50% 45%"}}/>
+      <FilmClip src={FILM_PAN} from={89} rate={0.9} crop={{scale: 1.1, pos: "50% 45%"}}/>
       <KeywordStack
         words={["mineral oil · red pepper", "THE FEELING OF SEEING IT"]}
         at={[cue("S81", "mineral") - t("S81"), cue("S81", "feeling") - t("S81")]}
         x={180} y={380} size={62}
       />
-      <SourceTag text="Edison film, Coney Island, 1903 (illustrative)"/>
+      <SourceTag text="Edison film, Buffalo, 1901 (illustrative)"/>
     </>
   ), {tr: "whip"}));
 
@@ -896,20 +893,22 @@ const scenes = (): Scene[] => {
     date: {text: "BROOKLYN · 1899", at: cue("S82", "Brooklyn")},
   }));
 
-  // 74. S83: PullQuote "Real proof, standing next to a false promise."
+  // 74. S83: PullQuote "Real proof, standing next to a false promise." + italic 2nd line on "oldest"
   add(card(t("S83"), t("S84"), (
     <PullQuote
       text="Real proof, standing next to a false promise."
-      who="The oldest formula in the business."
+      sub="The oldest formula in the business."
+      subAt={cue("S83", "oldest") - t("S83")}
       at={cue("S83", "Real") - t("S83")}
       perWord={0.28}
+      dur={t("S84") - t("S83")}
     >
       <Img src={BOTTLE.src} style={{width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) blur(10px) brightness(.32)"}}/>
       <SourceTag text={BOTTLE.tag}/>
     </PullQuote>
   )));
 
-  // 75. S84: EpEndCard — NEXT TIME · Boston, 1920 · Ponzi 1915 photo (Ep1 callback)
+  // 75. S84: EpEndCard — NEXT TIME · Boston, 1920 · Ponzi 1915 photo lands on "Ponzi"
   add(card(t("S84"), t("S85"), (
     <EpEndCard
       dur={t("S85") - t("S84")}
@@ -920,7 +919,7 @@ const scenes = (): Scene[] => {
       nextSub="Charles Ponzi"
       thumbSrc={rawEp1("loc-bain-1915-ponzi.jpg")}
       thumbCaption="Charles Ponzi, 1915 · Library of Congress"
-      thumbAt={cue("S84", "man") - t("S84")}
+      thumbAt={cue("S84", "Ponzi") - t("S84")}
       sources={EP2_SOURCES}
     />
   ), {tr: "dip"}));
@@ -950,9 +949,15 @@ export const EnEp02SnakeOil: React.FC = () => (
       narration={staticFile("en-ep02/vo/narration.wav")}
       lines={LINES}
       hideCaptions={[
+        [t("S08"), t("S09") - 0.05],
+        [S15_Q, t("S16") - 0.05],
         [cue("S28", "would"), t("S29") - 0.05],
+        [S35_Q, t("S36") - 0.05],
+        [S39_Q, t("S40") - 0.05],
+        [S51_Q, t("S52") - 0.05],
+        [S55_Q, t("S56") - 0.05],
         [cue("S75", "justice"), t("S76") - 0.05],
-        [t("S84"), LAST],
+        [t("S83"), LAST],
       ]}
     />
   </AbsoluteFill>

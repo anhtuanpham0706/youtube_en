@@ -116,20 +116,29 @@ export const ProvidenceMailMap: React.FC<{dur: number; tMail: number; tProv: num
             </div>
             <svg width={1080} height={680} viewBox="0 0 1080 680">
               {[160, 340, 520].map((y) => <line key={y} x1={40} y1={y} x2={1040} y2={y} stroke={C.muted} strokeWidth={1} strokeDasharray="6 8" opacity={0.35}/>)}
-              {/* Stylized US outline */}
-              <path d="M90,170 L820,140 L940,220 L890,340 L780,500 L560,570 L320,520 L120,420 Z"
-                fill="#e6dac0" stroke={C.ink} strokeWidth={3.5} opacity={0.88}/>
-              {/* Mail routes converging on Providence (895, 245) */}
-              <path d="M230,360 Q540,220 895,245" fill="none" stroke={C.red} strokeWidth={5} strokeDasharray={750} strokeDashoffset={750 * (1 - r1)}/>
-              <path d="M430,490 Q660,360 895,245" fill="none" stroke={C.red} strokeWidth={5} strokeDasharray={600} strokeDashoffset={600 * (1 - r2)}/>
-              <path d="M470,220 Q680,190 895,245" fill="none" stroke={C.red} strokeWidth={5} strokeDasharray={500} strokeDashoffset={500 * (1 - r3)}/>
-              <text x={350} y={335} fontFamily={FONT.serif} fontStyle="italic" fontSize={32} fill={C.red} opacity={r1}>50¢ by mail →</text>
+              {/* Simplified Rhode Island outline (west border, north MA border, Narragansett Bay cut on south-east) */}
+              <path d="M520,120 L745,112 L795,180 L840,255 L865,360 L820,420 L775,385 L750,470 L725,415 L695,530 L615,575 L525,585 L505,410 Z"
+                fill="#e6dac0" stroke={C.ink} strokeWidth={4} strokeLinejoin="round" opacity={0.92}/>
+              {/* Aquidneck Island */}
+              <path d="M775,405 L810,395 L818,475 L780,485 Z"
+                fill="#e6dac0" stroke={C.ink} strokeWidth={3} strokeLinejoin="round" opacity={0.92}/>
+              <text x={615} y={405} textAnchor="middle" fontFamily={FONT.serif} fontWeight={700} fontSize={32} letterSpacing={4} fill={C.ink} opacity={0.78}>
+                RHODE
+              </text>
+              <text x={615} y={445} textAnchor="middle" fontFamily={FONT.serif} fontWeight={700} fontSize={32} letterSpacing={4} fill={C.ink} opacity={0.78}>
+                ISLAND
+              </text>
+              {/* Mail routes from across the US converging on Providence (715, 250) */}
+              <path d="M80,210 Q380,150 715,250" fill="none" stroke={C.red} strokeWidth={5} strokeDasharray={700} strokeDashoffset={700 * (1 - r1)}/>
+              <path d="M80,360 Q390,320 715,250" fill="none" stroke={C.red} strokeWidth={5} strokeDasharray={700} strokeDashoffset={700 * (1 - r2)}/>
+              <path d="M120,520 Q420,440 715,250" fill="none" stroke={C.red} strokeWidth={5} strokeDasharray={700} strokeDashoffset={700 * (1 - r3)}/>
+              <text x={125} y={325} fontFamily={FONT.serif} fontStyle="italic" fontSize={34} fontWeight={700} fill={C.red} opacity={r1}>50¢ by mail →</text>
               <g opacity={pProv}>
-                <circle cx={895} cy={245} r={14} fill={C.red}/>
-                <circle cx={895} cy={245} r={28} fill="none" stroke={C.red} strokeWidth={3.5}/>
-                <rect x={630} y={70} width={410} height={115} fill="#f7f1e2" stroke={C.red} strokeWidth={4} rx={4}/>
-                <text x={835} y={120} textAnchor="middle" fontFamily={FONT.serif} fontWeight={700} fontSize={38} fill={C.ink}>PROVIDENCE, R.I.</text>
-                <text x={835} y={162} textAnchor="middle" fontFamily="Courier New, monospace" fontSize={26} fill={C.red}>P.O. Box 1482</text>
+                <circle cx={715} cy={250} r={14} fill={C.red}/>
+                <circle cx={715} cy={250} r={28} fill="none" stroke={C.red} strokeWidth={3.5}/>
+                <rect x={630} y={24} width={410} height={115} fill="#f7f1e2" stroke={C.red} strokeWidth={4} rx={4}/>
+                <text x={835} y={74} textAnchor="middle" fontFamily={FONT.serif} fontWeight={700} fontSize={38} fill={C.ink}>PROVIDENCE, R.I.</text>
+                <text x={835} y={116} textAnchor="middle" fontFamily="Courier New, monospace" fontSize={26} fill={C.red}>P.O. Box 1482</text>
               </g>
             </svg>
           </div>
