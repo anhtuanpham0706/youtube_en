@@ -8,7 +8,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN22: sửa 2 P1 + 4 P2 tập 2 → dựng v3** | `docs/tasks/T-EN22-antigravity-ep02-v3-fixes.md`, `docs/reports/T-EN22-antigravity-report.md` | Xong T-EN22, chờ Claude (soát nhanh v3). **Tiếp theo T-EN20**: tham khảo hiệu ứng dựng + gom phim PD (`docs/tasks/T-EN20-antigravity-fx-research.md`) |
+| **Antigravity** | **T-EN20: tham khảo hiệu ứng 8 kênh + gom 20 phim PD** | `docs/tasks/T-EN20-antigravity-fx-research.md`, `docs/reports/T-EN20-antigravity-report.md` | Xong T-EN20, chờ Claude (tổng hợp hiệu ứng + soát nhanh v3 T-EN22) |
 | **Claude Code** | 1) Khi T-EN22 xong: soát nhanh v3 (1:34–1:42, 10:22–10:32) → bàn giao anh Tuấn (mục tiêu đăng 12–13/12) 2) Khi T-EN20 xong: tổng hợp catalog hiệu ứng → ghi hiệu ứng nào dùng cho loại cảnh nào → giao task cài 3) Tập 3 Ponzi B0–B2: chờ anh Tuấn bảo | `docs/reviews/T-EN21-ep02-v2-cut-review.md` | Chờ T-EN22 |
 | **Anh Tuấn** | **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12)** theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
 
@@ -39,7 +39,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 
 ## Nhật ký gần nhất
 
-- **04/12/2026 (tối):** T-EN22 xong (tập 2 v3 sửa đủ 2 P1 + 4 P2, phone −1,6 dBTP / 48 kHz, `sheet-v3-fix.jpg`); chờ Claude soát nhanh v3.
+- **04/12/2026 (tối):** T-EN22 xong (tập 2 v3) và T-EN20 xong (`fx-catalog.md` 8 kênh + 20 phim PD `public/stock-pd/`); chờ Claude soát nhanh v3 & tổng hợp hiệu ứng.
 - **04/12/2026:** T-EN19 xong → cut-review v2 đạt có điều kiện; giao T-EN22 (v3). Giao T-EN20 (hiệu ứng + phim PD).
 - **03/12/2026 (tối):** T-EN17 xong; cut-review tập 2 v1 chưa đạt → giao T-EN19.
 - **03/12/2026:** tập 1 v5c duyệt + đóng gói; shotlist tập 2 + giao T-EN17; mô tả kênh. Chi tiết: `docs/LOG.md`.
