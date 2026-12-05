@@ -39,6 +39,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 
 ## Nhật ký gần nhất
 
+- **05/12/2026 (đêm):** đọc YouTube Machine 1.4.0 (README, CHANGELOG, đầu các tool) → đề xuất 5 thay đổi quy trình `docs/reports/2026-12-05-hoc-tu-youtube-machine.md`; chờ anh Tuấn chọn áp mục nào.
 - **05/12/2026:** T-EN26 xong (khảo sát 54 video/9 kênh + 6 mẫu thumbnail mới N1–N3 tập 1–2) & T-EN25 xong (6 FX mới + `FX-Lab` + zero-diff); chờ Claude chọn thumbnail & soát `FX-Lab`.
 - **05/12/2026 (khuya):** checklist đăng video `docs/UPLOAD-CHECKLIST.md` cho buổi đăng tập 1.
 - **05/12/2026 (tối):** anh Tuấn chốt thumbnail tập 1 N3, tập 2 N2; `docs/BRAND.md` mục 6 đổi sang hệ mới.
