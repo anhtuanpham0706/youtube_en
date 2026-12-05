@@ -4,9 +4,28 @@
 - **Nhóm:** A (cơn sốt, lừa đảo, MLM) / B (quảng cáo, tiêu dùng xưa)
 - **Thời lượng dự kiến:** 10–15 phút
 
+## Tiêu đề và thumbnail (chốt trước khi viết)
+
+| # | Tiêu đề (≤ 60 ký tự, đo bằng `so-lieu.mjs tieu-de`) | Ý thumbnail (hình chính · chữ ≤ 4 từ) |
+|---|---|---|
+| A | | |
+| B | | |
+
+## Bằng chứng có người xem (3–5 video vượt trội cùng đề)
+
+| Video | Kênh (sub) | Lượt xem | Hệ số vượt trội | Học gì / thiếu gì |
+|---|---|---|---|---|
+
+Nguồn: radar (`docs/WORKFLOW.md` 2b) hoặc tìm tay. Không có video nào vượt trội → nói rõ, anh Tuấn quyết.
+
+## Khác tập trước (`docs/so-khac-biet.md`)
+
+- Cách mở / cú lật / cách kết / đồ họa chủ lực: khác ở cột nào?
+- Bài học từ `docs/learnings.md` áp vào tập này:
+
 ## Câu chuyện trong 3 câu
 
-1. Mở bằng cảnh gì (một khoảnh khắc có đám đông, có ngày tháng):
+1. Mở bằng cảnh gì (một khoảnh khắc có đám đông, có ngày tháng; câu ngắn, có câu hỏi trong 30 s đầu):
 2. Cơ chế lừa / cơn sốt vận hành thế nào:
 3. Kết: ai giữ tiền, bài học về đám đông:
 

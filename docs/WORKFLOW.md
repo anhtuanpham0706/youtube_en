@@ -18,17 +18,20 @@ Mỗi tập một thư mục `research/en-01/epNN-<slug>/`. Mỗi bước sinh r
 
 | Bước | Ai | Đầu vào | Đầu ra | Cổng |
 |---|---|---|---|---|
-| **B0 Brief** | Claude | `ep-lineup`, ý anh Tuấn | `brief.md` (mẫu `docs/templates/brief.md`) | ⛔ Anh chốt đề |
+| **B0 Brief** | Claude | `ep-lineup`, radar (mục 2b), `docs/so-khac-biet.md`, `docs/learnings.md` | `brief.md` (mẫu `docs/templates/brief.md`): **2 tiêu đề + ý thumbnail + 3–5 video vượt trội cùng đề + khuôn khác tập trước** | ⛔ Anh chốt đề **và tiêu đề/ý thumbnail** |
 | **B1 Tư liệu** | Anti | `brief.md` | `public/epNN/raw/`, `public/epNN/film/`, `sources.md`, `notes.md` (trích dẫn có trang), `ocr/`, `refs.md` (video/tài liệu tham khảo), `public/epNN/contact-sheet-raw.jpg` | Claude soát độ phủ (mục 2a) |
-| **B2 Kịch bản** | Claude | `notes.md`, `brief.md` | `script-vi.md` + mục "Dữ kiện cần kiểm" + 2–3 câu hỏi mở (luật nội dung, `docs/CHANNEL.md`) | ⛔ Anh duyệt VI |
-| **B3 Kiểm + EN** | Claude (`fact-checker`) | `script-vi.md` | `fact-check.md`, `script-en.md`, `gaps.json` | Không còn mục Sai |
+| **B2 Kịch bản** | Claude | `notes.md`, `brief.md` | `script-vi.md` + mục "Dữ kiện cần kiểm" + 2–3 câu hỏi mở (luật nội dung, `docs/CHANNEL.md`); mở đầu theo luật 30 giây (mục 2c); ghi dòng mới vào `docs/so-khac-biet.md` | ⛔ Anh duyệt VI |
+| **B3 Kiểm + EN** | Claude (`fact-checker`) | `script-vi.md` | `fact-check.md`, `script-en.md`, `gaps.json`, `voice.txt` | Không còn mục Sai; `voice_lint --chi-30s` 0 LỖI (mục 2c) |
 | **B4 Giọng** | Anti | `script-en.md` | `public/epNN/vo/` (`timing.json` có mốc từng chữ) | Giọng theo STATE |
-| **B5 Shotlist** | Claude | `script-en.md`, `contact-sheet-raw.jpg`, `sources.md` | `shotlist.md` (mẫu `docs/templates/shotlist.md`) | — |
-| **B6 Dựng + render** | Anti | `shotlist.md`, skill dựng | `src/episodes/EnEpNN*.tsx`, `out/epNN/epNN-vK.mp4`, `-phone.mp4`, `.srt`, `sheet-vK-*.jpg`, báo cáo | Tự soát đủ checklist |
-| **B7 Soát** | Claude (`cut-reviewer`) | mp4 + sheet + shotlist | `docs/reviews/<task>-vK-cut-review.md` | 0 P0, 0 P1 |
+| **B5 Shotlist** | Claude | `script-en.md`, `contact-sheet-raw.jpg`, `sources.md` | `shotlist.md` (mẫu `docs/templates/shotlist.md`) | 3 ngưỡng nhịp (mục 2c) |
+| **B6a Dựng 60 s đầu** | Anti | `shotlist.md`, skill dựng | `out/epNN/epNN-hook-vK.mp4` (cold open + ~10 s vào phần 1), `soat/` của đoạn đó, báo cáo ngắn | Tự soát + `soat.mjs` |
+| **B7a Soát hook** | Claude (`cut-reviewer`, nhẹ) | hook mp4 + `soat.md` + shotlist | `docs/reviews/<task>-hook-review.md` | 0 P0/P1 → mới dựng tiếp |
+| **B6 Dựng + render** | Anti | `shotlist.md`, hook đã đạt | `src/episodes/EnEpNN*.tsx`, `out/epNN/epNN-vK.mp4`, `-phone.mp4`, `.srt`, `sheet-vK-*.jpg`, `soat/soat.md`, báo cáo | Tự soát đủ checklist + `soat.mjs` |
+| **B7 Soát** | Claude (`cut-reviewer`) | mp4 + sheet + `soat.md` + shotlist | `docs/reviews/<task>-vK-cut-review.md` | 0 P0, 0 P1 |
 | **B8 Sửa** | Anti | danh sách sửa của Claude | bản `vK+1` | Quay lại B7 |
 | **B9 Duyệt** | Anh Tuấn | bản điện thoại | Đồng ý / sửa | ⛔ |
-| **B10 Đóng gói** | Claude + Anti | `sources.md` | Claude: `publish.md` (tiêu đề, mô tả có nguồn, tag). Anti: thumbnail từ tư liệu thật | Anh đăng |
+| **B10 Đóng gói** | Claude + Anti | `sources.md`, tiêu đề/ý thumbnail đã chốt ở B0 | Claude: `publish.md` (tiêu đề, mô tả có nguồn, tag). Anti: 2–3 thumbnail từ tư liệu thật + tờ so cỡ nhỏ (`lam-thumbnail.mjs so`) | Anh đăng |
+| **B11 Học (48 giờ, 7 ngày)** | Anh Tuấn + Claude | CSV xuất từ Studio | Dòng mới trong `docs/learnings.md`: số, tầng nghẽn, 1–2 điều đổi cho tập sau | Đọc ở B0 tập sau |
 
 ### 2a. Nghiên cứu sâu (anh Tuấn chốt 05/12/2026, áp dụng từ tập 3)
 
@@ -43,7 +46,24 @@ Giữa hai tập có cả tuần, nên ưu tiên tập kỹ hơn tập nhanh. Ng
 - **Cổng mới:** trước khi viết kịch bản, Claude soát `notes.md` + `sources.md` + `refs.md`. Thiếu thì giao Anti tìm thêm (B1 lượt 2), không viết khi tư liệu còn mỏng.
 - **Lịch:** bắt đầu B0 của tập sau khi tập trước còn ít nhất 2 tuần nữa mới tới ngày đăng.
 
-Ghép bước để đỡ vòng qua lại: B4 và B5 chạy song song; B6 chỉ bắt đầu khi có cả hai.
+### 2b. Chọn đề bằng radar (từ tập 4)
+
+- Claude chạy (lệnh ngắn, đọc dữ liệu công khai): `cd ~/Downloads/youtube-machine && node tools/radar.mjs tuan --kenh crowd-ledger`. Từ hạt giống ở `channels/crowd-ledger/kenh/nghien-cuu/hat-giong.txt`.
+- Lấy từ radar: video vượt trội ở kênh nhỏ, độ tràn, khuôn tiêu đề đang lên. Khuôn chỉ để học cấu trúc, không chép.
+- Tiêu đề ứng viên đo bằng `node tools/so-lieu.mjs tieu-de "..."` (độ dài, trùng khuôn).
+
+### 2c. Luật giữ chân đo bằng máy (anh Tuấn chốt 05/12/2026, từ tập 3)
+
+- **30 giây đầu (B2, B3):** khoảng 75 từ đầu, mỗi câu < 15 từ, có ≥ 1 câu hỏi, không chào hỏi/giới thiệu kênh/xin đăng ký. Kiểm: `python3 scripts/script_to_voice.py <script-en.md>` rồi `node ~/Downloads/youtube-machine/.agents/skills/yt-07-script/scripts/voice_lint.mjs <voice.txt> --chi-30s`. Phải 0 LỖI.
+- **Nhịp cảnh (B5):** 30 s đầu ≥ 6 lần đổi cảnh; ảnh tĩnh đứng > 3,5 s phải ghi `GIỮ` ở cột Ghi chú (có lý do: trang chữ cần đọc, khoảnh khắc lặng); tối đa 6 cảnh `GIỮ`; không cảnh nào > 20 s.
+- **Soát máy (B6a, B6, B8):** Anti chạy `node ~/Downloads/youtube-machine/tools/soat.mjs <mp4> --ra out/epNN/soat-vK --loai dai`, đính số chính của `soat.md` vào báo cáo. cut-reviewer đọc `soat.md` thay vì tự đo lại; chỉ đo khi số đáng ngờ.
+- **Chống lặp khuôn (B0, B2):** `docs/so-khac-biet.md` ghi khuôn mỗi tập (cách mở, cú lật, cách kết, đồ họa chủ lực). Tập mới phải khác tập liền trước ít nhất 2 cột.
+
+### 2d. Công cụ YouTube Machine
+
+Bản mua dùng riêng, giấy phép cấm đăng lại → **không chép file của họ vào repo này**. Gọi thẳng từ `~/Downloads/youtube-machine/`; dữ liệu kênh của họ nằm ở `channels/crowd-ledger/` (không lên git). Lệnh dùng `channels/...` tương đối nên `radar`, `so-lieu`, `nhap-studio` phải chạy với `cd ~/Downloads/youtube-machine`.
+
+Ghép bước để đỡ vòng qua lại: B4 và B5 chạy song song; B6a chỉ bắt đầu khi có cả hai; B6 (phần còn lại) chỉ sau khi hook đạt B7a.
 
 ## 3. Giao việc
 
@@ -88,3 +108,5 @@ Ghép bước để đỡ vòng qua lại: B4 và B5 chạy song song; B6 chỉ 
 | `.agents/skills/style-archival-crowd-doc/SKILL.md` | Antigravity dựng; Claude viết shotlist |
 | `README.md` | Lệnh render, lưu ý kỹ thuật |
 | `docs/templates/` | Mẫu brief, shotlist, task, báo cáo |
+| `docs/learnings.md` | B0 mỗi tập, sau mỗi lần có số liệu |
+| `docs/so-khac-biet.md` | B0, B2 |

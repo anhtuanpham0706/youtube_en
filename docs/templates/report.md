@@ -16,6 +16,7 @@ Tối đa 40 dòng. Không dán log; log để trong `out/`.
 - Âm lượng: ... LUFS, đỉnh ... dBTP (`loudnorm print_format=summary`)
 - Bản điện thoại: ... MB
 - `npx tsc --noEmit -p .`: sạch / lỗi
+- `soat.mjs` (`out/epNN/soat-vK/soat.md`): khung đen ..., hình đứng yên ..., tiếng tắt ..., âm lượng ... (dán số, không dán log)
 
 ## Tự soát
 

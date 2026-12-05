@@ -18,6 +18,8 @@
 
 ## Tự soát trước khi báo xong
 
+- [ ] `node ~/Downloads/youtube-machine/tools/soat.mjs <mp4> --ra out/epNN/soat-vK --loai dai`, số chính ghi vào báo cáo
+- [ ] Xem `to-khung.jpg` và `thu-nho.jpg` (chữ đọc được ở cỡ điện thoại)
 - [ ] ...
 
 ## Không làm
