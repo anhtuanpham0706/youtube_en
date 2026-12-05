@@ -4,6 +4,8 @@ Người làm: anh Tuấn. Đánh dấu từng ô theo thứ tự. Chữ tiếng
 
 ## A. Chuẩn bị file (5 phút, làm trên máy)
 
+**Đã gom sẵn (05/12):** `out/upload-ep01/` gồm `1-kenh/` (avatar, banner, watermark, `mo-ta-kenh.txt`, `tu-khoa-kenh.txt`) và `2-video/` (mp4, srt, thumbnail N3, `1-tieu-de.txt`, `2-mo-ta.txt`, `3-tag.txt`, `4-binh-luan-ghim.txt`). Mở file .txt → Cmd+A → Cmd+C → dán vào Studio.
+
 - [ ] Video tập 1: `out/en-ep01/en-ep01-v5c.mp4` (706 MB, 1080p, 12:38)
 - [ ] Phụ đề: `out/en-ep01/en-ep01.srt`
 - [ ] Thumbnail: `out/brand/Thumb-EP01-N3.png`
