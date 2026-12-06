@@ -1,7 +1,7 @@
 # Tập 2: gói đăng YouTube (B10)
 
 - **Người viết:** Claude Code, 04/12/2026 · **Bản dựng:** v3, đạt cut-review (`docs/reviews/T-EN23-ep02-v3-cut-review.md`) · **Anh Tuấn duyệt:** chưa
-- **Video:** `out/en-ep02/en-ep02-v4.mp4` (đang làm T-EN32; v3 cũ 10:39) · **Phụ đề:** `out/en-ep02/en-ep02.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP02-V1.png` (anh Tuấn chốt 06/12/2026, thay N2)
+- **Video:** `out/en-ep02/en-ep02-v4.mp4` (v4 ~10:16, đang làm T-EN32a; v3 cũ 10:39) · **Phụ đề:** `out/en-ep02/en-ep02.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP02-V1.png` (anh Tuấn chốt 06/12/2026, thay N2)
 - Phần tiếng Anh dưới đây **chép nguyên** vào YouTube Studio.
 - **Lịch:** đăng 12–13/12, sau tập 1 một tuần.
 
@@ -24,13 +24,13 @@ This is the story of Clark Stanley, the patent medicine boom, the journalist who
 
 Chapters
 0:00 The real snake oil salesman
-0:45 The Rattlesnake King
-1:59 The Show
-3:26 The Pitch
-5:37 The Great American Fraud
-7:32 The Law
-8:13 Stanley's Turn
-9:25 What He Left Behind
+0:38 The Rattlesnake King
+1:52 The Show
+3:19 The Pitch
+5:30 The Great American Fraud
+7:25 The Law
+8:06 Stanley's Turn
+9:18 What He Left Behind
 
 Previous episode — the Ponzi scheme before Ponzi: [EP1 LINK]
 

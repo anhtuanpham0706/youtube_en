@@ -1,460 +1,397 @@
 {
  "voice": "novai:JBFqnCBsd6RMkjVDRZzb",
  "model": "eleven_multilingual_v2",
- "total": 636.733,
+ "total": 613.045,
  "lines": [
   {
    "id": "S01",
-   "text": "You know the phrase \"snake oil.\" There was a real snake oil salesman.",
+   "text": "What was inside a bottle of real snake oil? One day, federal chemists finally looked.",
    "start": 0.6,
-   "dur": 4.551,
+   "dur": 5.108,
    "words": [
     {
-     "w": "You",
-     "t0": 0.08,
-     "t1": 0.18
-    },
-    {
-     "w": "know",
-     "t0": 0.18,
-     "t1": 0.321
-    },
-    {
-     "w": "the",
-     "t0": 0.361,
-     "t1": 0.441
-    },
-    {
-     "w": "phrase",
-     "t0": 0.501,
-     "t1": 0.922
-    },
-    {
-     "w": "snake",
-     "t0": 1.083,
-     "t1": 1.403
-    },
-    {
-     "w": "oil",
-     "t0": 1.464,
-     "t1": 1.644
-    },
-    {
-     "w": "There",
-     "t0": 2.346,
-     "t1": 2.466
+     "w": "What",
+     "t0": 0.06,
+     "t1": 0.2
     },
     {
      "w": "was",
-     "t0": 2.466,
-     "t1": 2.566
+     "t0": 0.22,
+     "t1": 0.321
+    },
+    {
+     "w": "inside",
+     "t0": 0.361,
+     "t1": 0.841
     },
     {
      "w": "a",
-     "t0": 2.606,
-     "t1": 2.626
+     "t0": 0.861,
+     "t1": 0.881
+    },
+    {
+     "w": "bottle",
+     "t0": 0.922,
+     "t1": 1.182
+    },
+    {
+     "w": "of",
+     "t0": 1.202,
+     "t1": 1.262
     },
     {
      "w": "real",
-     "t0": 2.707,
-     "t1": 2.947
+     "t0": 1.342,
+     "t1": 1.583
     },
     {
      "w": "snake",
-     "t0": 3.067,
-     "t1": 3.368
+     "t0": 1.663,
+     "t1": 1.983
     },
     {
      "w": "oil",
-     "t0": 3.428,
-     "t1": 3.589
+     "t0": 2.023,
+     "t1": 2.224
     },
     {
-     "w": "salesman",
-     "t0": 3.669,
-     "t1": 4.19
+     "w": "One",
+     "t0": 2.885,
+     "t1": 3.025
+    },
+    {
+     "w": "day",
+     "t0": 3.045,
+     "t1": 3.225
+    },
+    {
+     "w": "federal",
+     "t0": 3.345,
+     "t1": 3.646
+    },
+    {
+     "w": "chemists",
+     "t0": 3.686,
+     "t1": 4.087
+    },
+    {
+     "w": "finally",
+     "t0": 4.127,
+     "t1": 4.487
+    },
+    {
+     "w": "looked",
+     "t0": 4.547,
+     "t1": 4.848
     }
    ]
   },
   {
    "id": "S02",
-   "text": "Chicago, eighteen ninety-three. In front of a World's Fair crowd, by his own account, a self-proclaimed Texas cowboy killed rattlesnakes and turned them into medicine.",
-   "start": 5.751,
-   "dur": 10.124,
+   "text": "Clark Stanley called himself the Rattlesnake King. Fifty cents a bottle.",
+   "start": 6.308,
+   "dur": 4.319,
    "words": [
     {
-     "w": "Chicago",
-     "t0": 0.08,
-     "t1": 0.521
+     "w": "Clark",
+     "t0": 0.06,
+     "t1": 0.341
     },
     {
-     "w": "eighteen",
-     "t0": 0.581,
-     "t1": 1.063
+     "w": "Stanley",
+     "t0": 0.422,
+     "t1": 0.783
     },
     {
-     "w": "ninety-three",
-     "t0": 1.103,
-     "t1": 1.664
+     "w": "called",
+     "t0": 0.864,
+     "t1": 1.065
     },
     {
-     "w": "In",
-     "t0": 2.446,
-     "t1": 2.526
+     "w": "himself",
+     "t0": 1.085,
+     "t1": 1.466
     },
     {
-     "w": "front",
-     "t0": 2.566,
-     "t1": 2.767
+     "w": "the",
+     "t0": 1.507,
+     "t1": 1.587
     },
     {
-     "w": "of",
-     "t0": 2.807,
-     "t1": 2.867
+     "w": "Rattlesnake",
+     "t0": 1.627,
+     "t1": 2.21
     },
     {
-     "w": "a",
-     "t0": 2.907,
-     "t1": 2.927
+     "w": "King",
+     "t0": 2.27,
+     "t1": 2.531
     },
     {
-     "w": "World's",
-     "t0": 3.007,
-     "t1": 3.348
+     "w": "Fifty",
+     "t0": 3.033,
+     "t1": 3.274
     },
     {
-     "w": "Fair",
-     "t0": 3.388,
-     "t1": 3.588
-    },
-    {
-     "w": "crowd",
-     "t0": 3.649,
-     "t1": 4.05
-    },
-    {
-     "w": "by",
-     "t0": 4.31,
-     "t1": 4.43
-    },
-    {
-     "w": "his",
-     "t0": 4.471,
-     "t1": 4.591
-    },
-    {
-     "w": "own",
-     "t0": 4.631,
-     "t1": 4.751
-    },
-    {
-     "w": "account",
-     "t0": 4.771,
-     "t1": 5.132
+     "w": "cents",
+     "t0": 3.355,
+     "t1": 3.596
     },
     {
      "w": "a",
-     "t0": 5.413,
-     "t1": 5.433
+     "t0": 3.636,
+     "t1": 3.656
     },
     {
-     "w": "self-proclaimed",
-     "t0": 5.533,
-     "t1": 6.235
-    },
-    {
-     "w": "Texas",
-     "t0": 6.335,
-     "t1": 6.696
-    },
-    {
-     "w": "cowboy",
-     "t0": 6.756,
-     "t1": 7.197
-    },
-    {
-     "w": "killed",
-     "t0": 7.297,
-     "t1": 7.558
-    },
-    {
-     "w": "rattlesnakes",
-     "t0": 7.638,
-     "t1": 8.3
-    },
-    {
-     "w": "and",
-     "t0": 8.54,
-     "t1": 8.66
-    },
-    {
-     "w": "turned",
-     "t0": 8.701,
-     "t1": 8.941
-    },
-    {
-     "w": "them",
-     "t0": 8.961,
-     "t1": 9.061
-    },
-    {
-     "w": "into",
-     "t0": 9.102,
-     "t1": 9.262
-    },
-    {
-     "w": "medicine",
-     "t0": 9.302,
-     "t1": 9.763
+     "w": "bottle",
+     "t0": 3.696,
+     "t1": 4.018
     }
    ]
   },
   {
    "id": "S03",
-   "text": "Not one snake. Hundreds of them.",
-   "start": 16.325,
-   "dur": 2.09,
+   "text": "Chicago, eighteen ninety-three. He claimed he killed hundreds of rattlesnakes before a World's Fair crowd.",
+   "start": 11.077,
+   "dur": 6.409,
    "words": [
     {
-     "w": "Not",
+     "w": "Chicago",
      "t0": 0.06,
-     "t1": 0.221
+     "t1": 0.561
     },
     {
-     "w": "one",
-     "t0": 0.342,
-     "t1": 0.502
+     "w": "eighteen",
+     "t0": 1.021,
+     "t1": 1.342
     },
     {
-     "w": "snake",
-     "t0": 0.603,
-     "t1": 0.965
+     "w": "ninety-three",
+     "t0": 1.402,
+     "t1": 2.003
     },
     {
-     "w": "Hundreds",
-     "t0": 1.125,
-     "t1": 1.487
+     "w": "He",
+     "t0": 2.664,
+     "t1": 2.724
+    },
+    {
+     "w": "claimed",
+     "t0": 2.804,
+     "t1": 3.104
+    },
+    {
+     "w": "he",
+     "t0": 3.144,
+     "t1": 3.184
+    },
+    {
+     "w": "killed",
+     "t0": 3.244,
+     "t1": 3.505
+    },
+    {
+     "w": "hundreds",
+     "t0": 3.565,
+     "t1": 3.925
     },
     {
      "w": "of",
-     "t0": 1.507,
-     "t1": 1.587
+     "t0": 3.925,
+     "t1": 4.005
     },
     {
-     "w": "them",
-     "t0": 1.628,
-     "t1": 1.768
+     "w": "rattlesnakes",
+     "t0": 4.066,
+     "t1": 4.706
+    },
+    {
+     "w": "before",
+     "t0": 4.746,
+     "t1": 5.047
+    },
+    {
+     "w": "a",
+     "t0": 5.067,
+     "t1": 5.087
+    },
+    {
+     "w": "World's",
+     "t0": 5.147,
+     "t1": 5.467
+    },
+    {
+     "w": "Fair",
+     "t0": 5.527,
+     "t1": 5.728
+    },
+    {
+     "w": "crowd",
+     "t0": 5.788,
+     "t1": 6.168
     }
    ]
   },
   {
    "id": "S04",
-   "text": "Fifty cents a bottle.",
-   "start": 18.865,
-   "dur": 1.393,
+   "text": "By his own account, he turned them into medicine right there.",
+   "start": 17.936,
+   "dur": 3.297,
    "words": [
     {
-     "w": "Fifty",
-     "t0": 0.081,
-     "t1": 0.323
+     "w": "By",
+     "t0": 0.08,
+     "t1": 0.201
     },
     {
-     "w": "cents",
-     "t0": 0.384,
-     "t1": 0.606
+     "w": "his",
+     "t0": 0.241,
+     "t1": 0.362
     },
     {
-     "w": "a",
-     "t0": 0.646,
-     "t1": 0.666
+     "w": "own",
+     "t0": 0.422,
+     "t1": 0.543
     },
     {
-     "w": "bottle",
-     "t0": 0.707,
-     "t1": 1.05
-    }
-   ]
-  },
-  {
-   "id": "S05",
-   "text": "His name was Clark Stanley. The Rattlesnake King.",
-   "start": 20.958,
-   "dur": 3.204,
-   "words": [
-    {
-     "w": "His",
-     "t0": 0.081,
-     "t1": 0.202
+     "w": "account",
+     "t0": 0.563,
+     "t1": 0.945
     },
     {
-     "w": "name",
-     "t0": 0.262,
-     "t1": 0.484
+     "w": "he",
+     "t0": 1.206,
+     "t1": 1.267
     },
     {
-     "w": "was",
-     "t0": 0.504,
-     "t1": 0.605
+     "w": "turned",
+     "t0": 1.347,
+     "t1": 1.608
     },
     {
-     "w": "Clark",
-     "t0": 0.665,
-     "t1": 0.947
+     "w": "them",
+     "t0": 1.608,
+     "t1": 1.709
     },
     {
-     "w": "Stanley",
-     "t0": 1.008,
-     "t1": 1.431
+     "w": "into",
+     "t0": 1.749,
+     "t1": 1.91
     },
     {
-     "w": "The",
-     "t0": 1.773,
-     "t1": 1.854
+     "w": "medicine",
+     "t0": 1.99,
+     "t1": 2.393
     },
     {
-     "w": "Rattlesnake",
-     "t0": 1.915,
-     "t1": 2.539
+     "w": "right",
+     "t0": 2.453,
+     "t1": 2.674
     },
     {
-     "w": "King",
-     "t0": 2.559,
-     "t1": 2.842
+     "w": "there",
+     "t0": 2.734,
+     "t1": 2.996
     }
    ]
   },
   {
    "id": "S06",
-   "text": "More than twenty years later, the United States government sent one of his bottles to a lab. They found all sorts of things inside.",
-   "start": 24.612,
-   "dur": 7.523,
+   "text": "Over twenty years later, the government ran a lab test. They found all sorts of things inside.",
+   "start": 21.933,
+   "dur": 5.805,
    "words": [
     {
-     "w": "More",
+     "w": "Over",
      "t0": 0.06,
-     "t1": 0.241
-    },
-    {
-     "w": "than",
-     "t0": 0.261,
-     "t1": 0.381
+     "t1": 0.24
     },
     {
      "w": "twenty",
-     "t0": 0.441,
-     "t1": 0.742
+     "t0": 0.28,
+     "t1": 0.581
     },
     {
      "w": "years",
-     "t0": 0.802,
-     "t1": 1.023
+     "t0": 0.641,
+     "t1": 0.861
     },
     {
      "w": "later",
-     "t0": 1.083,
-     "t1": 1.384
+     "t0": 0.921,
+     "t1": 1.221
     },
     {
      "w": "the",
-     "t0": 1.645,
-     "t1": 1.725
-    },
-    {
-     "w": "United",
-     "t0": 1.765,
-     "t1": 2.127
-    },
-    {
-     "w": "States",
-     "t0": 2.167,
-     "t1": 2.468
+     "t0": 1.561,
+     "t1": 1.661
     },
     {
      "w": "government",
-     "t0": 2.508,
-     "t1": 2.909
+     "t0": 1.681,
+     "t1": 2.062
     },
     {
-     "w": "sent",
-     "t0": 3.049,
-     "t1": 3.23
-    },
-    {
-     "w": "one",
-     "t0": 3.31,
-     "t1": 3.411
-    },
-    {
-     "w": "of",
-     "t0": 3.411,
-     "t1": 3.471
-    },
-    {
-     "w": "his",
-     "t0": 3.491,
-     "t1": 3.591
-    },
-    {
-     "w": "bottles",
-     "t0": 3.651,
-     "t1": 4.032
-    },
-    {
-     "w": "to",
-     "t0": 4.093,
-     "t1": 4.153
+     "w": "ran",
+     "t0": 2.122,
+     "t1": 2.282
     },
     {
      "w": "a",
-     "t0": 4.213,
-     "t1": 4.233
+     "t0": 2.302,
+     "t1": 2.322
     },
     {
      "w": "lab",
-     "t0": 4.293,
-     "t1": 4.554
+     "t0": 2.402,
+     "t1": 2.582
+    },
+    {
+     "w": "test",
+     "t0": 2.662,
+     "t1": 3.023
     },
     {
      "w": "They",
-     "t0": 5.236,
-     "t1": 5.336
+     "t0": 3.623,
+     "t1": 3.723
     },
     {
      "w": "found",
-     "t0": 5.357,
-     "t1": 5.597
+     "t0": 3.743,
+     "t1": 3.983
     },
     {
      "w": "all",
-     "t0": 5.698,
-     "t1": 5.818
+     "t0": 4.084,
+     "t1": 4.204
     },
     {
      "w": "sorts",
-     "t0": 5.918,
-     "t1": 6.159
+     "t0": 4.284,
+     "t1": 4.564
     },
     {
      "w": "of",
-     "t0": 6.199,
-     "t1": 6.259
+     "t0": 4.584,
+     "t1": 4.664
     },
     {
      "w": "things",
-     "t0": 6.299,
-     "t1": 6.56
+     "t0": 4.704,
+     "t1": 4.944
     },
     {
      "w": "inside",
-     "t0": 6.62,
-     "t1": 7.202
+     "t0": 4.984,
+     "t1": 5.525
     }
    ]
   },
   {
    "id": "S07",
    "text": "Everything except snake.",
-   "start": 32.936,
+   "start": 28.538,
    "dur": 1.625,
    "words": [
     {
@@ -476,176 +413,126 @@
   },
   {
    "id": "S08",
-   "text": "So how do you sell snake oil with no snake in it, to people who watched you cut the snake open? And what happened when the government finally caught up with him?",
-   "start": 35.561,
-   "dur": 8.591,
+   "text": "How did he sell it to crowds who watched him cut the snake open? And what happened when the law caught up?",
+   "start": 31.164,
+   "dur": 5.851,
    "words": [
     {
-     "w": "So",
-     "t0": 0.06,
-     "t1": 0.14
+     "w": "How",
+     "t0": 0.08,
+     "t1": 0.2
     },
     {
-     "w": "how",
-     "t0": 0.26,
-     "t1": 0.401
+     "w": "did",
+     "t0": 0.24,
+     "t1": 0.361
     },
     {
-     "w": "do",
-     "t0": 0.441,
-     "t1": 0.481
-    },
-    {
-     "w": "you",
-     "t0": 0.561,
-     "t1": 0.641
+     "w": "he",
+     "t0": 0.381,
+     "t1": 0.441
     },
     {
      "w": "sell",
-     "t0": 0.721,
-     "t1": 0.941
-    },
-    {
-     "w": "snake",
-     "t0": 1.041,
-     "t1": 1.342
-    },
-    {
-     "w": "oil",
-     "t0": 1.402,
-     "t1": 1.562
-    },
-    {
-     "w": "with",
-     "t0": 1.642,
-     "t1": 1.762
-    },
-    {
-     "w": "no",
-     "t0": 1.822,
-     "t1": 1.882
-    },
-    {
-     "w": "snake",
-     "t0": 2.023,
-     "t1": 2.343
-    },
-    {
-     "w": "in",
-     "t0": 2.363,
-     "t1": 2.443
+     "t0": 0.561,
+     "t1": 0.721
     },
     {
      "w": "it",
-     "t0": 2.483,
-     "t1": 2.583
+     "t0": 0.761,
+     "t1": 0.822
     },
     {
      "w": "to",
-     "t0": 2.924,
-     "t1": 2.984
+     "t0": 0.862,
+     "t1": 0.902
     },
     {
-     "w": "people",
-     "t0": 3.044,
-     "t1": 3.324
+     "w": "crowds",
+     "t0": 0.982,
+     "t1": 1.403
     },
     {
      "w": "who",
-     "t0": 3.344,
-     "t1": 3.425
+     "t0": 1.423,
+     "t1": 1.503
     },
     {
      "w": "watched",
-     "t0": 3.505,
-     "t1": 3.785
-    },
-    {
-     "w": "you",
-     "t0": 3.825,
-     "t1": 3.905
-    },
-    {
-     "w": "cut",
-     "t0": 3.945,
-     "t1": 4.105
-    },
-    {
-     "w": "the",
-     "t0": 4.145,
-     "t1": 4.226
-    },
-    {
-     "w": "snake",
-     "t0": 4.266,
-     "t1": 4.566
-    },
-    {
-     "w": "open",
-     "t0": 4.626,
-     "t1": 4.906
-    },
-    {
-     "w": "And",
-     "t0": 5.748,
-     "t1": 5.868
-    },
-    {
-     "w": "what",
-     "t0": 5.908,
-     "t1": 6.048
-    },
-    {
-     "w": "happened",
-     "t0": 6.088,
-     "t1": 6.408
-    },
-    {
-     "w": "when",
-     "t0": 6.429,
-     "t1": 6.549
-    },
-    {
-     "w": "the",
-     "t0": 6.569,
-     "t1": 6.649
-    },
-    {
-     "w": "government",
-     "t0": 6.689,
-     "t1": 7.049
-    },
-    {
-     "w": "finally",
-     "t0": 7.129,
-     "t1": 7.47
-    },
-    {
-     "w": "caught",
-     "t0": 7.53,
-     "t1": 7.75
-    },
-    {
-     "w": "up",
-     "t0": 7.79,
-     "t1": 7.89
-    },
-    {
-     "w": "with",
-     "t0": 7.93,
-     "t1": 8.051
+     "t0": 1.583,
+     "t1": 1.864
     },
     {
      "w": "him",
-     "t0": 8.071,
-     "t1": 8.211
+     "t0": 1.864,
+     "t1": 1.984
+    },
+    {
+     "w": "cut",
+     "t0": 2.064,
+     "t1": 2.224
+    },
+    {
+     "w": "the",
+     "t0": 2.284,
+     "t1": 2.365
+    },
+    {
+     "w": "snake",
+     "t0": 2.405,
+     "t1": 2.725
+    },
+    {
+     "w": "open",
+     "t0": 2.765,
+     "t1": 3.066
+    },
+    {
+     "w": "And",
+     "t0": 3.948,
+     "t1": 4.048
+    },
+    {
+     "w": "what",
+     "t0": 4.068,
+     "t1": 4.208
+    },
+    {
+     "w": "happened",
+     "t0": 4.248,
+     "t1": 4.549
+    },
+    {
+     "w": "when",
+     "t0": 4.569,
+     "t1": 4.669
+    },
+    {
+     "w": "the",
+     "t0": 4.709,
+     "t1": 4.789
+    },
+    {
+     "w": "law",
+     "t0": 4.829,
+     "t1": 5.01
+    },
+    {
+     "w": "caught",
+     "t0": 5.07,
+     "t1": 5.31
+    },
+    {
+     "w": "up",
+     "t0": 5.391,
+     "t1": 5.551
     }
    ]
   },
   {
    "id": "S09",
    "text": "Almost everything we know about Clark Stanley comes from one storyteller. Clark Stanley.",
-   "start": 45.352,
+   "start": 38.215,
    "dur": 5.201,
    "words": [
     {
@@ -718,7 +605,7 @@
   {
    "id": "S10",
    "text": "And his story has a problem right at the start.",
-   "start": 51.004,
+   "start": 43.866,
    "dur": 2.554,
    "words": [
     {
@@ -776,7 +663,7 @@
   {
    "id": "S11",
    "text": "He says he was born in Abilene, Texas. At fourteen he rode his first cattle drive up the trail, and he lived the cowboy life for eleven years.",
-   "start": 54.258,
+   "start": 47.121,
    "dur": 8.963,
    "words": [
     {
@@ -924,7 +811,7 @@
   {
    "id": "S12",
    "text": "But Abilene, Texas, didn't exist until the railroad arrived in eighteen eighty-one. By his own timeline, he'd have been about twenty-seven by then.",
-   "start": 63.671,
+   "start": 56.533,
    "dur": 8.684,
    "words": [
     {
@@ -1047,7 +934,7 @@
   {
    "id": "S13",
    "text": "He told all this in a little book he published himself in eighteen ninety-seven. Price, ten cents. The Life and Adventures of the American Cow-Boy.",
-   "start": 72.805,
+   "start": 65.668,
    "dur": 7.941,
    "words": [
     {
@@ -1180,7 +1067,7 @@
   {
    "id": "S14",
    "text": "Then the story gets stranger. He says he lived for two years and five months among the Hopi in Arizona. His book uses the old name, the Moki. And there, he says, a medicine man gave him the secret of snake oil.",
-   "start": 81.196,
+   "start": 74.059,
    "dur": 13.375,
    "words": [
     {
@@ -1398,7 +1285,7 @@
   {
    "id": "S15",
    "text": "We've found no other record that the Hopi ever taught him anything. The only source is his own sales booklet.",
-   "start": 95.021,
+   "start": 87.884,
    "dur": 6.223,
    "words": [
     {
@@ -1506,7 +1393,7 @@
   {
    "id": "S16",
    "text": "But he picked that story for a reason. In his day, \"secret Indian remedies\" sold. Plenty of medicine companies told the same kind of tale.",
-   "start": 101.944,
+   "start": 94.807,
    "dur": 9.009,
    "words": [
     {
@@ -1639,7 +1526,7 @@
   {
    "id": "S17",
    "text": "A cowboy. A mysterious healer. A snake. Before Stanley sold a single bottle, he sold a story.",
-   "start": 111.403,
+   "start": 104.266,
    "dur": 6.966,
    "words": [
     {
@@ -1732,7 +1619,7 @@
   {
    "id": "S18",
    "text": "And a story needs a stage. One of those stages, he says, was the Chicago fair of eighteen ninety-three. He made his liniment in front of the crowd, as an advertisement. His word.",
-   "start": 119.569,
+   "start": 112.432,
    "dur": 12.539,
    "words": [
     {
@@ -1905,7 +1792,7 @@
   {
    "id": "S19",
    "text": "To be clear, no Chicago newspaper report of that show has turned up. All we have is Stanley's word.",
-   "start": 132.558,
+   "start": 125.421,
    "dur": 6.641,
    "words": [
     {
@@ -2008,7 +1895,7 @@
   {
    "id": "S20",
    "text": "But we do have one more voice. A reporter from the Boston Transcript visited Stanley's home in Beverly, Massachusetts, and saw the snakes he kept there.",
-   "start": 139.649,
+   "start": 132.512,
    "dur": 9.288,
    "words": [
     {
@@ -2146,7 +2033,7 @@
   {
    "id": "S21",
    "text": "The reporter described the road show. Whenever Stanley stopped in a town, he killed a snake with chloroform, cut it open, and showed the crowd where the fat lies. Fat into oil. Oil into liniment.",
-   "start": 149.387,
+   "start": 142.25,
    "dur": 11.889,
    "words": [
     {
@@ -2329,7 +2216,7 @@
   {
    "id": "S22",
    "text": "\"Then he sells the liniment.\"",
-   "start": 161.726,
+   "start": 154.588,
    "dur": 1.765,
    "words": [
     {
@@ -2362,7 +2249,7 @@
   {
    "id": "S23",
    "text": "We only know that article because Stanley reprinted it in his own booklet.",
-   "start": 164.29,
+   "start": 157.153,
    "dur": 4.18,
    "words": [
     {
@@ -2435,7 +2322,7 @@
   {
    "id": "S24",
    "text": "Picture yourself in that crowd. A real snake. A real cowboy. Real fat, right in front of you. Everything you saw was real.",
-   "start": 168.92,
+   "start": 161.782,
    "dur": 7.988,
    "words": [
     {
@@ -2558,7 +2445,7 @@
   {
    "id": "S25",
    "text": "Everything except the bottle you took home.",
-   "start": 177.507,
+   "start": 170.37,
    "dur": 2.276,
    "words": [
     {
@@ -2601,7 +2488,7 @@
   {
    "id": "S26",
    "text": "It's worth asking why that works so well. A demonstration answers your doubt before you've even said it out loud.",
-   "start": 180.683,
+   "start": 173.546,
    "dur": 6.502,
    "words": [
     {
@@ -2709,7 +2596,7 @@
   {
    "id": "S27",
    "text": "You don't have to trust the man. You only have to trust your own eyes. And your eyes are telling the truth. About the snake.",
-   "start": 187.635,
+   "start": 180.497,
    "dur": 7.523,
    "words": [
     {
@@ -2842,7 +2729,7 @@
   {
    "id": "S28",
    "text": "So here's my question. Standing in that crowd, after seeing the snake cut open with your own eyes, fifty cents a bottle... would you have bought one? Tell me in the comments.",
-   "start": 195.858,
+   "start": 188.721,
    "dur": 9.334,
    "words": [
     {
@@ -3010,7 +2897,7 @@
   {
    "id": "S29",
    "text": "Turn past the cowboy stories in Stanley's book, and the rest is advertising. Page after page.",
-   "start": 206.392,
+   "start": 199.255,
    "dur": 6.362,
    "words": [
     {
@@ -3098,7 +2985,7 @@
   {
    "id": "S30",
    "text": "\"Good for man and beast.\" Fifty cents a bottle. \"For sale by all druggists.\"",
-   "start": 213.205,
+   "start": 206.067,
    "dur": 4.598,
    "words": [
     {
@@ -3176,7 +3063,7 @@
   {
    "id": "S31",
    "text": "\"The only known remedy that will cure Paralysis.\"",
-   "start": 218.252,
+   "start": 211.115,
    "dur": 3.019,
    "words": [
     {
@@ -3224,7 +3111,7 @@
   {
    "id": "S32",
    "text": "\"The most remarkable curative discovery ever made in any age or country.\"",
-   "start": 221.721,
+   "start": 214.583,
    "dur": 4.598,
    "words": [
     {
@@ -3292,7 +3179,7 @@
   {
    "id": "S33",
    "text": "\"A liniment that penetrates muscle, membrane and tissue to the very bone.\"",
-   "start": 226.768,
+   "start": 219.631,
    "dur": 4.644,
    "words": [
     {
@@ -3360,7 +3247,7 @@
   {
    "id": "S34",
    "text": "And my favorite line. \"You have heard about Lumbago 'cures' before. You tried them, and you've still got Lumbago.\"",
-   "start": 231.862,
+   "start": 224.725,
    "dur": 6.734,
    "words": [
     {
@@ -3463,7 +3350,7 @@
   {
    "id": "S35",
    "text": "That line speaks to exactly one person. The one who's already been fooled once. Last time was the fake. This time is the real thing.",
-   "start": 239.046,
+   "start": 231.909,
    "dur": 8.173,
    "words": [
     {
@@ -3596,7 +3483,7 @@
   {
    "id": "S36",
    "text": "And right beside those promises, this. It \"promises only what it can do under proof.\"",
-   "start": 247.919,
+   "start": 240.782,
    "dur": 5.526,
    "words": [
     {
@@ -3679,7 +3566,7 @@
   {
    "id": "S37",
    "text": "So where did all that confidence come from? The answer was in every ad of the era. Testimonials.",
-   "start": 253.896,
+   "start": 246.758,
    "dur": 6.13,
    "words": [
     {
@@ -3777,7 +3664,7 @@
   {
    "id": "S38",
    "text": "Samuel Hopkins Adams, a journalist we'll meet properly in a moment, explained how they worked. A sick man gets better on his own, credits the bottle, and writes a grateful letter.",
-   "start": 260.476,
+   "start": 253.339,
    "dur": 10.635,
    "words": [
     {
@@ -3940,7 +3827,7 @@
   {
    "id": "S39",
    "text": "The man who dies in spite of the medicine, Adams wrote, \"doesn't bear witness to what it did for him.\"",
-   "start": 271.561,
+   "start": 264.423,
    "dur": 5.619,
    "words": [
     {
@@ -4048,7 +3935,7 @@
   {
    "id": "S40",
    "text": "So readers only ever saw the winners. And they thought, as Adams put it, \"If that cured Mrs. Smith of Oshkosh it may cure me.\"",
-   "start": 277.63,
+   "start": 270.493,
    "dur": 7.616,
    "words": [
     {
@@ -4181,7 +4068,7 @@
   {
    "id": "S41",
    "text": "Some testimonials were simply manufactured. Adams tells of a medicine agent who walked into a Chicago newspaper with a full-page ad, blank spaces in the middle, and asked for \"good, strong testimonials to fill out with.\"",
-   "start": 285.696,
+   "start": 278.559,
    "dur": 13.886,
    "words": [
     {
@@ -4369,7 +4256,7 @@
   {
    "id": "S42",
    "text": "Reporters went out and collected them from local politicians. Several later admitted they'd never tasted the stuff. They signed for the joy of appearing in print as \"prominent citizens.\"",
-   "start": 300.032,
+   "start": 292.894,
    "dur": 10.774,
    "words": [
     {
@@ -4522,7 +4409,7 @@
   {
    "id": "S43",
    "text": "Stanley wasn't alone. By the end of the eighteen hundreds, America was flooded with patent medicines. Pretty bottles, secret formulas, sold by mail, in drugstores, and by traveling medicine shows that rolled from town to town.",
-   "start": 311.256,
+   "start": 304.118,
    "dur": 14.303,
    "words": [
     {
@@ -4710,7 +4597,7 @@
   {
    "id": "S44",
    "text": "If your druggist didn't stock Stanley's oil, his ads told you to mail your money straight to Providence, Rhode Island.",
-   "start": 326.009,
+   "start": 318.872,
    "dur": 6.269,
    "words": [
     {
@@ -4818,7 +4705,7 @@
   {
    "id": "S45",
    "text": "And the whole trade ran on one thing. Newspaper advertising.",
-   "start": 332.728,
+   "start": 325.591,
    "dur": 3.808,
    "words": [
     {
@@ -4876,7 +4763,7 @@
   {
    "id": "S46",
    "text": "In October nineteen oh five, a journalist named Samuel Hopkins Adams began a series in Collier's magazine. He called it The Great American Fraud.",
-   "start": 337.737,
+   "start": 330.599,
    "dur": 8.87,
    "words": [
     {
@@ -5004,7 +4891,7 @@
   {
    "id": "S47",
    "text": "His first line: \"Gullible America will spend this year some seventy-five millions of dollars in the purchase of patent medicines.\"",
-   "start": 347.057,
+   "start": 339.919,
    "dur": 7.43,
    "words": [
     {
@@ -5112,7 +4999,7 @@
   {
    "id": "S48",
    "text": "Adams showed why newspapers stayed quiet. Many medicine makers signed ad contracts with what he called the red clause.",
-   "start": 354.937,
+   "start": 347.8,
    "dur": 7.43,
    "words": [
     {
@@ -5215,7 +5102,7 @@
   {
    "id": "S49",
    "text": "\"This Contract is void, if any law is enacted by your State restricting or prohibiting the manufacture or sale of proprietary medicines.\"",
-   "start": 362.817,
+   "start": 355.68,
    "dur": 8.406,
    "words": [
     {
@@ -5333,7 +5220,7 @@
   {
    "id": "S50",
    "text": "In other words, a paper that backed a new law would cancel its own income.",
-   "start": 371.673,
+   "start": 364.536,
    "dur": 4.272,
    "words": [
     {
@@ -5416,7 +5303,7 @@
   {
    "id": "S51",
    "text": "If the press refused those ads, Adams wrote, the patent medicine business \"in five years would be as scandalously historic as the South Sea Bubble.\"",
-   "start": 376.645,
+   "start": 369.508,
    "dur": 8.22,
    "words": [
     {
@@ -5549,7 +5436,7 @@
   {
    "id": "S52",
    "text": "Adams also did what Stanley's customers never could. He looked at what was inside the bottles.",
-   "start": 385.315,
+   "start": 378.178,
    "dur": 5.759,
    "words": [
     {
@@ -5637,7 +5524,7 @@
   {
    "id": "S53",
    "text": "The most famous medicine in the country was called Peruna. By the makers' own formula, its seven drugs added up to less than half of one percent of the bottle.",
-   "start": 391.524,
+   "start": 384.387,
    "dur": 9.056,
    "words": [
     {
@@ -5795,7 +5682,7 @@
   {
    "id": "S54",
    "text": "The rest was water and alcohol, roughly three to one.",
-   "start": 401.03,
+   "start": 393.892,
    "dur": 3.251,
    "words": [
     {
@@ -5853,7 +5740,7 @@
   {
    "id": "S55",
    "text": "And Peruna sold well to people who would never touch a drink. Adams quoted one patent medicine man explaining exactly why: \"They have faith in Peruna. It gives them a gentle stimulant and so they get well.\"",
-   "start": 404.73,
+   "start": 397.593,
    "dur": 12.725,
    "words": [
     {
@@ -6046,7 +5933,7 @@
   {
    "id": "S56",
    "text": "That was the market Clark Stanley's fifty-cent bottle was sold into. And his booklet used the same tools: the story, the show, the promise to cure what nothing else could.",
-   "start": 417.905,
+   "start": 410.768,
    "dur": 9.892,
    "words": [
     {
@@ -6204,7 +6091,7 @@
   {
    "id": "S57",
    "text": "Back in June nineteen oh five, before the series even began, Collier's had printed a drawing no one forgot. A skull, its teeth made of medicine bottles. Death's Laboratory.",
-   "start": 428.697,
+   "start": 421.559,
    "dur": 11.656,
    "words": [
     {
@@ -6357,7 +6244,7 @@
   {
    "id": "S58",
    "text": "Meanwhile in Washington, a chemist named Harvey Wiley had been feeding young volunteers food laced with preservatives, to see how much harm they did. The papers called them the Poison Squad.",
-   "start": 440.803,
+   "start": 433.666,
    "dur": 11.424,
    "words": [
     {
@@ -6520,7 +6407,7 @@
   {
    "id": "S59",
    "text": "On June thirtieth, nineteen oh six, President Theodore Roosevelt signed the Pure Food and Drug Act.",
-   "start": 452.677,
+   "start": 445.54,
    "dur": 5.666,
    "words": [
     {
@@ -6608,7 +6495,7 @@
   {
    "id": "S60",
    "text": "For the first time, lying about what was in a bottle shipped across state lines became a federal offense.",
-   "start": 458.793,
+   "start": 451.656,
    "dur": 5.898,
    "words": [
     {
@@ -6711,7 +6598,7 @@
   {
    "id": "S61",
    "text": "But the law had a gap. In nineteen eleven, the Supreme Court ruled it covered lies about what was in a medicine, not lies about what it could cure.",
-   "start": 465.141,
+   "start": 458.003,
    "dur": 8.359,
    "words": [
     {
@@ -6864,7 +6751,7 @@
   {
    "id": "S62",
    "text": "In nineteen twelve, Congress closed that gap. Now promising a cure falsely and fraudulently was against the law too.",
-   "start": 473.95,
+   "start": 466.813,
    "dur": 7.616,
    "words": [
     {
@@ -6967,7 +6854,7 @@
   {
    "id": "S63",
    "text": "There was a catch. Prosecutors now had to show the promise was meant to deceive. That's a high bar. And it's worth remembering, a few minutes from now, when we read the charge against Stanley.",
-   "start": 482.016,
+   "start": 474.879,
    "dur": 10.96,
    "words": [
     {
@@ -7150,7 +7037,7 @@
   {
    "id": "S64",
    "text": "Three years later, it was Stanley's turn.",
-   "start": 493.776,
+   "start": 486.639,
    "dur": 2.508,
    "words": [
     {
@@ -7193,7 +7080,7 @@
   {
    "id": "S65",
    "text": "On January ninth, nineteen fifteen, a shipment of Clark Stanley's Snake Oil Liniment crossed from Rhode Island into Massachusetts. Crossing that line put it within reach of federal law.",
-   "start": 496.984,
+   "start": 489.846,
    "dur": 10.82,
    "words": [
     {
@@ -7346,7 +7233,7 @@
   {
    "id": "S66",
    "text": "The Bureau of Chemistry, the agency Wiley had built, took a sample and ran the tests.",
-   "start": 508.254,
+   "start": 501.117,
    "dur": 5.248,
    "words": [
     {
@@ -7434,7 +7321,7 @@
   {
    "id": "S67",
    "text": "The result. Mostly a light mineral oil. A petroleum product.",
-   "start": 513.952,
+   "start": 506.815,
    "dur": 4.04,
    "words": [
     {
@@ -7492,7 +7379,7 @@
   {
    "id": "S68",
    "text": "About one percent fatty oil. Probably beef fat.",
-   "start": 518.442,
+   "start": 511.305,
    "dur": 3.576,
    "words": [
     {
@@ -7540,7 +7427,7 @@
   {
    "id": "S69",
    "text": "Red pepper. And possibly a trace of camphor and turpentine.",
-   "start": 522.468,
+   "start": 515.331,
    "dur": 3.669,
    "words": [
     {
@@ -7598,7 +7485,7 @@
   {
    "id": "S70",
    "text": "No snake.",
-   "start": 526.737,
+   "start": 519.6,
    "dur": 0.975,
    "words": [
     {
@@ -7616,7 +7503,7 @@
   {
    "id": "S71",
    "text": "On May twentieth, nineteen sixteen, federal prosecutors in Rhode Island charged Clark Stanley. The label and the booklet that came with it, they said, had falsely and fraudulently claimed the oil was a remedy for all pain, for rheumatism, even for partial paralysis.",
-   "start": 528.712,
+   "start": 521.575,
    "dur": 15.975,
    "words": [
     {
@@ -7839,7 +7726,7 @@
   {
    "id": "S72",
    "text": "And it was not.",
-   "start": 545.137,
+   "start": 538.0,
    "dur": 1.161,
    "words": [
     {
@@ -7867,7 +7754,7 @@
   {
    "id": "S73",
    "text": "On June fifteenth, nineteen sixteen, Stanley neither admitted nor denied it. In legal terms, nolo contendere. No contest.",
-   "start": 547.098,
+   "start": 539.961,
    "dur": 8.545,
    "words": [
     {
@@ -7965,7 +7852,7 @@
   {
    "id": "S74",
    "text": "The court fined him twenty dollars.",
-   "start": 556.093,
+   "start": 548.956,
    "dur": 2.136,
    "words": [
     {
@@ -8003,7 +7890,7 @@
   {
    "id": "S75",
    "text": "Twenty dollars. Was that justice? Or the cheapest advertising deal he ever got?",
-   "start": 558.93,
+   "start": 551.792,
    "dur": 5.155,
    "words": [
     {
@@ -8076,7 +7963,7 @@
   {
    "id": "S76",
    "text": "We don't know how much money Stanley made. No figures have turned up.",
-   "start": 565.284,
+   "start": 558.147,
    "dur": 3.901,
    "words": [
     {
@@ -8147,142 +8034,9 @@
    ]
   },
   {
-   "id": "S77",
-   "text": "By his own account, he was already selling the oil before the eighteen ninety-three fair. And in nineteen fifteen, it was still crossing state lines.",
-   "start": 569.635,
-   "dur": 8.22,
-   "words": [
-    {
-     "w": "By",
-     "t0": 0.06,
-     "t1": 0.2
-    },
-    {
-     "w": "his",
-     "t0": 0.241,
-     "t1": 0.341
-    },
-    {
-     "w": "own",
-     "t0": 0.401,
-     "t1": 0.501
-    },
-    {
-     "w": "account",
-     "t0": 0.541,
-     "t1": 0.882
-    },
-    {
-     "w": "he",
-     "t0": 1.043,
-     "t1": 1.123
-    },
-    {
-     "w": "was",
-     "t0": 1.163,
-     "t1": 1.263
-    },
-    {
-     "w": "already",
-     "t0": 1.303,
-     "t1": 1.584
-    },
-    {
-     "w": "selling",
-     "t0": 1.704,
-     "t1": 2.005
-    },
-    {
-     "w": "the",
-     "t0": 2.025,
-     "t1": 2.105
-    },
-    {
-     "w": "oil",
-     "t0": 2.205,
-     "t1": 2.366
-    },
-    {
-     "w": "before",
-     "t0": 2.426,
-     "t1": 2.767
-    },
-    {
-     "w": "the",
-     "t0": 2.787,
-     "t1": 2.867
-    },
-    {
-     "w": "eighteen",
-     "t0": 2.947,
-     "t1": 3.248
-    },
-    {
-     "w": "ninety-three",
-     "t0": 3.288,
-     "t1": 3.829
-    },
-    {
-     "w": "fair",
-     "t0": 3.909,
-     "t1": 4.23
-    },
-    {
-     "w": "And",
-     "t0": 4.912,
-     "t1": 5.032
-    },
-    {
-     "w": "in",
-     "t0": 5.052,
-     "t1": 5.132
-    },
-    {
-     "w": "nineteen",
-     "t0": 5.152,
-     "t1": 5.513
-    },
-    {
-     "w": "fifteen",
-     "t0": 5.594,
-     "t1": 6.035
-    },
-    {
-     "w": "it",
-     "t0": 6.235,
-     "t1": 6.295
-    },
-    {
-     "w": "was",
-     "t0": 6.315,
-     "t1": 6.416
-    },
-    {
-     "w": "still",
-     "t0": 6.456,
-     "t1": 6.656
-    },
-    {
-     "w": "crossing",
-     "t0": 6.716,
-     "t1": 7.077
-    },
-    {
-     "w": "state",
-     "t0": 7.137,
-     "t1": 7.438
-    },
-    {
-     "w": "lines",
-     "t0": 7.458,
-     "t1": 7.879
-    }
-   ]
-  },
-  {
    "id": "S78",
    "text": "What we do know is what he left behind. Two words. Snake oil.",
-   "start": 578.305,
+   "start": 562.498,
    "dur": 4.505,
    "words": [
     {
@@ -8355,7 +8109,7 @@
   {
    "id": "S79",
    "text": "Today, in English, snake oil isn't a medicine. It's the name for anything sold with a promise bigger than the truth.",
-   "start": 583.61,
+   "start": 567.803,
    "dur": 6.084,
    "words": [
     {
@@ -8468,7 +8222,7 @@
   {
    "id": "S80",
    "text": "Looking back, the bottle was never really the product. The product was the show. The cowboy, the secret healer, the snake cut open in front of a crowd.",
-   "start": 590.144,
+   "start": 574.336,
    "dur": 9.009,
    "words": [
     {
@@ -8614,142 +8368,9 @@
    ]
   },
   {
-   "id": "S81",
-   "text": "That crowd didn't pay fifty cents for mineral oil and red pepper. They paid for the feeling of having seen it with their own eyes.",
-   "start": 599.603,
-   "dur": 7.43,
-   "words": [
-    {
-     "w": "That",
-     "t0": 0.08,
-     "t1": 0.26
-    },
-    {
-     "w": "crowd",
-     "t0": 0.34,
-     "t1": 0.701
-    },
-    {
-     "w": "didn't",
-     "t0": 0.801,
-     "t1": 1.041
-    },
-    {
-     "w": "pay",
-     "t0": 1.061,
-     "t1": 1.202
-    },
-    {
-     "w": "fifty",
-     "t0": 1.282,
-     "t1": 1.562
-    },
-    {
-     "w": "cents",
-     "t0": 1.662,
-     "t1": 1.983
-    },
-    {
-     "w": "for",
-     "t0": 2.023,
-     "t1": 2.123
-    },
-    {
-     "w": "mineral",
-     "t0": 2.183,
-     "t1": 2.524
-    },
-    {
-     "w": "oil",
-     "t0": 2.644,
-     "t1": 2.824
-    },
-    {
-     "w": "and",
-     "t0": 2.884,
-     "t1": 2.964
-    },
-    {
-     "w": "red",
-     "t0": 3.024,
-     "t1": 3.164
-    },
-    {
-     "w": "pepper",
-     "t0": 3.225,
-     "t1": 3.545
-    },
-    {
-     "w": "They",
-     "t0": 4.226,
-     "t1": 4.346
-    },
-    {
-     "w": "paid",
-     "t0": 4.406,
-     "t1": 4.646
-    },
-    {
-     "w": "for",
-     "t0": 4.687,
-     "t1": 4.767
-    },
-    {
-     "w": "the",
-     "t0": 4.787,
-     "t1": 4.867
-    },
-    {
-     "w": "feeling",
-     "t0": 4.927,
-     "t1": 5.247
-    },
-    {
-     "w": "of",
-     "t0": 5.267,
-     "t1": 5.327
-    },
-    {
-     "w": "having",
-     "t0": 5.388,
-     "t1": 5.628
-    },
-    {
-     "w": "seen",
-     "t0": 5.708,
-     "t1": 5.908
-    },
-    {
-     "w": "it",
-     "t0": 5.948,
-     "t1": 6.028
-    },
-    {
-     "w": "with",
-     "t0": 6.068,
-     "t1": 6.169
-    },
-    {
-     "w": "their",
-     "t0": 6.189,
-     "t1": 6.309
-    },
-    {
-     "w": "own",
-     "t0": 6.409,
-     "t1": 6.569
-    },
-    {
-     "w": "eyes",
-     "t0": 6.709,
-     "t1": 7.03
-    }
-   ]
-  },
-  {
    "id": "S82",
    "text": "It's the same thing we saw last time. The people who handed their money to Miller in Brooklyn had seen it too. Real interest, paid by hand, every single week.",
-   "start": 607.483,
+   "start": 583.796,
    "dur": 9.474,
    "words": [
     {
@@ -8907,7 +8528,7 @@
   {
    "id": "S83",
    "text": "Real proof, standing next to a false promise. It's the oldest formula in the business.",
-   "start": 617.407,
+   "start": 593.719,
    "dur": 5.062,
    "words": [
     {
@@ -8990,7 +8611,7 @@
   {
    "id": "S84",
    "text": "Next time, we go to Boston, nineteen twenty, and meet the man the world named Miller's trick after. Charles Ponzi.",
-   "start": 623.369,
+   "start": 599.681,
    "dur": 7.523,
    "words": [
     {
@@ -9098,7 +8719,7 @@
   {
    "id": "S85",
    "text": "Every era has its snake oil. What's the one you've seen sold with the best show?",
-   "start": 631.592,
+   "start": 607.905,
    "dur": 4.69,
    "words": [
     {

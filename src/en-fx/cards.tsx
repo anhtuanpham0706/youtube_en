@@ -202,6 +202,7 @@ export const EpEndCard: React.FC<{
   thumbAt?: number;
   bgSrc?: string;
   bgTag?: string;
+  driftTo?: number;
   sources?: React.ReactNode;
 }> = ({
   dur, tNext, tTitle, tSnake,
@@ -213,6 +214,7 @@ export const EpEndCard: React.FC<{
   thumbAt,
   bgSrc,
   bgTag,
+  driftTo = 1.03,
   sources,
 }) => {
   const f = useCurrentFrame();
@@ -259,7 +261,7 @@ export const EpEndCard: React.FC<{
           <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.06)", filter: "grayscale(1) blur(14px) brightness(0.16)"}}/>
         </CardDrift>
       ) : null}
-      <CardDrift dur={dur} to={1.03} origin="50% 48%">
+      <CardDrift dur={dur} to={driftTo} origin="50% 48%">
         <AbsoluteFill style={{padding: "130px 150px", opacity: out}}>
           <div style={{display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 50}}>
             <div style={{flex: 1}}>

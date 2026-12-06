@@ -341,6 +341,64 @@ export const LawTimeline: React.FC<{
     );
   };
 
+/** Scene 58b (S62): Close-up 1912 Sherley Amendment milestone card ("Illustration"). */
+export const SherleyCard: React.FC<{
+  dur: number;
+  t1912: number;
+  tGap: number;
+  tFalsely: number;
+  tLaw: number;
+}> = ({dur, t1912, tGap, tFalsely, tLaw}) => {
+  const f = useCurrentFrame();
+  const p12 = ap(f, Math.max(0.08, t1912), 12);
+  const pGap = ap(f, tGap, 12);
+  const pFal = ap(f, tFalsely, 12);
+  const pLaw = ap(f, tLaw, 10);
+  return (
+    <PaperBg><CardLabel text="Illustration · Sherley Amendment, Aug. 23, 1912 (37 Stat. 416)"/>
+      <CardDrift dur={dur} to={1.04}>
+        <AbsoluteFill style={{alignItems: "center", justifyContent: "center", padding: "0 140px"}}>
+          <div style={{width: 1460, textAlign: "center"}}>
+            <div style={{fontSize: 32, letterSpacing: 10, color: C.muted, marginBottom: 24, opacity: p12}}>
+              CONGRESS CLOSES THE LOOPHOLE
+            </div>
+            <svg width={1280} height={190} viewBox="0 0 1280 190" style={{display: "block", margin: "0 auto 18px"}}>
+              <line x1={140} y1={95} x2={140 + 1000 * pGap} y2={95} stroke={C.ink} strokeWidth={5}/>
+              <g opacity={0.55}>
+                <circle cx={260} cy={95} r={14} fill={C.muted}/>
+                <text x={260} y={56} textAnchor="middle" fontFamily={FONT.serif} fontWeight={700} fontSize={36} fill={C.muted}>1911</text>
+                <text x={260} y={148} textAnchor="middle" fontFamily={FONT.serif} fontStyle="italic" fontSize={26} fill={C.muted}>cures not covered</text>
+              </g>
+              <g opacity={p12}>
+                <circle cx={960} cy={95} r={22} fill={C.red}/>
+                <circle cx={960} cy={95} r={38} fill="none" stroke={C.red} strokeWidth={4}/>
+                <text x={960} y={48} textAnchor="middle" fontFamily={FONT.serif} fontWeight={700} fontSize={58} fill={C.red}>1912</text>
+                <text x={960} y={154} textAnchor="middle" fontFamily={FONT.serif} fontWeight={700} fontSize={32} fill={C.ink}>Sherley Amendment</text>
+              </g>
+            </svg>
+            <div style={{
+              display: "inline-block",
+              backgroundColor: "#f7f1e2",
+              border: `5px solid ${C.red}`,
+              padding: "28px 60px",
+              boxShadow: "0 20px 52px rgba(0,0,0,.22)",
+              opacity: pFal,
+              transform: `translateY(${(1 - pFal) * 18}px)`,
+            }}>
+              <div style={{fontSize: 54, fontWeight: 700, color: C.ink}}>
+                Cure claims made <span style={{color: C.red, fontStyle: "italic", textDecoration: "underline"}}>falsely and fraudulently</span>
+              </div>
+              <div style={{fontSize: 34, color: C.muted, marginTop: 14, opacity: pLaw}}>
+                now a federal offense across state lines
+              </div>
+            </div>
+          </div>
+        </AbsoluteFill>
+      </CardDrift>
+    </PaperBg>
+  );
+};
+
 /** Scene 60 (S65): Rhode Island -> Massachusetts state-line map ("Illustration"). */
 export const RiMaMap: React.FC<{dur: number; tJan: number; tShip: number; tCross: number; tMass: number; tLine: number}> = ({dur, tJan, tShip, tCross, tMass, tLine}) => {
   const f = useCurrentFrame();

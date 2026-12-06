@@ -989,23 +989,43 @@ export const ThumbEp02V1: React.FC = () => (
     />
 
     {/* Right half: high-contrast close-up Clark Stanley face + cowboy hat + lasso (cropped clean inside photo border, no white book margin) */}
-    <div style={{position: "absolute", right: 0, top: 0, width: 780, height: 720, overflow: "hidden"}}>
+    <div style={{position: "absolute", right: 0, top: 0, width: 790, height: 720, overflow: "hidden"}}>
+      <svg width={0} height={0} style={{position: "absolute"}}>
+        <defs>
+          <filter id="stanleyCrisp">
+            <feColorMatrix type="saturate" values="0"/>
+            {/* Gently soften 1897 halftone dots while preserving eye & mustache detail */}
+            <feGaussianBlur stdDeviation="0.55"/>
+            <feComponentTransfer>
+              <feFuncR type="gamma" amplitude="1.24" exponent="0.96" offset="-0.07"/>
+              <feFuncG type="gamma" amplitude="1.24" exponent="0.96" offset="-0.07"/>
+              <feFuncB type="gamma" amplitude="1.24" exponent="0.96" offset="-0.07"/>
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
       <Img
         src={staticFile("en-ep02/raw/book/stanley-portrait.jpg")}
         style={{
           width: "100%", height: "100%", objectFit: "cover", objectPosition: "46% 24%",
-          transform: "translate(18px, 108px) scale(2.38)",
-          filter: "grayscale(1) contrast(1.64) brightness(1.14)",
+          transform: "translate(52px, 118px) scale(2.60)",
+          filter: "url(#stanleyCrisp) contrast(1.34) brightness(1.16)",
         }}
       />
-      {/* Seamless dark gradient blend into left text zone + soft top edge */}
+      {/* Targeted face key-light boost so eyes, mustache & hat pop cleanly at 320x180 */}
       <div style={{
         position: "absolute", inset: 0,
-        background: "linear-gradient(90deg, #0c0907 0%, rgba(12,9,7,0.92) 14%, rgba(12,9,7,0.42) 32%, rgba(12,9,7,0.04) 56%, rgba(12,9,7,0.22) 100%)",
+        background: "radial-gradient(ellipse 36% 34% at 57% 32%, rgba(255,250,238,0.34) 0%, rgba(255,250,238,0.10) 54%, rgba(0,0,0,0.40) 100%)",
+        mixBlendMode: "soft-light",
+      }}/>
+      {/* Seamless dark gradient blend into left text zone + crisp rim darkening */}
+      <div style={{
+        position: "absolute", inset: 0,
+        background: "linear-gradient(90deg, #0c0907 0%, rgba(12,9,7,0.92) 12%, rgba(12,9,7,0.34) 26%, rgba(12,9,7,0.02) 48%, rgba(12,9,7,0.28) 100%)",
       }}/>
       <div style={{
         position: "absolute", inset: 0,
-        background: "linear-gradient(180deg, rgba(12,9,7,0.75) 0%, transparent 16%)",
+        background: "linear-gradient(180deg, rgba(12,9,7,0.52) 0%, transparent 12%)",
       }}/>
       {/* Keep bottom-right corner dark & completely clear for YouTube timestamp */}
       <div style={{

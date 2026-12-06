@@ -1,4 +1,4 @@
-# EP02 — "The Real Snake Oil Salesman" (script EN v3, 02/12/2026)
+# EP02 — "The Real Snake Oil Salesman" (script EN v4, 06/12/2026)
 
 - **Nguồn:** dựa trên `script-vi.md` v2 (anh Tuấn duyệt 02/12/2026) và `fact-check.md` (0 Sai; mọi đề xuất sửa đã áp dụng). Trích nguyên văn theo `docs/reviews/T-EN10-ep02-script-vi-check.md` mục 2.
 - **Nhãn nguồn:**
@@ -12,14 +12,13 @@
 
 ## Cold open
 
-S01 | You know the phrase "snake oil." There was a real snake oil salesman.
-S02 | Chicago, eighteen ninety-three. In front of a World's Fair crowd, by his own account, a self-proclaimed Texas cowboy killed rattlesnakes and turned them into medicine. [S p.26]
-S03 | Not one snake. Hundreds of them. [S p.26]
-S04 | Fifty cents a bottle. [S leaf 63]
-S05 | His name was Clark Stanley. The Rattlesnake King. [S leaf 2]
-S06 | More than twenty years later, the United States government sent one of his bottles to a lab. They found all sorts of things inside. [NJ]
+S01 | What was inside a bottle of real snake oil? One day, federal chemists finally looked. [NJ]
+S02 | Clark Stanley called himself the Rattlesnake King. Fifty cents a bottle. [S leaf 2, 63]
+S03 | Chicago, eighteen ninety-three. He claimed he killed hundreds of rattlesnakes before a World's Fair crowd. [S p.26]
+S04 | By his own account, he turned them into medicine right there. [S p.26]
+S06 | Over twenty years later, the government ran a lab test. They found all sorts of things inside. [NJ]
 S07 | Everything except snake.
-S08 | So how do you sell snake oil with no snake in it, to people who watched you cut the snake open? And what happened when the government finally caught up with him?
+S08 | How did he sell it to crowds who watched him cut the snake open? And what happened when the law caught up?
 
 ## Part one — The Rattlesnake King
 
@@ -103,11 +102,11 @@ S75 | Twenty dollars. Was that justice? Or the cheapest advertising deal he ever
 ## End
 
 S76 | We don't know how much money Stanley made. No figures have turned up.
-S77 | By his own account, he was already selling the oil before the eighteen ninety-three fair. And in nineteen fifteen, it was still crossing state lines. [S p.26] [NJ] [FC]
+[CẮT v4] S77 | By his own account, he was already selling the oil before the eighteen ninety-three fair. And in nineteen fifteen, it was still crossing state lines. [S p.26] [NJ] [FC]
 S78 | What we do know is what he left behind. Two words. Snake oil.
 S79 | Today, in English, snake oil isn't a medicine. It's the name for anything sold with a promise bigger than the truth.
 S80 | Looking back, the bottle was never really the product. The product was the show. The cowboy, the secret healer, the snake cut open in front of a crowd.
-S81 | That crowd didn't pay fifty cents for mineral oil and red pepper. They paid for the feeling of having seen it with their own eyes.
+[CẮT v4] S81 | That crowd didn't pay fifty cents for mineral oil and red pepper. They paid for the feeling of having seen it with their own eyes.
 S82 | It's the same thing we saw last time. The people who handed their money to Miller in Brooklyn had seen it too. Real interest, paid by hand, every single week.
 S83 | Real proof, standing next to a false promise. It's the oldest formula in the business.
 S84 | Next time, we go to Boston, nineteen twenty, and meet the man the world named Miller's trick after. Charles Ponzi.
@@ -156,3 +155,9 @@ S85 | Every era has its snake oil. What's the one you've seen sold with the best
 - Thêm câu neo về Stanley sau đoạn Peruna; đổi "A few months earlier" thành mốc tháng 6/1905 (vì đoạn Peruna chen giữa).
 - Câu hỏi giữa tập bớt lặp; tách câu luật 1906; sửa nhãn trang Adams (tr. 4, 5, 5–6, 12).
 - 85 câu, 1700 từ đọc.
+
+## v4 (06/12/2026, T-EN32a theo chốt T-EN31)
+
+- Thay mở đầu bằng phương án 2 (nguyên văn báo cáo T-EN31): gộp S05–S06 thành mã `S06` (bỏ mã `S05`) để giữ `S07`, `S08`, `S09–S85` và `gaps.json` khớp hoàn toàn.
+- Cắt gọn đoạn kết ở ranh giới câu (`[CẮT v4]`): bỏ `S77` (nhắc lại mốc 1893–1915 đã nêu) và `S81` (lặp ý Phần 2 về dầu khoáng/ớt đỏ và tận mắt thấy), giữ `S76→S78→S79→S80→S82→S83` cùng lời hẹn tập sau (`S84`) và câu hỏi người xem (`S85`).
+- Còn 82 câu đọc (S01–S04, S06–S76, S78–S80, S82–S85).

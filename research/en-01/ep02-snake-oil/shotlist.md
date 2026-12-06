@@ -148,3 +148,23 @@ Thẻ dùng chung (`ThesisCard`, `QuestionCard`, `PullQuote`, `EpEndCard`): chuy
 ## Ước tính trang chữ
 
 Cảnh `doc()`: khoảng 25 cảnh ngắn (2–6 s), phần lớn ở phần 3 và đoạn NJ. Ước tính 35–40 % thời lượng. Anti đo lại sau khi dựng.
+
+## Cập nhật v4 (T-EN32a, 06/12/2026)
+
+- **Mở đầu PA2 (`0:00–0:38`, S01–S04, S06–S08; gộp S05–S06 thành `S06`):** dựng lại 13 nhịp hình (12 lần đổi cảnh trong 30 s đầu, cảnh dài nhất ở 16 s đầu là 3,46 s); S01 tách nhãn chai + hồ sơ NJ 4944 đáp lên `Desk`; S02 tách chân dung Stanley → trang bìa gạch dưới `"Rattle-Snake King"` → `ad63` Box `"50 CENTS"`; S03 tách Midway 1893 (`DateTag size="lg"`) → `p26` `"HUNDREDS"` → phim đám đông Pan-Am 1901; S04 tách `p26` `"as an advertisement"` → hình chai `ad70`; S06 dùng `ExcerptPopout` trên `nj_title` → `doc()` `nj` xét nghiệm; S07 giữ `Stamp` `"NO SNAKE"`; S08 `ThesisCard` cập nhật theo lời mới.
+- **Nhóm 1 (6 dòng sửa miễn phí):**
+  1. Thêm `bgSrc` + `bgTag` cho 3 `QuestionCard` (S28, S75, S85), `EpEndCard` (S84) và 4 `ChapterCard` (S09, S18, S29, S46); `EpEndCard` đẩy chậm `driftTo={1.05}` và chú thích `"Miller's 520%, 1899"` (đóng 2 P2 T-EN23).
+  2. Tách cảnh 58 (`LawTimeline` 28,6 s) thành 4 cảnh ≤ 9 s: S61 `DualQuote` (1906 contents vs 1911 *U.S. v. Johnson* cures), S62 `SherleyCard` (cận mốc 1912), S63a `ExcerptPopout` trên `nj_false` (`"falsely and fraudulently"`), S63b `doc()` `nj_title`.
+  3. S38–S42 (`gaf4/5/6`): thay chuỗi trang phẳng bằng `ExcerptPopout` (`gaf4_test`, `gaf4_osh`, `gaf5_good`, `gaf6_prom`) + `Clipping` trên `Desk` + `Print` báo thời kỳ (`pa99` illustrative).
+  4. Tách 2 trang `doc()` sát 20 s: S48–S49 tách thành `Clipping` `gaf6` + `doc()` `gaf6_contract`/`Stamp` + `ExcerptPopout` `gaf6_void`; S71–S72 tách thành `doc()` khởi tố `nj_title` + `DualQuote` (lời hứa nhãn vs `"when, in truth and in fact, it was not."`).
+  5. Ảnh tĩnh > 7 s: S09b–S10 đổi sang `DossierCard` (Clark Stanley); S16 (Kickapoo), S46b (`Collier's`), S57 (`Death's Laboratory`), S58 (`Poison Squad`) tách nhiều góc cắt ≤ 3,5 s; S18b chèn `FramedFilm` đám đông Pan-Am 1901.
+- **Cắt gọn đoạn kết (`9:18–9:59` v4):** bỏ `S77` và `S81` ở ranh giới câu (`[CẮT v4]`), giữ S84 (`NEXT TIME`) và S85 (câu hỏi cuối tập).
+- **Danh sách cảnh tĩnh (`photoOverlay`/`doc()`) > 3,5 s — đúng 5/6 cảnh đánh `GIỮ` (không cảnh nào > 20 s):**
+
+| # | Cảnh / câu | Mốc v4 | Dài | Nhãn & lý do `GIỮ` |
+|---|---|---|---|---|
+| 1 | S21c (`p29`, Boston Transcript) | `2:27–2:35` | 7,63 s | `GIỮ` — bài báo gốc với 3 dấu highlight liên tiếp theo lời (`chloroform`, `fat`, `oil`) |
+| 2 | S30 (`ad63`, leaf 63) | `3:26–3:31` | 5,05 s | `GIỮ` — trang quảng cáo gốc với 3 dấu highlight/box liên tiếp (`Man and Beast`, `50 cents`, `druggists`) |
+| 3 | S48b (`gaf6`, Red Clause) | `5:51–5:56` | 4,78 s | `GIỮ` — trang hợp đồng Red Clause cần đọc rõ khung hợp đồng + đóng dấu `RED CLAUSE` |
+| 4 | S67–S69 (`nj`, xét nghiệm) | `8:27–8:40` | 12,79 s | `GIỮ` — biên bản xét nghiệm NJ 4944 với 4 dấu highlight liên tiếp song song bảng thành phần `InsideBottleList` |
+| 5 | S71a (`nj`, khởi tố 20/05/1916) | `8:42–8:48` | 6,12 s | `GIỮ` — hồ sơ khởi tố liên bang 20/05/1916 (đọc mốc ngày + tiêu đề vụ án trước khi cắt sang `DualQuote`) |
