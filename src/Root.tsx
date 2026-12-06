@@ -16,6 +16,9 @@ import {
   ThumbEp01N1,
   ThumbEp01N2,
   ThumbEp01N3,
+  ThumbEp01V1,
+  ThumbEp01V2,
+  ThumbEp01V3,
   ThumbEp02T1,
   ThumbEp02T2,
   ThumbEp02N1,
@@ -54,6 +57,9 @@ export const RemotionRoot: React.FC = () => (
       <Still id="Thumb-EP01-N1" component={ThumbEp01N1} width={1280} height={720}/>
       <Still id="Thumb-EP01-N2" component={ThumbEp01N2} width={1280} height={720}/>
       <Still id="Thumb-EP01-N3" component={ThumbEp01N3} width={1280} height={720}/>
+      <Still id="Thumb-EP01-V1" component={ThumbEp01V1} width={1280} height={720}/>
+      <Still id="Thumb-EP01-V2" component={ThumbEp01V2} width={1280} height={720}/>
+      <Still id="Thumb-EP01-V3" component={ThumbEp01V3} width={1280} height={720}/>
       <Still id="Thumb-EP02-T1" component={ThumbEp02T1} width={1280} height={720}/>
       <Still id="Thumb-EP02-T2" component={ThumbEp02T2} width={1280} height={720}/>
       <Still id="Thumb-EP02-N1" component={ThumbEp02N1} width={1280} height={720}/>

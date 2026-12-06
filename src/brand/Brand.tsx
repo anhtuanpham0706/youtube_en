@@ -743,3 +743,232 @@ export const ThumbEp02N3: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+// ================= T-EN30: EP01 CTR-focused thumbnails (V1–V3, keeping N1–N3 untouched) =================
+
+/** EP01-V1 "BEFORE PONZI": High-contrast B&W Ponzi portrait right with bold red X (face clear) + huge yellow "BEFORE / PONZI" & red "1899" badge left. */
+export const ThumbEp01V1: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0d0a07", overflow: "hidden"}}>
+    {/* Subtle dark archival banknote texture on left */}
+    <Img
+      src={staticFile("en-ep01/raw/extra/p1-10dollar-1880-note.jpg")}
+      style={{
+        position: "absolute", inset: 0, width: "100%", height: "100%",
+        objectFit: "cover", objectPosition: "50% 15%",
+        filter: "grayscale(1) contrast(1.3) brightness(0.18)", opacity: 0.45,
+      }}
+    />
+    {/* Right half: high-contrast B&W Charles Ponzi portrait, cropped clean of film borders */}
+    <div style={{position: "absolute", right: 0, top: 0, width: 700, height: 720, overflow: "hidden"}}>
+      <Img
+        src={staticFile("en-ep01/raw/loc-bain-1915-ponzi.jpg")}
+        style={{
+          width: "100%", height: "100%", objectFit: "cover", objectPosition: "46% 21%",
+          transform: "scale(1.15)",
+          filter: "grayscale(1) contrast(1.42) brightness(0.95)",
+        }}
+      />
+      {/* Seamless dark blend on left edge of portrait */}
+      <div style={{
+        position: "absolute", inset: 0,
+        background: "linear-gradient(90deg, #0d0a07 0%, rgba(13,10,7,0.75) 18%, rgba(13,10,7,0.06) 46%, rgba(13,10,7,0.22) 100%)",
+      }}/>
+      {/* Keep bottom-right corner dark & clear for YouTube timestamp */}
+      <div style={{
+        position: "absolute", inset: 0,
+        background: "radial-gradient(ellipse at 92% 96%, rgba(13,10,7,0.88) 0%, rgba(13,10,7,0.42) 34%, transparent 62%)",
+      }}/>
+    </div>
+    {/* Bold red X over Ponzi's face, centered on nose bridge so both eyes stay clearly visible */}
+    <svg style={{position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none"}} viewBox="0 0 1280 720">
+      <defs>
+        <filter id="v1RedXShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#000" floodOpacity="0.88"/>
+        </filter>
+      </defs>
+      <g filter="url(#v1RedXShadow)" opacity={0.9}>
+        <line x1={718} y1={134} x2={1064} y2={480} stroke={RED_POP} strokeWidth={26} strokeLinecap="round"/>
+        <line x1={1064} y1={134} x2={718} y2={480} stroke={RED_POP} strokeWidth={26} strokeLinecap="round"/>
+      </g>
+    </svg>
+    {/* Left side: red 1899 badge + huge yellow BEFORE / PONZI */}
+    <div style={{position: "absolute", left: 56, top: 82, display: "flex", flexDirection: "column", alignItems: "flex-start"}}>
+      <div style={{
+        backgroundColor: RED_POP, color: "#fff", fontFamily: FONT_THUMB, fontWeight: 700,
+        fontSize: 56, letterSpacing: 6, padding: "4px 26px", marginBottom: 18,
+        boxShadow: "0 10px 26px rgba(0,0,0,0.75)",
+      }}>
+        1899
+      </div>
+      <div style={{
+        fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 186, lineHeight: 0.9,
+        color: YELLOW, letterSpacing: -1, textShadow: THUMB_SHADOW,
+      }}>
+        BEFORE
+      </div>
+      <div style={{
+        fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 224, lineHeight: 0.9,
+        color: YELLOW, letterSpacing: -2, textShadow: THUMB_SHADOW, marginTop: 10,
+      }}>
+        PONZI
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** EP01-V2 "10% A WEEK!": Darkened 1890s bank-run crowd full-bleed + huge "10% / A WEEK!" & red "1899" badge left. */
+export const ThumbEp01V2: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0e0a07", overflow: "hidden"}}>
+    {/* Full-bleed crowd scene zoomed tightly onto the people rushing the bank (no poster text) */}
+    <Img
+      src={staticFile("en-ep01/raw/extra/p0-bank-run-poster.jpg")}
+      style={{
+        position: "absolute", inset: 0, width: "100%", height: "100%",
+        objectFit: "cover", objectPosition: "32% 84%",
+        transform: "scale(1.56)",
+        filter: "contrast(1.26) saturate(1.08) brightness(0.92)",
+      }}
+    />
+    {/* Directional dark gradient: deep dark behind left text, crowd bright & clear on right */}
+    <AbsoluteFill style={{
+      background: "linear-gradient(96deg, rgba(12,8,6,0.93) 0%, rgba(12,8,6,0.82) 38%, rgba(12,8,6,0.16) 66%, rgba(12,8,6,0.28) 100%)",
+    }}/>
+    {/* Darken bottom-right corner for YouTube duration badge */}
+    <AbsoluteFill style={{
+      background: "radial-gradient(ellipse at 94% 96%, rgba(12,8,6,0.90) 0%, rgba(12,8,6,0.42) 30%, transparent 56%)",
+    }}/>
+    {/* Left bold stack: red 1899 badge + giant 10% + A WEEK! */}
+    <div style={{position: "absolute", left: 58, top: 72, display: "flex", flexDirection: "column", alignItems: "flex-start"}}>
+      <div style={{
+        backgroundColor: RED_POP, color: "#fff", fontFamily: FONT_THUMB, fontWeight: 700,
+        fontSize: 56, letterSpacing: 6, padding: "4px 26px", marginBottom: 14,
+        boxShadow: "0 10px 26px rgba(0,0,0,0.8)",
+      }}>
+        1899
+      </div>
+      <div style={{
+        fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 278, lineHeight: 0.85,
+        color: YELLOW, letterSpacing: -5, textShadow: THUMB_SHADOW,
+      }}>
+        10%
+      </div>
+      <div style={{display: "flex", alignItems: "baseline", marginTop: 12}}>
+        <span style={{
+          fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 162, lineHeight: 0.92,
+          color: C.paper, letterSpacing: 1, textShadow: THUMB_SHADOW,
+        }}>
+          A WEEK
+        </span>
+        <span style={{
+          fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 186, lineHeight: 0.9,
+          color: RED_POP, textShadow: THUMB_SHADOW, display: "inline-block",
+          transform: "rotate(5deg)", marginLeft: 8,
+        }}>
+          !
+        </span>
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** EP01-V3 Combined: Small faded Ponzi top-left ("PONZI 1920") + red reverse-time arrow -> huge "1899" / "10% A WEEK". */
+export const ThumbEp01V3: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0d0a07", overflow: "hidden"}}>
+    {/* Subtle dark archival banknote texture & timeline grid */}
+    <Img
+      src={staticFile("en-ep01/raw/extra/p1-10dollar-1880-note.jpg")}
+      style={{
+        position: "absolute", inset: 0, width: "100%", height: "100%",
+        objectFit: "cover", objectPosition: "50% 18%",
+        filter: "grayscale(1) contrast(1.25) brightness(0.18)", opacity: 0.32,
+      }}
+    />
+    <AbsoluteFill style={{
+      backgroundImage: "linear-gradient(rgba(239,230,210,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(239,230,210,0.05) 1px, transparent 1px)",
+      backgroundSize: "48px 48px",
+    }}/>
+    <AbsoluteFill style={{
+      background: "radial-gradient(ellipse at 74% 38%, rgba(229,57,43,0.18) 0%, rgba(13,10,7,0.45) 55%, rgba(13,10,7,0.92) 100%)",
+    }}/>
+
+    {/* Top-left: small faded Ponzi portrait + PONZI 1920 label */}
+    <div style={{
+      position: "absolute", left: 48, top: 44, width: 290,
+      boxShadow: "0 18px 42px rgba(0,0,0,0.85)",
+      border: "3px solid rgba(239,230,210,0.28)",
+      backgroundColor: "#14100c",
+    }}>
+      <div style={{position: "relative", width: "100%", height: 256, overflow: "hidden"}}>
+        <Img
+          src={staticFile("en-ep01/raw/loc-bain-1915-ponzi.jpg")}
+          style={{
+            width: "100%", height: "100%", objectFit: "cover", objectPosition: "48% 19%",
+            transform: "scale(1.22)",
+            filter: "grayscale(1) contrast(1.24) brightness(0.76)", opacity: 0.82,
+          }}
+        />
+        <div style={{
+          position: "absolute", inset: 0,
+          background: "radial-gradient(circle at 50% 45%, transparent 40%, rgba(13,10,7,0.58) 100%)",
+        }}/>
+      </div>
+      <div style={{
+        backgroundColor: "rgba(26,20,16,0.96)",
+        borderTop: `4px solid ${RED_POP}`,
+        padding: "7px 12px 9px 12px",
+        textAlign: "center",
+        fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 44, lineHeight: 1,
+        letterSpacing: 3, color: "rgba(239,230,210,0.9)",
+      }}>
+        PONZI 1920
+      </div>
+    </div>
+
+    {/* Bold red arrow sweeping back in time from PONZI 1920 to 1899 */}
+    <svg style={{position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none"}} viewBox="0 0 1280 720">
+      <defs>
+        <filter id="v3ArrowGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#000" floodOpacity="0.9"/>
+        </filter>
+      </defs>
+      <g filter="url(#v3ArrowGlow)">
+        {/* Arched time-jump arrow pointing from 1920 portrait straight into 1899 */}
+        <path
+          d="M 358 228 Q 454 114 554 176"
+          fill="none" stroke={RED_POP} strokeWidth={26} strokeLinecap="round"
+        />
+        <polygon points="592,198 520,216 556,138" fill={RED_POP}/>
+      </g>
+    </svg>
+
+    {/* Top-right: huge 1899 */}
+    <div style={{position: "absolute", left: 606, top: 42, display: "flex", flexDirection: "column", alignItems: "flex-start"}}>
+      <div style={{
+        fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 274, lineHeight: 0.86,
+        color: C.paper, letterSpacing: -3, textShadow: THUMB_SHADOW,
+      }}>
+        1899
+      </div>
+      <div style={{
+        width: 560, height: 12, backgroundColor: RED_POP, marginTop: 14,
+        boxShadow: "0 6px 18px rgba(0,0,0,0.75)",
+      }}/>
+    </div>
+
+    {/* Bottom-left/center: huge "10% A WEEK" (bottom-right kept completely clear for timestamp) */}
+    <div style={{position: "absolute", left: 52, bottom: 58, display: "flex", alignItems: "baseline", gap: 26}}>
+      <span style={{
+        fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 224, lineHeight: 0.88,
+        color: YELLOW, letterSpacing: -4, textShadow: THUMB_SHADOW,
+      }}>
+        10%
+      </span>
+      <span style={{
+        fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 168, lineHeight: 0.9,
+        color: C.paper, letterSpacing: 2, textShadow: THUMB_SHADOW,
+      }}>
+        A WEEK
+      </span>
+    </div>
+  </AbsoluteFill>
+);
