@@ -70,9 +70,9 @@ Ghép bước để đỡ vòng qua lại: B4 và B5 chạy song song; B6a chỉ
 - **Câu giao việc:** "Làm việc tiếp theo của em trong docs/STATE.md."
 - **Claude giao thẳng cho Antigravity** (từ 06/12/2026) bằng CLI, chạy nền, log vào `out/agy-logs/` (không commit):
   ```bash
-  ~/.gemini/bin/agy -p "Làm việc tiếp theo của em trong docs/STATE.md. Trần chi phí theo task; không chạy lệnh trả phí (--go), không đọc/sửa .env, không commit media." --mode auto > out/agy-logs/T-ENxx.log 2>&1
+  ~/.gemini/bin/agy -p "Làm việc tiếp theo của em trong docs/STATE.md. Trần chi phí theo task; không chạy lệnh trả phí (--go), không đọc/sửa .env, không commit media." > out/agy-logs/T-ENxx.log 2>&1
   ```
-  Xong thì Claude đọc báo cáo + log, soát, giao vòng sau. Anh Tuấn không phải chuyển lời. Không dùng `--dangerously-skip-permissions`. Xem lại lượt chạy: `agy conversations list`, `agy -r <id>` (không hiện trong app Antigravity). Hạn mức: `agy usage`.
+  Xong thì Claude đọc báo cáo + log, soát, giao vòng sau. Anh Tuấn không phải chuyển lời. Không thêm `--mode auto` (tài khoản không có, CLI tự về chế độ mặc định và vẫn chạy đủ, T-EN28 thử 06/12). Không dùng `--dangerously-skip-permissions`. Xem lại lượt chạy: `agy conversations list`, `agy -r <id>` (không hiện trong app Antigravity). Hạn mức: `agy usage`.
 - Anh Tuấn vẫn có thể tự mở app Antigravity và nói câu giao việc như cũ; không giao cùng một task hai đường một lúc.
 - **Claude** kết thúc mỗi lượt bằng: viết task cho Antigravity (mẫu `docs/templates/task.md`, tối đa 1 trang), cập nhật dòng của Antigravity trong STATE, commit + push.
 - **Antigravity** kết thúc mỗi task bằng: báo cáo (mẫu `docs/templates/report.md`, tối đa 40 dòng), cập nhật STATE, commit + push (không media).

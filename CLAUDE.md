@@ -8,7 +8,7 @@ Chỉ đọc `docs/STATE.md`, rồi đúng file mà dòng "Claude Code" trỏ t�
 
 ## Luật
 
-- Không render cả tập, không chạy lệnh dài. Việc máy chạy lâu thì viết task cho Antigravity (mẫu `docs/templates/task.md`), rồi tự giao bằng `~/.gemini/bin/agy -p ... --mode auto` chạy nền (`docs/WORKFLOW.md` mục 3).
+- Không render cả tập, không chạy lệnh dài. Việc máy chạy lâu thì viết task cho Antigravity (mẫu `docs/templates/task.md`), rồi tự giao bằng `~/.gemini/bin/agy -p ...` chạy nền (`docs/WORKFLOW.md` mục 3).
 - Ảnh: chỉ xem contact sheet thu nhỏ; khung đơn chỉ khi soi lỗi P0/P1.
 - Bản dựng qua subagent `cut-reviewer`, dữ kiện qua `fact-checker`. Chỉ đưa đường dẫn và tiêu chí. Mỗi bản dựng/kịch bản gọi một lần.
 - Kiểm code khi chính mình sửa code: `npx tsc --noEmit -p .` (thêm `npx remotion compositions src/index.ts` nếu đổi `Root.tsx`).
