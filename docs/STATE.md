@@ -8,9 +8,9 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN30**: 3 thumbnail mới tập 1 (V1 BEFORE PONZI, V2 10% A WEEK, V3 kết hợp) + ảnh so cỡ nhỏ | `docs/tasks/T-EN30-antigravity-thumb-ep01-v2.md` | Xong T-EN30, chờ Claude |
-| **Claude Code** | 1) Tập 3 Ponzi: chờ anh Tuấn bảo; B0 theo mẫu mới (tiêu đề + ý thumbnail + video vượt trội + `docs/so-khac-biet.md`), luật nghiên cứu sâu 2a, luật đo 2c; 11 component đợt 1 dùng được (tránh 2 mốc PaperLineChart cách nhau < 25 ngày) 2) Soát T-EN30, đưa anh Tuấn chọn thumbnail mới tập 1 3) Tối 07/12: số 48 giờ tập 1 → `docs/learnings.md` | `docs/reviews/T-EN29-fx-lab-v3-review.md` | Chờ anh Tuấn |
-| **Anh Tuấn** | **Sáng 06/12: đăng tập 1 theo `docs/UPLOAD-CHECKLIST.md`** (setup kênh → tải Private → kiểm → công khai → ghim câu hỏi → gửi link + số liệu 48 giờ cho Claude). **Duyệt tập 2 v3** (`out/en-ep02/en-ep02-v3-phone.mp4`) + gói đăng `research/en-01/ep02-snake-oil/publish.md`, thumbnail **N2** (`out/brand/Thumb-EP02-N2.png`) → đăng 12–13/12. **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12), thumbnail N3** (`out/brand/Thumb-EP01-N3.png`) theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
+| **Antigravity** | Không có việc đang giao. Việc kế: B1 tư liệu tập 3 khi anh Tuấn chốt B0 (Claude giao qua `agy`) | `docs/reports/T-EN30-antigravity-report.md` | Rảnh |
+| **Claude Code** | 1) Tập 3 Ponzi: chờ anh Tuấn bảo; B0 theo mẫu mới (tiêu đề + ý thumbnail + video vượt trội + `docs/so-khac-biet.md`), luật nghiên cứu sâu 2a, luật đo 2c; 11 component đợt 1 dùng được (tránh 2 mốc PaperLineChart cách nhau < 25 ngày) 2) Chờ anh Tuấn chọn thumbnail tập 1 (V1/V2/V3), rồi sửa `publish.md` 3) Tối 07/12: số 48 giờ tập 1 → `docs/learnings.md` | `docs/reviews/T-EN29-fx-lab-v3-review.md` | Chờ anh Tuấn |
+| **Anh Tuấn** | **Chọn thumbnail tập 1 mới** (`out/brand/Thumb-EP01-V-compare.jpg`; Claude đề xuất V2, A/B với V1 nếu Studio có Test & Compare) rồi thay trong Studio. **Sáng 06/12: đăng tập 1 theo `docs/UPLOAD-CHECKLIST.md`** (setup kênh → tải Private → kiểm → công khai → ghim câu hỏi → gửi link + số liệu 48 giờ cho Claude). **Duyệt tập 2 v3** (`out/en-ep02/en-ep02-v3-phone.mp4`) + gói đăng `research/en-01/ep02-snake-oil/publish.md`, thumbnail **N2** (`out/brand/Thumb-EP02-N2.png`) → đăng 12–13/12. **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12), thumbnail N3** (`out/brand/Thumb-EP01-N3.png`) theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
 
@@ -39,6 +39,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 
 ## Nhật ký gần nhất
 
+- **06/12/2026 (tối):** T-EN30 xong qua `agy` (~5 phút): V1 BEFORE PONZI, V2 10% A WEEK!, V3 kết hợp. Claude soát ảnh so cỡ nhỏ: cả 3 đọc rõ, không lỗi sự thật; V3 rối nhất. `agy` báo bị chặn lệnh ở bước push → Claude push hộ.
 - **06/12/2026 (tối):** zip Studio tập 1: 166 hiển thị, CTR 0,6 %, 1 view. Anh Tuấn muốn đổi thumbnail cho dễ hiểu → giao T-EN30 qua `agy`.
 - **06/12/2026:** anh Tuấn cài ffmpeg 9.1 → `soat.mjs` đo đủ. FX-Lab v3: 0 khung đen, 0 hình đứng, -27 LUFS (demo nhiều khoảng lặng, không phải lỗi). Tập 1 v5c và tập 2 v3 đo lại: -14,5 LUFS, LRA 2,5, đạt.
 - **06/12/2026:** T-EN29 xong qua `agy` (~4 phút); soát nhanh FX-Lab v3 **Đạt**, đóng 7 P2. Thư viện hiệu ứng đợt 1 sẵn cho tập 3. Máy thiếu ffmpeg trong PATH → `soat.mjs` chưa đo đủ.
