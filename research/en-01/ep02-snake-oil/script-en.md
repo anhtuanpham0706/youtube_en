@@ -106,7 +106,7 @@ S76 | We don't know how much money Stanley made. No figures have turned up.
 S78 | What we do know is what he left behind. Two words. Snake oil.
 S79 | Today, in English, snake oil isn't a medicine. It's the name for anything sold with a promise bigger than the truth.
 S80 | Looking back, the bottle was never really the product. The product was the show. The cowboy, the secret healer, the snake cut open in front of a crowd.
-[CẮT v4] S81 | That crowd didn't pay fifty cents for mineral oil and red pepper. They paid for the feeling of having seen it with their own eyes.
+S81 | That crowd didn't pay fifty cents for mineral oil and red pepper. They paid for the feeling of having seen it with their own eyes.
 S82 | It's the same thing we saw last time. The people who handed their money to Miller in Brooklyn had seen it too. Real interest, paid by hand, every single week.
 S83 | Real proof, standing next to a false promise. It's the oldest formula in the business.
 S84 | Next time, we go to Boston, nineteen twenty, and meet the man the world named Miller's trick after. Charles Ponzi.
@@ -159,5 +159,5 @@ S85 | Every era has its snake oil. What's the one you've seen sold with the best
 ## v4 (06/12/2026, T-EN32a theo chốt T-EN31)
 
 - Thay mở đầu bằng phương án 2 (nguyên văn báo cáo T-EN31): gộp S05–S06 thành mã `S06` (bỏ mã `S05`) để giữ `S07`, `S08`, `S09–S85` và `gaps.json` khớp hoàn toàn.
-- Cắt gọn đoạn kết ở ranh giới câu (`[CẮT v4]`): bỏ `S77` (nhắc lại mốc 1893–1915 đã nêu) và `S81` (lặp ý Phần 2 về dầu khoáng/ớt đỏ và tận mắt thấy), giữ `S76→S78→S79→S80→S82→S83` cùng lời hẹn tập sau (`S84`) và câu hỏi người xem (`S85`).
-- Còn 82 câu đọc (S01–S04, S06–S76, S78–S80, S82–S85).
+- Cắt gọn đoạn kết ở ranh giới câu (`[CẮT v4]`): bỏ `S77` (nhắc lại mốc 1893–1915 đã nêu); khôi phục `S81` ở T-EN32b (câu chốt ý mà `S82` dựa vào), giữ `S76→S78→S79→S80→S81→S82→S83` cùng lời hẹn tập sau (`S84`) và câu hỏi người xem (`S85`).
+- Còn 83 câu đọc (S01–S04, S06–S76, S78–S85).

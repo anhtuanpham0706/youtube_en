@@ -1,7 +1,7 @@
 {
  "voice": "novai:JBFqnCBsd6RMkjVDRZzb",
  "model": "eleven_multilingual_v2",
- "total": 613.045,
+ "total": 620.925,
  "lines": [
   {
    "id": "S01",
@@ -8368,9 +8368,142 @@
    ]
   },
   {
+   "id": "S81",
+   "text": "That crowd didn't pay fifty cents for mineral oil and red pepper. They paid for the feeling of having seen it with their own eyes.",
+   "start": 583.796,
+   "dur": 7.43,
+   "words": [
+    {
+     "w": "That",
+     "t0": 0.08,
+     "t1": 0.26
+    },
+    {
+     "w": "crowd",
+     "t0": 0.34,
+     "t1": 0.701
+    },
+    {
+     "w": "didn't",
+     "t0": 0.801,
+     "t1": 1.041
+    },
+    {
+     "w": "pay",
+     "t0": 1.061,
+     "t1": 1.202
+    },
+    {
+     "w": "fifty",
+     "t0": 1.282,
+     "t1": 1.562
+    },
+    {
+     "w": "cents",
+     "t0": 1.662,
+     "t1": 1.983
+    },
+    {
+     "w": "for",
+     "t0": 2.023,
+     "t1": 2.123
+    },
+    {
+     "w": "mineral",
+     "t0": 2.183,
+     "t1": 2.524
+    },
+    {
+     "w": "oil",
+     "t0": 2.644,
+     "t1": 2.824
+    },
+    {
+     "w": "and",
+     "t0": 2.884,
+     "t1": 2.964
+    },
+    {
+     "w": "red",
+     "t0": 3.024,
+     "t1": 3.164
+    },
+    {
+     "w": "pepper",
+     "t0": 3.225,
+     "t1": 3.545
+    },
+    {
+     "w": "They",
+     "t0": 4.226,
+     "t1": 4.346
+    },
+    {
+     "w": "paid",
+     "t0": 4.406,
+     "t1": 4.646
+    },
+    {
+     "w": "for",
+     "t0": 4.687,
+     "t1": 4.767
+    },
+    {
+     "w": "the",
+     "t0": 4.787,
+     "t1": 4.867
+    },
+    {
+     "w": "feeling",
+     "t0": 4.927,
+     "t1": 5.247
+    },
+    {
+     "w": "of",
+     "t0": 5.267,
+     "t1": 5.327
+    },
+    {
+     "w": "having",
+     "t0": 5.388,
+     "t1": 5.628
+    },
+    {
+     "w": "seen",
+     "t0": 5.708,
+     "t1": 5.908
+    },
+    {
+     "w": "it",
+     "t0": 5.948,
+     "t1": 6.028
+    },
+    {
+     "w": "with",
+     "t0": 6.068,
+     "t1": 6.169
+    },
+    {
+     "w": "their",
+     "t0": 6.189,
+     "t1": 6.309
+    },
+    {
+     "w": "own",
+     "t0": 6.409,
+     "t1": 6.569
+    },
+    {
+     "w": "eyes",
+     "t0": 6.709,
+     "t1": 7.03
+    }
+   ]
+  },
+  {
    "id": "S82",
    "text": "It's the same thing we saw last time. The people who handed their money to Miller in Brooklyn had seen it too. Real interest, paid by hand, every single week.",
-   "start": 583.796,
+   "start": 591.676,
    "dur": 9.474,
    "words": [
     {
@@ -8528,7 +8661,7 @@
   {
    "id": "S83",
    "text": "Real proof, standing next to a false promise. It's the oldest formula in the business.",
-   "start": 593.719,
+   "start": 601.6,
    "dur": 5.062,
    "words": [
     {
@@ -8611,7 +8744,7 @@
   {
    "id": "S84",
    "text": "Next time, we go to Boston, nineteen twenty, and meet the man the world named Miller's trick after. Charles Ponzi.",
-   "start": 599.681,
+   "start": 607.562,
    "dur": 7.523,
    "words": [
     {
@@ -8719,7 +8852,7 @@
   {
    "id": "S85",
    "text": "Every era has its snake oil. What's the one you've seen sold with the best show?",
-   "start": 607.905,
+   "start": 615.785,
    "dur": 4.69,
    "words": [
     {

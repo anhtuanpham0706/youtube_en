@@ -1,7 +1,7 @@
 # Tập 2: gói đăng YouTube (B10)
 
-- **Người viết:** Claude Code, 04/12/2026 · **Bản dựng:** v3, đạt cut-review (`docs/reviews/T-EN23-ep02-v3-cut-review.md`) · **Anh Tuấn duyệt:** chưa
-- **Video:** `out/en-ep02/en-ep02-v4.mp4` (v4 ~10:16, đang làm T-EN32a; v3 cũ 10:39) · **Phụ đề:** `out/en-ep02/en-ep02.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP02-V1.png` (anh Tuấn chốt 06/12/2026, thay N2)
+- **Người viết:** Claude Code, 04/12/2026 · **Bản dựng:** v4 (T-EN32b, 06/12/2026) · **Anh Tuấn duyệt:** chưa
+- **Video:** `out/en-ep02/en-ep02-v4.mp4` (v4 **10:24**, S77 cắt, S81 giữ; v3 cũ 10:39) · **Phụ đề:** `out/en-ep02/en-ep02.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP02-V1.png` (anh Tuấn chốt 06/12/2026, thay N2)
 - Phần tiếng Anh dưới đây **chép nguyên** vào YouTube Studio.
 - **Lịch:** đăng 12–13/12, sau tập 1 một tuần.
 
@@ -99,4 +99,4 @@ snake oil, clark stanley, rattlesnake king, snake oil salesman, patent medicine,
 - [ ] Thumbnail V1 (`out/brand/Thumb-EP02-V1.png`)
 - [ ] Chương hiện đúng trên thanh thời gian
 - [ ] Ghim bình luận câu hỏi
-- [ ] Bản 1080p `en-ep02-v3.mp4` + phim `public/en-ep02/film/` đã sao lưu Drive
+- [ ] Bản 1080p `en-ep02-v4.mp4` + phim `public/en-ep02/film/` đã sao lưu Drive

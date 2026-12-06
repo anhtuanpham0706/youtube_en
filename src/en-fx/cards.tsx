@@ -54,15 +54,15 @@ export const ThesisCard: React.FC<{
       </CardDrift>
       <AbsoluteFill style={{background: "radial-gradient(ellipse at center, rgba(16,12,8,0.28) 0%, rgba(16,12,8,0.82) 100%)"}}/>
       <CardDrift dur={dur} to={1.06}>
-        <AbsoluteFill style={{alignItems: "center", justifyContent: "center", padding: "0 150px"}}>
-          <div style={{textAlign: "center", maxWidth: 1520}}>
+        <AbsoluteFill style={{alignItems: "center", justifyContent: "center", padding: items.length > 1 ? "0 90px" : "0 150px"}}>
+          <div style={{textAlign: "center", maxWidth: items.length > 1 ? 1740 : 1520}}>
             {items.map((it, i) => {
               const qShow = ap(f, it.at, 12);
               return (
                 <div
                   key={i}
                   style={{
-                    fontSize: items.length > 1 ? 76 : 108,
+                    fontSize: items.length > 1 ? 72 : 108,
                     fontWeight: 700,
                     lineHeight: 1.2,
                     color: it.red ? "#ff7a68" : C.paper,
@@ -202,6 +202,9 @@ export const EpEndCard: React.FC<{
   thumbAt?: number;
   bgSrc?: string;
   bgTag?: string;
+  bgBrightness?: number;
+  captionSize?: number;
+  captionBold?: boolean;
   driftTo?: number;
   sources?: React.ReactNode;
 }> = ({
@@ -214,6 +217,9 @@ export const EpEndCard: React.FC<{
   thumbAt,
   bgSrc,
   bgTag,
+  bgBrightness = 0.16,
+  captionSize = 22,
+  captionBold = false,
   driftTo = 1.03,
   sources,
 }) => {
@@ -258,7 +264,7 @@ export const EpEndCard: React.FC<{
     <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT.serif, color: C.paper, overflow: "hidden"}}>
       {bgSrc ? (
         <CardDrift dur={dur} to={1.06}>
-          <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.06)", filter: "grayscale(1) blur(14px) brightness(0.16)"}}/>
+          <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.06)", filter: `grayscale(1) blur(14px) brightness(${bgBrightness})`}}/>
         </CardDrift>
       ) : null}
       <CardDrift dur={dur} to={driftTo} origin="50% 48%">
@@ -280,10 +286,10 @@ export const EpEndCard: React.FC<{
             <div style={{display: "flex", alignItems: "flex-start", gap: 28, flexShrink: 0}}>
               {midThumb ? (
                 <div style={{width: 360, opacity: midOp, transform: `translateY(${(1 - midOp) * 20}px) rotate(-2deg)`,
-                  backgroundColor: C.paper, padding: "14px 14px 28px", boxShadow: "0 20px 50px rgba(0,0,0,.6)", marginTop: 40}}>
+                  backgroundColor: captionBold ? "#fbf7ed" : C.paper, padding: "14px 14px 28px", boxShadow: "0 20px 50px rgba(0,0,0,.6)", marginTop: 40}}>
                   {renderMidImg()}
                   {midThumb.caption ? (
-                    <div style={{fontFamily: FONT.serif, fontStyle: "italic", fontSize: 22, color: C.ink, textAlign: "center", marginTop: 10}}>
+                    <div style={{fontFamily: FONT.serif, fontStyle: captionBold ? "normal" : "italic", fontWeight: captionBold ? 700 : 400, fontSize: captionSize, color: C.ink, textAlign: "center", marginTop: 12}}>
                       {midThumb.caption}
                     </div>
                   ) : null}
@@ -291,10 +297,10 @@ export const EpEndCard: React.FC<{
               ) : null}
               {thumbSrc ? (
                 <div style={{width: 360, opacity: thOp, transform: `translateY(${(1 - thOp) * 20}px) rotate(1.5deg)`,
-                  backgroundColor: C.paper, padding: "14px 14px 36px", boxShadow: "0 20px 50px rgba(0,0,0,.6)"}}>
+                  backgroundColor: captionBold ? "#fbf7ed" : C.paper, padding: "14px 14px 36px", boxShadow: "0 20px 50px rgba(0,0,0,.6)"}}>
                   <Img src={thumbSrc} style={{width: "100%", height: 420, objectFit: "cover", objectPosition: "50% 25%", filter: "grayscale(1) contrast(1.08)"}}/>
                   {thumbCaption ? (
-                    <div style={{fontFamily: FONT.serif, fontStyle: "italic", fontSize: 22, color: C.ink, textAlign: "center", marginTop: 10}}>
+                    <div style={{fontFamily: FONT.serif, fontStyle: "italic", fontWeight: captionBold ? 600 : 400, fontSize: captionBold ? Math.max(24, captionSize - 4) : captionSize, color: C.ink, textAlign: "center", marginTop: 10}}>
                       {thumbCaption}
                     </div>
                   ) : null}

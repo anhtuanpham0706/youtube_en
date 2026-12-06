@@ -1,5 +1,5 @@
-// EN-EP02: "The Real Snake Oil Salesman" (Clark Stanley) — v4 (T-EN32a: PA2 cold open, Nhóm 1 fixes, trimmed ending).
-// Narration: George via nov.ai.vn (82 lines, timing.json). Visuals: public-domain scans, photos, Edison films, and self-made illustrations.
+// EN-EP02: "The Real Snake Oil Salesman" (Clark Stanley) — v4 (T-EN32b: PA2 cold open, Nhóm 1 + T-EN32a P1/P2 fixes, S81 restored).
+// Narration: George via nov.ai.vn (83 lines, timing.json). Visuals: public-domain scans, photos, Edison films, and self-made illustrations.
 import React from "react";
 import {AbsoluteFill, Img, staticFile} from "remotion";
 import {
@@ -313,9 +313,9 @@ const scenes = (): Scene[] => {
     </>
   ), {tr: "flash"}));
 
-  // 4a. S04 (17.94–19.85s, 1.91s): p26 highlight "World's Fair" / "as an advertisement"
-  const s04med = cue("S04", "medicine") - 0.08;
-  add(doc(t("S04"), s04med, "p26", [{id: "bio_adv", at: t("S04") + 0.2}]));
+  // 4a. S04 (17.94–20.05s, 2.11s): p26 highlight "made my Snake Oil Liniment in full view of the audience"
+  const s04med = cue("S04", "medicine") + 0.12;
+  add(doc(t("S04"), s04med, "p26", [{id: "bio_made", at: cue("S04", "turned")}]));
 
   // 4b. S04 (19.85–21.93s, 2.08s): Leaf 70 bottle engraving push-in ("medicine right there")
   add(photoOverlay(s04med, t("S06"), PAGES.ad70.src, PAGES.ad70.w, PAGES.ad70.h,
@@ -379,8 +379,8 @@ const scenes = (): Scene[] => {
   const s11four = cue("S11", "fourteen") - 0.15;
   const s11lived = cue("S11", "lived") - 0.15;
   add(doc(t("S11"), s11four, "p26", [{id: "bio_abilene", at: cue("S11", "Abilene")}]));
-  add(photoOverlay(s11four, s11lived, ROUNDUP.src, ROUNDUP.w, ROUNDUP.h, focus(2500, 1580, 4400), focus(2750, 1520, 3400), ROUNDUP.tag, {tr: "whip"}));
-  add(photoOverlay(s11lived, t("S12"), ROUNDUP.src, ROUNDUP.w, ROUNDUP.h, focus(3200, 1520, 2600), focus(2900, 1460, 2100), ROUNDUP.tag));
+  add(photoOverlay(s11four, s11lived, ROUNDUP.src, ROUNDUP.w, ROUNDUP.h, focus(2440, 1620, 3900), focus(2500, 1620, 3400), ROUNDUP.tag, {tr: "whip"}));
+  add(photoOverlay(s11lived, t("S12"), ROUNDUP.src, ROUNDUP.w, ROUNDUP.h, focus(1340, 1580, 1760), focus(1220, 1540, 1520), ROUNDUP.tag));
 
   // 12. S12: AbileneTimeline (Illustration)
   add(card(t("S12"), t("S13"), (
@@ -959,13 +959,13 @@ const scenes = (): Scene[] => {
       bgTag={FDA_NJ}
       top={{
         text: "…only false and misleading statements [about contents]",
-        source: "Pure Food and Drug Act (1906) · FDA Milestones",
+        source: "FDA Milestones, on the 1906 Act",
         at: 0.05,
         clash: [{w: "contents", at: cue("S61", "medicine") - t("S61")}],
       }}
       bottom={{
         text: "…does not prohibit false therapeutic claims",
-        source: "U.S. v. Johnson, 221 U.S. 488 (1911) · FDA Milestones",
+        source: "FDA Milestones, on U.S. v. Johnson (1911)",
         at: cue("S61", "not") - t("S61"),
         clash: [
           {w: "not", at: cue("S61", "not") - t("S61")},
@@ -1116,7 +1116,7 @@ const scenes = (): Scene[] => {
     />
   ), {tr: "dip"}));
 
-  // ============== END (Trimmed in v4: S77 & S81 cut cleanly at sentence boundaries) ==============
+  // ============== END (S77 cut in v4; S81 restored in T-EN32b) ==============
   // 68. S76 (4.35s): split at "No" (2.2s + 2.1s <= 3.5s)
   const s76no = cue("S76", "No") - 0.12;
   add(photoOverlay(t("S76"), s76no, raw("book/stanley-ad-does-all-advertised.jpg"), MK.ad70.w, MK.ad70.h,
@@ -1169,8 +1169,21 @@ const scenes = (): Scene[] => {
   }));
   add(photoOverlay(s80cow, s80h, PORTRAIT.src, PORTRAIT.w, PORTRAIT.h, focus(1610, 1850, 2300), focus(1610, 1750, 2100), PORTRAIT.tag));
   add(doc(s80h, s80s, "p26", [{id: "bio_moki_name", at: s80h + 0.1}]));
-  add(photoOverlay(s80s, t("S82"), TONICS.src, TONICS.w, TONICS.h, focus(920, 1100, 1450), focus(920, 1020, 1250),
+  add(photoOverlay(s80s, t("S81"), TONICS.src, TONICS.w, TONICS.h, focus(920, 1100, 1450), focus(920, 1020, 1250),
     "Puck, 'The Indian Medicine Show' (illustrative) · FDA History"));
+
+  // 72. S81: Edison Buffalo 1901 crowd film (esplanade walk) + KeywordStack (restored in T-EN32b)
+  add(card(t("S81"), t("S82"), (
+    <>
+      <FilmClip src={FILM_PAN} from={89} rate={0.9} crop={{scale: 1.1, pos: "50% 45%"}}/>
+      <KeywordStack
+        words={["mineral oil · red pepper", "THE FEELING OF SEEING IT"]}
+        at={[cue("S81", "mineral") - t("S81"), cue("S81", "feeling") - t("S81")]}
+        x={180} y={380} size={62}
+      />
+      <SourceTag text="Edison film, Buffalo, 1901 (illustrative)"/>
+    </>
+  ), {tr: "whip"}));
 
   // 73. S82: Ep1 callback — Columbian 1899 split into doc (3.4s) + ExcerptPopout col_520 (6.5s)
   const s82mil = cue("S82", "Miller") - 0.15;
@@ -1197,12 +1210,15 @@ const scenes = (): Scene[] => {
     </PullQuote>
   )));
 
-  // 75. S84: EpEndCard — bgSrc + driftTo={1.05} + "Miller's 520%, 1899" (Nhóm 1 Row 1 + T-EN23 P2 fixes)
+  // 75. S84: EpEndCard — bgSrc + bgBrightness 0.30 + captionSize 30 + driftTo 1.05 + "Miller's 520%, 1899"
   add(card(t("S84"), t("S85"), (
     <EpEndCard
       dur={t("S85") - t("S84")}
       bgSrc={PAGES.cover.src}
       bgTag={PAGES.cover.tag}
+      bgBrightness={0.3}
+      captionSize={30}
+      captionBold
       driftTo={1.05}
       tNext={0.1}
       tTitle={cue("S84", "Boston") - t("S84")}
@@ -1252,6 +1268,7 @@ export const EnEp02SnakeOil: React.FC = () => (
       lines={LINES}
       hideCaptions={[
         [t("S08"), t("S09") - 0.05],
+        [cue("S10", "problem") - 0.05, t("S11") - 0.05],
         [S15_Q, t("S16") - 0.05],
         [cue("S28", "would"), t("S29") - 0.05],
         [S35_Q, t("S36") - 0.05],
