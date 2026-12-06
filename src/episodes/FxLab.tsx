@@ -1,4 +1,4 @@
-// FX-Lab v2: 60-second showcase of Wave 1 archival FX components (T-EN25, updated in T-EN28).
+// FX-Lab v3: 60-second showcase of Wave 1 archival FX components (T-EN25, T-EN28, T-EN29).
 // Uses real verbatim quotes from Ep2 OCR + existing Ep1/Ep2 archival assets + 1 Prelinger clip + SFX.
 import React from "react";
 import {AbsoluteFill, Audio, Sequence, staticFile} from "remotion";
@@ -10,7 +10,7 @@ import {
 
 export const FX_LAB_DURATION = 60 * FPS; // 1800 frames (60s)
 
-const SFX_VOL: Record<SfxName, number> = {whoosh: 0.58, paper: 0.85, thud: 0.65, pen: 0.72, tick: 0.72, pop: 0.58};
+const SFX_VOL: Record<SfxName, number> = {whoosh: 0.58, paper: 0.65, thud: 0.65, pen: 0.72, tick: 0.72, pop: 0.58};
 
 const CueSfx: React.FC<{cues: {at: number; name: SfxName; vol?: number}[]}> = ({cues}) => (
   <>
@@ -157,8 +157,8 @@ export const FxLab: React.FC = () => (
             {x: "1920-09-15", y: 4, label: "Sep 15", at: 4.5},
           ]}
           marks={[
-            {i: 3, label: "Peak: Jul 26", at: 2.8, red: true},
-            {i: 5, label: "Collapse", at: 4.5, red: true},
+            {i: 3, label: "Peak: 100", at: 2.8, red: true, pos: "above"},
+            {i: 5, label: "Collapse", at: 4.5, red: true, pos: "right"},
           ]}
         />
         <LabBadge name="PaperLineChart"/>

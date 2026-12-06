@@ -134,7 +134,7 @@ export const ExcerptPopout: React.FC<{
             transformOrigin: "50% 50%",
             boxShadow: `0 ${Math.round(28 * lift)}px ${Math.round(68 * lift)}px rgba(0,0,0,${(0.78 * lift).toFixed(2)}), 0 0 0 3px rgba(239,230,210,${(0.88 * lift).toFixed(2)})`,
             borderRadius: 4,
-            backgroundColor: "#f3ead6",
+            backgroundColor: C.paperCard,
           }}
         >
           <div style={{position: "relative", width: scrW, height: scrH, overflow: "hidden"}}>
@@ -174,7 +174,7 @@ export const DossierCard: React.FC<{
   const pCard = ap(f, 0.08, 12);
   const maxFrames = Math.round(dur * FPS);
   return (
-    <AbsoluteFill style={{backgroundColor: "#17130e", fontFamily: FONT.serif, color: C.paper, overflow: "hidden"}}>
+    <AbsoluteFill style={{backgroundColor: C.inkDossier, fontFamily: FONT.serif, color: C.paper, overflow: "hidden"}}>
       {bgSrc ? (
         <CardDrift dur={dur} to={1.06}>
           <Img
@@ -315,10 +315,11 @@ export const DualQuote: React.FC<{
       const lead = pm?.[1] ?? "";
       const core = pm?.[2] || w;
       const trail = pm?.[3] ?? "";
+      const fw = cp > 0.01 ? 700 : 400;
       return (
         <React.Fragment key={i}>
           {lead}
-          <span style={{position: "relative", display: "inline-block", fontWeight: 700}}>
+          <span style={{position: "relative", display: "inline-block", fontWeight: fw}}>
             <span style={{color: "#fff", opacity: 1 - cp}}>{core}</span>
             <span style={{position: "absolute", left: 0, top: 0, color: C.redOnDark, opacity: cp}}>{core}</span>
             <span
@@ -352,8 +353,8 @@ export const DualQuote: React.FC<{
         </AbsoluteFill>
       ) : null}
       <AbsoluteFill style={{background: "linear-gradient(180deg, rgba(12,10,7,0.54) 0%, rgba(12,10,7,0.78) 100%)"}}/>
-      <AbsoluteFill style={{transform: `scale(${fgScale.toFixed(4)})`, transformOrigin: "50% 50%", alignItems: "center", justifyContent: "center", padding: "0 150px"}}>
-        <div style={{width: 1520, textAlign: "center"}}>
+      <AbsoluteFill style={{transform: `scale(${fgScale.toFixed(4)})`, transformOrigin: "50% 50%", alignItems: "center", justifyContent: "center", padding: "0 120px"}}>
+        <div style={{width: 1620, textAlign: "center"}}>
           {/* Top quote */}
           <div style={{opacity: pTop * topDim, transform: `translateY(${(1 - pTop) * 16}px)`}}>
             <div style={{fontSize: 54, lineHeight: 1.3, color: "#fff"}}>
@@ -430,7 +431,7 @@ export const BarCompare: React.FC<{
                   </div>
                 </div>
                 <div style={{width: "100%", height: 54, backgroundColor: trackBg, border: `3px solid ${dark ? "rgba(239,230,210,0.35)" : C.ink}`, overflow: "hidden"}}>
-                  <div style={{width: `${pct}%`, height: "100%", backgroundColor: b.accent ? C.red : (dark ? "#8da3b0" : C.ink)}}/>
+                  <div style={{width: `${pct}%`, height: "100%", backgroundColor: b.accent ? C.red : (dark ? C.barCool : C.ink)}}/>
                 </div>
               </div>
             );
@@ -445,7 +446,7 @@ export const BarCompare: React.FC<{
 
   if (dark) {
     return (
-      <AbsoluteFill style={{backgroundColor: "#15120e", fontFamily: FONT.serif, color: C.paper, overflow: "hidden"}}>
+      <AbsoluteFill style={{backgroundColor: C.inkDark, fontFamily: FONT.serif, color: C.paper, overflow: "hidden"}}>
         <div style={{position: "absolute", top: 32, left: 40, fontFamily: FONT.serif, fontStyle: "italic", fontSize: 24, color: C.paperDim}}>
           Illustration
         </div>
@@ -465,7 +466,7 @@ export const BarCompare: React.FC<{
 export const PaperLineChart: React.FC<{
   title?: string;
   points: {x: string | number; y: number; label?: string; at?: number}[];
-  marks?: {i: number; label: string; at: number; red?: boolean}[];
+  marks?: {i: number; label: string; at: number; red?: boolean; pos?: "above" | "below" | "left" | "right"}[];
   yTicks?: number[];
   yFormat?: (v: number) => string;
   yUnit?: string;
@@ -485,12 +486,12 @@ export const PaperLineChart: React.FC<{
   const minY = Math.min(rawMinY, ...ticks);
   const maxY = Math.max(rawMaxY, ...ticks);
 
-  const W_SVG = 1260;
-  const H_SVG = 560;
+  const W_SVG = 1460;
+  const H_SVG = 580;
   const padL = 124;
-  const padR = 84;
-  const padT = 86;
-  const padB = 82;
+  const padR = 175;
+  const padT = 92;
+  const padB = 86;
 
   const toX = (x: number) => padL + ((x - minX) / Math.max(1e-6, maxX - minX)) * (W_SVG - padL - padR);
   const toY = (y: number) => H_SVG - padB - ((y - minY) / Math.max(1e-6, maxY - minY)) * (H_SVG - padT - padB);
@@ -549,10 +550,10 @@ export const PaperLineChart: React.FC<{
         <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
           <div
             style={{
-              width: 1440,
-              backgroundColor: "#f5edda",
+              width: 1560,
+              backgroundColor: C.paperChart,
               border: `4px solid ${C.ink}`,
-              padding: "44px 58px 34px",
+              padding: "40px 48px 32px",
               boxShadow: "0 30px 70px rgba(0,0,0,0.55)",
               transform: "rotate(-0.8deg)",
               fontFamily: FONT.serif,
@@ -568,7 +569,7 @@ export const PaperLineChart: React.FC<{
             <svg width={W_SVG} height={H_SVG} viewBox={`0 0 ${W_SVG} ${H_SVG}`} style={{display: "block", margin: "0 auto"}}>
               {/* Y unit label */}
               {yUnit ? (
-                <text x={padL - 10} y={padT - 34} textAnchor="start" fontFamily={FONT.serif} fontStyle="italic" fontSize={23} fill={C.muted}>
+                <text x={padL - 10} y={padT - 40} textAnchor="start" fontFamily={FONT.serif} fontStyle="italic" fontSize={28} fill={C.muted}>
                   {yUnit}
                 </text>
               ) : null}
@@ -580,8 +581,8 @@ export const PaperLineChart: React.FC<{
                     {v > minY ? (
                       <line x1={padL} y1={gy} x2={W_SVG - padR} y2={gy} stroke={C.muted} strokeWidth={1.5} strokeDasharray="6 8" opacity={0.35}/>
                     ) : null}
-                    <line x1={padL - 8} y1={gy} x2={padL} y2={gy} stroke={C.ink} strokeWidth={2.5}/>
-                    <text x={padL - 16} y={gy + 8} textAnchor="end" fontFamily={FONT.serif} fontSize={23} fill={C.muted}>
+                    <line x1={padL - 9} y1={gy} x2={padL} y2={gy} stroke={C.ink} strokeWidth={3}/>
+                    <text x={padL - 18} y={gy + 10} textAnchor="end" fontFamily={FONT.serif} fontSize={30} fill={C.muted}>
                       {fmtY(v)}
                     </text>
                   </g>
@@ -594,8 +595,8 @@ export const PaperLineChart: React.FC<{
               {points.map((p, i) =>
                 p.label ? (
                   <g key={i}>
-                    <line x1={coords[i][0]} y1={H_SVG - padB} x2={coords[i][0]} y2={H_SVG - padB + 9} stroke={C.ink} strokeWidth={2.5}/>
-                    <text x={coords[i][0]} y={H_SVG - padB + 38} textAnchor="middle" fontFamily={FONT.serif} fontSize={23} fill={C.muted}>
+                    <line x1={coords[i][0]} y1={H_SVG - padB} x2={coords[i][0]} y2={H_SVG - padB + 10} stroke={C.ink} strokeWidth={3}/>
+                    <text x={coords[i][0]} y={H_SVG - padB + 44} textAnchor="middle" fontFamily={FONT.serif} fontSize={30} fill={C.muted}>
                       {p.label}
                     </text>
                   </g>
@@ -624,21 +625,24 @@ export const PaperLineChart: React.FC<{
                 if (!pt) return null;
                 const mp = ap(f, m.at, 10);
                 const col = m.red === false ? C.ink : C.red;
-                const ly = pt[1] - 32;
+                const pos = m.pos ?? "above";
+                const lx = pos === "left" ? pt[0] - 32 : pos === "right" ? pt[0] + 32 : pt[0];
+                const ly = pos === "above" ? pt[1] - 34 : pos === "below" ? pt[1] + 50 : pt[1] + 10;
+                const anchor = pos === "left" ? "end" : pos === "right" ? "start" : "middle";
                 return (
                   <g key={idx} opacity={mp}>
                     <circle cx={pt[0]} cy={pt[1]} r={11} fill={col}/>
                     <circle cx={pt[0]} cy={pt[1]} r={21} fill="none" stroke={col} strokeWidth={3}/>
                     <text
-                      x={pt[0]}
+                      x={lx}
                       y={ly}
-                      textAnchor="middle"
+                      textAnchor={anchor}
                       fontFamily={FONT.serif}
                       fontWeight={700}
-                      fontSize={28}
+                      fontSize={30}
                       fill={col}
-                      stroke="#f5edda"
-                      strokeWidth={7}
+                      stroke={C.paperChart}
+                      strokeWidth={8}
                       paintOrder="stroke"
                     >
                       {m.label}
@@ -683,13 +687,13 @@ export const FramedFilm: React.FC<{
           style={{
             padding: 20,
             paddingBottom: caption ? 64 : 20,
-            backgroundColor: "#f4ecd9",
+            backgroundColor: C.paperFrame,
             boxShadow: "0 32px 72px rgba(0,0,0,0.62)",
             transform: `rotate(${tilt}deg) scale(${k * (0.96 + 0.04 * pIn)})`,
             opacity: pIn,
           }}
         >
-          <div style={{width, height, position: "relative", overflow: "hidden", backgroundColor: "#0e0b08"}}>
+          <div style={{width, height, position: "relative", overflow: "hidden", backgroundColor: C.inkDeep}}>
             <FilmClip src={src} from={from} to={to} rate={rate} crop={crop} filter={filter}/>
           </div>
           {caption ? (

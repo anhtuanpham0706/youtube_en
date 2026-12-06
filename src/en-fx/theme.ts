@@ -8,9 +8,15 @@ export const H = 1080;
 
 export const C = {
   ink: "#16120d",
+  inkDeep: "#0e0b08",
+  inkDark: "#15120e",
+  inkDossier: "#17130e",
   desk: "#2a231a",
   deskDark: "#1d1812",
   paper: "#efe6d2",
+  paperCard: "#f3ead6",
+  paperFrame: "#f4ecd9",
+  paperChart: "#f5edda",
   paperDim: "#d9cdb2",
   red: "#c23b2e",
   redOnDark: "#ff6857",
@@ -18,6 +24,7 @@ export const C = {
   muted: "#8c7b5c",
   green: "#9fb58a",
   water: "#2f4a5a",
+  barCool: "#8da3b0",
 };
 
 export const FONT = {

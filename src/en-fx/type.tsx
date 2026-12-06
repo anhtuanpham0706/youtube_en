@@ -160,7 +160,7 @@ export const ChapterCard: React.FC<{n: string; title: string; bgSrc?: string; bg
     return (
       <AbsoluteFill style={{backgroundColor: C.ink, overflow: "hidden", fontFamily: FONT.serif, color: C.paper}}>
         <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: "50% 50%"}}>
-          <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.06)", filter: "grayscale(1) blur(12px) brightness(0.16)"}}/>
+          <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.1)", filter: "grayscale(1) blur(18px) brightness(0.16)"}}/>
         </AbsoluteFill>
         <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
           <div style={{fontSize: 34, letterSpacing: 12, opacity: s * 0.85, color: C.paperDim}}>PART {n}</div>

@@ -46,11 +46,13 @@ for i, x in enumerate(xs):
     out.append(y * math.sin(math.pi * t) ** 1.5)
 write("whoosh", out)
 
-# paper: short bursts of brighter noise (slide / rustle)
-n = int(0.45 * SR); xs = noise(n); hp = [xs[i] - (xs[i - 1] if i else 0) for i in range(n)]
+# paper: short bursts of band-limited rustle (~650 Hz - 3.6 kHz so audible on phones & 8 kHz)
+n = int(0.45 * SR); xs = noise(n)
+lp_hi = onepole(xs, 0.68); lp_lo = onepole(xs, 0.92)
+bp = [lp_hi[i] - lp_lo[i] for i in range(n)]
 e = env(n, 0.02, 1.5)
 mod = [0.6 + 0.4 * math.sin(i / SR * 2 * math.pi * 23) for i in range(n)]
-write("paper", [hp[i] * e[i] * mod[i] for i in range(n)])
+write("paper", [bp[i] * e[i] * mod[i] for i in range(n)])
 
 # thud: stamp / impact, low sine drop + click
 n = int(0.35 * SR); out = []
