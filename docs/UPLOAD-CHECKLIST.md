@@ -4,11 +4,11 @@ Người làm: anh Tuấn. Đánh dấu từng ô theo thứ tự. Chữ tiếng
 
 ## A. Chuẩn bị file (5 phút, làm trên máy)
 
-**Đã gom sẵn (05/12):** `out/upload-ep01/` gồm `1-kenh/` (avatar, banner, watermark, `mo-ta-kenh.txt`, `tu-khoa-kenh.txt`) và `2-video/` (mp4, srt, thumbnail N3, `1-tieu-de.txt`, `2-mo-ta.txt`, `3-tag.txt`, `4-binh-luan-ghim.txt`). Mở file .txt → Cmd+A → Cmd+C → dán vào Studio.
+**Đã gom sẵn (05/12):** `out/upload-ep01/` gồm `1-kenh/` (avatar, banner, watermark, `mo-ta-kenh.txt`, `tu-khoa-kenh.txt`) và `2-video/` (mp4, srt, thumbnail V2 (đổi 06/12), `1-tieu-de.txt`, `2-mo-ta.txt`, `3-tag.txt`, `4-binh-luan-ghim.txt`). Mở file .txt → Cmd+A → Cmd+C → dán vào Studio.
 
 - [ ] Video tập 1: `out/en-ep01/en-ep01-v5c.mp4` (706 MB, 1080p, 12:38)
 - [ ] Phụ đề: `out/en-ep01/en-ep01.srt`
-- [ ] Thumbnail: `out/brand/Thumb-EP01-N3.png`
+- [ ] Thumbnail: `out/brand/Thumb-EP01-V2.png`
 - [ ] Gói chữ: `research/en-01/ep01-miller/publish.md` (tiêu đề, mô tả, bình luận ghim, tag)
 - [ ] Sao lưu lên Drive **trước khi đăng**: `en-ep01-v5c.mp4`, `public/en-ep01/film/`, `public/en-ep02/film/`, `out/en-ep02/en-ep02-v3.mp4`
 
@@ -31,7 +31,7 @@ Tải lên ở chế độ **Riêng tư (Private)** trước. Kiểm xong mới 
 - [ ] Kéo `en-ep01-v5c.mp4` vào Studio → Tạo → Tải video lên
 - [ ] **Tiêu đề:** *The Ponzi Scheme Before Ponzi*
 - [ ] **Mô tả:** chép nguyên khối trong `publish.md` (có sẵn chương 0:00…11:20)
-- [ ] **Thumbnail:** tải `Thumb-EP01-N3.png`. Nếu chưa xác minh xong số điện thoại thì để mặc định, đổi sau.
+- [ ] **Thumbnail:** tải `Thumb-EP01-V2.png`. Nếu chưa xác minh xong số điện thoại thì để mặc định, đổi sau.
 - [ ] **Danh sách phát:** tạo playlist mới (ví dụ "Swindles & Manias") và thêm video vào
 - [ ] **Dành cho trẻ em:** Không
 - [ ] **Hiện thêm → Nội dung đã chỉnh sửa / tổng hợp (Altered content):** **Không** (lý do ghi trong `publish.md`)
@@ -47,7 +47,7 @@ Tải lên ở chế độ **Riêng tư (Private)** trước. Kiểm xong mới 
 - [ ] Chờ xử lý xong **HD 1080p** (lúc đầu chỉ có 360p, chờ 10–30 phút)
 - [ ] Xem lướt trên điện thoại: hình, tiếng, phụ đề bật được
 - [ ] Thanh thời gian chia **chương** đúng (0:00 Twenty years before Ponzi …)
-- [ ] Thumbnail hiện đúng N3
+- [ ] Thumbnail hiện đúng V2
 
 ## E. Công khai
 

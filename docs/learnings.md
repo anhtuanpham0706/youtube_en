@@ -13,7 +13,7 @@
 | Tập | Mốc | Hiển thị | CTR | Lượt xem | Thời lượng xem TB | Giữ 30 s | Nguồn chính | Tầng nghẽn | Ghi chú |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 Miller | ~14 giờ (06/12 sáng) | 165 | 0,6 % (1 lượt bấm) | 1 | 1:28 (11 %) | chưa đủ | Video đề xuất | chưa kết luận (mẫu quá nhỏ) | Thumbnail N3. Mốc quyết: 48 giờ hoặc ≥ 1.000 hiển thị |
-| 1 Miller | ~24 giờ (06/12 tối, zip Studio) | 166 | 0,6 % | 1 | — | chưa đủ | — | Ít bấm (tầng thumbnail/tiêu đề) | Anh Tuấn quyết đổi sớm: N3 "520% SWINDLE" khó hiểu → T-EN30 làm V1–V3 (Ponzi / 10% A WEEK) |
+| 1 Miller | ~24 giờ (06/12 tối, zip Studio) | 166 | 0,6 % | 1 | — | chưa đủ | — | Ít bấm (tầng thumbnail/tiêu đề) | Anh Tuấn quyết đổi sớm: N3 "520% SWINDLE" khó hiểu → T-EN30 làm V1–V3; anh chọn **V2** (10% A WEEK!). Đo lại CTR từ lúc đổi |
 
 ## Điều rút ra (mới nhất lên đầu)
 

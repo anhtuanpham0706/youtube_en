@@ -71,7 +71,7 @@ Cài bằng `@remotion/google-fonts` cùng phiên bản Remotion (`4.0.242`).
 
 ## 6. Thumbnail (1280×720) — hệ thống
 
-Đổi 05/12/2026 theo khảo sát 9 kênh cùng mảng (`research/thumb-ref/thumb-survey.md`, T-EN26). Anh Tuấn chốt mẫu N3 (tập 1) và N2 (tập 2). Hệ cũ (trang giấy sáng full khung, chữ trong hộp) bị bỏ vì quá chìm ở cỡ điện thoại.
+Đổi 05/12/2026 theo khảo sát 9 kênh cùng mảng (`research/thumb-ref/thumb-survey.md`, T-EN26). Anh Tuấn chốt mẫu N3 (tập 1, đổi sang V2 ngày 06/12/2026) và N2 (tập 2). Hệ cũ (trang giấy sáng full khung, chữ trong hộp) bị bỏ vì quá chìm ở cỡ điện thoại.
 
 - **Nền tối sâu** (`#120e0a`–`#0e0b08`) hoặc chia đôi: một nửa ảnh tư liệu, một nửa nền tối cho chữ.
 - **Một chủ thể**, tối đa 2 điểm nhìn: khuôn mặt, đồ vật (chai, tờ tiền), hoặc đám đông, chiếm khoảng 40–55 % khung. Ảnh tư liệu thật, đen trắng hoặc màu gốc, tăng tương phản. **Không** tô màu, không ảnh AI.
@@ -85,7 +85,7 @@ Cài bằng `@remotion/google-fonts` cùng phiên bản Remotion (`4.0.242`).
 
 | Tập | Đã chốt | Mô tả | Dự phòng |
 |---|---|---|---|
-| 1 | `Thumb-EP01-N3` (05/12/2026) | Áp phích "The War of Wealth: The Run on the Bank" (1896) nửa trái, nền tối nửa phải, "520%" vàng + nhãn đỏ "SWINDLE" | N1 (mặt Ponzi + "520%"), T1 cũ |
+| 1 | `Thumb-EP01-V2` (06/12/2026, T-EN30) | Áp phích đám đông "The War of Wealth" (1896) toàn khung phủ tối, "10%" vàng + "A WEEK!" + hộp đỏ "1899". Thay N3 vì "520% SWINDLE" khó hiểu, CTR 0,6 % | V1 (BEFORE PONZI, mặt Ponzi gạch X), N3 |
 | 2 | `Thumb-EP02-N2` (05/12/2026) | Hộp Snake Oil Liniment nổi trên nền tối, gạch chéo đỏ, "NO SNAKE" | N1 ("0% SNAKE"), T1 cũ |
 
 ## 7. Phần khác
