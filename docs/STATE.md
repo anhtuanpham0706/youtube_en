@@ -8,14 +8,14 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN32a**: tập 2 v4: đọc lại mở đầu PA2 (1.316đ), sửa nhóm 1, cắt gọn kết, thumbnail V1, dựng 60 s đầu | `docs/reports/T-EN32a-antigravity-report.md` | Xong T-EN32a, chờ Claude |
-| **Claude Code** | 1) Soát 60 s đầu v4 (T-EN32a) → giao T-EN32b dựng cả tập → cut-reviewer. Tập 3 Ponzi chỉ làm **sau khi tập 2 ổn** (anh Tuấn dặn 06/12); B0 theo mẫu mới (tiêu đề + ý thumbnail + video vượt trội + `docs/so-khac-biet.md`), luật nghiên cứu sâu 2a, luật đo 2c; 11 component đợt 1 dùng được (tránh 2 mốc PaperLineChart cách nhau < 25 ngày) 2) Từ 07/12: theo dõi CTR tập 1 với V2 (so 0,6 % của N3) → `docs/learnings.md` | `docs/reviews/T-EN29-fx-lab-v3-review.md` | Chờ anh Tuấn |
+| **Antigravity** | **T-EN32b**: tập 2 v4: khôi phục S81, sửa P1 nguồn S61 + 5 P2, sinh lại `.srt`, dựng cả tập (1080p + phone), `soat.mjs` | `docs/tasks/T-EN32b-antigravity-ep02-v4-full.md` | Đang làm (giao qua `agy`) |
+| **Claude Code** | 1) T-EN32a đạt (60 s đầu, chi 1.316đ, nov.ai còn 2.100đ); chờ T-EN32b → cut-reviewer cả tập v4 → anh Tuấn duyệt. Tập 3 Ponzi chỉ làm **sau khi tập 2 ổn** (anh Tuấn dặn 06/12); B0 theo mẫu mới (tiêu đề + ý thumbnail + video vượt trội + `docs/so-khac-biet.md`), luật nghiên cứu sâu 2a, luật đo 2c; 11 component đợt 1 dùng được (tránh 2 mốc PaperLineChart cách nhau < 25 ngày) 2) Từ 07/12: theo dõi CTR tập 1 với V2 (so 0,6 % của N3) → `docs/learnings.md` | `docs/reviews/T-EN29-fx-lab-v3-review.md` | Chờ anh Tuấn |
 | **Anh Tuấn** | **Thay thumbnail tập 1 sang V2 trong Studio** (`out/brand/Thumb-EP01-V2.png`), ghi lại giờ đổi. **Sáng 06/12: đăng tập 1 theo `docs/UPLOAD-CHECKLIST.md`** (setup kênh → tải Private → kiểm → công khai → ghim câu hỏi → gửi link + số liệu 48 giờ cho Claude). **Duyệt tập 2 v3** (`out/en-ep02/en-ep02-v3-phone.mp4`) + gói đăng `research/en-01/ep02-snake-oil/publish.md`, thumbnail **V1** (`out/brand/Thumb-EP02-V1.png`) → đăng 12–13/12. **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12), thumbnail N3** (`out/brand/Thumb-EP01-N3.png`) theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
 
 - **Giọng kênh:** ElevenLabs **George** `JBFqnCBsd6RMkjVDRZzb`, `eleven_multilingual_v2`, speed 1.0.
-- **Từ tập 2 đọc qua nov.ai.vn** (`scripts/novai_narrate.py`, key `NOVAI_API_KEY` trong `.env`): khoảng 2,5đ/ký tự, khoảng 25–30 nghìn đ/tập. Mốc từng chữ căn offline bằng MMS_FA (lệch trung bình 20 ms, T-EN14). Số dư **3.416đ** (03/12, sau tập 2 chi 29.851đ; cần nạp trước tập 3). Không nâng gói ElevenLabs. `elevenlabs_narrate.py` là phương án dự phòng.
+- **Từ tập 2 đọc qua nov.ai.vn** (`scripts/novai_narrate.py`, key `NOVAI_API_KEY` trong `.env`): khoảng 2,5đ/ký tự, khoảng 25–30 nghìn đ/tập. Mốc từng chữ căn offline bằng MMS_FA (lệch trung bình 20 ms, T-EN14). Số dư **2.100đ** (06/12, sau đọc lại mở đầu tập 2 chi 1.316đ; cần nạp trước tập 3). Không nâng gói ElevenLabs. `elevenlabs_narrate.py` là phương án dự phòng.
 - Chạy `--go` chỉ theo task đã giao. Hỏi anh Tuấn trước nếu vượt trần ghi trong task.
 
 ## Bàn giao phiên (03/12/2026)
@@ -39,6 +39,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 
 ## Nhật ký gần nhất
 
+- **06/12/2026 (đêm):** T-EN32a xong (~18 phút): mở đầu PA2 đọc lại 1.316đ, `voice_lint` 0 lỗi, 12 cắt/30 s, nhóm 1 sửa đủ. cut-reviewer 60 s đầu: đạt có điều kiện (P1 nguồn S61, 5 P2). Claude khôi phục S81 (S82 "too" dựa vào nó) → giao T-EN32b.
 - **06/12/2026 (tối):** anh Tuấn duyệt đọc lại mở đầu tập 2 (PA2, ~1.310đ, trần 1.500đ) và chọn thumbnail **V1** (0 SNAKES INSIDE!) → giao T-EN32a.
 - **06/12/2026 (tối):** T-EN31 xong qua `agy` (~12 phút): v3 có 4 khung đen, 1 cảnh 28,6 s, 43 ảnh tĩnh > 3,5 s, trượt luật 30 s. Claude chốt: sửa đủ nhóm miễn phí, đề xuất mở đầu PA2 + thumbnail V1.
 - **06/12/2026 (tối):** anh Tuấn muốn rà soát lại tập 2 (kịch bản, dựng, thumbnail) cho ổn rồi mới làm tập 3 → giao T-EN31 qua `agy`.
