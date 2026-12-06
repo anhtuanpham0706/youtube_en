@@ -12,7 +12,9 @@
 
 | Tập | Mốc | Hiển thị | CTR | Lượt xem | Thời lượng xem TB | Giữ 30 s | Nguồn chính | Tầng nghẽn | Ghi chú |
 |---|---|---|---|---|---|---|---|---|---|
+| 1 Miller | ~14 giờ (06/12 sáng) | 165 | 0,6 % (1 lượt bấm) | 1 | 1:28 (11 %) | chưa đủ | Video đề xuất | chưa kết luận (mẫu quá nhỏ) | Thumbnail N3. Mốc quyết: 48 giờ hoặc ≥ 1.000 hiển thị |
 
 ## Điều rút ra (mới nhất lên đầu)
 
+- **06/12/2026:** tập 1 sau ~14 giờ: 165 hiển thị, 1 lượt bấm. Chưa đổi thumbnail vì mẫu quá nhỏ. Luật đổi: tới mốc 48 giờ hoặc ≥ 1.000 hiển thị mà CTR vẫn < 2 % → đổi sang N1 (`out/brand/Thumb-EP01-N1.png`), **giữ nguyên tiêu đề**, mỗi lần chỉ đổi một thứ để biết cái gì có tác dụng.
 - **05/12/2026 (trước khi đăng):** tập 1 và 2 đều trượt luật 30 giây đầu (mỗi tập 2 câu dài, chưa có câu hỏi trong 75 từ đầu). Nếu số 48 giờ cho thấy giữ 30 s thấp, đây là nghi phạm đầu tiên. Từ tập 3 phải 0 LỖI.
