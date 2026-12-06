@@ -8,7 +8,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN28: sửa hiệu ứng đợt 1 theo soát FX-Lab** (3 P1: BarCompare thang %, DualQuote đứng yên + câu demo không nguyên văn; PaperLineChart trục Y + trục thời gian cho tập 3), render FX-Lab v2. 0đ | `docs/tasks/T-EN28-antigravity-fx-wave1-fixes.md` | Chờ làm |
+| **Antigravity** | **T-EN28: sửa hiệu ứng đợt 1 theo soát FX-Lab** (3 P1: BarCompare thang %, DualQuote đứng yên + câu demo không nguyên văn; PaperLineChart trục Y + trục thời gian cho tập 3), render FX-Lab v2. 0đ | `docs/tasks/T-EN28-antigravity-fx-wave1-fixes.md` | **Đang làm** (Claude giao qua `agy` 06/12, log `out/agy-logs/T-EN28.log`) |
 | **Claude Code** | 1) Khi T-EN28 xong: soát FX-Lab v2 2) Tập 3 Ponzi: chờ anh Tuấn bảo; B0 theo mẫu mới (tiêu đề + ý thumbnail + video vượt trội + `docs/so-khac-biet.md`), luật nghiên cứu sâu 2a, luật đo 2c 3) ~08/12: số 48 giờ tập 1 → `docs/learnings.md` | `docs/reviews/T-EN27-fx-lab-review.md` | Chờ T-EN28 |
 | **Anh Tuấn** | **Sáng 06/12: đăng tập 1 theo `docs/UPLOAD-CHECKLIST.md`** (setup kênh → tải Private → kiểm → công khai → ghim câu hỏi → gửi link + số liệu 48 giờ cho Claude). **Duyệt tập 2 v3** (`out/en-ep02/en-ep02-v3-phone.mp4`) + gói đăng `research/en-01/ep02-snake-oil/publish.md`, thumbnail **N2** (`out/brand/Thumb-EP02-N2.png`) → đăng 12–13/12. **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12), thumbnail N3** (`out/brand/Thumb-EP01-N3.png`) theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
 
@@ -39,6 +39,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 
 ## Nhật ký gần nhất
 
+- **06/12/2026:** Claude giao việc thẳng cho Antigravity bằng CLI `agy` (WORKFLOW mục 3); giao T-EN28.
 - **05/12/2026 (đêm):** anh Tuấn duyệt áp cả 5 điều học từ YouTube Machine: WORKFLOW thêm B6a/B7a (dựng 60 s đầu trước), B11 (học số liệu), mục 2b radar, 2c luật đo (30 s đầu, nhịp cảnh, `soat.mjs`, chống lặp), 2d công cụ; mẫu brief/shotlist/task/report cập nhật; tạo `docs/learnings.md`, `docs/so-khac-biet.md`, `scripts/script_to_voice.py`. Tập 1–2 đều trượt luật 30 s (ghi trong learnings).
 - **05/12/2026 (đêm):** đọc YouTube Machine 1.4.0 (README, CHANGELOG, đầu các tool) → đề xuất 5 thay đổi quy trình `docs/reports/2026-12-05-hoc-tu-youtube-machine.md`; chờ anh Tuấn chọn áp mục nào.
 - **05/12/2026:** T-EN26 xong (khảo sát 54 video/9 kênh + 6 mẫu thumbnail mới N1–N3 tập 1–2) & T-EN25 xong (6 FX mới + `FX-Lab` + zero-diff); chờ Claude chọn thumbnail & soát `FX-Lab`.
