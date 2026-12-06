@@ -1,18 +1,45 @@
-// Wave 1 archival FX components (T-EN25):
+// Wave 1 archival FX components (T-EN25, refined in T-EN28):
 // ExcerptPopout, DossierCard, DualQuote, BarCompare, PaperLineChart, FramedFilm.
 // All times are seconds from scene start (word clock).
 import React from "react";
-import {AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
+import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
 import {C, EASE, FONT, FPS, H, W} from "./theme";
 import {CardDrift, CardLabel, PaperBg} from "./cards";
 import {Desk} from "./desk";
+import {sfxSrc} from "./episode";
 import {FilmClip} from "./film";
+import {SourceTag} from "./type";
 import type {Rect} from "./camera";
 
 const ap = (f: number, t: number, d = 10) =>
   EASE(interpolate(f, [t * FPS, t * FPS + d], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
 
-/** 1. ExcerptPopout: dims the full document page 50% and lifts the box region out 1.15x with drop shadow. */
+const cleanWord = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+const parseChartX = (x: string | number): number => {
+  if (typeof x === "number") return x;
+  const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(x.trim());
+  if (iso) return Date.UTC(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])) / 86400000;
+  const parsed = Date.parse(x);
+  return Number.isFinite(parsed) ? parsed / 86400000 : 0;
+};
+
+const buildNiceTicks = (minY: number, maxY: number, count = 4): number[] => {
+  const span = Math.max(1e-6, maxY - minY);
+  const rawStep = span / Math.max(1, count - 1);
+  const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  const norm = rawStep / mag;
+  const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
+  const start = Math.floor(minY / step) * step;
+  const ticks: number[] = [];
+  for (let v = start; v <= maxY + step * 0.5; v += step) {
+    ticks.push(Number(v.toFixed(6)));
+    if (ticks.length >= 6) break;
+  }
+  return ticks;
+};
+
+/** 1. ExcerptPopout: dims the full document page 50% and lifts the box region out ~1.15x with drop shadow and inner padding. */
 export const ExcerptPopout: React.FC<{
   src: string;
   imgW: number;
@@ -23,7 +50,7 @@ export const ExcerptPopout: React.FC<{
   viewRect?: Rect;
   filter?: string;
   pad?: number;
-}> = ({src, imgW, imgH, box, at, dur = 6, viewRect, filter = "sepia(.18) contrast(1.06)", pad = 18}) => {
+}> = ({src, imgW, imgH, box, at, dur = 6, viewRect, filter = "sepia(.18) contrast(1.06)", pad = 28}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const [bx, by, bw, bh] = box;
@@ -35,30 +62,46 @@ export const ExcerptPopout: React.FC<{
   const vy = viewRect ? viewRect[1] : Math.max(0, Math.min(imgH - vh, cy - vh / 2));
 
   const baseScale = W / vw;
-  const bgDrift = interpolate(f, [0, dur * FPS], [1, 1.03], {extrapolateRight: "clamp"});
+  const bgDrift = interpolate(f, [0, dur * FPS], [0, 0.025], {extrapolateRight: "clamp"});
   const local = f - at * FPS;
   const lift = local < 0 ? 0 : spring({frame: local, fps, config: {damping: 16, stiffness: 150}});
-  const afterDrift = local < 0 ? 0 : interpolate(local, [0, Math.max(1, (dur - at) * FPS)], [0, 0.03], {extrapolateRight: "clamp"});
+  const afterDrift = local < 0 ? 0 : interpolate(local, [0, Math.max(1, (dur - at) * FPS)], [0, 0.025], {extrapolateRight: "clamp"});
 
-  const px = Math.max(0, bx - pad);
-  const py = Math.max(0, by - pad);
-  const pw = Math.min(imgW - px, bw + pad * 2);
-  const ph = Math.min(imgH - py, bh + pad * 2);
+  const padX = pad;
+  const padCropY = Math.min(pad, 8);
+  const px = Math.max(0, bx - padX);
+  const py = Math.max(0, by - padCropY);
+  const pw = Math.min(imgW - px, bw + padX * 2);
+  const ph = Math.min(imgH - py, bh + padCropY * 2);
 
-  // Screen position of the box inside the framed page
+  // Screen position of the cropped box inside the framed page
   const scrX = (px - vx) * baseScale;
   const scrY = (py - vy) * baseScale;
   const scrW = pw * baseScale;
   const scrH = ph * baseScale;
-  // Keep popped-out box safely inside 1920x1080 with >= 70px margin on each side
-  const maxSafeScale = Math.min(1.15, (W - 140) / Math.max(1, scrW), (H - 140) / Math.max(1, scrH));
+
+  // Inner paper padding so text never touches the card edges or the 8px left accent bar
+  const padLeft = 22;
+  const padRight = 18;
+  const padY = 14;
+  const cardW = scrW + padLeft + padRight;
+  const cardH = scrH + padY * 2;
+
+  // Keep popped-out card safely inside 1920x1080 with >= 60px margin on each side.
+  // If a wide box gets clamped below 1.15x, shrink the background page proportionally so relative lift stays ~1.15x.
+  const targetRatio = 1.15;
+  const maxSafeScale = Math.min(targetRatio, (W - 120) / Math.max(1, cardW), (H - 120) / Math.max(1, cardH));
+  const bgShrinkTarget = maxSafeScale < targetRatio ? Math.max(0.84, maxSafeScale / targetRatio) : 1;
+  const bgScale = 1 - (1 - bgShrinkTarget) * lift + bgDrift;
   const popScale = 1 + (maxSafeScale - 1) * lift + afterDrift * Math.min(1, maxSafeScale);
-  const centerDx = (W / 2 - (scrX + scrW / 2)) * lift;
+  const cardLeft = scrX - padLeft;
+  const cardTop = scrY - padY;
+  const centerDx = (W / 2 - (cardLeft + cardW / 2)) * lift;
 
   return (
     <AbsoluteFill style={{backgroundColor: C.ink, overflow: "hidden"}}>
       {/* Background document page */}
-      <AbsoluteFill style={{transform: `scale(${bgDrift})`, transformOrigin: "50% 50%"}}>
+      <AbsoluteFill style={{transform: `scale(${bgScale.toFixed(4)})`, transformOrigin: "50% 50%"}}>
         <Img
           src={src}
           style={{
@@ -69,40 +112,45 @@ export const ExcerptPopout: React.FC<{
             height: imgH * baseScale,
             maxWidth: "none",
             filter,
+            boxShadow: bgShrinkTarget < 1 ? "0 20px 60px rgba(0,0,0,0.65)" : undefined,
           }}
         />
       </AbsoluteFill>
-      {/* Dim layer (50%) */}
+      {/* Dim layer (52%) */}
       <AbsoluteFill style={{backgroundColor: `rgba(12, 10, 7, ${(0.52 * lift).toFixed(3)})`}}/>
       {/* Popped-out excerpt */}
       {lift > 0.001 ? (
         <div
           style={{
             position: "absolute",
-            left: scrX,
-            top: scrY,
-            width: scrW,
-            height: scrH,
+            left: cardLeft,
+            top: cardTop,
+            width: cardW,
+            height: cardH,
+            boxSizing: "border-box",
+            padding: `${padY}px ${padRight}px ${padY}px ${padLeft}px`,
             overflow: "hidden",
             transform: `translateX(${centerDx.toFixed(1)}px) scale(${popScale.toFixed(4)})`,
             transformOrigin: "50% 50%",
-            boxShadow: `0 ${Math.round(28 * lift)}px ${Math.round(68 * lift)}px rgba(0,0,0,${(0.75 * lift).toFixed(2)}), 0 0 0 3px rgba(239,230,210,${(0.85 * lift).toFixed(2)})`,
+            boxShadow: `0 ${Math.round(28 * lift)}px ${Math.round(68 * lift)}px rgba(0,0,0,${(0.78 * lift).toFixed(2)}), 0 0 0 3px rgba(239,230,210,${(0.88 * lift).toFixed(2)})`,
             borderRadius: 4,
             backgroundColor: "#f3ead6",
           }}
         >
-          <Img
-            src={src}
-            style={{
-              position: "absolute",
-              left: -px * baseScale,
-              top: -py * baseScale,
-              width: imgW * baseScale,
-              height: imgH * baseScale,
-              maxWidth: "none",
-              filter: "contrast(1.1) brightness(1.03)",
-            }}
-          />
+          <div style={{position: "relative", width: scrW, height: scrH, overflow: "hidden"}}>
+            <Img
+              src={src}
+              style={{
+                position: "absolute",
+                left: -px * baseScale,
+                top: -py * baseScale,
+                width: imgW * baseScale,
+                height: imgH * baseScale,
+                maxWidth: "none",
+                filter: "contrast(1.1) brightness(1.03)",
+              }}
+            />
+          </div>
           {/* Subtle left red accent bar */}
           <div style={{position: "absolute", left: 0, top: 0, bottom: 0, width: 8, backgroundColor: C.red, opacity: lift}}/>
         </div>
@@ -111,7 +159,7 @@ export const ExcerptPopout: React.FC<{
   );
 };
 
-/** 2. DossierCard: archival person profile — portrait left, typed rows right, dark paper bg + CardDrift. */
+/** 2. DossierCard: archival person profile — portrait left, typed rows right, dark paper bg + CardDrift + per-row typing tick SFX. */
 export const DossierCard: React.FC<{
   src: string;
   title?: string;
@@ -119,16 +167,19 @@ export const DossierCard: React.FC<{
   dur?: number;
   sourceTag?: string;
   bgSrc?: string;
-}> = ({src, title, rows, dur = 6, sourceTag, bgSrc}) => {
+  sfx?: boolean;
+  sfxVol?: number;
+}> = ({src, title, rows, dur = 6, sourceTag, bgSrc, sfx = true, sfxVol = 0.24}) => {
   const f = useCurrentFrame();
   const pCard = ap(f, 0.08, 12);
+  const maxFrames = Math.round(dur * FPS);
   return (
     <AbsoluteFill style={{backgroundColor: "#17130e", fontFamily: FONT.serif, color: C.paper, overflow: "hidden"}}>
       {bgSrc ? (
         <CardDrift dur={dur} to={1.06}>
           <Img
             src={bgSrc}
-            style={{width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) blur(12px) brightness(0.22)"}}
+            style={{width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.06)", filter: "grayscale(1) blur(12px) brightness(0.22)"}}
           />
         </CardDrift>
       ) : null}
@@ -156,7 +207,7 @@ export const DossierCard: React.FC<{
             </div>
             {/* Typed profile rows right */}
             <div style={{flex: 1}}>
-              <div style={{fontSize: 26, letterSpacing: 9, color: C.red, fontFamily: FONT.sans, fontWeight: 700, opacity: pCard}}>
+              <div style={{fontSize: 26, letterSpacing: 9, color: C.redOnDark, fontFamily: FONT.sans, fontWeight: 700, opacity: pCard}}>
                 ARCHIVAL DOSSIER
               </div>
               {title ? (
@@ -200,40 +251,92 @@ export const DossierCard: React.FC<{
           </div>
         </AbsoluteFill>
       </CardDrift>
-      {sourceTag ? (
-        <div style={{position: "absolute", top: 32, left: 40, fontFamily: FONT.serif, fontSize: 24, color: C.paper,
-          backgroundColor: "rgba(12,10,7,.7)", padding: "6px 14px", borderRadius: 4}}>
-          {sourceTag}
-        </div>
-      ) : null}
+      {sourceTag ? <SourceTag text={sourceTag}/> : null}
+      {/* Per-row typewriter tick SFX */}
+      {sfx
+        ? rows.flatMap((r, i) =>
+            [0, 0.11, 0.22].map((off, j) => {
+              const fromF = Math.round((r.at + off) * FPS);
+              if (fromF < 0 || fromF >= maxFrames) return null;
+              return (
+                <Sequence key={`dt-${i}-${j}`} from={fromF} durationInFrames={Math.min(12, maxFrames - fromF)}>
+                  <Audio src={sfxSrc("tick")} volume={sfxVol * (j === 0 ? 1 : 0.72)}/>
+                </Sequence>
+              );
+            })
+          )
+        : null}
     </AbsoluteFill>
   );
 };
 
-/** 3. DualQuote: top quote (promise/claim) vs bottom quote (verdict/reality), top dims to 60%, clash words in red. */
+export type DualQuoteClash = string | {w: string; at: number; nth?: number};
+
+/** 3. DualQuote: top quote (promise/claim) vs bottom quote (verdict/reality), top dims to 60%, clash words turn C.redOnDark at their timestamps. */
 export const DualQuote: React.FC<{
-  top: {text: string; source: string; at: number; clash?: string[]};
-  bottom: {text: string; source: string; at: number; clash?: string[]};
+  top: {text: string; source: string; at: number; clash?: DualQuoteClash[]};
+  bottom: {text: string; source: string; at: number; clash?: DualQuoteClash[]};
   dur?: number;
   bgSrc?: string;
-}> = ({top, bottom, dur = 6, bgSrc}) => {
+  bgTag?: string;
+}> = ({top, bottom, dur = 6, bgSrc, bgTag}) => {
   const f = useCurrentFrame();
-  const scale = interpolate(f, [0, Math.max(1, dur * FPS)], [1, 1.04], {extrapolateRight: "clamp"});
-  const pTop = ap(f, top.at, 10);
+  const bgScale = interpolate(f, [0, Math.max(1, dur * FPS)], [1.0, 1.1], {extrapolateRight: "clamp"});
+  const fgScale = interpolate(f, [0, Math.max(1, dur * FPS)], [1.0, 1.045], {extrapolateRight: "clamp"});
+  const pTop = top.at <= 0.05
+    ? interpolate(f, [0, 8], [0.8, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"})
+    : ap(f, top.at, 10);
   const pBot = ap(f, bottom.at, 10);
   const topDim = interpolate(pBot, [0, 1], [1, 0.6]);
 
-  const renderWords = (text: string, clash: string[] = []) => {
-    const clashSet = new Set(clash.map((c) => c.toLowerCase().replace(/[^a-z0-9]/g, "")));
+  const renderWords = (text: string, clash: DualQuoteClash[] = [], defaultAt: number) => {
+    const normalized = clash.map((c) =>
+      typeof c === "string"
+        ? {clean: cleanWord(c), at: defaultAt, nth: undefined as number | undefined}
+        : {clean: cleanWord(c.w), at: c.at, nth: c.nth}
+    );
+    const seen = new Map<string, number>();
     const words = text.split(" ");
     return words.map((w, i) => {
-      const clean = w.toLowerCase().replace(/[^a-z0-9]/g, "");
-      const isClash = clashSet.has(clean);
+      const clean = cleanWord(w);
+      const occ = seen.get(clean) ?? 0;
+      seen.set(clean, occ + 1);
+      const hit = normalized.find((c) => c.clean === clean && (c.nth === undefined || c.nth === occ));
       const isLast = i === words.length - 1;
+      if (!hit) {
+        return (
+          <React.Fragment key={i}>
+            {w}{isLast ? "" : " "}
+          </React.Fragment>
+        );
+      }
+      const cp = ap(f, hit.at, 6);
+      const pm = /^([^a-zA-Z0-9]*)(.*?)([^a-zA-Z0-9]*)$/.exec(w);
+      const lead = pm?.[1] ?? "";
+      const core = pm?.[2] || w;
+      const trail = pm?.[3] ?? "";
       return (
-        <span key={i} style={{color: isClash ? "#ff6857" : "#fff", fontWeight: isClash ? 700 : 400}}>
-          {w}{isLast ? "" : " "}
-        </span>
+        <React.Fragment key={i}>
+          {lead}
+          <span style={{position: "relative", display: "inline-block", fontWeight: 700}}>
+            <span style={{color: "#fff", opacity: 1 - cp}}>{core}</span>
+            <span style={{position: "absolute", left: 0, top: 0, color: C.redOnDark, opacity: cp}}>{core}</span>
+            <span
+              style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                bottom: 2,
+                height: 4,
+                backgroundColor: C.redOnDark,
+                transform: `scaleX(${cp})`,
+                transformOrigin: "0% 50%",
+                opacity: cp * 0.85,
+              }}
+            />
+          </span>
+          {trail}{isLast ? "" : " "}
+        </React.Fragment>
       );
     });
   };
@@ -241,53 +344,59 @@ export const DualQuote: React.FC<{
   return (
     <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT.serif, overflow: "hidden"}}>
       {bgSrc ? (
-        <AbsoluteFill style={{transform: `scale(${scale * 1.04})`, transformOrigin: "50% 50%"}}>
-          <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) blur(10px) brightness(0.25)"}}/>
+        <AbsoluteFill style={{transform: `scale(${bgScale.toFixed(4)})`, transformOrigin: "50% 50%"}}>
+          <Img
+            src={bgSrc}
+            style={{width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.04)", filter: "grayscale(1) blur(6px) brightness(0.32)"}}
+          />
         </AbsoluteFill>
       ) : null}
-      <AbsoluteFill style={{background: "linear-gradient(180deg, rgba(12,10,7,0.72) 0%, rgba(12,10,7,0.88) 100%)"}}/>
-      <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: "50% 50%", alignItems: "center", justifyContent: "center", padding: "0 170px"}}>
-        <div style={{width: 1460, textAlign: "center"}}>
+      <AbsoluteFill style={{background: "linear-gradient(180deg, rgba(12,10,7,0.54) 0%, rgba(12,10,7,0.78) 100%)"}}/>
+      <AbsoluteFill style={{transform: `scale(${fgScale.toFixed(4)})`, transformOrigin: "50% 50%", alignItems: "center", justifyContent: "center", padding: "0 150px"}}>
+        <div style={{width: 1520, textAlign: "center"}}>
           {/* Top quote */}
-          <div style={{opacity: pTop * topDim, transform: `translateY(${(1 - pTop) * 18}px)`}}>
-            <div style={{fontSize: 60, lineHeight: 1.28, color: "#fff"}}>
-              <span style={{color: C.red}}>“</span>
-              {renderWords(top.text, top.clash)}
-              <span style={{color: C.red}}>”</span>
+          <div style={{opacity: pTop * topDim, transform: `translateY(${(1 - pTop) * 16}px)`}}>
+            <div style={{fontSize: 54, lineHeight: 1.3, color: "#fff"}}>
+              <span style={{color: C.redOnDark}}>“</span>
+              {renderWords(top.text, top.clash, top.at)}
+              <span style={{color: C.redOnDark}}>”</span>
             </div>
-            <div style={{fontSize: 30, fontStyle: "italic", color: C.paperDim, marginTop: 14}}>— {top.source}</div>
+            <div style={{fontSize: 28, fontStyle: "italic", color: C.paperDim, marginTop: 14}}>— {top.source}</div>
           </div>
 
           {/* Red divider */}
-          <div style={{width: 440 * pBot, height: 4, backgroundColor: C.red, margin: "44px auto"}}/>
+          <div style={{width: 440 * pBot, height: 4, backgroundColor: C.red, margin: "40px auto"}}/>
 
           {/* Bottom quote */}
           <div style={{opacity: pBot, transform: `translateY(${(1 - pBot) * 20}px)`}}>
-            <div style={{fontSize: 62, lineHeight: 1.28, color: "#fff"}}>
-              <span style={{color: C.red}}>“</span>
-              {renderWords(bottom.text, bottom.clash)}
-              <span style={{color: C.red}}>”</span>
+            <div style={{fontSize: 54, lineHeight: 1.3, color: "#fff"}}>
+              <span style={{color: C.redOnDark}}>“</span>
+              {renderWords(bottom.text, bottom.clash, bottom.at)}
+              <span style={{color: C.redOnDark}}>”</span>
             </div>
-            <div style={{fontSize: 30, fontStyle: "italic", color: C.paperDim, marginTop: 14}}>— {bottom.source}</div>
+            <div style={{fontSize: 28, fontStyle: "italic", color: C.paperDim, marginTop: 14}}>— {bottom.source}</div>
           </div>
         </div>
       </AbsoluteFill>
+      {bgSrc && bgTag ? <SourceTag text={bgTag}/> : null}
     </AbsoluteFill>
   );
 };
 
-/** 4. BarCompare: standardized horizontal comparison bar chart (0.8s animated bars + counting values + Illustration label). */
+/** 4. BarCompare: standardized horizontal comparison bar chart (0.8s animated bars + accurate max scale + single source line). */
 export const BarCompare: React.FC<{
   title?: string;
   bars: {label: string; value: number; at: number; accent?: boolean; display?: string}[];
   unit?: string;
   prefix?: string;
+  max?: number;
   sourceTag: string;
   dur?: number;
   dark?: boolean;
-}> = ({title, bars, unit = "", prefix = "", sourceTag, dur = 6, dark = false}) => {
+}> = ({title, bars, unit = "", prefix = "", max, sourceTag, dur = 6, dark = false}) => {
   const f = useCurrentFrame();
-  const maxVal = Math.max(1, ...bars.map((b) => b.value));
+  const dataMax = Math.max(1, ...bars.map((b) => b.value));
+  const maxVal = max ?? (unit === "%" ? Math.max(100, dataMax) : dataMax);
   const fg = dark ? C.paper : C.ink;
   const muted = dark ? C.paperDim : C.muted;
   const trackBg = dark ? "rgba(239,230,210,0.1)" : "rgba(22,18,13,0.08)";
@@ -303,14 +412,21 @@ export const BarCompare: React.FC<{
           {bars.map((b, i) => {
             const p = EASE(interpolate(f, [b.at * FPS, (b.at + 0.8) * FPS], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
             const rowOp = ap(f, b.at, 6);
-            const pct = (b.value / maxVal) * 100 * p;
-            const curVal = Math.round(b.value * p);
+            const pct = Math.min(100, (b.value / Math.max(1e-6, maxVal)) * 100 * p);
+            const decimals = Number.isInteger(b.value) ? 0 : (String(b.value).split(".")[1]?.length ?? 1);
+            const curVal = Math.min(b.value, b.value * p);
+            const valText = b.display
+              ? b.display
+              : `${prefix}${p >= 0.999 ? b.value.toLocaleString("en-US") : (decimals === 0 ? Math.min(b.value, Math.round(curVal)).toLocaleString("en-US") : curVal.toFixed(decimals))}${unit}`;
+            const valOp = b.display
+              ? interpolate(p, [0.68, 1], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"})
+              : 1;
             return (
               <div key={i} style={{marginBottom: 38, opacity: rowOp}}>
                 <div style={{display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 12}}>
                   <div style={{fontSize: 38, fontWeight: 700, color: fg}}>{b.label}</div>
-                  <div style={{fontSize: 44, fontWeight: 700, color: b.accent ? C.red : fg}}>
-                    {p > 0.98 && b.display ? b.display : `${prefix}${curVal.toLocaleString("en-US")}${unit}`}
+                  <div style={{fontSize: 44, fontWeight: 700, color: b.accent ? (dark ? C.redOnDark : C.red) : fg, opacity: valOp}}>
+                    {valText}
                   </div>
                 </div>
                 <div style={{width: "100%", height: 54, backgroundColor: trackBg, border: `3px solid ${dark ? "rgba(239,230,210,0.35)" : C.ink}`, overflow: "hidden"}}>
@@ -331,7 +447,7 @@ export const BarCompare: React.FC<{
     return (
       <AbsoluteFill style={{backgroundColor: "#15120e", fontFamily: FONT.serif, color: C.paper, overflow: "hidden"}}>
         <div style={{position: "absolute", top: 32, left: 40, fontFamily: FONT.serif, fontStyle: "italic", fontSize: 24, color: C.paperDim}}>
-          Illustration · {sourceTag}
+          Illustration
         </div>
         {content}
       </AbsoluteFill>
@@ -339,46 +455,92 @@ export const BarCompare: React.FC<{
   }
   return (
     <PaperBg>
-      <CardLabel text={`Illustration · ${sourceTag}`}/>
+      <CardLabel text="Illustration"/>
       {content}
     </PaperBg>
   );
 };
 
-/** 5. PaperLineChart: SVG line chart drawn progressively on archival paper resting on Desk. */
+/** 5. PaperLineChart: progressive SVG line chart on archival paper over Desk, with Y ticks + unit, real calendar X spacing, and per-point `at` timing. */
 export const PaperLineChart: React.FC<{
   title?: string;
-  points: {x: number; y: number; label?: string; at?: number}[];
+  points: {x: string | number; y: number; label?: string; at?: number}[];
   marks?: {i: number; label: string; at: number; red?: boolean}[];
+  yTicks?: number[];
+  yFormat?: (v: number) => string;
+  yUnit?: string;
   sourceTag?: string;
   at?: number;
   drawDur?: number;
   dur?: number;
   desk?: "wood" | "mat" | "paper";
-}> = ({title, points, marks = [], sourceTag, at = 0.2, drawDur = 2.6, dur = 6, desk = "wood"}) => {
+}> = ({title, points, marks = [], yTicks, yFormat, yUnit, sourceTag, at = 0.2, drawDur = 2.6, dur = 6, desk = "wood"}) => {
   const f = useCurrentFrame();
-  const minX = Math.min(...points.map((p) => p.x));
-  const maxX = Math.max(...points.map((p) => p.x));
-  const minY = Math.min(0, ...points.map((p) => p.y));
-  const maxY = Math.max(1, ...points.map((p) => p.y));
+  const xNums = points.map((p) => parseChartX(p.x));
+  const minX = Math.min(...xNums);
+  const maxX = Math.max(...xNums);
+  const rawMinY = Math.min(0, ...points.map((p) => p.y));
+  const rawMaxY = Math.max(1, ...points.map((p) => p.y));
+  const ticks = yTicks && yTicks.length > 0 ? yTicks : buildNiceTicks(rawMinY, rawMaxY, 4);
+  const minY = Math.min(rawMinY, ...ticks);
+  const maxY = Math.max(rawMaxY, ...ticks);
 
-  const W_SVG = 1220;
-  const H_SVG = 540;
-  const padL = 90;
-  const padR = 90;
-  const padT = 80;
-  const padB = 80;
+  const W_SVG = 1260;
+  const H_SVG = 560;
+  const padL = 124;
+  const padR = 84;
+  const padT = 86;
+  const padB = 82;
 
   const toX = (x: number) => padL + ((x - minX) / Math.max(1e-6, maxX - minX)) * (W_SVG - padL - padR);
   const toY = (y: number) => H_SVG - padB - ((y - minY) / Math.max(1e-6, maxY - minY)) * (H_SVG - padT - padB);
 
-  const coords = points.map((p) => [toX(p.x), toY(p.y)] as [number, number]);
+  const coords = points.map((p, i) => [toX(xNums[i]), toY(p.y)] as [number, number]);
   const dPath = coords.map(([cx, cy], i) => `${i === 0 ? "M" : "L"}${cx.toFixed(1)},${cy.toFixed(1)}`).join(" ");
-  let totalLen = 0;
+  const cumLen: number[] = [0];
   for (let i = 1; i < coords.length; i++) {
-    totalLen += Math.hypot(coords[i][0] - coords[i - 1][0], coords[i][1] - coords[i - 1][1]);
+    cumLen.push(cumLen[i - 1] + Math.hypot(coords[i][0] - coords[i - 1][0], coords[i][1] - coords[i - 1][1]));
   }
-  const drawP = EASE(interpolate(f, [at * FPS, (at + drawDur) * FPS], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
+  const totalLen = cumLen[cumLen.length - 1] ?? 0;
+
+  // Compute drawn length: honor points[i].at when provided; fall back to at + drawDur otherwise.
+  const tNow = f / FPS;
+  const hasPointAt = points.some((p) => p.at !== undefined);
+  let drawnLen = 0;
+  if (hasPointAt) {
+    const anchors: {t: number; len: number}[] = [];
+    points.forEach((p, i) => {
+      if (p.at !== undefined) anchors.push({t: p.at, len: cumLen[i]});
+    });
+    if (points[0]?.at === undefined) {
+      anchors.unshift({t: Math.min(at, anchors[0].t), len: 0});
+    }
+    if (points[points.length - 1]?.at === undefined) {
+      anchors.push({t: Math.max(at + drawDur, anchors[anchors.length - 1].t + 0.5), len: totalLen});
+    }
+    if (tNow <= anchors[0].t) {
+      drawnLen = anchors[0].len;
+    } else if (tNow >= anchors[anchors.length - 1].t) {
+      drawnLen = anchors[anchors.length - 1].len;
+    } else {
+      for (let k = 0; k < anchors.length - 1; k++) {
+        const a0 = anchors[k];
+        const a1 = anchors[k + 1];
+        if (tNow >= a0.t && tNow <= a1.t) {
+          const seg = a1.t > a0.t ? (tNow - a0.t) / (a1.t - a0.t) : 1;
+          drawnLen = a0.len + (a1.len - a0.len) * seg;
+          break;
+        }
+      }
+    }
+  } else {
+    const drawP = EASE(interpolate(f, [at * FPS, (at + drawDur) * FPS], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
+    drawnLen = totalLen * drawP;
+  }
+
+  const dashTotal = totalLen + 4;
+  const dashOffset = drawnLen <= 0.01 ? dashTotal : Math.max(0, totalLen - drawnLen);
+  const fmtY = yFormat ?? ((v: number) => v.toLocaleString("en-US"));
 
   return (
     <AbsoluteFill style={{overflow: "hidden"}}>
@@ -387,37 +549,56 @@ export const PaperLineChart: React.FC<{
         <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
           <div
             style={{
-              width: 1420,
+              width: 1440,
               backgroundColor: "#f5edda",
               border: `4px solid ${C.ink}`,
-              padding: "46px 64px 36px",
+              padding: "44px 58px 34px",
               boxShadow: "0 30px 70px rgba(0,0,0,0.55)",
               transform: "rotate(-0.8deg)",
               fontFamily: FONT.serif,
               color: C.ink,
             }}
           >
-            <div style={{display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 16}}>
+            <div style={{display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 14}}>
               <div style={{fontSize: 44, fontWeight: 700}}>{title ?? "Growth and Collapse"}</div>
               <div style={{fontSize: 22, fontStyle: "italic", color: C.muted}}>
                 Illustration{sourceTag ? ` · ${sourceTag}` : ""}
               </div>
             </div>
             <svg width={W_SVG} height={H_SVG} viewBox={`0 0 ${W_SVG} ${H_SVG}`} style={{display: "block", margin: "0 auto"}}>
-              {/* Subtle horizontal grid lines */}
-              {[0.25, 0.5, 0.75, 1].map((fr) => {
-                const gy = H_SVG - padB - fr * (H_SVG - padT - padB);
-                return <line key={fr} x1={padL} y1={gy} x2={W_SVG - padR} y2={gy} stroke={C.muted} strokeWidth={1.5} strokeDasharray="6 8" opacity={0.35}/>;
+              {/* Y unit label */}
+              {yUnit ? (
+                <text x={padL - 10} y={padT - 34} textAnchor="start" fontFamily={FONT.serif} fontStyle="italic" fontSize={23} fill={C.muted}>
+                  {yUnit}
+                </text>
+              ) : null}
+              {/* Y ticks & horizontal grid lines */}
+              {ticks.map((v, idx) => {
+                const gy = toY(v);
+                return (
+                  <g key={idx}>
+                    {v > minY ? (
+                      <line x1={padL} y1={gy} x2={W_SVG - padR} y2={gy} stroke={C.muted} strokeWidth={1.5} strokeDasharray="6 8" opacity={0.35}/>
+                    ) : null}
+                    <line x1={padL - 8} y1={gy} x2={padL} y2={gy} stroke={C.ink} strokeWidth={2.5}/>
+                    <text x={padL - 16} y={gy + 8} textAnchor="end" fontFamily={FONT.serif} fontSize={23} fill={C.muted}>
+                      {fmtY(v)}
+                    </text>
+                  </g>
+                );
               })}
               {/* Axes */}
-              <line x1={padL} y1={padT - 10} x2={padL} y2={H_SVG - padB} stroke={C.ink} strokeWidth={3.5}/>
+              <line x1={padL} y1={padT - 12} x2={padL} y2={H_SVG - padB} stroke={C.ink} strokeWidth={3.5}/>
               <line x1={padL} y1={H_SVG - padB} x2={W_SVG - padR + 10} y2={H_SVG - padB} stroke={C.ink} strokeWidth={3.5}/>
-              {/* X labels */}
+              {/* X ticks & labels (proportional to real calendar dates) */}
               {points.map((p, i) =>
                 p.label ? (
-                  <text key={i} x={coords[i][0]} y={H_SVG - padB + 38} textAnchor="middle" fontFamily={FONT.serif} fontSize={24} fill={C.muted}>
-                    {p.label}
-                  </text>
+                  <g key={i}>
+                    <line x1={coords[i][0]} y1={H_SVG - padB} x2={coords[i][0]} y2={H_SVG - padB + 9} stroke={C.ink} strokeWidth={2.5}/>
+                    <text x={coords[i][0]} y={H_SVG - padB + 38} textAnchor="middle" fontFamily={FONT.serif} fontSize={23} fill={C.muted}>
+                      {p.label}
+                    </text>
+                  </g>
                 ) : null
               )}
               {/* Line path */}
@@ -428,22 +609,38 @@ export const PaperLineChart: React.FC<{
                 strokeWidth={6}
                 strokeLinejoin="round"
                 strokeLinecap="round"
-                strokeDasharray={totalLen + 4}
-                strokeDashoffset={(totalLen + 4) * (1 - drawP)}
+                strokeDasharray={dashTotal}
+                strokeDashoffset={dashOffset}
               />
+              {/* Subtle data dots as line reaches each point */}
+              {coords.map(([cx, cy], i) =>
+                drawnLen >= cumLen[i] - 0.5 && (i === 0 ? tNow >= (points[0]?.at ?? at) : true) ? (
+                  <circle key={`pt-${i}`} cx={cx} cy={cy} r={5.5} fill={C.ink}/>
+                ) : null
+              )}
               {/* Red/ink callout marks */}
               {marks.map((m, idx) => {
                 const pt = coords[m.i];
                 if (!pt) return null;
                 const mp = ap(f, m.at, 10);
                 const col = m.red === false ? C.ink : C.red;
-                const labelAbove = pt[1] > padT + 20;
-                const ly = labelAbove ? pt[1] - 32 : pt[1] - 34;
+                const ly = pt[1] - 32;
                 return (
                   <g key={idx} opacity={mp}>
                     <circle cx={pt[0]} cy={pt[1]} r={11} fill={col}/>
                     <circle cx={pt[0]} cy={pt[1]} r={21} fill="none" stroke={col} strokeWidth={3}/>
-                    <text x={pt[0]} y={ly} textAnchor="middle" fontFamily={FONT.serif} fontWeight={700} fontSize={28} fill={col}>
+                    <text
+                      x={pt[0]}
+                      y={ly}
+                      textAnchor="middle"
+                      fontFamily={FONT.serif}
+                      fontWeight={700}
+                      fontSize={28}
+                      fill={col}
+                      stroke="#f5edda"
+                      strokeWidth={7}
+                      paintOrder="stroke"
+                    >
                       {m.label}
                     </text>
                   </g>

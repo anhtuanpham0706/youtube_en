@@ -13,6 +13,7 @@ export const C = {
   paper: "#efe6d2",
   paperDim: "#d9cdb2",
   red: "#c23b2e",
+  redOnDark: "#ff6857",
   highlighter: "rgba(255, 214, 10, 0.55)",
   muted: "#8c7b5c",
   green: "#9fb58a",

@@ -3,6 +3,7 @@
 import React from "react";
 import {AbsoluteFill, Img, interpolate, useCurrentFrame} from "remotion";
 import {C, EASE, FONT, FPS} from "./theme";
+import {SourceTag} from "./type";
 
 const ap = (f: number, t: number, d = 10) =>
   EASE(interpolate(f, [t * FPS, t * FPS + d], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
@@ -92,7 +93,8 @@ export const QuestionCard: React.FC<{
   pre?: {text: string; at: number}[];
   post?: {text: string; at: number};
   bgSrc?: string;
-}> = ({dur, question, at, iconAt, ruleAt, pre = [], post, bgSrc}) => {
+  bgTag?: string;
+}> = ({dur, question, at, iconAt, ruleAt, pre = [], post, bgSrc, bgTag}) => {
   const f = useCurrentFrame();
   const qOp = ap(f, at, 12);
   const iOp = ap(f, iconAt ?? at, 10);
@@ -139,6 +141,7 @@ export const QuestionCard: React.FC<{
           </div>
         </AbsoluteFill>
       </CardDrift>
+      {bgSrc && bgTag ? <SourceTag text={bgTag}/> : null}
     </AbsoluteFill>
   );
 };
@@ -198,6 +201,7 @@ export const EpEndCard: React.FC<{
   thumbCaption?: string;
   thumbAt?: number;
   bgSrc?: string;
+  bgTag?: string;
   sources?: React.ReactNode;
 }> = ({
   dur, tNext, tTitle, tSnake,
@@ -208,12 +212,20 @@ export const EpEndCard: React.FC<{
   thumbCaption,
   thumbAt,
   bgSrc,
+  bgTag,
   sources,
 }) => {
   const f = useCurrentFrame();
   const out = interpolate(f, [(dur - 0.8) * FPS, dur * FPS], [1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   const midOp = midThumb ? ap(f, midThumb.at, 12) : 0;
   const thOp = ap(f, thumbAt ?? tSnake, 12);
+  const immediateOpen = Boolean(bgSrc && tNext <= 0.1);
+  const nextOp = immediateOpen
+    ? interpolate(f, [0, 8], [0.8, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"})
+    : ap(f, tNext);
+  const nextRule = immediateOpen
+    ? Math.max(0.3, ap(f, tNext, 16))
+    : ap(f, tNext + 0.3, 20);
   const renderMidImg = () => {
     if (!midThumb) return null;
     if (midThumb.crop && midThumb.imgW && midThumb.imgH) {
@@ -244,15 +256,15 @@ export const EpEndCard: React.FC<{
     <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT.serif, color: C.paper, overflow: "hidden"}}>
       {bgSrc ? (
         <CardDrift dur={dur} to={1.06}>
-          <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) blur(10px) brightness(0.22)"}}/>
+          <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.06)", filter: "grayscale(1) blur(14px) brightness(0.16)"}}/>
         </CardDrift>
       ) : null}
       <CardDrift dur={dur} to={1.03} origin="50% 48%">
         <AbsoluteFill style={{padding: "130px 150px", opacity: out}}>
           <div style={{display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 50}}>
             <div style={{flex: 1}}>
-              <div style={{fontSize: 44, letterSpacing: 12, color: C.paperDim, opacity: ap(f, tNext)}}>NEXT TIME</div>
-              <div style={{width: 300 * ap(f, tNext + 0.3, 20), height: 5, backgroundColor: C.red, margin: "18px 0 8px"}}/>
+              <div style={{fontSize: 44, letterSpacing: 12, color: C.paperDim, opacity: nextOp}}>NEXT TIME</div>
+              <div style={{width: 300 * nextRule, height: 5, backgroundColor: C.red, margin: "18px 0 8px"}}/>
               <div style={{fontSize: 98, fontWeight: 700, marginTop: 14, lineHeight: 1.12, opacity: ap(f, tTitle), transform: `translateY(${(1 - ap(f, tTitle)) * 24}px)`}}>
                 {nextTitle}
               </div>
@@ -299,6 +311,7 @@ export const EpEndCard: React.FC<{
           </div>
         </AbsoluteFill>
       </CardDrift>
+      {bgSrc && bgTag ? <SourceTag text={bgTag}/> : null}
     </AbsoluteFill>
   );
 };

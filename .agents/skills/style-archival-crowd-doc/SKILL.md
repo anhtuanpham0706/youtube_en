@@ -156,18 +156,18 @@ Import everything from `../en-fx`.
 - `LowerThird {title,sub}`
 - `PullQuote {text,who?,sub?,subAt?,at?,perWord?,dur?}`
 - `BigNumber {value,label?,prefix?,suffix?,at?,dur?,equiv?: {text,at}}`: optional `equiv` shows CPI equivalent + "Illustration · CPI estimate".
-- `ChapterCard {n,title,bgSrc?,dur?}`: optional darkened drifting `bgSrc`.
+- `ChapterCard {n,title,bgSrc?,bgTag?,dur?}`: optional darkened (≤20% brightness, blurred) drifting `bgSrc` + `bgTag` renders `SourceTag`.
 - `KeywordStack {words,at[]}`
 - `CaptionBand`
 
 **Wave 1 Archival FX (`wave1.tsx` + `cards.tsx` `bgSrc`)**
-- `ExcerptPopout {src, imgW, imgH, box: Rect, at, dur?, viewRect?, pad?}`: dims page 50%, lifts `box` 1.15× with shadow (`<ExcerptPopout src={...} imgW={2592} imgH={4282} box={[175,1210,2245,275]} at={1.1}/>`).
-- `DossierCard {src, title?, rows: {label,value,at}[], dur?, sourceTag?, bgSrc?}`: portrait left + typed rows right (`<DossierCard src={...} title="Charles Ponzi" rows={[{label:"Born",value:"1882",at:0.6}]}/>`).
-- `DualQuote {top: {text,source,at,clash?}, bottom: {text,source,at,clash?}, dur?, bgSrc?}`: top dims 60% when bottom appears; `clash` words turn red; hide captions like `PullQuote`.
-- `BarCompare {title?, bars: {label,value,at,accent?,display?}[], unit?, prefix?, sourceTag, dur?, dark?}`: 0.8 s animated bars + "Illustration" label.
-- `PaperLineChart {title?, points: {x,y,label?}[], marks?: {i,label,at,red?}[], sourceTag?, at?, drawDur?, dur?, desk?}`: progressive SVG line on paper over `Desk`.
-- `FramedFilm {src, from?, to?, rate?, tilt?, dur?, caption?, desk?, width?, height?}`: `FilmClip` inside white print frame on `Desk`, drifting.
-- `QuestionCard {..., bgSrc?}` & `EpEndCard {..., bgSrc?, midThumb?}`: optional darkened drifting `bgSrc` prevents static frames.
+- `ExcerptPopout {src, imgW, imgH, box: Rect, at, dur?, viewRect?, filter?, pad?}`: dims page 52%, lifts `box` ~1.15× with shadow and inner padding (`pad` default 28); shrinks bg proportionally when a wide box is clamped so relative lift stays ~1.15× (`<ExcerptPopout src={...} imgW={2592} imgH={4282} box={[175,1210,2245,275]} at={1.1}/>`).
+- `DossierCard {src, title?, rows: {label,value,at}[], dur?, sourceTag?, bgSrc?, sfx?, sfxVol?}`: portrait left + typed rows right + per-row typing `tick` SFX (`sfx` defaults `true`; pass `sfx={false}` to override at scene level).
+- `DualQuote {top: {text,source,at,clash?}, bottom: {text,source,at,clash?}, dur?, bgSrc?, bgTag?}`: top dims 60% when bottom appears; `clash?: ({w,at,nth?}|string)[]` turns each clash word `C.redOnDark` on its timestamp; bg drifts 1.00→1.10 at 6 px blur; opens visible at frame 0 when `top.at <= 0.05`. Hide captions like `PullQuote`; only put verbatim primary-source text in quotation marks.
+- `BarCompare {title?, bars: {label,value,at,accent?,display?}[], unit?, prefix?, max?, sourceTag, dur?, dark?}`: 0.8 s animated bars + "Illustration" top label + single "Source:" line; `max` defaults to `100` when `unit === "%"` (or `max(value)` if larger), else `max(value)`; when `display` is set, fades in without counting past final value.
+- `PaperLineChart {title?, points: {x: string|number, y: number, label?, at?}[], marks?: {i,label,at,red?}[], yTicks?: number[], yFormat?: (v:number)=>string, yUnit?: string, sourceTag?, at?, drawDur?, dur?, desk?}`: progressive SVG line on paper over `Desk`; `x` accepts ISO dates (`"YYYY-MM-DD"`) for proportional real-time spacing; `points[i].at` draws the line to point `i` on its exact word timestamp; Y axis shows 3–4 ticks + `yUnit`.
+- `FramedFilm {src, from?, to?, rate?, tilt?, dur?, caption?, desk?, width?, height?, crop?, filter?}`: `FilmClip` inside white print frame on `Desk`, drifting.
+- `QuestionCard {..., bgSrc?, bgTag?}` & `EpEndCard {..., bgSrc?, bgTag?, midThumb?}`: optional darkened drifting `bgSrc` (≤20% brightness on `EpEndCard`; opens immediately on frame 0 when `tNext <= 0.1`); always pass `bgTag` (or a sibling `SourceTag`) when using `bgSrc`.
 
 **Film**
 - `FilmLook`: grain + vignette + soft flicker.
@@ -187,7 +187,7 @@ Import everything from `../en-fx`.
 - Not every cut gets a sound.
 
 **Tokens** (`theme.ts`)
-- Colours: ink `#16120d`, paper `#efe6d2`, red `#c23b2e`, highlighter yellow.
+- Colours: ink `#16120d`, paper `#efe6d2`, red `#c23b2e`, redOnDark `#ff6857` (for red emphasis on dark backgrounds), highlighter yellow.
 - Font: Georgia serif for on-screen text, Helvetica for captions.
 - Change tokens there, never inline.
 

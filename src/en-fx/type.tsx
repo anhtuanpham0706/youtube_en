@@ -150,7 +150,7 @@ export const BigNumber: React.FC<{
   };
 
 /** Chapter card between acts. Number + title, paper background (or optional darkened drifting bgSrc), red rule draws. */
-export const ChapterCard: React.FC<{n: string; title: string; bgSrc?: string; dur?: number}> = ({n, title, bgSrc, dur = 3}) => {
+export const ChapterCard: React.FC<{n: string; title: string; bgSrc?: string; bgTag?: string; dur?: number}> = ({n, title, bgSrc, bgTag, dur = 3}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const s = spring({frame: f, fps, config: {damping: 18}});
@@ -160,13 +160,14 @@ export const ChapterCard: React.FC<{n: string; title: string; bgSrc?: string; du
     return (
       <AbsoluteFill style={{backgroundColor: C.ink, overflow: "hidden", fontFamily: FONT.serif, color: C.paper}}>
         <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: "50% 50%"}}>
-          <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) blur(6px) brightness(0.25)"}}/>
+          <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.06)", filter: "grayscale(1) blur(12px) brightness(0.16)"}}/>
         </AbsoluteFill>
         <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
           <div style={{fontSize: 34, letterSpacing: 12, opacity: s * 0.85, color: C.paperDim}}>PART {n}</div>
           <div style={{fontSize: 110, fontWeight: 700, marginTop: 18, transform: `translateY(${(1 - s) * 30}px)`, opacity: s, color: C.paper}}>{title}</div>
           <div style={{width: 600 * rule, height: 5, backgroundColor: C.red, marginTop: 30}}/>
         </AbsoluteFill>
+        {bgTag ? <SourceTag text={bgTag}/> : null}
       </AbsoluteFill>
     );
   }
