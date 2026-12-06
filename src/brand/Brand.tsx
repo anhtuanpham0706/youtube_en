@@ -972,3 +972,177 @@ export const ThumbEp01V3: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+// ================= T-EN31: EP02 CTR-focused thumbnails (V1–V2, keeping N1–N3 untouched) =================
+
+/** EP02-V1 "0 SNAKES INSIDE!": Close-up B&W Clark Stanley portrait right + clean cropped Snake Oil label inset + giant yellow "0 SNAKES / INSIDE!" left. */
+export const ThumbEp02V1: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0c0907", overflow: "hidden"}}>
+    {/* Subtle dark archival USDA Notice of Judgment texture on left */}
+    <Img
+      src={staticFile("en-ep02/raw/notice/fda-nj-4944-p592.jpg")}
+      style={{
+        position: "absolute", inset: 0, width: "100%", height: "100%",
+        objectFit: "cover", objectPosition: "50% 25%",
+        filter: "grayscale(1) contrast(1.3) brightness(0.16)", opacity: 0.36,
+      }}
+    />
+
+    {/* Right half: high-contrast close-up Clark Stanley face + cowboy hat + lasso (cropped clean inside photo border, no white book margin) */}
+    <div style={{position: "absolute", right: 0, top: 0, width: 780, height: 720, overflow: "hidden"}}>
+      <Img
+        src={staticFile("en-ep02/raw/book/stanley-portrait.jpg")}
+        style={{
+          width: "100%", height: "100%", objectFit: "cover", objectPosition: "46% 24%",
+          transform: "translate(18px, 108px) scale(2.38)",
+          filter: "grayscale(1) contrast(1.64) brightness(1.14)",
+        }}
+      />
+      {/* Seamless dark gradient blend into left text zone + soft top edge */}
+      <div style={{
+        position: "absolute", inset: 0,
+        background: "linear-gradient(90deg, #0c0907 0%, rgba(12,9,7,0.92) 14%, rgba(12,9,7,0.42) 32%, rgba(12,9,7,0.04) 56%, rgba(12,9,7,0.22) 100%)",
+      }}/>
+      <div style={{
+        position: "absolute", inset: 0,
+        background: "linear-gradient(180deg, rgba(12,9,7,0.75) 0%, transparent 16%)",
+      }}/>
+      {/* Keep bottom-right corner dark & completely clear for YouTube timestamp */}
+      <div style={{
+        position: "absolute", inset: 0,
+        background: "radial-gradient(ellipse at 92% 96%, rgba(12,9,7,0.94) 0%, rgba(12,9,7,0.55) 34%, transparent 62%)",
+      }}/>
+    </div>
+
+    {/* Clean cropped Snake Oil center label card tucked at bottom-left as product anchor */}
+    <div style={{
+      position: "absolute", left: 62, bottom: 42, width: 340, height: 196,
+      padding: 8, backgroundColor: "#f3ead6",
+      transform: "rotate(-3deg)",
+      boxShadow: "0 20px 50px rgba(0,0,0,0.92), 0 0 0 2px rgba(22,18,13,0.85)",
+    }}>
+      <div style={{width: "100%", height: "100%", overflow: "hidden", position: "relative"}}>
+        <Img
+          src={staticFile("en-ep02/raw/objects/stanley-snake-oil-bottle-1905-cc0.jpg")}
+          style={{
+            width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 54%",
+            transform: "translateY(14px) scale(1.96)",
+            filter: "contrast(1.24) saturate(1.14)",
+          }}
+        />
+      </div>
+    </div>
+
+    {/* Top-left giant 3-word headline: 0 SNAKES / INSIDE! (bottom-right 100% clear) */}
+    <div style={{position: "absolute", left: 56, top: 52, display: "flex", flexDirection: "column", alignItems: "flex-start"}}>
+      <div style={{display: "flex", alignItems: "baseline", gap: 16}}>
+        <span style={{
+          fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 220, lineHeight: 0.86,
+          color: RED_POP, letterSpacing: -4, textShadow: THUMB_SHADOW,
+        }}>
+          0
+        </span>
+        <span style={{
+          fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 160, lineHeight: 0.88,
+          color: YELLOW, letterSpacing: -1, textShadow: THUMB_SHADOW,
+        }}>
+          SNAKES
+        </span>
+      </div>
+      <div style={{display: "flex", alignItems: "baseline", marginTop: 10}}>
+        <span style={{
+          fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 156, lineHeight: 0.9,
+          color: C.paper, letterSpacing: 2, textShadow: THUMB_SHADOW,
+        }}>
+          INSIDE
+        </span>
+        <span style={{
+          fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 178, lineHeight: 0.88,
+          color: RED_POP, textShadow: THUMB_SHADOW, display: "inline-block",
+          transform: "rotate(5deg)", marginLeft: 8,
+        }}>
+          !
+        </span>
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** EP02-V2 "FAKE / $20 FINE": Clean cropped Snake Oil label left (CLARK STANLEY'S + snakes + SNAKE OIL visible) + bold red FAKE stamp below + red 1916 badge & huge yellow $20 FINE right. */
+export const ThumbEp02V2: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0e0a07", overflow: "hidden"}}>
+    {/* Dark archival USDA Notice of Judgment No. 4944 background texture */}
+    <Img
+      src={staticFile("en-ep02/raw/notice/fda-nj-4944-p592.jpg")}
+      style={{
+        position: "absolute", inset: 0, width: "100%", height: "100%",
+        objectFit: "cover", objectPosition: "50% 18%",
+        filter: "grayscale(1) contrast(1.32) brightness(0.2)", opacity: 0.52,
+      }}
+    />
+    {/* Warm crimson glow on left, deep dark bottom-right for YouTube duration badge */}
+    <AbsoluteFill style={{
+      background: "radial-gradient(ellipse at 28% 50%, rgba(229,57,43,0.24) 0%, rgba(14,10,7,0.58) 54%, rgba(14,10,7,0.94) 100%)",
+    }}/>
+    <AbsoluteFill style={{
+      background: "radial-gradient(ellipse at 92% 95%, rgba(14,10,7,0.96) 0%, rgba(14,10,7,0.65) 36%, transparent 62%)",
+    }}/>
+
+    {/* Left: floating archival Snake Oil label cropped cleanly to full center panel (CLARK STANLEY'S + portrait in snakes + SNAKE OIL) */}
+    <div style={{
+      position: "absolute", left: 58, top: 44, width: 472, height: 626,
+      padding: 12, backgroundColor: "#f3ead6",
+      transform: "rotate(-2.8deg)",
+      boxShadow: "0 30px 72px rgba(0,0,0,0.92), 0 0 0 2px rgba(22,18,13,0.85)",
+    }}>
+      <div style={{width: "100%", height: "100%", overflow: "hidden", position: "relative"}}>
+        <Img
+          src={staticFile("en-ep02/raw/objects/stanley-snake-oil-bottle-1905-cc0.jpg")}
+          style={{
+            width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 0%",
+            transform: "translateY(196px) scale(1.68)",
+            filter: "contrast(1.24) saturate(1.12)",
+          }}
+        />
+      </div>
+      {/* Bold red rubber stamp "FAKE" slammed across the bottom LINIMENT zone so CLARK STANLEY'S + SNAKE OIL stay legible */}
+      <div style={{
+        position: "absolute", left: "50%", top: "86%",
+        transform: "translate(-50%, -50%) rotate(-9deg)",
+        border: `10px solid #fff`,
+        outline: `6px solid ${RED_POP}`,
+        backgroundColor: "rgba(229,57,43,0.96)",
+        color: "#fff",
+        fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 102, lineHeight: 0.94,
+        letterSpacing: 10, padding: "8px 34px 12px 42px",
+        boxShadow: "0 14px 36px rgba(0,0,0,0.78)",
+        whiteSpace: "nowrap",
+      }}>
+        FAKE
+      </div>
+    </div>
+
+    {/* Right (upper 68%): red 1916 badge + giant $20 + FINE with clean breathing room — bottom-right kept completely clear */}
+    <div style={{position: "absolute", left: 616, top: 54, display: "flex", flexDirection: "column", alignItems: "flex-start"}}>
+      <div style={{
+        backgroundColor: RED_POP, color: "#fff", fontFamily: FONT_THUMB, fontWeight: 700,
+        fontSize: 54, letterSpacing: 6, padding: "4px 26px", marginBottom: 30,
+        boxShadow: "0 10px 26px rgba(0,0,0,0.8)",
+      }}>
+        1916
+      </div>
+      <div style={{
+        fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 248, lineHeight: 0.86,
+        color: YELLOW, letterSpacing: -6, textShadow: THUMB_SHADOW,
+      }}>
+        $20
+      </div>
+      <div style={{
+        fontFamily: FONT_THUMB, fontWeight: 700, fontSize: 154, lineHeight: 0.92,
+        color: C.paper, letterSpacing: 4, textShadow: THUMB_SHADOW, marginTop: 26,
+      }}>
+        FINE
+      </div>
+    </div>
+  </AbsoluteFill>
+);
