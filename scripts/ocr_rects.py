@@ -4,9 +4,10 @@ in the pixel space of the downloaded image. Used to time highlight marks to narr
 
 Usage: python3 scripts/ocr_rects.py <spec.json> <out.json>
 spec: {"pages": {"<key>": {"img": "raw/x.jpg", "djvu": "<djvu.xml>", "leaf": 149} | {"img": ..., "alto": "<alto.xml>"}},
-       "marks": {"<markId>": ["<pageKey>", "<phrase>"]}}
+       "marks": {"<markId>": ["<pageKey>", "<phrase>"] | {"page": "<key>", "phrase": "...", "locked": true, "rects": [...], "box": [...], "score": 1.0}}}
 out:  {"<pageKey>": {"w":W,"h":H}, "<markId>": {"page": key, "rects": [[x,y,w,h], ...] (one per text line), "box": [x,y,w,h]}}
-Matching is fuzzy on OCR noise (letters/digits only, edit-distance tolerant)."""
+Matching is fuzzy on OCR noise (letters/digits only, edit-distance tolerant).
+Entries with "locked": true keep their spec rects/box (or existing out.json entry) and are never overwritten by OCR re-runs."""
 import sys, json, re, os, difflib
 import xml.etree.ElementTree as ET
 from PIL import Image
@@ -51,6 +52,7 @@ def find(words, phrase):
 
 def main(spec_path, out_path):
     spec = json.load(open(spec_path)); base = os.path.dirname(spec_path)
+    existing = json.load(open(out_path)) if os.path.exists(out_path) else {}
     out, cache = {}, {}
     for k, p in spec['pages'].items():
         img = Image.open(os.path.join(base, p['img'])); iw, ih = img.size
@@ -59,8 +61,21 @@ def main(spec_path, out_path):
         sx, sy = iw / W, ih / H
         cache[k] = [(w[0], w[1] * sx, w[2] * sy, w[3] * sx, w[4] * sy, w[5]) for w in words]
         out[k] = {'w': iw, 'h': ih}
-    bad = []
-    for m, (k, phrase) in spec['marks'].items():
+    bad, locked = [], 0
+    for m, val in spec['marks'].items():
+        if isinstance(val, dict):
+            if val.get('locked'):
+                locked += 1
+                if 'rects' in val and 'box' in val:
+                    out[m] = {'page': val['page'], 'rects': val['rects'], 'box': val['box'], 'score': val.get('score', 1.0)}
+                elif m in existing:
+                    out[m] = existing[m]
+                else:
+                    bad.append((m, 'locked-missing'))
+                continue
+            k, phrase = val['page'], val['phrase']
+        else:
+            k, phrase = val
         ws, score = find(cache[k], phrase)
         if score < 0.75 and k.startswith('p') and k[1:].isdigit():
             # wrong page guess: search every page of the same book
@@ -81,6 +96,6 @@ def main(spec_path, out_path):
         bx1 = max(r[0] + r[2] for r in rects); by1 = max(r[1] + r[3] for r in rects)
         out[m] = {'page': k, 'rects': rects, 'box': [bx0, by0, bx1 - bx0, by1 - by0], 'score': round(score, 2)}
     json.dump(out, open(out_path, 'w'), indent=1)
-    print('marks', len(spec['marks']), 'ok', len(spec['marks']) - len(bad), 'bad', bad)
+    print('marks', len(spec['marks']), 'ok', len(spec['marks']) - len(bad), 'locked', locked, 'bad', bad)
 
 if __name__ == '__main__': main(*sys.argv[1:3])

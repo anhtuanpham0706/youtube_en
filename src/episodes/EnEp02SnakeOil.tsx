@@ -1,4 +1,4 @@
-// EN-EP02: "The Real Snake Oil Salesman" (Clark Stanley) — v4 (T-EN32b: PA2 cold open, Nhóm 1 + T-EN32a P1/P2 fixes, S81 restored).
+// EN-EP02: "The Real Snake Oil Salesman" (Clark Stanley) — v5 (T-EN32c: 5 P1 + 6 P2 fixes after v4 cut-review).
 // Narration: George via nov.ai.vn (83 lines, timing.json). Visuals: public-domain scans, photos, Edison films, and self-made illustrations.
 import React from "react";
 import {AbsoluteFill, Img, staticFile} from "remotion";
@@ -236,7 +236,7 @@ const S35_Q = cue("S35", "Last") - 0.3;
 const S39_Q = cue("S39", "doesn't") - 0.15;
 const S51_Q = cue("S51", "scandalously") - 0.3;
 const S55_Q = cue("S55", "They") - 0.3;
-const S71B_Q = cue("S71", "The") - 0.15;
+const S71B_Q = cue("S71", "said") - 0.15;
 
 const TRADE_CARDS = [
   raw("shows/patent-med-peculiar-medicine.jpg"),
@@ -470,7 +470,6 @@ const scenes = (): Scene[] => {
   add(card(s18chi, s18adv, (
     <>
       <FramedFilm src={FILM_PAN} from={12} rate={0.9} tilt={-1.6} dur={s18adv - s18chi} caption="World's Fair crowd · Buffalo, 1901 (illustrative)"/>
-      <DateTag text="CHICAGO · 1893" at={cue("S18", "Chicago") - s18chi}/>
       <SourceTag text="Edison film, Buffalo, 1901 (illustrative)"/>
     </>
   )));
@@ -665,7 +664,7 @@ const scenes = (): Scene[] => {
         <Clipping src={PAGES.gaf4.src} imgW={PAGES.gaf4.w} imgH={PAGES.gaf4.h} crop={[170, 2240, 2120, 940]} width={1240} x={740} y={540} tilt={-1.8}/>
       </CardDrift>
       <Print src={BOTTLE.src} h={560} x={1560} y={540} tilt={3.5} at={cue("S38", "bottle") - s38sick} dur={t("S39") - s38sick} from="right" caption="Credits the bottle"/>
-      <SourceTag text={`${ADAMS}, p. 4`}/>
+      <SourceTag text={`${ADAMS}, p. 4 · ${BOTTLE.tag}`}/>
     </>
   )));
 
@@ -705,9 +704,11 @@ const scenes = (): Scene[] => {
   add(card(s41walk, s41good, (
     <>
       <Desk kind="mat"/>
-      <Print src={PAGES.pa99.src} h={760} x={680} y={540} tilt={-2.5} at={0.05} dur={s41good - s41walk} from="left" caption="Full-page newspaper ad (illustrative)"/>
+      <CardDrift dur={s41good - s41walk} to={1.04}>
+        <Clipping src={PAGES.pa99.src} imgW={PAGES.pa99.w} imgH={PAGES.pa99.h} crop={[320, 280, 2260, 3450]} width={470} x={540} y={485} tilt={-2.2} at={0.05}/>
+      </CardDrift>
       <KeywordStack words={["CHICAGO NEWSPAPER", "BLANK SPACES IN THE MIDDLE"]}
-        at={[cue("S41", "Chicago") - s41walk, cue("S41", "blank") - s41walk]} x={1060} y={360} size={54}/>
+        at={[cue("S41", "Chicago") - s41walk, cue("S41", "blank") - s41walk]} x={920} y={350} size={54}/>
       <SourceTag text={PAGES.pa99.tag}/>
     </>
   )));
@@ -744,7 +745,7 @@ const scenes = (): Scene[] => {
       <SourceTag text="Trade cards, 1880s–90s · Boston Public Library (illustrative)"/>
     </>
   ), {tr: "slide"}));
-  add(photoOverlay(s43show, t("S44"), TONICS.src, TONICS.w, TONICS.h, focus(880, 1520, 1450), focus(880, 1280, 1250),
+  add(photoOverlay(s43show, t("S44"), TONICS.src, TONICS.w, TONICS.h, focus(1240, 1860, 1120), focus(1160, 1740, 980),
     "Puck, 'The Indian Medicine Show' (illustrative) · FDA History"));
 
   // 44. S44: ProvidenceMailMap (Illustration) with ad75 inset
@@ -818,8 +819,10 @@ const scenes = (): Scene[] => {
     extra: (from) => <Stamp x={1340} y={320} at={cue("S48", "red") - from + 0.3} text="RED CLAUSE" size={82} angle={-10} hold={3.5}/>,
     sfx: [{at: cue("S48", "red") - s48many + 0.3, name: "thud", vol: 0.45}],
   }));
-  // S49: ExcerptPopout on "This Contract is void..."
-  add(popout(t("S49"), t("S50"), "gaf6", "gaf6_void", cue("S49", "void")));
+  // S49: Two ExcerptPopouts on Red Clause — widened gaf6_void ("this Contract is void... by your") + gaf6_restrict ("State restricting... proprietary medicines")
+  const s49rest = cue("S49", "restricting") - 0.12;
+  add(popout(t("S49"), s49rest, "gaf6", "gaf6_void", cue("S49", "void"), {pad: 8}));
+  add(popout(s49rest, t("S50"), "gaf6", "gaf6_restrict", cue("S49", "manufacture"), {pad: 16}));
 
   // 49. S50: RedClauseFlow (Illustration)
   add(card(t("S50"), t("S51"), (
@@ -831,12 +834,19 @@ const scenes = (): Scene[] => {
     />
   )));
 
-  // 50. S51: Clipping gaf3 on wood Desk -> PullQuote
+  // 50. S51: Clipping gaf3 (South Sea Bubble paragraph, p. 3) with synced highlights -> PullQuote
   add(card(t("S51"), S51_Q, (
     <>
       <Desk kind="wood"/>
       <CardDrift dur={S51_Q - t("S51")} to={1.04}>
-        <Clipping src={PAGES.gaf3.src} imgW={PAGES.gaf3.w} imgH={PAGES.gaf3.h} crop={[160, 1200, 2150, 720]} width={1440} tilt={-1.3}/>
+        <Clipping src={PAGES.gaf3.src} imgW={PAGES.gaf3.w} imgH={PAGES.gaf3.h} crop={[1100, 2120, 1140, 560]} width={1260} y={510} tilt={-1.3}>
+          {MK.gaf3_refuse.rects.map((r, j) => (
+            <Highlight key={`r-${j}`} rect={r} at={cue("S51", "refused") - t("S51") + j * 0.2} dur={0.45}/>
+          ))}
+          {MK.gaf3_five.rects.map((r, j) => (
+            <Highlight key={`f-${j}`} rect={r} at={cue("S51", "medicine") - t("S51") + j * 0.2} dur={0.45}/>
+          ))}
+        </Clipping>
       </CardDrift>
       <SourceTag text={`${ADAMS}, p. 3`}/>
     </>
@@ -960,7 +970,7 @@ const scenes = (): Scene[] => {
       top={{
         text: "…only false and misleading statements [about contents]",
         source: "FDA Milestones, on the 1906 Act",
-        at: 0.05,
+        at: cue("S61", "Supreme") - t("S61"),
         clash: [{w: "contents", at: cue("S61", "medicine") - t("S61")}],
       }}
       bottom={{
@@ -1051,7 +1061,7 @@ const scenes = (): Scene[] => {
   ), {sfx: [{at: cue("S70", "snake") - t("S70"), name: "thud", vol: 0.55}]}));
 
   // 64. S71–S72 (Nhóm 1 Row 5: split 18.4s NJ doc into S71a GIỮ #5 charge doc + S71b–S72 DualQuote)
-  // [GIỮ #5]: May 20, 1916 federal charge heading on NJ 4944 (6.1s)
+  // [GIỮ #5]: May 20, 1916 federal charge heading on NJ 4944 (8.1s)
   add(doc(t("S71"), S71B_Q, "nj", [{id: "nj_title", at: cue("S71", "charged"), k: "box"}], {
     date: {text: "MAY 20, 1916", at: cue("S71", "May")},
   }));
@@ -1062,9 +1072,10 @@ const scenes = (): Scene[] => {
       bgTag={FDA_NJ}
       top={{
         text: "…a remedy for all pain and lameness, for rheumatism… and as a cure for partial paralysis…",
-        source: "Clark Stanley's Snake Oil Liniment label & booklet (quoted in N.J. 4944)",
+        source: "Federal charge, as summarized in N.J. 4944 (1917)",
         at: 0.05,
         clash: [
+          {w: "remedy", at: cue("S71", "remedy") - S71B_Q},
           {w: "all", at: cue("S71", "all") - S71B_Q},
           {w: "paralysis", at: cue("S71", "paralysis") - S71B_Q},
         ],
@@ -1275,7 +1286,7 @@ export const EnEp02SnakeOil: React.FC = () => (
         [S39_Q, t("S40") - 0.05],
         [S51_Q, t("S52") - 0.05],
         [S55_Q, t("S56") - 0.05],
-        [t("S61"), t("S62") - 0.05],
+        [cue("S61", "Supreme") - 0.05, t("S62") - 0.05],
         [S71B_Q, t("S73") - 0.05],
         [cue("S75", "justice"), t("S76") - 0.05],
         [t("S83"), LAST],

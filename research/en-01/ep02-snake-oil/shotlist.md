@@ -167,4 +167,9 @@ Cảnh `doc()`: khoảng 25 cảnh ngắn (2–6 s), phần lớn ở phần 3 v
 | 2 | S30 (`ad63`, leaf 63) | `3:26–3:31` | 5,05 s | `GIỮ` — trang quảng cáo gốc với 3 dấu highlight/box liên tiếp (`Man and Beast`, `50 cents`, `druggists`) |
 | 3 | S48b (`gaf6`, Red Clause) | `5:51–5:56` | 4,78 s | `GIỮ` — trang hợp đồng Red Clause cần đọc rõ khung hợp đồng + đóng dấu `RED CLAUSE` |
 | 4 | S67–S69 (`nj`, xét nghiệm) | `8:27–8:40` | 12,79 s | `GIỮ` — biên bản xét nghiệm NJ 4944 với 4 dấu highlight liên tiếp song song bảng thành phần `InsideBottleList` |
-| 5 | S71a (`nj`, khởi tố 20/05/1916) | `8:42–8:48` | 6,12 s | `GIỮ` — hồ sơ khởi tố liên bang 20/05/1916 (đọc mốc ngày + tiêu đề vụ án trước khi cắt sang `DualQuote`) |
+| 5 | S71a (`nj`, khởi tố 20/05/1916) | `8:42–8:50` | 8,13 s | `GIỮ` — hồ sơ khởi tố liên bang 20/05/1916 (đọc mốc ngày + tiêu đề vụ án `nj_title` đã khóa trước khi cắt sang `DualQuote` tại `"said"`) |
+
+## Cập nhật v5 (T-EN32c, 06/12/2026)
+
+- **P1:** khóa `nj_title` (`locked: true` trong `marks-spec.json`, rect `[350, 326, 1635, 56]`, score 1.0) và hỗ trợ cờ `locked` trong `scripts/ocr_rects.py`; đổi nguồn câu trên `S71b DualQuote` thành `"Federal charge, as summarized in N.J. 4944 (1917)"`; nới `gaf6_void` + tách `S49` thành 2 `ExcerptPopout` (`gaf6_void` + `gaf6_restrict` tại `"restricting"`, dấu tại `"manufacture"`); dời `S71B_Q = cue("S71","said") - 0.15` + thêm clash `"remedy"`; dời `S61 DualQuote` `top.at = cue("S61","Supreme") - t("S61")`.
+- **P2:** bỏ `DateTag` `"CHICAGO · 1893"` trên phim Buffalo 1901 (`S18b`); đổi `S41` `pa99` sang `Clipping` trên `Desk` (bỏ khoảng giấy trắng + không đè phụ đề); thêm `BOTTLE.tag` vào `SourceTag` `S38`; dời `Clipping` `S51` xuống đoạn `"South Sea Bubble"` trang 3 kèm 2 `Highlight` (`gaf3_refuse`, `gaf3_five`) trước `PullQuote`; đổi khung cắt `S43b` sang góc đám đông + thùng chai bên phải tranh Puck (không có tư liệu medicine show khác trong `public/en-ep02/raw/`); đồng bộ tên chương `5:30` trong `publish.md` thành `"The Man Who Opened the Bottle"`.
