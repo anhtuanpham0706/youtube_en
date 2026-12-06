@@ -8,9 +8,9 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN29: đánh bóng hiệu ứng đợt 1** (7 P2 sau soát FX-Lab v2: cỡ chữ trục + nhãn PaperLineChart, nền ChapterCard, SFX paper, token màu, DualQuote in đậm), render FX-Lab v3. 0đ. Không chặn tập 3 | `docs/reports/T-EN29-antigravity-report.md` | Xong T-EN29, chờ Claude |
-| **Claude Code** | 1) Khi T-EN29 xong: soát nhanh FX-Lab v3 (chỉ 7 P2) 2) Tập 3 Ponzi: chờ anh Tuấn bảo; B0 theo mẫu mới (tiêu đề + ý thumbnail + video vượt trội + `docs/so-khac-biet.md`), luật nghiên cứu sâu 2a, luật đo 2c; 11 component đợt 1 dùng được cho shotlist 3) Tối 07/12: số 48 giờ tập 1 → `docs/learnings.md`, quyết đổi thumbnail | `docs/reviews/T-EN28-fx-lab-v2-review.md` | Chờ T-EN29 |
-| **Anh Tuấn** | **Sáng 06/12: đăng tập 1 theo `docs/UPLOAD-CHECKLIST.md`** (setup kênh → tải Private → kiểm → công khai → ghim câu hỏi → gửi link + số liệu 48 giờ cho Claude). **Duyệt tập 2 v3** (`out/en-ep02/en-ep02-v3-phone.mp4`) + gói đăng `research/en-01/ep02-snake-oil/publish.md`, thumbnail **N2** (`out/brand/Thumb-EP02-N2.png`) → đăng 12–13/12. **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12), thumbnail N3** (`out/brand/Thumb-EP01-N3.png`) theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
+| **Antigravity** | Không có việc đang giao. Việc kế: B1 tư liệu tập 3 khi anh Tuấn chốt B0 (Claude sẽ giao qua `agy`) | — | Rảnh |
+| **Claude Code** | 1) Tập 3 Ponzi: chờ anh Tuấn bảo; B0 theo mẫu mới (tiêu đề + ý thumbnail + video vượt trội + `docs/so-khac-biet.md`), luật nghiên cứu sâu 2a, luật đo 2c; 11 component đợt 1 dùng được (tránh 2 mốc PaperLineChart cách nhau < 25 ngày) 2) Tối 07/12: số 48 giờ tập 1 → `docs/learnings.md`, quyết đổi thumbnail | `docs/reviews/T-EN29-fx-lab-v3-review.md` | Chờ anh Tuấn |
+| **Anh Tuấn** | **Cài `brew install ffmpeg`** (cần cho `soat.mjs`, luật 2c). **Sáng 06/12: đăng tập 1 theo `docs/UPLOAD-CHECKLIST.md`** (setup kênh → tải Private → kiểm → công khai → ghim câu hỏi → gửi link + số liệu 48 giờ cho Claude). **Duyệt tập 2 v3** (`out/en-ep02/en-ep02-v3-phone.mp4`) + gói đăng `research/en-01/ep02-snake-oil/publish.md`, thumbnail **N2** (`out/brand/Thumb-EP02-N2.png`) → đăng 12–13/12. **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12), thumbnail N3** (`out/brand/Thumb-EP01-N3.png`) theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
 
@@ -39,6 +39,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 
 ## Nhật ký gần nhất
 
+- **06/12/2026:** T-EN29 xong qua `agy` (~4 phút); soát nhanh FX-Lab v3 **Đạt**, đóng 7 P2. Thư viện hiệu ứng đợt 1 sẵn cho tập 3. Máy thiếu ffmpeg trong PATH → `soat.mjs` chưa đo đủ.
 - **06/12/2026:** T-EN28 xong qua `agy` (~6 phút); cut-review FX-Lab v2 **Đạt** (0 P0/P1, 7 P2) → giao T-EN29. `--mode auto` không có với tài khoản, bỏ khỏi lệnh.
 - **06/12/2026:** Claude giao việc thẳng cho Antigravity bằng CLI `agy` (WORKFLOW mục 3); giao T-EN28.
 - **05/12/2026 (đêm):** anh Tuấn duyệt áp cả 5 điều học từ YouTube Machine: WORKFLOW thêm B6a/B7a (dựng 60 s đầu trước), B11 (học số liệu), mục 2b radar, 2c luật đo (30 s đầu, nhịp cảnh, `soat.mjs`, chống lặp), 2d công cụ; mẫu brief/shotlist/task/report cập nhật; tạo `docs/learnings.md`, `docs/so-khac-biet.md`, `scripts/script_to_voice.py`. Tập 1–2 đều trượt luật 30 s (ghi trong learnings).
