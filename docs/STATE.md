@@ -8,9 +8,9 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN32c**: tập 2 v5: sửa 5 P1 (mark `nj_title` dời, nguồn S71b, S49, 2 khoảng trống hình) + 6 P2, render 1080p + phone, `soat.mjs` | `docs/reports/T-EN32c-antigravity-report.md` | Xong T-EN32c, chờ Claude |
-| **Claude Code** | 1) T-EN32a đạt (60 s đầu, chi 1.316đ, nov.ai còn 2.100đ); T-EN32b v4 cut-review **không đạt** (5 P1, 0 P0) → T-EN32c → soát hẹp v5 → anh Tuấn duyệt. Tập 3 Ponzi chỉ làm **sau khi tập 2 ổn** (anh Tuấn dặn 06/12); B0 theo mẫu mới (tiêu đề + ý thumbnail + video vượt trội + `docs/so-khac-biet.md`), luật nghiên cứu sâu 2a, luật đo 2c; 11 component đợt 1 dùng được (tránh 2 mốc PaperLineChart cách nhau < 25 ngày) 2) Từ 07/12: theo dõi CTR tập 1 với V2 (so 0,6 % của N3) → `docs/learnings.md` | `docs/reviews/T-EN29-fx-lab-v3-review.md` | Chờ anh Tuấn |
-| **Anh Tuấn** | **Thay thumbnail tập 1 sang V2 trong Studio** (`out/brand/Thumb-EP01-V2.png`), ghi lại giờ đổi. **Sáng 06/12: đăng tập 1 theo `docs/UPLOAD-CHECKLIST.md`** (setup kênh → tải Private → kiểm → công khai → ghim câu hỏi → gửi link + số liệu 48 giờ cho Claude). **Duyệt tập 2 v3** (`out/en-ep02/en-ep02-v3-phone.mp4`) + gói đăng `research/en-01/ep02-snake-oil/publish.md`, thumbnail **V1** (`out/brand/Thumb-EP02-V1.png`) → đăng 12–13/12. **Setup kênh** (xác minh số điện thoại để mở thumbnail tự chọn, avatar A + banner `out/brand/`, mô tả + từ khóa ở `docs/BRAND.md` mục 8) → **đăng tập 1 cuối tuần này (05–06/12), thumbnail N3** (`out/brand/Thumb-EP01-N3.png`) theo `research/en-01/ep01-miller/publish.md`; sao lưu `out/en-ep01/en-ep01-v5c.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep01-miller/publish.md` | Đang làm |
+| **Antigravity** | Không có việc đang giao. Việc kế: B1 tư liệu tập 3 khi tập 2 được anh Tuấn duyệt và chốt B0 (Claude giao qua `agy`) | `docs/reports/T-EN32c-antigravity-report.md` | Rảnh |
+| **Claude Code** | 1) T-EN32a đạt (60 s đầu, chi 1.316đ, nov.ai còn 2.100đ); tập 2 **v5 đạt cut-review** (0 P0/P1, 2 P2 tùy chọn S61 7:38, S41 4:44) → chờ anh Tuấn duyệt. Tập 3 Ponzi chỉ làm **sau khi tập 2 ổn** (anh Tuấn dặn 06/12); B0 theo mẫu mới (tiêu đề + ý thumbnail + video vượt trội + `docs/so-khac-biet.md`), luật nghiên cứu sâu 2a, luật đo 2c; 11 component đợt 1 dùng được (tránh 2 mốc PaperLineChart cách nhau < 25 ngày) 2) Từ 07/12: theo dõi CTR tập 1 với V2 (so 0,6 % của N3) → `docs/learnings.md` | `docs/reviews/T-EN29-fx-lab-v3-review.md` | Chờ anh Tuấn |
+| **Anh Tuấn** | **Thay thumbnail tập 1 sang V2 trong Studio** (`out/brand/Thumb-EP01-V2.png`), ghi lại giờ đổi. Gửi số liệu tập 1 sau khi đổi V2 vài ngày. **Duyệt tập 2 v5** (`out/en-ep02/en-ep02-v5-phone.mp4`; nghe kỹ 0:27–0:40 chỗ nối giọng) + gói đăng `research/en-01/ep02-snake-oil/publish.md`, thumbnail **V1** (`out/brand/Thumb-EP02-V1.png`) → đăng 12–13/12. (Tùy) quay video 6 giây mở tính năng nâng cao (A/B thumbnail); sao lưu `out/en-ep01/en-ep01-v5c.mp4`, `out/en-ep02/en-ep02-v5.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep02-snake-oil/publish.md` | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
 
@@ -31,14 +31,15 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 
 | Tập | Chủ đề | Thư mục | Bước | Ghi chú |
 |---|---|---|---|---|
-| 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | ✅ anh Tuấn duyệt v5c (03/12); B10 gói đăng xong (`publish.md`, thumbnail T1, `.srt`) → anh đăng cuối tuần 05–06/12 | Giọng George, 12:38. Cut-review v5c đạt (`docs/reviews/T-EN16-…`); P2 còn lại sửa trong T-EN17 |
-| 2 | Snake oil (Clark Stanley), "The Real Snake Oil Salesman" | `research/en-01/ep02-snake-oil/` | B10: v3 đạt cut-review; **`publish.md` xong** (04/12); thumbnail T-EN24 → anh Tuấn duyệt + đăng 12–13/12 | P2 ghi cho tập sau: chú thích thumb S84 ngắt dòng; `EpEndCard` đẩy chậm 1,05 |
+| 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | ✅ Đã đăng 05–06/12. CTR 0,6 % với N3 → đổi thumbnail V2 (06/12) | Giọng George, 12:38. Cut-review v5c đạt (`docs/reviews/T-EN16-…`); P2 còn lại sửa trong T-EN17 |
+| 2 | Snake oil (Clark Stanley), "The Real Snake Oil Salesman" | `research/en-01/ep02-snake-oil/` | B10: **v5 đạt cut-review** (07/12; mở đầu mới đạt luật 30 s, 10:24); thumbnail V1; `publish.md` trỏ v5 → anh Tuấn duyệt + đăng 12–13/12 | 2 P2 tùy chọn: S61 7:38 nền trống 2,7 s; S41 4:44 trang báo nhỏ |
 | 3 | Ponzi | `research/en-01/ep01-ponzi/` | Có hồ sơ cũ; chờ anh Tuấn bảo bắt đầu. **Áp luật nghiên cứu sâu** (`docs/WORKFLOW.md` 2a): B1 tìm thêm báo nhiều tờ, phim Boston 1920, `refs.md` trước khi viết | Thư mục mang tên cũ "ep01" |
 | 4 | "Send a Dime" (chain letter) | — | Chưa B0 | |
 | 5 | Florida land boom | `research/en-01/pilot-kokoro/` | Pilot 2 phút | Bản mẫu dựng |
 
 ## Nhật ký gần nhất
 
+- **07/12/2026:** T-EN32c xong (~55 phút): v5 sửa 5 P1 + 6 P2, khóa mark `nj_title` (`locked` trong `marks-spec.json`). cut-reviewer soát hẹp: **Đạt**, 2 P2 tùy chọn. `publish.md` trỏ v5.
 - **06/12/2026 (đêm):** T-EN32b xong (~49 phút): v4 10:24, `soat.mjs` 0 lỗi. cut-reviewer cả tập: không đạt, 5 P1 (mark `nj_title` bị `ocr_rects.py` ghi đè, nguồn S71b ghi như nguyên văn, S49 cắt chữ, 2 khoảng trống hình > 5 s) + 6 P2 → giao T-EN32c.
 - **06/12/2026 (đêm):** T-EN32a xong (~18 phút): mở đầu PA2 đọc lại 1.316đ, `voice_lint` 0 lỗi, 12 cắt/30 s, nhóm 1 sửa đủ. cut-reviewer 60 s đầu: đạt có điều kiện (P1 nguồn S61, 5 P2). Claude khôi phục S81 (S82 "too" dựa vào nó) → giao T-EN32b.
 - **06/12/2026 (tối):** anh Tuấn duyệt đọc lại mở đầu tập 2 (PA2, ~1.310đ, trần 1.500đ) và chọn thumbnail **V1** (0 SNAKES INSIDE!) → giao T-EN32a.
