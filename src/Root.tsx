@@ -3,6 +3,7 @@ import {Composition, Folder, Still} from "remotion";
 import {EN02Pilot, EN02_DURATION} from "./episodes/EN02Pilot";
 import {EN02PilotV3, EN02_V3_DURATION} from "./episodes/EN02PilotV3";
 import {EnEp01Miller, EN_EP01_DURATION} from "./episodes/EnEp01Miller";
+import {EnEp01Short1, EnEp01Short2, EN_EP01_S1_DURATION, EN_EP01_S2_DURATION} from "./shorts/EnEp01Shorts";
 import {EnEp02SnakeOil, EN_EP02_DURATION} from "./episodes/EnEp02SnakeOil";
 import {FxLab, FX_LAB_DURATION} from "./episodes/FxLab";
 import {
@@ -33,6 +34,12 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="EN-EP01">
       <Composition id="EN-EP01-Miller" component={EnEp01Miller} durationInFrames={EN_EP01_DURATION}
         fps={30} width={1920} height={1080}/>
+    </Folder>
+    <Folder name="EN-EP01-Shorts">
+      <Composition id="EN-EP01-Short1" component={EnEp01Short1} durationInFrames={EN_EP01_S1_DURATION}
+        fps={30} width={1080} height={1920}/>
+      <Composition id="EN-EP01-Short2" component={EnEp01Short2} durationInFrames={EN_EP01_S2_DURATION}
+        fps={30} width={1080} height={1920}/>
     </Folder>
     <Folder name="EN-EP02">
       <Composition id="EN-EP02-SnakeOil" component={EnEp02SnakeOil} durationInFrames={EN_EP02_DURATION}
