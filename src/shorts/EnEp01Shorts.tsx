@@ -6,7 +6,7 @@ import s1Timing from "./ep01-s1-timing.json";
 import s2Timing from "./ep01-s2-timing.json";
 import marksJson from "../../public/en-ep01/data/marks.json";
 import {
-  Box, Circle, FPS, Highlight, Underline, makeWordClock,
+  Box, FPS, Highlight, makeWordClock,
   type Line, type Rect,
 } from "../en-fx";
 import {
@@ -22,11 +22,12 @@ const T1 = s1Timing as TimingDoc;
 const T2 = s2Timing as TimingDoc;
 const M = marksJson as unknown as Record<string, MarkRec & {w: number; h: number}>;
 
-export const EN_EP01_S1_DURATION = Math.ceil(T1.total * FPS);
-export const EN_EP01_S2_DURATION = Math.ceil(T2.total * FPS);
+export const EN_EP01_S1_DURATION = Math.round(T1.total * FPS);
+export const EN_EP01_S2_DURATION = Math.round(T2.total * FPS);
 
 const raw = (f: string) => staticFile(`en-ep01/raw/${f}`);
-const film1901 = staticFile("en-ep01/film/1901-what-happened-1901.mp4");
+const shortsImg = (f: string) => staticFile(`en-ep01/shorts/${f}`);
+const film1914 = staticFile("stock-pd/trains/Completi1914.mp4");
 const aiClip = (name: string) => staticFile(`en-ep03/ai-clips/${name}.mp4`);
 
 const TRAIN = "Arthur Train, True Stories of Crime (1908)";
@@ -35,7 +36,7 @@ const PONZI_TAG = "Charles Ponzi, 1915 · Bain News Service, Library of Congress
 const HERALD_TAG = "New York crowd, 1890 · engraving (illustration)";
 const BANKRUN_TAG = "The War of Wealth poster, 1896 · Library of Congress (illustration)";
 const NOTE10_TAG = "U.S. $10 note, 1880 · Smithsonian (illustration)";
-const FILM_TAG = "Edison film, 1901 (illustrative)";
+const FILM_TAG = "Archival film, 1914 · Prelinger Archives (illustrative)";
 
 const mark = (id: string): MarkRec => {
   const m = M[id];
@@ -176,7 +177,7 @@ const buildShort1Scenes = (): ShortScene[] => {
           src={raw("extra/p2-ny-herald-crowd-1890.jpg")}
           w={2430}
           h={2582}
-          filter="contrast(1.32) brightness(1.18)"
+          filter="contrast(1.1) brightness(1)"
           keys={[
             {at: 0, rect: focusV(1215, 1450, 1440)},
             {at: s2bEnd - s2bStart, rect: focusV(1215, 1850, 1120)},
@@ -210,7 +211,9 @@ const buildShort1Scenes = (): ShortScene[] => {
             {at: s2cEnd - s2cStart, rect: focusV(780, 1380, 1440)},
           ]}
         >
-          <Circle rect={padRect(mStoop.box, 14)} at={stoopAt} seed={4} />
+          {mStoop.rects.map((r, i) => (
+            <Highlight key={i} rect={r} at={stoopAt + i * 0.25} dur={0.38} />
+          ))}
         </ShortCamera>
         <ShortBadge text={`${TRAIN}, p. 131`} />
       </>
@@ -225,13 +228,14 @@ const buildShort1Scenes = (): ShortScene[] => {
     to: s2dEnd,
     el: (
       <ShortVideo
-        src={film1901}
-        from={22}
-        rate={0.85}
+        src={film1914}
+        from={721.5}
+        rate={0.9}
         dur={s2dEnd - s2dStart}
-        scaleFrom={1.06}
-        scaleTo={1.15}
-        filter="grayscale(1) contrast(1.18) brightness(0.92)"
+        scaleFrom={1.04}
+        scaleTo={1.12}
+        pos="50% 45%"
+        filter="grayscale(1) contrast(1.16) brightness(0.95)"
         sourceTag={FILM_TAG}
       />
     ),
@@ -354,13 +358,14 @@ const buildShort1Scenes = (): ShortScene[] => {
     transition: "flash",
     el: (
       <ShortVideo
-        src={film1901}
-        from={45}
-        rate={0.85}
+        src={film1914}
+        from={760}
+        rate={0.95}
         dur={s4aEnd - s4aStart}
-        scaleFrom={1.06}
-        scaleTo={1.15}
-        filter="grayscale(1) contrast(1.18) brightness(0.92)"
+        scaleFrom={1.04}
+        scaleTo={1.12}
+        pos="50% 45%"
+        filter="grayscale(1) contrast(1.16) brightness(0.95)"
         sourceTag={FILM_TAG}
       />
     ),
@@ -408,9 +413,9 @@ const buildShort1Scenes = (): ShortScene[] => {
           h={2813}
           filter="sepia(.25) contrast(1.08)"
           keys={[
-            {at: 0, rect: focusV(880, 1400, 1620)},
-            {at: booksAt, rect: focusV(940, 1320, 1480)},
-            {at: s4cEnd - s4cStart, rect: focusV(940, 1260, 1360)},
+            {at: 0, rect: focusV(940, 1380, 1680)},
+            {at: booksAt, rect: focusV(955, 1320, 1580)},
+            {at: s4cEnd - s4cStart, rect: focusV(955, 1270, 1520)},
           ]}
         >
           <Box rect={[270, 800, 1370, 860]} at={booksAt} />
@@ -447,8 +452,8 @@ const buildShort1Scenes = (): ShortScene[] => {
     transition: "fade",
     el: (
       <ShortEndCard
-        bgSrc={raw("train/p137.jpg")}
-        bgTag={`${TRAIN}, p. 137`}
+        bgSrc={raw("train/p129.jpg")}
+        bgTag={`${TRAIN}, p. 129`}
         headline="Who ended up with the money?"
         dur={T1.total - s4dEnd}
       />
@@ -467,6 +472,7 @@ const buildShort2Scenes = (): ShortScene[] => {
 
   // --- Segment 1 (6:54–7:01): S61("Billy...") + S62a("But first, the money.") ---
   // Opening text: "New York, 1899"
+  // Stitched p136+p137 places "Billy..." at ~45% screen height with real continuation below (no blank bottom margin).
   const s1aEnd = cue("S61", "The") - 0.12;
   const mBilly = mark("r_billy");
   s.push({
@@ -475,15 +481,13 @@ const buildShort2Scenes = (): ShortScene[] => {
     el: (
       <>
         <ShortCamera
-          src={raw("train/p136.jpg")}
+          src={shortsImg("p136-137.jpg")}
           w={1706}
-          h={2813}
-          clampEdges={false}
-          background="#d8c9a3"
+          h={5108}
           filter="sepia(.25) contrast(1.06)"
           keys={[
-            {at: 0, rect: focusV(853, 2480, 1600)},
-            {at: s1aEnd, rect: focusV(853, 2440, 1460)},
+            {at: 0, rect: focusV(880, 2540, 1560)},
+            {at: s1aEnd, rect: focusV(870, 2480, 1460)},
           ]}
         >
           {mBilly.rects.map((r, i) => (
@@ -491,12 +495,12 @@ const buildShort2Scenes = (): ShortScene[] => {
           ))}
         </ShortCamera>
         <ShortDateTag text="New York, 1899" at={0.05} y={200} />
-        <ShortBadge text={`${TRAIN}, p. 136`} />
+        <ShortBadge text={`${TRAIN}, pp. 136–137`} />
       </>
     ),
   });
 
-  // "The best thing for you is to go to Canada."
+  // "The best thing for you is to go to Canada." (continuous pan down stitched p136-137)
   const s1bStart = s1aEnd;
   const s1bEnd = t("S62") - 0.15;
   const bestAt = cue("S61", "best") - s1bStart;
@@ -508,20 +512,20 @@ const buildShort2Scenes = (): ShortScene[] => {
     el: (
       <>
         <ShortCamera
-          src={raw("train/p137.jpg")}
+          src={shortsImg("p136-137.jpg")}
           w={1706}
-          h={2813}
+          h={5108}
           filter="sepia(.25) contrast(1.06)"
           keys={[
-            {at: 0, rect: focusV(853, 1280, 1520)},
-            {at: s1bEnd - s1bStart, rect: focusV(780, 1180, 1360)},
+            {at: 0, rect: focusV(880, 2660, 1520)},
+            {at: s1bEnd - s1bStart, rect: focusV(880, 2620, 1440)},
           ]}
         >
-          <Highlight rect={[655, 245, 815, 75]} at={bestAt} dur={0.45} />
-          <Highlight rect={[110, 325, 410, 70]} at={canadaAt} dur={0.4} />
+          <Highlight rect={[741, 2540, 815, 75]} at={bestAt} dur={0.45} />
+          <Highlight rect={[196, 2620, 410, 70]} at={canadaAt} dur={0.4} />
         </ShortCamera>
-        <ShortBigCallout main="→ CANADA" at={canadaAt} y={560} />
-        <ShortBadge text={`${TRAIN}, p. 137`} />
+        <ShortBigCallout main="→ CANADA" at={canadaAt} y={320} />
+        <ShortBadge text={`${TRAIN}, pp. 136–137`} />
       </>
     ),
   });
@@ -582,7 +586,7 @@ const buildShort2Scenes = (): ShortScene[] => {
     ),
   });
 
-  // "no creditor would ever see it again."
+  // "no creditor would ever see it again." (stitched p137+p138 keeps text high with real continuation below)
   const s2bStart = s2aEnd;
   const s2bEnd = t("S63") - 0.12;
   const mCred = mark("r_creditors");
@@ -593,22 +597,20 @@ const buildShort2Scenes = (): ShortScene[] => {
     el: (
       <>
         <ShortCamera
-          src={raw("train/p137.jpg")}
+          src={shortsImg("p137-138.jpg")}
           w={1706}
-          h={2813}
-          clampEdges={false}
-          background="#d8c9a3"
+          h={5108}
           filter="sepia(.25) contrast(1.06)"
           keys={[
-            {at: 0, rect: focusV(810, 2150, 1600)},
-            {at: s2bEnd - s2bStart, rect: focusV(810, 2110, 1460)},
+            {at: 0, rect: focusV(810, 2660, 1500)},
+            {at: s2bEnd - s2bStart, rect: focusV(810, 2620, 1420)},
           ]}
         >
           {mCred.rects.map((r, i) => (
             <Highlight key={i} rect={r} at={credAt + i * 0.25} dur={0.45} />
           ))}
         </ShortCamera>
-        <ShortBadge text={`${TRAIN}, p. 137`} />
+        <ShortBadge text={`${TRAIN}, pp. 137–138`} />
       </>
     ),
   });
@@ -617,28 +619,28 @@ const buildShort2Scenes = (): ShortScene[] => {
   const s2cStart = s2bEnd;
   const s2cEnd = t("S64") - 0.22;
   const mNeither = mark("r_neither");
-  const eitherAt = cue("S63", "either") - s2cStart;
+  const mentionAt = cue("S63", "mention") - s2cStart;
   s.push({
     from: s2cStart,
     to: s2cEnd,
-    sfx: [{at: eitherAt, name: "pen", vol: 0.5}],
+    sfx: [{at: mentionAt, name: "pen", vol: 0.5}],
     el: (
       <>
         <ShortCamera
-          src={raw("train/p137.jpg")}
+          src={shortsImg("p137-138.jpg")}
           w={1706}
-          h={2813}
-          clampEdges={false}
-          background="#d8c9a3"
+          h={5108}
           filter="sepia(.25) contrast(1.08)"
           keys={[
-            {at: 0, rect: focusV(810, 2220, 1520)},
-            {at: s2cEnd - s2cStart, rect: focusV(780, 2200, 1380)},
+            {at: 0, rect: focusV(785, 2780, 1480)},
+            {at: s2cEnd - s2cStart, rect: focusV(785, 2740, 1420)},
           ]}
         >
-          <Circle rect={padRect(mNeither.box, 12)} at={eitherAt} seed={7} />
+          {mNeither.rects.map((r, i) => (
+            <Highlight key={i} rect={r} at={mentionAt + i * 0.25} dur={0.38} />
+          ))}
         </ShortCamera>
-        <ShortBadge text={`${TRAIN}, p. 137`} />
+        <ShortBadge text={`${TRAIN}, pp. 137–138`} />
       </>
     ),
   });
@@ -683,7 +685,7 @@ const buildShort2Scenes = (): ShortScene[] => {
     ),
   });
 
-  // S64b: "In all, about a quarter of a million dollars, moved into the lawyer's name." -> Ammon's real deposit slips (p137) + $250,000
+  // S64b: "In all, about a quarter of a million dollars, moved into the lawyer's name." -> Ammon's real deposit slips (p137) + ≈ $250,000
   const s2eStart = s2dEnd;
   const s2eEnd = t("S73") - 0.16;
   const quarterAt = cue("S64", "quarter") - s2eStart;
@@ -703,14 +705,14 @@ const buildShort2Scenes = (): ShortScene[] => {
           h={2813}
           filter="sepia(.25) contrast(1.08)"
           keys={[
-            {at: 0, rect: focusV(800, 1280, 1540)},
-            {at: s2eEnd - s2eStart, rect: focusV(780, 1380, 1320)},
+            {at: 0, rect: focusV(850, 1280, 1580)},
+            {at: s2eEnd - s2eStart, rect: focusV(850, 1340, 1480)},
           ]}
         >
-          <Box rect={[110, 1420, 1340, 330]} at={lawyerAt} />
+          <Box rect={[300, 1420, 1100, 330]} at={lawyerAt} />
         </ShortCamera>
         <ShortBigCallout
-          main="$250,000"
+          main="≈ $250,000"
           at={quarterAt}
           sub2={{text: "IN THE LAWYER'S NAME", at: lawyerAt, accent: true}}
           y={220}
@@ -725,27 +727,29 @@ const buildShort2Scenes = (): ShortScene[] => {
   const s3aStart = s2eEnd;
   const s3aEnd = cue("S73", "was", 1) - 0.12;
   const mTainted = mark("k_tainted");
-  const stolenAt = cue("S73", "stolen") - s3aStart;
+  const taintedRects: Rect[] = [mTainted.rects[0], [188, 1750, 1360, 77]];
+  const proveAt = cue("S73", "prove") - s3aStart;
   s.push({
     from: s3aStart,
     to: s3aEnd,
+    sfx: [{at: proveAt, name: "pen", vol: 0.45}],
     el: (
       <>
         <ShortCamera
-          src={raw("train/p140.jpg")}
+          src={shortsImg("p140-141.jpg")}
           w={1706}
-          h={2813}
+          h={5108}
           filter="sepia(.25) contrast(1.06)"
           keys={[
-            {at: 0, rect: focusV(860, 1920, 1600)},
-            {at: s3aEnd - s3aStart, rect: focusV(830, 1860, 1440)},
+            {at: 0, rect: focusV(870, 2120, 1560)},
+            {at: s3aEnd - s3aStart, rect: focusV(870, 2060, 1460)},
           ]}
         >
-          {mTainted.rects.map((r, i) => (
-            <Highlight key={i} rect={r} at={stolenAt + i * 0.2} dur={0.4} />
+          {taintedRects.map((r, i) => (
+            <Highlight key={i} rect={r} at={proveAt + i * 0.22} dur={0.38} />
           ))}
         </ShortCamera>
-        <ShortBadge text={`${TRAIN}, p. 140`} />
+        <ShortBadge text={`${TRAIN}, pp. 140–141`} />
       </>
     ),
   });
@@ -762,21 +766,21 @@ const buildShort2Scenes = (): ShortScene[] => {
     el: (
       <>
         <ShortCamera
-          src={raw("train/p140.jpg")}
+          src={shortsImg("p140-141.jpg")}
           w={1706}
-          h={2813}
-          clampEdges={false}
-          background="#d8c9a3"
+          h={5108}
           filter="sepia(.25) contrast(1.08)"
           keys={[
-            {at: 0, rect: focusV(860, 2060, 1560)},
-            {at: s3bEnd - s3bStart, rect: focusV(830, 2020, 1400)},
+            {at: 0, rect: focusV(870, 2240, 1540)},
+            {at: s3bEnd - s3bStart, rect: focusV(870, 2200, 1440)},
           ]}
         >
-          <Box rect={padRect(mCustody.box, 12)} at={custAt} />
+          {mCustody.rects.map((r, i) => (
+            <Highlight key={i} rect={r} at={custAt + i * 0.25} dur={0.4} />
+          ))}
         </ShortCamera>
-        <ShortDateTag text="In Canada · Under Guard" at={canAt3} y={205} />
-        <ShortBadge text={`${TRAIN}, p. 140`} />
+        <ShortDateTag text="In Canada · Ammon's custody" at={canAt3} y={205} fontSize={34} />
+        <ShortBadge text={`${TRAIN}, pp. 140–141`} />
       </>
     ),
   });

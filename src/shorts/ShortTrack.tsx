@@ -140,18 +140,18 @@ export const ShortBadge: React.FC<{text: string}> = ({text}) => (
   <div
     style={{
       position: "absolute",
-      top: 96,
+      top: 84,
       left: 48,
-      maxWidth: 820,
-      padding: "7px 14px",
-      backgroundColor: "rgba(14, 11, 8, 0.62)",
-      borderLeft: `3px solid ${C.paperDim}`,
+      maxWidth: 850,
+      padding: "8px 16px",
+      backgroundColor: "rgba(14, 11, 8, 0.84)",
+      borderLeft: `4px solid ${C.paperDim}`,
       color: C.paper,
       fontFamily: FONT.sans,
-      fontSize: 22,
-      letterSpacing: 0.4,
-      lineHeight: 1.25,
-      textShadow: "0 1px 4px rgba(0,0,0,0.8)",
+      fontSize: 28,
+      letterSpacing: 0.35,
+      lineHeight: 1.24,
+      textShadow: "0 1px 4px rgba(0,0,0,0.85)",
     }}
   >
     {text}
@@ -159,7 +159,12 @@ export const ShortBadge: React.FC<{text: string}> = ({text}) => (
 );
 
 /** Archival date / place stamp in upper safe area. */
-export const ShortDateTag: React.FC<{text: string; at?: number; y?: number}> = ({text, at = 0.1, y = 200}) => {
+export const ShortDateTag: React.FC<{text: string; at?: number; y?: number; fontSize?: number}> = ({
+  text,
+  at = 0.1,
+  y = 200,
+  fontSize = 40,
+}) => {
   const f = useCurrentFrame();
   const local = f / FPS - at;
   if (local < 0) return null;
@@ -171,15 +176,16 @@ export const ShortDateTag: React.FC<{text: string; at?: number; y?: number}> = (
         position: "absolute",
         top: y,
         left: 56,
+        maxWidth: 850,
         opacity: op,
         padding: "12px 24px",
-        backgroundColor: "rgba(14, 11, 8, 0.84)",
+        backgroundColor: "rgba(14, 11, 8, 0.86)",
         borderLeft: `6px solid ${C.red}`,
         color: C.paper,
         fontFamily: FONT.serif,
-        fontSize: 40,
+        fontSize,
         fontWeight: 700,
-        letterSpacing: 2.2,
+        letterSpacing: fontSize < 38 ? 1.4 : 2.2,
         textTransform: "uppercase",
         boxShadow: "0 8px 24px rgba(0,0,0,0.45)",
       }}
@@ -615,8 +621,7 @@ const ShortCaptions: React.FC<{chunks: CapChunk[]; hide?: [number, number][]}> =
   // Strictly t >= c.t0 (never appears before the first word is spoken)
   const active = chunks.find((c) => t >= c.t0 && t <= c.t1);
   if (!active) return null;
-  const spokenWords = active.words.filter((w) => t >= w.t0);
-  if (!spokenWords.length) return null;
+  if (!active.words.some((w) => t >= w.t0)) return null;
   return (
     <div
       style={{
@@ -641,8 +646,9 @@ const ShortCaptions: React.FC<{chunks: CapChunk[]; hide?: [number, number][]}> =
           lineHeight: 1.24,
         }}
       >
-        {spokenWords.map((w, idx) => {
-          const isCurrent = t >= w.t0 && t <= w.t1 + 0.08;
+        {active.words.map((w, idx) => {
+          const spoken = t >= w.t0;
+          const isCurrent = spoken && t <= w.t1 + 0.08;
           return (
             <span
               key={idx}
@@ -652,8 +658,9 @@ const ShortCaptions: React.FC<{chunks: CapChunk[]; hide?: [number, number][]}> =
                 fontWeight: 700,
                 color: isCurrent ? "#ffd60a" : C.paper,
                 textShadow: "0 2px 6px rgba(0,0,0,0.9)",
-                marginRight: idx < spokenWords.length - 1 ? 14 : 0,
+                marginRight: idx < active.words.length - 1 ? 14 : 0,
                 display: "inline-block",
+                visibility: spoken ? "visible" : "hidden",
               }}
             >
               {w.text}
