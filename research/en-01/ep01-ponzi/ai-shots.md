@@ -63,3 +63,10 @@ Lập 07/12/2026, **chờ anh Tuấn duyệt**. Credit còn 2.563, hết hạn 2
 - **Đợt 0 (thử cách làm):** A12, B01, C03. Đạt mới chạy tiếp.
 - Đợt 1: C và B (dùng được ngay). Đợt 2: A.
 - Xong trước **22/12** để còn chỗ làm lại.
+
+## Kết quả đợt 0 (07/12): 230 credit, còn 2.334
+
+- Giá: ảnh `seedream_4.7` 2K 5 credit; clip Mini 5 giây 65.
+- **A12 đạt.** **C03 đạt** (rắn không có chuông đuôi). **B01 hỏng:** lật trang hiện tranh lạ rồi sập thành bìa, chỉ dùng được khoảng 1 giây đầu.
+- Ảnh: tả rõ "mọi biển, nhãn, trang đều để trống", cắt viền trước khi làm clip.
+- Clip: chỉ cho chuyển động nhỏ (máy, người, đầu rắn); **tránh** lật trang, mở/đóng, biến đổi vật.
