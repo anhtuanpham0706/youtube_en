@@ -70,3 +70,10 @@ Lập 07/12/2026, **chờ anh Tuấn duyệt**. Credit còn 2.563, hết hạn 2
 - **A12 đạt.** **C03 đạt** (rắn không có chuông đuôi). **B01 hỏng:** lật trang hiện tranh lạ rồi sập thành bìa, chỉ dùng được khoảng 1 giây đầu.
 - Ảnh: tả rõ "mọi biển, nhãn, trang đều để trống", cắt viền trước khi làm clip.
 - Clip: chỉ cho chuyển động nhỏ (máy, người, đầu rắn); **tránh** lật trang, mở/đóng, biến đổi vật.
+
+## Kết quả đợt 1 (07/12, ảnh Flow T-EN33): 585 credit, còn 1.749
+
+- **Đạt:** C01, C04, C05, C06, B02, B04.
+- **Cắt đoạn:** C02 dùng 0–2,5 s (sau đó đồng xu lơ lửng); B03 dùng 0–1,5 s (sau đó giữa vết mực mọc hoa văn).
+- **Hỏng:** B01 mọc cây giữa sổ → dùng ảnh tĩnh `flow/B01.png` phóng chậm khi dựng, không tạo lại.
+- Bài học: ảnh nhiều khoảng trống (sổ, vết mực) thì model tự vẽ thêm; cảnh đó làm chuyển động bằng Remotion.
