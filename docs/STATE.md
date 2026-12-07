@@ -8,7 +8,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | Không có việc đang giao (T-EN33 xong, Claude soát đạt). Việc kế: B1 tư liệu tập 3 khi tập 2 được duyệt và chốt B0 | `docs/reports/T-EN33-antigravity-report.md` | Rảnh |
+| **Antigravity** | T-EN34: dựng 2 Shorts tập 1 | `docs/tasks/T-EN34-antigravity-shorts-ep01.md` | Đang giao qua `agy` (07/12) |
 | **Claude Code** | 1) T-EN32a đạt (60 s đầu, chi 1.316đ, nov.ai còn 2.100đ); tập 2 **v5 đạt cut-review** (0 P0/P1, 2 P2 tùy chọn S61 7:38, S41 4:44) → chờ anh Tuấn duyệt. Tập 3 Ponzi chỉ làm **sau khi tập 2 ổn** (anh Tuấn dặn 06/12); B0 theo mẫu mới (tiêu đề + ý thumbnail + video vượt trội + `docs/so-khac-biet.md`), luật nghiên cứu sâu 2a, luật đo 2c; 11 component đợt 1 dùng được (tránh 2 mốc PaperLineChart cách nhau < 25 ngày) 2) Từ 07/12: theo dõi CTR tập 1 với V2 (so 0,6 % của N3) → `docs/learnings.md` | `docs/reviews/T-EN29-fx-lab-v3-review.md` | Chờ anh Tuấn |
 | **Anh Tuấn** | **Thay thumbnail tập 1 sang V2 trong Studio** (`out/brand/Thumb-EP01-V2.png`), ghi lại giờ đổi. Gửi số liệu tập 1 sau khi đổi V2 vài ngày. **Duyệt tập 2 v5** (`out/en-ep02/en-ep02-v5-phone.mp4`; nghe kỹ 0:27–0:40 chỗ nối giọng) + gói đăng `research/en-01/ep02-snake-oil/publish.md`, thumbnail **V1** (`out/brand/Thumb-EP02-V1.png`) → đăng 12–13/12. (Tùy) quay video 6 giây mở tính năng nâng cao (A/B thumbnail); sao lưu `out/en-ep01/en-ep01-v5c.mp4`, `out/en-ep02/en-ep02-v5.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep02-snake-oil/publish.md` | Đang làm |
 
