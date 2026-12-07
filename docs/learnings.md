@@ -21,3 +21,5 @@
 - **05/12/2026 (trước khi đăng):** tập 1 và 2 đều trượt luật 30 giây đầu (mỗi tập 2 câu dài, chưa có câu hỏi trong 75 từ đầu). Nếu số 48 giờ cho thấy giữ 30 s thấp, đây là nghi phạm đầu tiên. Từ tập 3 phải 0 LỖI.
 
 - **06/12/2026:** con số không có bối cảnh ("520%") và chữ chung chung ("SWINDLE") không kéo bấm. Thumbnail phải dùng từ khán giả đã biết (Ponzi) hoặc lời hứa hiểu ngay (10% a week), và nối với tiêu đề.
+
+- **07/12/2026, tập 1 (khoảng 2 ngày, thumbnail V2):** 188 hiển thị, CTR 0,5% (1 view từ video đề xuất), xem trung bình 1:28. Từ lúc zip 06/12 (166 hiển thị) mới thêm khoảng 22 → **chưa đủ để đánh giá V2** hay giữ chân.
