@@ -1,7 +1,7 @@
 {
  "voice": "novai:JBFqnCBsd6RMkjVDRZzb",
  "model": "eleven_multilingual_v2",
- "total": 620.925,
+ "total": 612.002,
  "lines": [
   {
    "id": "S01",
@@ -8742,117 +8742,9 @@
    ]
   },
   {
-   "id": "S84",
-   "text": "Next time, we go to Boston, nineteen twenty, and meet the man the world named Miller's trick after. Charles Ponzi.",
-   "start": 607.562,
-   "dur": 7.523,
-   "words": [
-    {
-     "w": "Next",
-     "t0": 0.08,
-     "t1": 0.321
-    },
-    {
-     "w": "time",
-     "t0": 0.341,
-     "t1": 0.622
-    },
-    {
-     "w": "we",
-     "t0": 0.722,
-     "t1": 0.782
-    },
-    {
-     "w": "go",
-     "t0": 0.843,
-     "t1": 0.903
-    },
-    {
-     "w": "to",
-     "t0": 0.983,
-     "t1": 1.043
-    },
-    {
-     "w": "Boston",
-     "t0": 1.103,
-     "t1": 1.505
-    },
-    {
-     "w": "nineteen",
-     "t0": 1.745,
-     "t1": 2.107
-    },
-    {
-     "w": "twenty",
-     "t0": 2.187,
-     "t1": 2.528
-    },
-    {
-     "w": "and",
-     "t0": 2.909,
-     "t1": 3.009
-    },
-    {
-     "w": "meet",
-     "t0": 3.029,
-     "t1": 3.19
-    },
-    {
-     "w": "the",
-     "t0": 3.23,
-     "t1": 3.31
-    },
-    {
-     "w": "man",
-     "t0": 3.35,
-     "t1": 3.591
-    },
-    {
-     "w": "the",
-     "t0": 3.631,
-     "t1": 3.732
-    },
-    {
-     "w": "world",
-     "t0": 3.772,
-     "t1": 4.093
-    },
-    {
-     "w": "named",
-     "t0": 4.153,
-     "t1": 4.374
-    },
-    {
-     "w": "Miller's",
-     "t0": 4.454,
-     "t1": 4.735
-    },
-    {
-     "w": "trick",
-     "t0": 4.795,
-     "t1": 4.995
-    },
-    {
-     "w": "after",
-     "t0": 5.116,
-     "t1": 5.437
-    },
-    {
-     "w": "Charles",
-     "t0": 6.299,
-     "t1": 6.661
-    },
-    {
-     "w": "Ponzi",
-     "t0": 6.701,
-     "t1": 7.082
-    }
-   ]
-  },
-  {
    "id": "S85",
    "text": "Every era has its snake oil. What's the one you've seen sold with the best show?",
-   "start": 615.785,
+   "start": 606.862,
    "dur": 4.69,
    "words": [
     {

@@ -1,10 +1,10 @@
-// EN-EP02: "The Real Snake Oil Salesman" (Clark Stanley) — v5 (T-EN32c: 5 P1 + 6 P2 fixes after v4 cut-review).
-// Narration: George via nov.ai.vn (83 lines, timing.json). Visuals: public-domain scans, photos, Edison films, and self-made illustrations.
+// EN-EP02: "The Real Snake Oil Salesman" (Clark Stanley) — v6 (T-EN38: cut S84 Ponzi tease, 82 lines).
+// Narration: George via nov.ai.vn (82 lines, timing.json). Visuals: public-domain scans, photos, Edison films, and self-made illustrations.
 import React from "react";
 import {AbsoluteFill, Img, staticFile} from "remotion";
 import {
   BigNumber, Box, CardDrift, ChapterCard, Circle, Clipping, DateTag, Desk, DossierCard, DualQuote,
-  EpEndCard, EpisodeTrack, ExcerptPopout, FilmClip, FramedFilm, Highlight, ImageCamera, KeywordStack,
+  EpisodeTrack, ExcerptPopout, FilmClip, FramedFilm, Highlight, ImageCamera, KeywordStack,
   LowerThird, Print, PrintStack, PullQuote, QuestionCard, SourceTag, Stamp, ThesisCard, Underline, focus,
   type Line, type Rect, type Scene, type SfxName,
 } from "../en-fx";
@@ -249,15 +249,6 @@ const AD_STACK = [
   raw("book/stanley-ad-remarkable-discovery.jpg"),
   raw("book/stanley-ad-pain-destroying.jpg"),
 ];
-
-const EP2_SOURCES = (
-  <>
-    Sources: Clark Stanley, <i>The Life and Adventures of the American Cow-Boy</i> (1897), via Internet Archive ·
-    Samuel Hopkins Adams, <i>The Great American Fraud</i> (1906), via Internet Archive ·
-    USDA Bureau of Chemistry, Notice of Judgment No. 4944 (1917) · FDA History · Boston Public Library ·
-    Wikimedia Commons · Edison film (1901). All images public domain or CC0. Narration: AI voice. Script and graphics: original.
-  </>
-);
 
 const scenes = (): Scene[] => {
   const s: Scene[] = [];
@@ -1206,52 +1197,22 @@ const scenes = (): Scene[] => {
     date: {text: "BROOKLYN · 1899", at: cue("S82", "Brooklyn")},
   }));
 
-  // 74. S83: PullQuote "Real proof, standing next to a false promise."
-  add(card(t("S83"), t("S84"), (
+  // 74. S83: PullQuote "Real proof, standing next to a false promise." (v6: S84 cut, dips straight to S85)
+  add(card(t("S83"), t("S85"), (
     <PullQuote
       text="Real proof, standing next to a false promise."
       sub="The oldest formula in the business."
       subAt={cue("S83", "oldest") - t("S83")}
       at={cue("S83", "Real") - t("S83")}
       perWord={0.28}
-      dur={t("S84") - t("S83")}
+      dur={t("S85") - t("S83")}
     >
       <Img src={BOTTLE.src} style={{width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) blur(10px) brightness(.32)"}}/>
       <SourceTag text={BOTTLE.tag}/>
     </PullQuote>
   )));
 
-  // 75. S84: EpEndCard — bgSrc + bgBrightness 0.30 + captionSize 30 + driftTo 1.05 + "Miller's 520%, 1899"
-  add(card(t("S84"), t("S85"), (
-    <EpEndCard
-      dur={t("S85") - t("S84")}
-      bgSrc={PAGES.cover.src}
-      bgTag={PAGES.cover.tag}
-      bgBrightness={0.3}
-      captionSize={30}
-      captionBold
-      driftTo={1.05}
-      tNext={0.1}
-      tTitle={cue("S84", "Boston") - t("S84")}
-      tSnake={cue("S84", "Ponzi") - t("S84")}
-      nextTitle="Boston, 1920"
-      nextSub="Charles Ponzi"
-      midThumb={{
-        src: rawEp1("news/pa-sn83032011-1899-11-30-p2.jpg"),
-        caption: "Miller's 520%, 1899",
-        at: cue("S84", "Miller's") - t("S84"),
-        imgW: MK1.col.w,
-        imgH: MK1.col.h,
-        crop: [880, 460, 940, 680],
-      }}
-      thumbSrc={rawEp1("loc-bain-1915-ponzi.jpg")}
-      thumbCaption="Charles Ponzi, 1915 · Library of Congress"
-      thumbAt={cue("S84", "Ponzi") - t("S84")}
-      sources={EP2_SOURCES}
-    />
-  ), {tr: "dip"}));
-
-  // 76. S85: QuestionCard #3 with bgSrc + bgTag (Nhóm 1 Row 1: eliminates black frame)
+  // 75. S85: QuestionCard #3 with bgSrc + bgTag (Nhóm 1 Row 1: eliminates black frame)
   add(card(t("S85"), LAST, (
     <QuestionCard
       dur={LAST - t("S85")}
