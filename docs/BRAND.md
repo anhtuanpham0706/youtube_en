@@ -86,7 +86,7 @@ Cài bằng `@remotion/google-fonts` cùng phiên bản Remotion (`4.0.242`).
 | Tập | Đã chốt | Mô tả | Dự phòng |
 |---|---|---|---|
 | 1 | `Thumb-EP01-V2` (06/12/2026, T-EN30) | Áp phích đám đông "The War of Wealth" (1896) toàn khung phủ tối, "10%" vàng + "A WEEK!" + hộp đỏ "1899". Thay N3 vì "520% SWINDLE" khó hiểu, CTR 0,6 % | V1 (BEFORE PONZI, mặt Ponzi gạch X), N3 |
-| 2 | `Thumb-EP02-V1` (06/12/2026, T-EN31) | Mặt Clark Stanley đen trắng bên phải, mẩu nhãn "SNAKE OIL", chữ "0 SNAKES INSIDE!" | N2 ("NO SNAKE"), V2 ("$20 FINE") |
+| 2 | `Thumb-EP02-W1` (09/12/2026, T-EN35, khuôn mới) | Clark Stanley cắt nền sát phải, nền biên bản USDA mờ, nhãn "SNAKE OIL", chữ "WHY / NO SNAKES?" (một từ vàng), mũi tên đỏ | V1 ("0 SNAKES INSIDE!"), N2, V2 |
 
 ## 7. Phần khác
 

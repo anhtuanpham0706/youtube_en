@@ -1,7 +1,7 @@
 # Tập 2: gói đăng YouTube (B10)
 
-- **Người viết:** Claude Code, 04/12/2026 · **Bản dựng:** v5 (T-EN32c, 06/12/2026) · **Anh Tuấn duyệt:** chưa
-- **Video:** `out/en-ep02/en-ep02-v5.mp4` (v5 **10:24**, S77 cắt, S81 giữ; v3 cũ 10:39) · **Phụ đề:** `out/en-ep02/en-ep02.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP02-V1.png` (anh Tuấn chốt 06/12/2026, thay N2)
+- **Người viết:** Claude Code, 04/12/2026 · **Bản dựng:** v6 (T-EN38, 09/12/2026) · **Anh Tuấn duyệt:** chưa
+- **Video:** `out/en-ep02/en-ep02-v6.mp4` (v6 **10:15**, bỏ S84 câu hứa Ponzi; v5 cũ 10:24) · **Phụ đề:** `out/en-ep02/en-ep02.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP02-W1.png` (anh Tuấn chọn W1 09/12; V1 dự phòng)
 - Phần tiếng Anh dưới đây **chép nguyên** vào YouTube Studio.
 - **Lịch:** đăng 12–13/12, sau tập 1 một tuần.
 
@@ -56,7 +56,6 @@ Images and film (all public domain or CC0)
 • Harvey Wiley and the Poison Squad; Poison Squad dining room slogan, c. 1902–1904 — FDA History / Wikimedia Commons
 • Pan-American Exposition, Buffalo, Edison film, 1901 — Internet Archive
 • The Columbian (Bloomsburg, Pa.), Nov. 30, 1899 — Pennsylvania Newspaper Archive
-• Charles Ponzi — Bain News Service, Library of Congress
 Images and film marked "illustrative" show the period, not the exact event. Maps and diagrams marked "Illustration" are drawn for this video.
 
 The "Indian remedy" stories in Stanley's booklet were a sales pitch. We've found no other record that the Hopi ever taught him anything.
@@ -88,7 +87,7 @@ snake oil, clark stanley, rattlesnake king, snake oil salesman, patent medicine,
 | Dành cho trẻ em | No |
 | Phụ đề | Tải `out/en-ep02/en-ep02.srt`, ngôn ngữ English |
 | Altered or synthetic content | **No** (giống tập 1: giọng tổng hợp chỉ đọc lời kể, mô tả đã ghi "Narration: synthetic voice") |
-| Màn hình kết thúc | 20 s cuối (thẻ "NEXT TIME"): thêm **video tập 1** + nút đăng ký |
+| Màn hình kết thúc | 20 s cuối: thêm **video tập 1** + nút đăng ký |
 | Playlist | Tạo playlist "Swindles & Manias" (hoặc tên anh chọn), cho cả tập 1 và tập 2 vào |
 | Chương | Tự động từ mô tả |
 | Sau khi đăng | Vào tập 1 → sửa màn hình kết thúc, thêm thẻ trỏ sang tập 2 |
@@ -96,7 +95,7 @@ snake oil, clark stanley, rattlesnake king, snake oil salesman, patent medicine,
 ## Kiểm trước khi bấm đăng
 
 - [ ] Đã thay `[EP1 LINK]` hoặc đã xóa dòng "Previous episode"
-- [ ] Thumbnail V1 (`out/brand/Thumb-EP02-V1.png`)
+- [ ] Thumbnail W1 (`out/brand/Thumb-EP02-W1.png`)
 - [ ] Chương hiện đúng trên thanh thời gian
 - [ ] Ghim bình luận câu hỏi
-- [ ] Bản 1080p `en-ep02-v5.mp4` + phim `public/en-ep02/film/` đã sao lưu Drive
+- [ ] Bản 1080p `en-ep02-v6.mp4` + phim `public/en-ep02/film/` đã sao lưu Drive
