@@ -27,6 +27,10 @@ import {
   ThumbEp02N3,
   ThumbEp02V1,
   ThumbEp02V2,
+  ThumbEp03A1,
+  ThumbEp03A2,
+  ThumbEp02W1,
+  ThumbEp01W1,
 } from "./brand/Brand";
 
 export const RemotionRoot: React.FC = () => (
@@ -76,6 +80,10 @@ export const RemotionRoot: React.FC = () => (
       <Still id="Thumb-EP02-N3" component={ThumbEp02N3} width={1280} height={720}/>
       <Still id="Thumb-EP02-V1" component={ThumbEp02V1} width={1280} height={720}/>
       <Still id="Thumb-EP02-V2" component={ThumbEp02V2} width={1280} height={720}/>
+      <Still id="Thumb-EP03-A1" component={ThumbEp03A1} width={1280} height={720}/>
+      <Still id="Thumb-EP03-A2" component={ThumbEp03A2} width={1280} height={720}/>
+      <Still id="Thumb-EP02-W1" component={ThumbEp02W1} width={1280} height={720}/>
+      <Still id="Thumb-EP01-W1" component={ThumbEp01W1} width={1280} height={720}/>
     </Folder>
   </>
 );

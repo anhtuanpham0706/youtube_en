@@ -1166,3 +1166,649 @@ export const ThumbEp02V2: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+// ================= T-EN35: New-style documentary thumbnails (cutout portrait + layered dark archival bg + stroked headline) =================
+
+const NEW_THUMB_STROKE: React.CSSProperties = {
+  fontFamily: FONT_THUMB,
+  fontWeight: 700,
+  textTransform: "uppercase",
+  WebkitTextStroke: "16px #0b0806",
+  paintOrder: "stroke fill",
+  textShadow: "0 10px 24px rgba(0,0,0,0.96), 0 4px 10px rgba(0,0,0,0.98)",
+};
+
+const NEW_CUTOUT_RIM =
+  "drop-shadow(-3px -1px 0px rgba(255,244,218,0.92)) " +
+  "drop-shadow(-1px -3px 0px rgba(255,244,218,0.78)) " +
+  "drop-shadow(-8px 0px 18px rgba(255,212,130,0.34)) " +
+  "drop-shadow(-12px 10px 26px rgba(0,0,0,0.95))";
+
+/** Shared layered dark-archival backdrop for T-EN35 thumbnails. */
+const LayeredArchivalBg: React.FC<{
+  imageSrc: string;
+  objectPosition?: string;
+  transform?: string;
+  blurPx?: number;
+  brightness?: number;
+  opacity?: number;
+  warmSpotX?: string;
+  warmSpotY?: string;
+}> = ({
+  imageSrc,
+  objectPosition = "50% 50%",
+  transform = "scale(1.06)",
+  blurPx = 2.2,
+  brightness = 0.34,
+  opacity = 0.72,
+  warmSpotX = "55%",
+  warmSpotY = "36%",
+}) => (
+  <>
+    <Img
+      src={staticFile(imageSrc)}
+      style={{
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        objectPosition,
+        transform,
+        filter: `sepia(0.55) contrast(1.28) brightness(${brightness}) blur(${blurPx}px)`,
+        opacity,
+      }}
+    />
+    {/* Warm archival sepia-amber depth glow behind mid-frame */}
+    <AbsoluteFill
+      style={{
+        background: `radial-gradient(ellipse 56% 62% at ${warmSpotX} ${warmSpotY}, rgba(138, 62, 24, 0.32) 0%, rgba(16, 11, 8, 0.62) 58%, rgba(10, 8, 6, 0.94) 100%)`,
+      }}
+    />
+    {/* Left dark text readability ramp */}
+    <AbsoluteFill
+      style={{
+        background:
+          "linear-gradient(96deg, rgba(10,8,6,0.88) 0%, rgba(10,8,6,0.52) 44%, rgba(10,8,6,0.12) 74%, rgba(10,8,6,0.32) 100%)",
+      }}
+    />
+  </>
+);
+
+/** Bottom-right dark protection for YouTube duration pill. */
+const TimestampSafeCorner: React.FC = () => (
+  <AbsoluteFill
+    style={{
+      background:
+        "radial-gradient(ellipse at 94% 96%, rgba(10,8,6,0.88) 0%, rgba(10,8,6,0.42) 26%, transparent 50%)",
+      pointerEvents: "none",
+    }}
+  />
+);
+
+/** EP03-A1: Cutout Ponzi right + dark blurred 1920 Evening Public Ledger front page + red circle on real Ponzi arrest headline + "WHY PONZI / FELL" + red "19 DAYS" box. */
+export const ThumbEp03A1: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0c0907", overflow: "hidden"}}>
+    {/* Layer 1: Dark, subtly blurred real 1920 newspaper (Evening Public Ledger, Aug 12 1920, p.1) */}
+    <LayeredArchivalBg
+      imageSrc="en-ep01/raw/news/pa-evening-public-ledger-1920-08-12-p1-ponzi.jpg"
+      objectPosition="18% 24%"
+      transform="scale(1.18) rotate(-3deg)"
+      blurPx={2.2}
+      brightness={0.44}
+      opacity={0.76}
+      warmSpotX="46%"
+      warmSpotY="28%"
+    />
+
+    {/* Layer 2: Focused archival clipping of Column 3 ("PONZI IS ARRESTED ON FRAUD CHARGE; GIVES HIMSELF UP") positioned cleanly above the headline, strictly cropped to column 3 */}
+    <div
+      style={{
+        position: "absolute",
+        left: 274,
+        top: 34,
+        width: 344,
+        height: 252,
+        overflow: "hidden",
+        transform: "rotate(-3deg)",
+        opacity: 0.66,
+        maskImage: "radial-gradient(ellipse 68% 66% at 50% 48%, black 46%, transparent 95%)",
+        WebkitMaskImage: "radial-gradient(ellipse 68% 66% at 50% 48%, black 46%, transparent 95%)",
+      }}
+    >
+      <Img
+        src={staticFile("en-ep01/raw/news/pa-evening-public-ledger-1920-08-12-p1-ponzi.jpg")}
+        style={{
+          width: "675%",
+          height: "auto",
+          transform: "translate(-22.2%, -9.0%)",
+          filter: "sepia(0.50) contrast(1.42) brightness(0.92) blur(0.6px)",
+        }}
+      />
+    </div>
+
+    {/* Thick hand-drawn red circle cleanly framing all 3 lines of "PONZI IS ARRESTED / ON FRAUD CHARGE; / GIVES HIMSELF UP" */}
+    <svg
+      style={{position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none"}}
+      viewBox="0 0 1280 720"
+    >
+      <defs>
+        <filter id="ep03A1RedGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="6" stdDeviation="8" floodColor="#000" floodOpacity="0.92" />
+        </filter>
+      </defs>
+      <g transform="translate(446, 152) rotate(-3)" filter="url(#ep03A1RedGlow)">
+        <ellipse
+          cx={0}
+          cy={0}
+          rx={196}
+          ry={124}
+          fill="rgba(229,57,43,0.11)"
+          stroke={RED_POP}
+          strokeWidth={16}
+          strokeLinecap="round"
+        />
+        <ellipse
+          cx={6}
+          cy={-4}
+          rx={202}
+          ry={118}
+          fill="none"
+          stroke={RED_POP}
+          strokeWidth={8}
+          strokeDasharray="680 999"
+          strokeLinecap="round"
+          opacity={0.86}
+        />
+      </g>
+    </svg>
+
+    {/* Layer 3: Cutout Charles Ponzi portrait flush right (~44% frame width) with crisp thin light rim */}
+    <div
+      style={{
+        position: "absolute",
+        right: -18,
+        bottom: -14,
+        width: 585,
+        height: 705,
+        display: "flex",
+        alignItems: "flex-end",
+        justifyContent: "flex-end",
+      }}
+    >
+      <Img
+        src={staticFile("brand/cutouts/ponzi-1915-cutout.png")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "contain",
+          objectPosition: "right bottom",
+          filter: `${NEW_CUTOUT_RIM} contrast(1.16) brightness(1.03)`,
+        }}
+      />
+    </div>
+
+    <TimestampSafeCorner />
+
+    {/* Layer 4: Left bold 2-line stroked headline: WHY PONZI (white) / FELL (yellow) + red 19 DAYS box beside text */}
+    <div
+      style={{
+        position: "absolute",
+        left: 52,
+        bottom: 54,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+      }}
+    >
+      <div
+        style={{
+          ...NEW_THUMB_STROKE,
+          fontSize: 158,
+          lineHeight: 0.92,
+          color: "#ffffff",
+          letterSpacing: -1,
+        }}
+      >
+        WHY PONZI
+      </div>
+      <div style={{display: "flex", alignItems: "center", gap: 26, marginTop: 10}}>
+        <div
+          style={{
+            ...NEW_THUMB_STROKE,
+            fontSize: 214,
+            lineHeight: 0.88,
+            color: YELLOW,
+            letterSpacing: -2,
+          }}
+        >
+          FELL
+        </div>
+        <div
+          style={{
+            backgroundColor: RED_POP,
+            color: "#ffffff",
+            fontFamily: FONT_THUMB,
+            fontWeight: 700,
+            fontSize: 54,
+            lineHeight: 1.0,
+            letterSpacing: 3,
+            padding: "14px 24px 16px 24px",
+            border: "4px solid #0b0806",
+            boxShadow: "0 12px 28px rgba(0,0,0,0.88)",
+            transform: "rotate(-2deg)",
+            whiteSpace: "nowrap",
+          }}
+        >
+          19 DAYS
+        </div>
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** EP03-A2: Cutout Ponzi right + dark blurred 1920 newspaper bg + "PAID / EVERYONE?" + bold curved red arrow pointing to Ponzi's face. */
+export const ThumbEp03A2: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0c0907", overflow: "hidden"}}>
+    {/* Layer 1: Dark blurred 1920 Evening Public Ledger front page (focused on Ponzi arrest columns, no unrelated portrait) */}
+    <LayeredArchivalBg
+      imageSrc="en-ep01/raw/news/pa-evening-public-ledger-1920-08-12-p1-ponzi.jpg"
+      objectPosition="14% 26%"
+      transform="scale(1.22) rotate(-2.5deg)"
+      blurPx={2.0}
+      brightness={0.52}
+      opacity={0.82}
+      warmSpotX="52%"
+      warmSpotY="34%"
+    />
+
+    {/* Layer 2: Cutout Charles Ponzi portrait flush right (~44% frame width) with crisp thin light rim */}
+    <div
+      style={{
+        position: "absolute",
+        right: -18,
+        bottom: -14,
+        width: 585,
+        height: 705,
+        display: "flex",
+        alignItems: "flex-end",
+        justifyContent: "flex-end",
+      }}
+    >
+      <Img
+        src={staticFile("brand/cutouts/ponzi-1915-cutout.png")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "contain",
+          objectPosition: "right bottom",
+          filter: `${NEW_CUTOUT_RIM} contrast(1.18) brightness(1.03)`,
+        }}
+      />
+    </div>
+
+    <TimestampSafeCorner />
+
+    {/* Layer 3: Bold curved red arrow pointing from headline straight to Ponzi's face */}
+    <svg
+      style={{position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none"}}
+      viewBox="0 0 1280 720"
+    >
+      <defs>
+        <filter id="ep03A2ArrowShadow" x="-25%" y="-25%" width="150%" height="150%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#000" floodOpacity="0.95" />
+        </filter>
+      </defs>
+      <g filter="url(#ep03A2ArrowShadow)">
+        {/* Black outer stroke for arrow shaft */}
+        <path
+          d="M 488 262 Q 618 138 776 218"
+          fill="none"
+          stroke="#0b0806"
+          strokeWidth={38}
+          strokeLinecap="round"
+        />
+        <path
+          d="M 488 262 Q 618 138 776 218"
+          fill="none"
+          stroke={RED_POP}
+          strokeWidth={24}
+          strokeLinecap="round"
+        />
+        {/* Bold arrowhead aimed at Ponzi's face */}
+        <polygon
+          points="830,242 742,258 780,168"
+          fill={RED_POP}
+          stroke="#0b0806"
+          strokeWidth={7}
+          strokeLinejoin="round"
+        />
+      </g>
+    </svg>
+
+    {/* Layer 4: Left bold 2-line stroked headline: PAID (white) / EVERYONE? (yellow — single colored word) */}
+    <div
+      style={{
+        position: "absolute",
+        left: 52,
+        top: 192,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+      }}
+    >
+      <div
+        style={{
+          ...NEW_THUMB_STROKE,
+          fontSize: 215,
+          lineHeight: 0.88,
+          color: "#ffffff",
+          letterSpacing: -2,
+        }}
+      >
+        PAID
+      </div>
+      <div
+        style={{
+          ...NEW_THUMB_STROKE,
+          fontSize: 162,
+          lineHeight: 0.92,
+          color: YELLOW,
+          letterSpacing: -2,
+          marginTop: 12,
+        }}
+      >
+        EVERYONE?
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** EP02-W1: New-style remake for EP02 — Cutout Clark Stanley flush right + dark blurred USDA Notice bg + small "SNAKE OIL" label + "WHY / NO SNAKES?" (1 yellow word) + red arrow. */
+export const ThumbEp02W1: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0c0907", overflow: "hidden"}}>
+    {/* Layer 1: Dark blurred USDA Notice of Judgment No. 4944 background */}
+    <LayeredArchivalBg
+      imageSrc="en-ep02/raw/notice/fda-nj-4944-p592.jpg"
+      objectPosition="48% 24%"
+      transform="scale(1.16) rotate(-2deg)"
+      blurPx={1.9}
+      brightness={0.52}
+      opacity={0.82}
+      warmSpotX="52%"
+      warmSpotY="44%"
+    />
+
+    {/* Layer 2: Cutout Clark Stanley (hat + face + chest + lasso) flush right (~42% frame width) with crisp thin light rim */}
+    <div
+      style={{
+        position: "absolute",
+        right: -24,
+        bottom: -24,
+        width: 550,
+        height: 735,
+        display: "flex",
+        alignItems: "flex-end",
+        justifyContent: "flex-end",
+      }}
+    >
+      <Img
+        src={staticFile("brand/cutouts/stanley-1897-cutout.png")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "contain",
+          objectPosition: "right bottom",
+          filter: `${NEW_CUTOUT_RIM} contrast(1.18) brightness(1.06)`,
+        }}
+      />
+    </div>
+
+    <TimestampSafeCorner />
+
+    {/* Layer 3: Small tilted "SNAKE OIL" bottle label anchor at bottom-left */}
+    <div
+      style={{
+        position: "absolute",
+        left: 60,
+        bottom: 44,
+        width: 320,
+        height: 176,
+        padding: 7,
+        backgroundColor: "#f3ead6",
+        transform: "rotate(-3.5deg)",
+        border: "3px solid #0b0806",
+        boxShadow: "0 20px 48px rgba(0,0,0,0.94)",
+      }}
+    >
+      <div style={{width: "100%", height: "100%", overflow: "hidden", position: "relative"}}>
+        <Img
+          src={staticFile("en-ep02/raw/objects/stanley-snake-oil-bottle-1905-cc0.jpg")}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "50% 54%",
+            transform: "translateY(14px) scale(1.98)",
+            filter: "contrast(1.24) saturate(1.12)",
+          }}
+        />
+      </div>
+    </div>
+
+    {/* Bold curved red arrow from the SNAKE OIL label pointing toward Clark Stanley */}
+    <svg
+      style={{position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none"}}
+      viewBox="0 0 1280 720"
+    >
+      <defs>
+        <filter id="ep02W1ArrowShadow" x="-25%" y="-25%" width="150%" height="150%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#000" floodOpacity="0.95" />
+        </filter>
+      </defs>
+      <g filter="url(#ep02W1ArrowShadow)">
+        <path
+          d="M 412 586 Q 586 588 696 474"
+          fill="none"
+          stroke="#0b0806"
+          strokeWidth={36}
+          strokeLinecap="round"
+        />
+        <path
+          d="M 412 586 Q 586 588 696 474"
+          fill="none"
+          stroke={RED_POP}
+          strokeWidth={22}
+          strokeLinecap="round"
+        />
+        <polygon
+          points="734,432 646,456 710,516"
+          fill={RED_POP}
+          stroke="#0b0806"
+          strokeWidth={7}
+          strokeLinejoin="round"
+        />
+      </g>
+    </svg>
+
+    {/* Layer 4: Left bold 2-line stroked headline: WHY (white) / NO (white) SNAKES? (yellow — single colored word) */}
+    <div
+      style={{
+        position: "absolute",
+        left: 52,
+        top: 66,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+      }}
+    >
+      <div
+        style={{
+          ...NEW_THUMB_STROKE,
+          fontSize: 184,
+          lineHeight: 0.88,
+          color: "#ffffff",
+          letterSpacing: -1,
+        }}
+      >
+        WHY
+      </div>
+      <div style={{display: "flex", alignItems: "baseline", gap: 20, marginTop: 12}}>
+        <span
+          style={{
+            ...NEW_THUMB_STROKE,
+            fontSize: 146,
+            lineHeight: 0.9,
+            color: "#ffffff",
+            letterSpacing: -1,
+          }}
+        >
+          NO
+        </span>
+        <span
+          style={{
+            ...NEW_THUMB_STROKE,
+            fontSize: 146,
+            lineHeight: 0.9,
+            color: YELLOW,
+            letterSpacing: -1,
+          }}
+        >
+          SNAKES?
+        </span>
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** EP01-W1: New-style remake for EP01 — Cutout Ponzi 1915 flush right + dark blurred 1896 crowd poster + red "1899" badge + "10% / A WEEK" (1 yellow word) + red arrow into 10%. */
+export const ThumbEp01W1: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0c0907", overflow: "hidden"}}>
+    {/* Layer 1: Dark, subtly blurred 1896 bank-run crowd poster */}
+    <LayeredArchivalBg
+      imageSrc="en-ep01/raw/extra/p0-bank-run-poster.jpg"
+      objectPosition="36% 74%"
+      transform="scale(1.44)"
+      blurPx={1.8}
+      brightness={0.76}
+      opacity={0.86}
+      warmSpotX="52%"
+      warmSpotY="56%"
+    />
+
+    {/* Layer 2: Cutout Charles Ponzi 1915 portrait flush right (~44% frame width) with crisp thin light rim */}
+    <div
+      style={{
+        position: "absolute",
+        right: -18,
+        bottom: -14,
+        width: 585,
+        height: 705,
+        display: "flex",
+        alignItems: "flex-end",
+        justifyContent: "flex-end",
+      }}
+    >
+      <Img
+        src={staticFile("brand/cutouts/ponzi-1915-cutout.png")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "contain",
+          objectPosition: "right bottom",
+          filter: `${NEW_CUTOUT_RIM} contrast(1.16) brightness(1.03)`,
+        }}
+      />
+    </div>
+
+    <TimestampSafeCorner />
+
+    {/* Layer 3: Left red 1899 badge + giant stroked 10% (yellow) / A WEEK (white) */}
+    <div
+      style={{
+        position: "absolute",
+        left: 52,
+        top: 66,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: RED_POP,
+          color: "#ffffff",
+          fontFamily: FONT_THUMB,
+          fontWeight: 700,
+          fontSize: 56,
+          lineHeight: 1.0,
+          letterSpacing: 5,
+          padding: "10px 26px 12px 26px",
+          border: "4px solid #0b0806",
+          boxShadow: "0 12px 28px rgba(0,0,0,0.88)",
+          marginBottom: 14,
+        }}
+      >
+        1899
+      </div>
+      <div
+        style={{
+          ...NEW_THUMB_STROKE,
+          fontSize: 256,
+          lineHeight: 0.85,
+          color: YELLOW,
+          letterSpacing: -4,
+        }}
+      >
+        10%
+      </div>
+      <div
+        style={{
+          ...NEW_THUMB_STROKE,
+          fontSize: 168,
+          lineHeight: 0.9,
+          color: "#ffffff",
+          letterSpacing: 0,
+          marginTop: 14,
+        }}
+      >
+        A WEEK
+      </div>
+    </div>
+
+    {/* Layer 4: Bold curved red arrow sweeping cleanly toward "10%" */}
+    <svg
+      style={{position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none"}}
+      viewBox="0 0 1280 720"
+    >
+      <defs>
+        <filter id="ep01W1ArrowShadow" x="-25%" y="-25%" width="150%" height="150%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#000" floodOpacity="0.95" />
+        </filter>
+      </defs>
+      <g filter="url(#ep01W1ArrowShadow)">
+        <path
+          d="M 734 176 Q 638 96 522 184"
+          fill="none"
+          stroke="#0b0806"
+          strokeWidth={36}
+          strokeLinecap="round"
+        />
+        <path
+          d="M 734 176 Q 638 96 522 184"
+          fill="none"
+          stroke={RED_POP}
+          strokeWidth={22}
+          strokeLinecap="round"
+        />
+        <polygon
+          points="476,214 562,212 516,134"
+          fill={RED_POP}
+          stroke="#0b0806"
+          strokeWidth={7}
+          strokeLinejoin="round"
+        />
+      </g>
+    </svg>
+  </AbsoluteFill>
+);
