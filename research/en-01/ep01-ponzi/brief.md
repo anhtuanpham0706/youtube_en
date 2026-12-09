@@ -1,21 +1,35 @@
-# Brief tập 3: "The Newspaper That Made Ponzi, Then Ended Him"
+# Brief tập 3: "The Real Reason Ponzi Collapsed in 19 Days"
 
-- **Người viết:** Claude Code · **Ngày:** 09/12/2026 · **Trạng thái:** chờ anh Tuấn chốt tiêu đề và thumbnail
+- **Người viết:** Claude Code · **Ngày:** 09/12/2026 · **Trạng thái:** đã đối chiếu thumbnail đối thủ (09/12), chờ anh Tuấn chốt
 - **Nhóm:** A (cơn sốt, lừa đảo)
 - **Thời lượng dự kiến:** 12–14 phút (tập 1 dài 12:38 là mức vừa; hồ sơ cũ dự 15–18 phút, em muốn gọn lại)
 - **Hồ sơ nền:** `research-outline.md` (01/12, chưa qua `fact-checker`)
 
 ## Tiêu đề và thumbnail (chốt trước khi viết)
 
-| # | Tiêu đề (≤ 60 ký tự, `so-lieu.mjs` đều Đạt) | Ý thumbnail (hình chính · chữ ≤ 4 từ) |
-|---|---|---|
-| A | **The Newspaper That Made Ponzi, Then Ended Him** (44) | Trang Boston Post 1920 với tít to, chân dung Ponzi 1915 (Bain) cắt từ trang báo · **19 DAYS** |
-| B | **Boston Lined Up to Be Robbed** (28) | Hàng người dài trước cửa School Street (ảnh tư liệu; không có thì khắc gỗ AI `A12`) · **THE LINE** |
+Học từ lưới thumbnail đối thủ lịch sử anh Tuấn gửi 09/12 (Oversimplified-kiểu, Markets of the Past, Oksenas History…): 16 video đều có chung khuôn, tiêu đề dùng **"The Real Reason…", "Why X…", "Who Really…", "What Historians Get Wrong"**, tức là một câu hỏi phản trực giác mà người xem muốn biết đáp án.
 
-**Em chọn A.** Lý do:
-- Có tên **Ponzi**, từ khán giả đã biết (bài học 06/12: dùng từ quen, hiểu ngay).
-- Có hứa hẹn "chuyện ngược": tờ báo vừa nâng vừa hạ ông ta.
-- B hay hơn về giọng văn nhưng không có từ khóa, dễ lặp lỗi "khó hiểu" như N3 của tập 1.
+| # | Tiêu đề (≤ 60 ký tự) | Thumbnail |
+|---|---|---|
+| **A (chọn)** | **The Real Reason Ponzi Collapsed in 19 Days** (43) | Chân dung Ponzi cắt nền, sát mép phải · nền trang Boston Post mờ + vòng đỏ quanh một tít · chữ **WHY PONZI FELL** + nhãn vàng **19 DAYS** |
+| B | **Why Ponzi Paid Everyone Back (And Still Lost)** (46) | Ponzi cắt nền, tay cầm tiền · hàng người phía sau · chữ **PAID EVERYONE?** |
+| C | The Newspaper That Made Ponzi, Then Ended Him (44) | Trang báo + chân dung · chữ **19 DAYS** |
+
+**Em chọn A:** có từ khóa "Ponzi", dùng mẫu "The Real Reason" mà 3/16 video đối thủ dùng, có con số (19 ngày), và nhắc đúng cú lật của tập (phép tính + đám đông, không phải một "kẻ xấu bị bắt"). Điều kiện: kịch bản **phải trả lời** đúng "lý do thật" ở 4 phút đầu, không treo tới cuối.
+B là phương án mạnh về tò mò ("trả hết tiền mà vẫn thua"), dùng nếu anh thích hướng kể về nghịch lý. Cả ba `so-lieu.mjs` đều Đạt.
+
+### Cách làm thumbnail mới (thay khuôn "chữ lớn đè ảnh nền" của tập 1–2)
+
+Thumbnail tập 1–2 của mình: chữ chiếm 60 % khung, một ảnh nền phẳng, không có nhân vật nổi bật trên nền. Đối thủ làm khác ở 6 điểm:
+
+1. **Một khuôn mặt cắt nền** (chân dung 1 người), đặt sát một bên, chiếm ~40 % khung, có viền sáng nhẹ. Mặt người là thứ mắt nhìn đầu tiên.
+2. **Nền nhiều lớp:** bản đồ / trang báo / giấy cũ mờ, tối hơn nhân vật, có vòng đỏ hoặc mũi tên chỉ một chỗ.
+3. **Chữ 2–4 từ, xếp 2 dòng, viền đen dày**, chỉ **một từ tô màu** (vàng hoặc đỏ). Câu hỏi "WHY…", không phải mô tả.
+4. **Một điểm nhấn màu nóng** (đỏ, vàng); phần còn lại nâu đen. Không dùng 3 màu cạnh tranh.
+5. **Đọc được ở cỡ 120 px** (tờ so cỡ nhỏ `lam-thumbnail.mjs so`): chữ + mặt đủ, bỏ chi tiết nhỏ.
+6. **Cặp tiêu đề – thumbnail không lặp chữ:** thumbnail nói câu hỏi, tiêu đề nói đáp án có hứa hẹn.
+
+Khác biệt cần giữ của kênh: dùng tư liệu thật (ảnh LoC, trang báo), không dùng ảnh AI làm mặt người, không bịa chữ trên tư liệu. Việc làm sẽ giao Anti (T-EN35) khi anh chốt.
 
 ## Bằng chứng có người xem
 
