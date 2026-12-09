@@ -26,3 +26,4 @@
 
 - **09/12/2026, Short 1 tập 1 (ngày đầu):** 9 view, ở lại xem 57,1 % / vuốt qua 42,9 %, 0 like, 0 sub. Mẫu quá nhỏ, chưa kết luận; xem lại khoảng 11/12.
   - Thêm cùng ngày: thời gian xem TB 0:37/0:46 (~80 %), 4 engaged views, 77,8 % từ Shorts feed. Retention chưa xử lý xong.
+- **09/12/2026, zip Studio 11/11–09/12:** kênh 10 view. Tập 1: 1 view, 193 hiển thị (chỉ +5 so với 07/12), CTR 0,52 %, 0,0245 giờ xem. Short 1: 9 view, 0,0437 giờ, 0 sub. Short chưa kéo được view sang tập 1; V2 vẫn chưa đủ hiển thị để đánh giá.
