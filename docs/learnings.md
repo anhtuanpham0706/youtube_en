@@ -25,3 +25,4 @@
 - **07/12/2026, tập 1 (khoảng 2 ngày, thumbnail V2):** 188 hiển thị, CTR 0,5% (1 view từ video đề xuất), xem trung bình 1:28. Từ lúc zip 06/12 (166 hiển thị) mới thêm khoảng 22 → **chưa đủ để đánh giá V2** hay giữ chân.
 
 - **09/12/2026, Short 1 tập 1 (ngày đầu):** 9 view, ở lại xem 57,1 % / vuốt qua 42,9 %, 0 like, 0 sub. Mẫu quá nhỏ, chưa kết luận; xem lại khoảng 11/12.
+  - Thêm cùng ngày: thời gian xem TB 0:37/0:46 (~80 %), 4 engaged views, 77,8 % từ Shorts feed. Retention chưa xử lý xong.
