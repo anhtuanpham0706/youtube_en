@@ -33,9 +33,13 @@ Khác biệt cần giữ của kênh: dùng tư liệu thật (ảnh LoC, trang 
 
 ## Bằng chứng có người xem
 
-**Chưa có.** Máy thiếu `yt-dlp` nên radar không chạy (`brew install yt-dlp` mới chạy được), và tìm web không cho số view.
-- Đã biết (chưa đo trực tiếp): Patrick Boyle, "Charles Ponzi The Documentary", khoảng 1,4–2,1 triệu view, dài 1 giờ 12 phút → chủ đề có người xem rất lớn.
-- Việc cần: cài `yt-dlp`, chạy radar lấy 3–5 video cùng đề ở kênh nhỏ (xem kênh nhỏ làm đề này được bao nhiêu) rồi bổ sung vào bảng này **trước khi chốt tiêu đề**.
+Radar 09/12/2026 (`~/Downloads/youtube-machine/channels/crowd-ledger/kenh/nghien-cuu/radar/radar-2026-12-09.md`, chỉ tính video tải lên trong tháng này):
+
+- Cụm Ponzi (`ponzi scheme history`, `charles ponzi scheme explained`, `charles ponzi and his scheme`): **0 video vượt trội ở kênh nhỏ**; số xem trung vị của top chỉ 5–55; 100 % video mới dưới 1.000 view. Nghĩa là tháng này **chưa kênh nhỏ nào làm Ponzi mà bật lên**, chưa có tín hiệu nhu cầu mạnh.
+- Gần nhất có tín hiệu: [Why Albanians Robbed Their Own Army in 1997](https://youtu.be/JIq2j3jv7XI) (kênh 2 sub, 915 view, 9,2x, 14 phút), một vụ **đám đông + kế hoạch kim tự tháp**, tiêu đề dạng "Why…". Đây là bằng chứng cho góc "đám đông" và khuôn "Why" ở kênh nhỏ.
+- Chưa đo trực tiếp: Patrick Boyle "Charles Ponzi The Documentary" khoảng 1,4–2,1 triệu view (video cũ, không nằm trong radar tháng).
+
+**Kết luận:** chủ đề Ponzi có người tìm lâu dài, nhưng người làm tháng này chưa thắng. Tiêu đề theo khuôn "The Real Reason…" vẫn hợp lý, nhưng **không nên kỳ vọng tập 3 tự lên**; thắng hay không phụ thuộc thumbnail và 30 giây đầu. Theo dõi 48 giờ như mọi tập (B11).
 
 ## Khác tập trước (`docs/so-khac-biet.md`)
 
