@@ -133,3 +133,4 @@ Ghép bước để đỡ vòng qua lại: B4 và B5 chạy song song; B6a chỉ
 | `docs/templates/` | Mẫu brief, shotlist, task, báo cáo |
 | `docs/learnings.md` | B0 mỗi tập, sau mỗi lần có số liệu |
 | `docs/so-khac-biet.md` | B0, B2 |
+| `docs/so-tay-youtube.md` | B0, B10, khi video ít view |

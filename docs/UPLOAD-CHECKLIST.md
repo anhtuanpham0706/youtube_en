@@ -65,6 +65,7 @@ Tải lên ở chế độ **Riêng tư (Private)** trước. Kiểm xong mới 
 
 | Sự cố | Làm gì |
 |---|---|
+| Video 0–1 view | Theo `docs/so-tay-youtube.md` mục 1–2, không xóa đăng lại |
 | Không có nút tải thumbnail | Chưa xác minh số điện thoại → làm mục B đầu tiên, tạm để thumbnail mặc định |
 | Claim bản quyền ở bước Kiểm tra | Giữ Riêng tư, chụp màn hình (đoạn nào, ai claim) gửi Claude. Tư liệu đều PD nên thường khiếu nại được, nhưng cần xem đoạn nào trước |
 | Chương không hiện | Mô tả phải có dòng `0:00` đầu tiên và ít nhất 3 chương, mỗi chương ≥ 10 s (gói đã đúng, kiểm lại có chép thiếu không) |
