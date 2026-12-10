@@ -1812,3 +1812,487 @@ export const ThumbEp01W1: React.FC = () => (
     </svg>
   </AbsoluteFill>
 );
+
+// ================= T-EN43: EP03 Brinkley thumbnails (B1–B3, keeping all existing thumbnails untouched) =================
+
+/** Shared cutout Brinkley portrait flush right (~43% frame width), bright clear face & glasses, thin warm light rim. */
+const BrinkleyCutoutRight: React.FC<{right?: number; bottom?: number; width?: number; height?: number}> = ({
+  right = -24,
+  bottom = -18,
+  width = 576,
+  height = 736,
+}) => (
+  <div
+    style={{
+      position: "absolute",
+      right,
+      bottom,
+      width,
+      height,
+      display: "flex",
+      alignItems: "flex-end",
+      justifyContent: "flex-end",
+    }}
+  >
+    <Img
+      src={staticFile("brand/cutouts/brinkley-loc-bain-cutout.png")}
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "contain",
+        objectPosition: "right bottom",
+        filter: `${NEW_CUTOUT_RIM} contrast(1.16) brightness(1.08)`,
+      }}
+    />
+  </div>
+);
+
+/** Static archival write-in ballot strip ("J. R. Brinkley" + [X]) matching WriteIn.tsx pen-stroke handwriting. */
+const BrinkleyWriteInStrip: React.FC = () => {
+  type Pt = [number, number];
+  const glyphs: Record<string, {w: number; strokes: Pt[][]}> = {
+    J: {w: 50, strokes: [[[18, -64], [32, -66], [44, -65]], [[35, -65], [31, -40], [27, -14], [22, 6], [13, 14], [4, 10], [2, 1]]]},
+    R: {w: 56, strokes: [[[12, -64], [9, -34], [6, -1]], [[12, -63], [28, -65], [40, -59], [42, -48], [34, -38], [16, -34], [10, -34]], [[22, -34], [32, -20], [42, -5], [49, 0]]]},
+    B: {w: 56, strokes: [[[13, -64], [10, -32], [7, -1]], [[13, -63], [30, -65], [41, -58], [41, -47], [30, -37], [13, -34], [33, -33], [45, -24], [45, -10], [34, -1], [15, 0], [7, -1]]]},
+    r: {w: 32, strokes: [[[8, -32], [6, -16], [5, -1], [8, -19], [14, -30], [23, -33], [29, -29]]]},
+    i: {w: 22, strokes: [[[12, -32], [10, -14], [10, -2], [15, -1]], [[14, -46], [15, -44]]]},
+    n: {w: 44, strokes: [[[8, -32], [6, -15], [5, -1], [9, -21], [17, -31], [27, -32], [33, -24], [33, -8], [36, -1], [41, -2]]]},
+    k: {w: 42, strokes: [[[13, -66], [9, -34], [6, -1]], [[34, -34], [21, -23], [11, -16], [22, -11], [32, -2], [38, -1]]]},
+    l: {w: 24, strokes: [[[6, -18], [13, -44], [17, -64], [13, -66], [10, -48], [8, -18], [9, -2], [16, 0], [21, -3]]]},
+    e: {w: 38, strokes: [[[8, -16], [22, -18], [32, -23], [30, -31], [21, -34], [11, -29], [6, -17], [9, -5], [19, 0], [32, -3]]]},
+    y: {w: 44, strokes: [[[8, -32], [7, -14], [12, -2], [21, -2], [29, -14], [34, -31], [30, -4], [24, 15], [14, 24], [4, 21], [5, 11], [17, 4], [36, -3]]]},
+    ".": {w: 18, strokes: [[[7, -5], [9, -2], [7, -1], [6, -4]]]},
+    " ": {w: 20, strokes: []},
+    X: {w: 48, strokes: [[[6, -44], [22, -23], [40, -2]], [[41, -45], [23, -23], [5, -1]]]},
+  };
+  const toPath = (pts: Pt[]) => {
+    if (pts.length === 2) return `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)} L ${pts[1][0].toFixed(1)} ${pts[1][1].toFixed(1)}`;
+    let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+      const my = (pts[i][1] + pts[i + 1][1]) / 2;
+      d += ` Q ${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}, ${mx.toFixed(1)} ${my.toFixed(1)}`;
+    }
+    const last = pts[pts.length - 1];
+    return `${d} L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+  };
+  const buildStrokes = (text: string, ox: number, oy: number, sc: number) => {
+    const out: string[] = [];
+    let cx = ox;
+    for (let ci = 0; ci < text.length; ci++) {
+      const g = glyphs[text[ci]] ?? glyphs[" "];
+      for (const raw of g.strokes) {
+        out.push(toPath(raw.map(([px, py]) => [cx + px * sc, oy + py * sc])));
+      }
+      cx += g.w * sc;
+    }
+    return out;
+  };
+  const nameStrokes = buildStrokes("J. R. Brinkley", 30, 142, 0.88);
+  const xStrokes = buildStrokes("X", 472, 136, 0.92);
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 48,
+        bottom: 48,
+        width: 562,
+        height: 192,
+        transform: "rotate(-2.4deg)",
+        boxShadow: "0 22px 52px rgba(0,0,0,0.95)",
+      }}
+    >
+      <svg width={562} height={192} viewBox="0 0 562 192">
+        <rect x={0} y={0} width={562} height={192} rx={4} fill="#efe5ce" stroke="#0b0806" strokeWidth={5} />
+        <rect x={10} y={10} width={542} height={172} fill="none" stroke={C.ink} strokeWidth={2.5} />
+        <text x={28} y={44} fontFamily={FONT_SUB} fontWeight={700} fontSize={22} letterSpacing={3} fill={C.ink}>
+          FOR GOVERNOR — WRITE-IN
+        </text>
+        <line x1={24} y1={56} x2={538} y2={56} stroke={C.ink} strokeWidth={2} />
+        {/* Write-in rule & square ballot box */}
+        <line x1={26} y1={148} x2={446} y2={148} stroke={C.ink} strokeWidth={3} />
+        <rect x={462} y={76} width={66} height={66} fill="none" stroke={C.ink} strokeWidth={3.5} />
+        {/* Handwritten graphite strokes ("J. R. Brinkley" + X) */}
+        {nameStrokes.map((d, i) => (
+          <path key={`n${i}`} d={d} fill="none" stroke="#1b1713" strokeWidth={5.8} strokeLinecap="round" strokeLinejoin="round" />
+        ))}
+        {xStrokes.map((d, i) => (
+          <path key={`x${i}`} d={d} fill="none" stroke={RED_POP} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+        ))}
+      </svg>
+    </div>
+  );
+};
+
+/** EP03-B1: Cutout Brinkley right + dark blurred 1920 ballot bg + "NOT ON / THE BALLOT" (yellow: NOT) + handwritten write-in strip "J. R. Brinkley" + bold curved red arrow. */
+export const ThumbEp03B1: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0c0907", overflow: "hidden"}}>
+    {/* Layer 1: Dark blurred real 1920 election ballot background */}
+    <LayeredArchivalBg
+      imageSrc="en-ep03-brinkley/raw/context/ballot-1920-dpla.jpg"
+      objectPosition="50% 24%"
+      transform="scale(1.16) rotate(-2.5deg)"
+      blurPx={2.0}
+      brightness={0.44}
+      opacity={0.78}
+      warmSpotX="58%"
+      warmSpotY="42%"
+    />
+
+    {/* Layer 2: Cutout Dr. John R. Brinkley portrait flush right (~43% frame width) */}
+    <BrinkleyCutoutRight />
+
+    <TimestampSafeCorner />
+
+    {/* Layer 3: Bottom-left archival write-in ballot strip "J. R. Brinkley" [X] */}
+    <BrinkleyWriteInStrip />
+
+    {/* Layer 4: Bold curved red arrow from write-in ballot strip pointing straight up-right to Brinkley */}
+    <svg
+      style={{position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none"}}
+      viewBox="0 0 1280 720"
+    >
+      <defs>
+        <filter id="ep03B1ArrowShadow" x="-25%" y="-25%" width="150%" height="150%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#000" floodOpacity="0.95" />
+        </filter>
+      </defs>
+      <g filter="url(#ep03B1ArrowShadow)">
+        <path
+          d="M 612 548 Q 694 528 738 434"
+          fill="none"
+          stroke="#0b0806"
+          strokeWidth={36}
+          strokeLinecap="round"
+        />
+        <path
+          d="M 612 548 Q 694 528 738 434"
+          fill="none"
+          stroke={RED_POP}
+          strokeWidth={22}
+          strokeLinecap="round"
+        />
+        <polygon
+          points="758,386 686,436 768,470"
+          fill={RED_POP}
+          stroke="#0b0806"
+          strokeWidth={7}
+          strokeLinejoin="round"
+        />
+      </g>
+    </svg>
+
+    {/* Layer 5: Top-left bold 2-line stroked headline: NOT (yellow) ON (white) / THE BALLOT (white) */}
+    <div
+      style={{
+        position: "absolute",
+        left: 48,
+        top: 44,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+      }}
+    >
+      <div style={{display: "flex", alignItems: "baseline", gap: 22}}>
+        <span
+          style={{
+            ...NEW_THUMB_STROKE,
+            fontSize: 186,
+            lineHeight: 0.88,
+            color: YELLOW,
+            letterSpacing: -2,
+          }}
+        >
+          NOT
+        </span>
+        <span
+          style={{
+            ...NEW_THUMB_STROKE,
+            fontSize: 186,
+            lineHeight: 0.88,
+            color: "#ffffff",
+            letterSpacing: -2,
+          }}
+        >
+          ON
+        </span>
+      </div>
+      <div
+        style={{
+          ...NEW_THUMB_STROKE,
+          fontSize: 148,
+          lineHeight: 0.92,
+          color: "#ffffff",
+          letterSpacing: -1,
+          marginTop: 12,
+        }}
+      >
+        THE BALLOT
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** EP03-B2: Cutout Brinkley right + real 1922 cutout horned goat left + dark blurred 1925 Kansas map bg + "WHY / HIM?" (yellow: HIM?) + bold curved red arrow from goat to Brinkley. */
+export const ThumbEp03B2: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0c0907", overflow: "hidden"}}>
+    {/* Layer 1: Dark blurred 1925 State of Kansas GLO map background */}
+    <LayeredArchivalBg
+      imageSrc="en-ep03-brinkley/raw/maps/kansas-state-glo-1925-nara.jpg"
+      objectPosition="52% 46%"
+      transform="scale(1.14) rotate(-1.5deg)"
+      blurPx={1.6}
+      brightness={0.60}
+      opacity={0.86}
+      warmSpotX="52%"
+      warmSpotY="54%"
+    />
+
+    {/* Layer 2: Cutout Dr. John R. Brinkley portrait flush right (~43% frame width) */}
+    <BrinkleyCutoutRight right={-26} bottom={-18} width={572} height={734} />
+
+    {/* Layer 3: Cutout real 1922 Harris & Ewing white horned goat bottom-left, facing right toward Brinkley */}
+    <div
+      style={{
+        position: "absolute",
+        left: 14,
+        bottom: -34,
+        width: 552,
+        height: 472,
+        display: "flex",
+        alignItems: "flex-end",
+        justifyContent: "flex-start",
+      }}
+    >
+      <Img
+        src={staticFile("brand/cutouts/goat-1922-cutout.png")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "contain",
+          objectPosition: "left bottom",
+          transform: "scaleX(-1)",
+          filter:
+            "drop-shadow(2px -2px 0px rgba(255,244,218,0.88)) " +
+            "drop-shadow(0px 10px 26px rgba(0,0,0,0.96)) " +
+            "contrast(1.22) brightness(1.06)",
+        }}
+      />
+    </div>
+
+    <TimestampSafeCorner />
+
+    {/* Layer 4: Bold curved red arrow sweeping cleanly from in front of the horned goat toward Brinkley */}
+    <svg
+      style={{position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none"}}
+      viewBox="0 0 1280 720"
+    >
+      <defs>
+        <filter id="ep03B2ArrowShadow" x="-25%" y="-25%" width="150%" height="150%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#000" floodOpacity="0.96" />
+        </filter>
+      </defs>
+      <g filter="url(#ep03B2ArrowShadow)">
+        <path
+          d="M 578 446 Q 654 484 726 382"
+          fill="none"
+          stroke="#0b0806"
+          strokeWidth={36}
+          strokeLinecap="round"
+        />
+        <path
+          d="M 578 446 Q 654 484 726 382"
+          fill="none"
+          stroke={RED_POP}
+          strokeWidth={22}
+          strokeLinecap="round"
+        />
+        <polygon
+          points="758,334 676,370 748,424"
+          fill={RED_POP}
+          stroke="#0b0806"
+          strokeWidth={7}
+          strokeLinejoin="round"
+        />
+      </g>
+    </svg>
+
+    {/* Layer 5: Top-left bold headline: WHY (white) HIM? (yellow) */}
+    <div
+      style={{
+        position: "absolute",
+        left: 48,
+        top: 38,
+        display: "flex",
+        alignItems: "baseline",
+        gap: 24,
+      }}
+    >
+      <span
+        style={{
+          ...NEW_THUMB_STROKE,
+          fontSize: 196,
+          lineHeight: 0.88,
+          color: "#ffffff",
+          letterSpacing: -2,
+        }}
+      >
+        WHY
+      </span>
+      <span
+        style={{
+          ...NEW_THUMB_STROKE,
+          fontSize: 196,
+          lineHeight: 0.88,
+          color: YELLOW,
+          letterSpacing: -2,
+        }}
+      >
+        HIM?
+      </span>
+    </div>
+  </AbsoluteFill>
+);
+
+/** EP03-B3: Cutout Brinkley right + cutout 1925 vintage carbon radio microphone left + dark blurred 1911 US map bg + glowing red radio wave rings + "THEY TRUSTED / HIM" (yellow: TRUSTED). */
+export const ThumbEp03B3: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0c0907", overflow: "hidden"}}>
+    {/* Layer 1: Dark blurred 1911 US map centered on Midwest/Kansas */}
+    <LayeredArchivalBg
+      imageSrc="en-ep03-brinkley/raw/maps/us-map-eb1911.jpg"
+      objectPosition="48% 48%"
+      transform="scale(1.22) rotate(-1.5deg)"
+      blurPx={1.6}
+      brightness={0.56}
+      opacity={0.84}
+      warmSpotX="44%"
+      warmSpotY="60%"
+    />
+
+    {/* Layer 2: Bold concentric red radio wave rings radiating from the 1925 carbon microphone head (center ~ 478, 456) */}
+    <svg
+      style={{position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none"}}
+      viewBox="0 0 1280 720"
+    >
+      <defs>
+        <radialGradient id="ep03B3WaveGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor={RED_POP} stopOpacity="0.48" />
+          <stop offset="55%" stopColor={RED_POP} stopOpacity="0.18" />
+          <stop offset="100%" stopColor={RED_POP} stopOpacity="0" />
+        </radialGradient>
+        <filter id="ep03B3RingShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#000" floodOpacity="0.92" />
+        </filter>
+      </defs>
+      {/* Warm red broadcast glow centered on mic head */}
+      <circle cx={496} cy={452} r={355} fill="url(#ep03B3WaveGlow)" />
+      <g filter="url(#ep03B3RingShadow)">
+        {[128, 208, 290, 376].map((r, idx) => (
+          <React.Fragment key={r}>
+            {/* Dark outer contour so rings punch crisply at 120px */}
+            <circle
+              cx={496}
+              cy={452}
+              r={r}
+              fill="none"
+              stroke="#0b0806"
+              strokeWidth={idx < 2 ? 22 : 18}
+              opacity={0.78 - idx * 0.14}
+            />
+            <circle
+              cx={496}
+              cy={452}
+              r={r}
+              fill="none"
+              stroke={RED_POP}
+              strokeWidth={idx < 2 ? 12 : 9}
+              opacity={0.96 - idx * 0.14}
+            />
+          </React.Fragment>
+        ))}
+      </g>
+    </svg>
+
+    {/* Layer 3: Cutout 1925 Bain carbon radio microphone tucked cleanly in open center-left cavity next to "HIM" */}
+    <div
+      style={{
+        position: "absolute",
+        left: 368,
+        top: 324,
+        width: 256,
+        height: 465,
+        overflow: "hidden",
+      }}
+    >
+      <Img
+        src={staticFile("brand/cutouts/radio-mic-1925-cutout.png")}
+        style={{
+          width: "100%",
+          height: "auto",
+          objectFit: "contain",
+          objectPosition: "top center",
+          filter:
+            "drop-shadow(2px -2px 0px rgba(255,244,218,0.86)) " +
+            "drop-shadow(-2px 0px 0px rgba(255,244,218,0.68)) " +
+            "drop-shadow(0px 12px 26px rgba(0,0,0,0.96)) " +
+            "contrast(1.26) brightness(1.14)",
+        }}
+      />
+    </div>
+
+    {/* Layer 4: Cutout Dr. John R. Brinkley portrait flush right (~43% frame width) */}
+    <BrinkleyCutoutRight />
+
+    <TimestampSafeCorner />
+
+    {/* Layer 5: Top-left bold 2-line stroked headline: THEY (white) TRUSTED (yellow) / HIM (white) */}
+    <div
+      style={{
+        position: "absolute",
+        left: 48,
+        top: 40,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+      }}
+    >
+      <div style={{display: "flex", alignItems: "baseline", gap: 18}}>
+        <span
+          style={{
+            ...NEW_THUMB_STROKE,
+            fontSize: 126,
+            lineHeight: 0.9,
+            color: "#ffffff",
+            letterSpacing: -1,
+          }}
+        >
+          THEY
+        </span>
+        <span
+          style={{
+            ...NEW_THUMB_STROKE,
+            fontSize: 136,
+            lineHeight: 0.9,
+            color: YELLOW,
+            letterSpacing: -2,
+          }}
+        >
+          TRUSTED
+        </span>
+      </div>
+      <div
+        style={{
+          ...NEW_THUMB_STROKE,
+          fontSize: 192,
+          lineHeight: 0.88,
+          color: "#ffffff",
+          letterSpacing: -2,
+          marginTop: 8,
+        }}
+      >
+        HIM
+      </div>
+    </div>
+  </AbsoluteFill>
+);
