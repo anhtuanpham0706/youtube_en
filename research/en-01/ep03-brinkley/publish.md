@@ -1,7 +1,7 @@
 # Tập 3: gói đăng YouTube (B10)
 
 - **Người viết:** Claude Code, 10/12/2026 · **Bản dựng:** v3 · **Anh Tuấn duyệt:** rồi (10/12)
-- **Video:** `out/en-ep03/en-ep03-v3.mp4` (10:35) · **Phụ đề:** `out/en-ep03/en-ep03-v3.srt` (tiếng Anh) · **Thumbnail:** chờ anh chọn (T-EN43)
+- **Video:** `out/en-ep03/en-ep03-v3.mp4` (10:35) · **Phụ đề:** `out/en-ep03/en-ep03-v3.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP03-C2.png` (anh Tuấn duyệt 10/12)
 - Phần tiếng Anh **chép nguyên** vào YouTube Studio.
 - **Lịch:** 19–20/12, sau tập 2 một tuần.
 
@@ -48,6 +48,7 @@ Images and film
 • KFKB station cards, U.S. Dept. of Commerce, 1923 and 1926; KFKB gold cup ad, 1930 — Wikimedia Commons
 • Morris Fishbein, Harry Woodring and Alf Landon — Harris & Ewing / Library of Congress
 • Radio listeners, broadcasters and microphone, 1922–1929 — Library of Congress / Wikimedia Commons
+• Goat, 1922 (thumbnail, illustrative) — Harris & Ewing / Library of Congress
 • Map of Kansas, U.S. General Land Office, 1925 — National Archives; map of the United States, Encyclopaedia Britannica, 1911
 • Drug stores, 1915 and 1920; Del Rio, Texas, c. 1910–1930; sample ballot, 1920 — Wikimedia Commons / DPLA
 • Film: "Radio Communication" (1924) and wheat harvest (1921), National Archives; Kinograms newsreel (1924); Lincoln Highway dedication (1915) — Internet Archive
@@ -86,7 +87,7 @@ goat gland doctor, john r brinkley, dr brinkley, goat gland, kfkb, border radio,
 ## Kiểm trước khi bấm đăng
 
 - [ ] Đã thay hoặc xóa dòng `[EP2 LINK]`
-- [ ] Thumbnail đã chọn
+- [ ] Thumbnail C2 (`out/brand/Thumb-EP03-C2.png`)
 - [ ] Chương hiện đúng trên thanh thời gian
 - [ ] Ghim bình luận
 - [ ] Sao lưu `en-ep03-v3.mp4` + `public/en-ep03-brinkley/` lên Drive

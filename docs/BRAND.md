@@ -87,6 +87,14 @@ Cài bằng `@remotion/google-fonts` cùng phiên bản Remotion (`4.0.242`).
 |---|---|---|---|
 | 1 | `Thumb-EP01-V2` (06/12/2026, T-EN30) | Áp phích đám đông "The War of Wealth" (1896) toàn khung phủ tối, "10%" vàng + "A WEEK!" + hộp đỏ "1899". Thay N3 vì "520% SWINDLE" khó hiểu, CTR 0,6 % | V1 (BEFORE PONZI, mặt Ponzi gạch X), N3 |
 | 2 | `Thumb-EP02-W1` (09/12/2026, T-EN35, khuôn mới) | Clark Stanley cắt nền sát phải, nền biên bản USDA mờ, nhãn "SNAKE OIL", chữ "WHY / NO SNAKES?" (một từ vàng), mũi tên đỏ | V1 ("0 SNAKES INSIDE!"), N2, V2 |
+| 3 | `Thumb-EP03-C2` (10/12/2026) | Dê và Brinkley cận mặt đối diện, nền bản đồ cổ + mảng tròn đỏ, chữ đóng khung "GOAT DOCTOR" (trắng) / "FOR GOVERNOR?" (đỏ) | — |
+
+**Khuôn C2 (anh Tuấn duyệt 10/12/2026, dùng từ tập 3, thay các luật trên khi mâu thuẫn):**
+- Hình phủ kín khung, không để mảng đen trống. 1–2 chủ thể cận mặt, rất lớn. Không viền sáng kiểu cắt dán, không vật lơ lửng, không mũi tên chung chung.
+- Nền có chiều sâu: bản đồ/tư liệu cổ đúng vùng, tối hơn chủ thể, thêm **một** mảng đỏ lớn.
+- Chữ 2 dòng ở góc trái dưới, Montserrat Black, trong hộp trắng và hộp đỏ; chừa góc phải dưới. **Đọc riêng chữ + hình phải hiểu chuyện**, được nhắc lại từ khóa trong tiêu đề.
+- Dựng bằng HTML: mẫu `src/brand/thumbs/ep03-c2.html`, chụp bằng `scripts/thumb_shot.sh` (vài giây, không cần Remotion).
+- Đặt cạnh thumbnail đối thủ ở 320 px và 120 px trước khi gửi anh Tuấn.
 
 ## 7. Phần khác
 
