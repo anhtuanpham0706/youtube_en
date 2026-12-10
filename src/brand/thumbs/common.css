@@ -1,0 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Reenie+Beanie&family=Nothing+You+Could+Do&family=Old+Standard+TT:wght@700&display=swap');
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:720px;overflow:hidden;background:#0d0c0b;position:relative;font-family:Montserrat}
+.l{position:absolute}
+.bx{display:table;background:#fff;color:#0c0c0c;font-weight:900;line-height:1;letter-spacing:-.03em;padding:.1em .16em .13em;white-space:nowrap;margin-bottom:7px;box-shadow:0 6px 18px #000a}
+.bx.red{background:#c8141b;color:#fff}
+.paper{background:radial-gradient(circle at 30% 20%,#efe2c2,#d8c397 60%,#a98c5b);}
+.grain{inset:0;opacity:.16;mix-blend-mode:overlay;pointer-events:none}
+.vig{inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#000b);pointer-events:none}
