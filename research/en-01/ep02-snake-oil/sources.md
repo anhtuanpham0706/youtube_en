@@ -57,3 +57,9 @@ Mọi tư liệu dưới đây đều thuộc phạm vi công cộng (Public dom
 - `great-american-fraud-1906.txt` — Samuel Hopkins Adams, *The Great American Fraud* (1906), Internet Archive `greatamericanfra00adam`.
 - `ama-nostrums-1912.txt` — AMA, *Nostrums and Quackery* (1912), Internet Archive `nostrumsandquac00assogoog` (đã soát: 0 mục về Clark Stanley do án phạt xảy ra năm 1916).
 - `pa-sn83031981-1899-09-01-seq-6-alto.xml`, `pa-sn86081854-1901-01-31-seq-1-alto.xml`, `pa-sn85038411-1919-03-14-seq-20-alto.xml` — ALTO OCR báo PA.
+
+## Thumbnail C2 (10/12/2026)
+
+| File | Nội dung | Năm | Nguồn, quyền |
+|---|---|---|---|
+| `public/en-ep02/raw/objects/rattlesnake-holbrook-7209647734.jpg` | Rắn chuông (minh họa thumbnail) | 1836–1840 | *North American Herpetology*, Wikimedia Commons `File:North American herpetology (7209647734).jpg`, Public domain |
