@@ -223,11 +223,11 @@ s.push({from: t("S09"), to: t("S11"), transition: "slide", el: (
 
 1. Register the composition in `src/Root.tsx` inside the channel's `Folder`.
 2. Run `npx tsc --noEmit -p .` at the project root. It must print nothing for your files.
-3. **Stills before the full render:**
-   - Command: `npx remotion still <id> out/<ep>/still-<t>.png --frame=<n>`
-   - Take them at: every mark, every transition midpoint, every text card.
-   - View them shrunk to a contact sheet (see `research/en-01/edit-reference.md` for the method). Opening full-size images costs quota.
-4. Render: `npx remotion render <id> out/<ep>/<ep>-vN-raw.mp4`.
+3. **Frame gate before any full render (mandatory, `docs/WORKFLOW.md` section 2e):**
+   - Command: `node scripts/en_stills.mjs <id> out/<ep>/khung-r1 0.4 "lines:public/<ep>/vo/timing.json+<extra seconds>"` (3 stills per narration line, plus every mark, counter and transition midpoint), then `python3 scripts/en_sheet.py out/<ep>/khung-r1 out/<ep>/sheet-khung-r1 5 320`.
+   - Check the sheets yourself, then stop. Do not render the full episode until the task file says "Được render: RỒI".
+   - After fixes, export stills for the changed scenes only, in a new folder (`khung-r2`).
+4. Full render, only after the gate: `npx remotion render <id> out/<ep>/<ep>-vN-raw.mp4`.
 5. Loudness. The bundled ffmpeg needs its library path:
    ```bash
    FD=node_modules/@remotion/compositor-darwin-arm64; export DYLD_LIBRARY_PATH=$FD

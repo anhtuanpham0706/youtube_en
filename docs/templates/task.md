@@ -16,6 +16,10 @@
 - `...`
 - Báo cáo `docs/reports/T-ENxx-antigravity-report.md` theo mẫu `docs/templates/report.md`.
 
+## Cổng render (mục 2e của WORKFLOW; bỏ mục này nếu task không có hình)
+
+- **Được render:** CHƯA (Claude đổi thành "RỒI, ngày …" sau khi soát khung). Còn "CHƯA" thì dừng ở tờ khung, không render cả tập.
+
 ## Tự soát trước khi báo xong
 
 - [ ] `node ~/Downloads/youtube-machine/tools/soat.mjs <mp4> --ra out/epNN/soat-vK --loai dai`, số chính ghi vào báo cáo

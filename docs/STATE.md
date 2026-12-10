@@ -39,6 +39,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 
 ## Nhật ký gần nhất
 
+- **10/12/2026:** anh Tuấn đề nghị soát khung trước khi render → thêm cổng B6b/B6c (`docs/WORKFLOW.md` mục 2e), `en_stills.mjs` xuất 3 khung/câu. Áp dụng từ lượt render sau T-EN42.
 - **07/12/2026:** T-EN32c xong (~55 phút): v5 sửa 5 P1 + 6 P2, khóa mark `nj_title` (`locked` trong `marks-spec.json`). cut-reviewer soát hẹp: **Đạt**, 2 P2 tùy chọn. `publish.md` trỏ v5.
 - **06/12/2026 (đêm):** T-EN32b xong (~49 phút): v4 10:24, `soat.mjs` 0 lỗi. cut-reviewer cả tập: không đạt, 5 P1 (mark `nj_title` bị `ocr_rects.py` ghi đè, nguồn S71b ghi như nguyên văn, S49 cắt chữ, 2 khoảng trống hình > 5 s) + 6 P2 → giao T-EN32c.
 - **06/12/2026 (đêm):** T-EN32a xong (~18 phút): mở đầu PA2 đọc lại 1.316đ, `voice_lint` 0 lỗi, 12 cắt/30 s, nhóm 1 sửa đủ. cut-reviewer 60 s đầu: đạt có điều kiện (P1 nguồn S61, 5 P2). Claude khôi phục S81 (S82 "too" dựa vào nó) → giao T-EN32b.

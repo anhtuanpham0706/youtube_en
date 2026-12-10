@@ -23,6 +23,7 @@ Quy trình đầy đủ: `docs/WORKFLOW.md`. Bối cảnh kênh: `docs/CHANNEL.m
 - Làm đúng task, không đổi kịch bản/shotlist. Không làm được thì ghi vào báo cáo mục "Cần Claude quyết".
 - Báo cáo theo `docs/templates/report.md`, tối đa 40 dòng, có số đo, không dán log.
 - Contact sheet cho Claude: mỗi tờ rộng ≤ 1600 px.
+- **Không render cả tập khi task chưa ghi "Được render: RỒI"**: xuất khung cho Claude soát trước (`docs/WORKFLOW.md` mục 2e).
 - Không tự chấm "đạt": cổng soát là `cut-reviewer` (Claude Code) rồi anh Tuấn.
 - Xong task: cập nhật STATE, commit + push (không media).
 

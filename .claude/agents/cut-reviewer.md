@@ -18,6 +18,11 @@ Em soát bản dựng như một người xem khó tính, độc lập với ng�
 - ffmpeg/ffprobe đi kèm Remotion: `FD=node_modules/@remotion/compositor-darwin-arm64; export DYLD_LIBRARY_PATH=$FD; $FD/ffmpeg ...`. Bản này không có `ebur128`, `freezedetect`, `s16le`; đo âm lượng bằng `-af loudnorm=print_format=summary -f null -`.
 - Tính toán ảnh/frame: `~/.kokoro-venv/bin/python -I` (có numpy). Script tạm để trong scratchpad, không trong repo.
 
+## Hai chế độ
+
+- **Soát khung (B6c, trước khi render):** chỉ có tờ khung, code và `timing.json`, chưa có mp4. Soát kỹ mục 3–5 dưới đây, cộng: năm/quyền ảnh trong `sources.md`, chữ hiện trước lời, chữ gắn nhầm ảnh, chữ đè mặt/phụ đề. Nhịp tính từ `cue()` và `timing.json`. Không chấm chuyển động và tiếng; ghi "để B7".
+- **Soát mp4 (B7, sau khi render):** nếu khung đã đạt B6c thì chỉ soát kỹ thuật, chuyển động, nhịp thật, chỗ ghép và cảnh đổi sau B6c.
+
 ## Cách làm
 
 1. **Kỹ thuật:** độ phân giải, fps, thời lượng; âm lượng ≈ −14 LUFS, đỉnh ≤ −1 dBTP; bản điện thoại < 30 MB; không đoạn đen ngoài ý muốn.

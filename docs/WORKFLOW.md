@@ -26,9 +26,11 @@ Mỗi tập một thư mục `research/en-01/epNN-<slug>/`. Mỗi bước sinh r
 | **B5 Shotlist** | Claude | `script-en.md`, `contact-sheet-raw.jpg`, `sources.md` | `shotlist.md` (mẫu `docs/templates/shotlist.md`) | 3 ngưỡng nhịp (mục 2c) |
 | **B6a Dựng 60 s đầu** | Anti | `shotlist.md`, skill dựng | `out/epNN/epNN-hook-vK.mp4` (cold open + ~10 s vào phần 1), `soat/` của đoạn đó, báo cáo ngắn | Tự soát + `soat.mjs` |
 | **B7a Soát hook** | Claude (`cut-reviewer`, nhẹ) | hook mp4 + `soat.md` + shotlist | `docs/reviews/<task>-hook-review.md` | 0 P0/P1 → mới dựng tiếp |
-| **B6 Dựng + render** | Anti | `shotlist.md`, hook đã đạt | `src/episodes/EnEpNN*.tsx`, `out/epNN/epNN-vK.mp4`, `-phone.mp4`, `.srt`, `sheet-vK-*.jpg`, `soat/soat.md`, báo cáo | Tự soát đủ checklist + `soat.mjs` |
-| **B7 Soát** | Claude (`cut-reviewer`) | mp4 + sheet + `soat.md` + shotlist | `docs/reviews/<task>-vK-cut-review.md` | 0 P0, 0 P1 |
-| **B8 Sửa** | Anti | danh sách sửa của Claude | bản `vK+1` | Quay lại B7 |
+| **B6b Dựng code + ảnh khung** | Anti | `shotlist.md`, hook đã đạt | `src/episodes/EnEpNN*.tsx`, `out/epNN/khung-rK/` + tờ khung, bảng năm/quyền ảnh trong báo cáo. **Chưa render mp4** | Tự soát theo mục 2e |
+| **B6c Soát khung** | Claude (`cut-reviewer`, chế độ khung) | tờ khung + code + `timing.json` | `docs/reviews/<task>-khung-rK-review.md` | ⛔ 0 P0/P1 → Claude ghi **"Được render"** vào task. Còn lỗi: Anti sửa code, xuất lại khung cảnh đã sửa |
+| **B6 Render** | Anti | task có dòng "Được render" | `out/epNN/epNN-vK.mp4`, `-phone.mp4`, `.srt`, `sheet-vK-*.jpg`, `soat/soat.md`, báo cáo | `soat.mjs` |
+| **B7 Soát** | Claude (`cut-reviewer`, nhẹ) | mp4 + `soat.md` + review khung | `docs/reviews/<task>-vK-cut-review.md`: chỉ soát thứ khung tĩnh không thấy (chuyển động, nhịp, tiếng, chỗ ghép) | 0 P0, 0 P1 |
+| **B8 Sửa** | Anti | danh sách sửa của Claude | bản `vK+1` | Sửa cũng qua B6b–B6c trước khi render, chỉ render đoạn đổi rồi ghép |
 | **B9 Duyệt** | Anh Tuấn | bản điện thoại | Đồng ý / sửa | ⛔ |
 | **B10 Đóng gói** | Claude + Anti | `sources.md`, tiêu đề/ý thumbnail đã chốt ở B0 | Claude: `publish.md` (tiêu đề, mô tả có nguồn, tag). Anti: 2–3 thumbnail từ tư liệu thật + tờ so cỡ nhỏ (`lam-thumbnail.mjs so`) | Anh đăng |
 | **B11 Học (48 giờ, 7 ngày)** | Anh Tuấn + Claude | CSV xuất từ Studio | Dòng mới trong `docs/learnings.md`: số, tầng nghẽn, 1–2 điều đổi cho tập sau | Đọc ở B0 tập sau |
@@ -59,11 +61,26 @@ Giữa hai tập có cả tuần, nên ưu tiên tập kỹ hơn tập nhanh. Ng
 - **Soát máy (B6a, B6, B8):** Anti chạy `node ~/Downloads/youtube-machine/tools/soat.mjs <mp4> --ra out/epNN/soat-vK --loai dai`, đính số chính của `soat.md` vào báo cáo. cut-reviewer đọc `soat.md` thay vì tự đo lại; chỉ đo khi số đáng ngờ.
 - **Chống lặp khuôn (B0, B2):** `docs/so-khac-biet.md` ghi khuôn mỗi tập (cách mở, cú lật, cách kết, đồ họa chủ lực). Tập mới phải khác tập liền trước ít nhất 2 cột.
 
+### 2e. Soát khung trước khi render (anh Tuấn đề nghị 10/12/2026)
+
+Render cả tập mất khoảng 45 phút, xuất khung tĩnh chỉ vài phút. Tập 3 phải render 3 lần vì lỗi mà khung tĩnh đã thấy được. Áp dụng cho **mọi** lượt render cả tập, kể cả bản sửa.
+
+1. **Soát tư liệu, trước khi dựng code (Anti):** mở trang gốc của từng ảnh/phim sẽ dùng, so năm, địa điểm, quyền với nhãn. Mở tận mắt ảnh, bản đồ, khung đầu và cuối mỗi đoạn phim. Ghi bảng vào báo cáo; không mở được thì ghi "chưa kiểm".
+2. **Xuất khung (Anti):** 3 khung mỗi câu đọc (vừa bắt đầu, giữa, sắp hết), cộng các mốc đánh dấu, số chạy, chuyển cảnh:
+   ```bash
+   node scripts/en_stills.mjs <compId> out/epNN/khung-r1 0.4 "lines:public/epNN/vo/timing.json+12.4,88.0"
+   python3 scripts/en_sheet.py out/epNN/khung-r1 out/epNN/sheet-khung-r1 5 320
+   ```
+   Mỗi vòng một thư mục mới (`khung-r2`…), vòng sau chỉ xuất các cảnh đã sửa. Có phụ đề cháy trong khung.
+3. **Anti tự soát tờ khung rồi Claude soát (B6c):** sự thật, nguồn, nhãn; chữ hiện trước lời (khung đầu câu); chữ sai nghĩa với ảnh; chữ đè mặt/phụ đề; tô lệch chữ; ảnh lặp, mờ, lọt thứ lạ; đọc được cỡ điện thoại. Khoảng không có sự kiện hình > 4 s thì tính từ `cue()` trong code và `timing.json`.
+4. **Cảnh có chuyển động mới:** render riêng đoạn đó (`npx remotion render <id> <out>.mp4 --frames=a-b --scale=0.5`), không render cả tập.
+5. **Cổng:** chưa có dòng "Được render" của Claude thì không render cả tập.
+
 ### 2d. Công cụ YouTube Machine
 
 Bản mua dùng riêng, giấy phép cấm đăng lại → **không chép file của họ vào repo này**. Gọi thẳng từ `~/Downloads/youtube-machine/`; dữ liệu kênh của họ nằm ở `channels/crowd-ledger/` (không lên git). Lệnh dùng `channels/...` tương đối nên `radar`, `so-lieu`, `nhap-studio` phải chạy với `cd ~/Downloads/youtube-machine`.
 
-Ghép bước để đỡ vòng qua lại: B4 và B5 chạy song song; B6a chỉ bắt đầu khi có cả hai; B6 (phần còn lại) chỉ sau khi hook đạt B7a.
+Ghép bước để đỡ vòng qua lại: B4 và B5 chạy song song; B6a chỉ bắt đầu khi có cả hai; B6b chỉ sau khi hook đạt B7a; B6 chỉ sau khi khung đạt B6c (mục 2e).
 
 ## 3. Giao việc
 
@@ -86,7 +103,7 @@ Ghép bước để đỡ vòng qua lại: B4 và B5 chạy song song; B6a chỉ
 2. Không đọc nguồn gốc dài (sách, báo, OCR). Antigravity rút ra `notes.md`; Claude viết kịch bản từ đó.
 3. Ảnh: chỉ xem contact sheet thu nhỏ (rộng ≤ 1600 px). Khung đơn chỉ khi soi lỗi P0/P1.
 4. Không chạy lệnh dài (render, npm install). Chỉ chạy `npx tsc --noEmit -p .` khi chính Claude sửa code.
-5. Subagent cũng tốn quota: gọi `fact-checker` một lần mỗi kịch bản, `cut-reviewer` một lần mỗi bản dựng. Đưa đường dẫn và tiêu chí, không đưa ý định người làm.
+5. Subagent cũng tốn quota: gọi `fact-checker` một lần mỗi kịch bản, `cut-reviewer` một lần cho khung (B6c, soát kỹ) và một lần cho mp4 (B7, nhẹ). Đưa đường dẫn và tiêu chí, không đưa ý định người làm.
 6. Gộp sửa: một danh sách sửa cho mỗi bản, Antigravity sửa hết trong một lượt. P2 gom lại báo anh Tuấn một lần.
 7. Báo cáo cho anh Tuấn ngắn: kết quả, việc của anh, một câu hỏi nếu cần.
 
