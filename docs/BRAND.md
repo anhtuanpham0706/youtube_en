@@ -86,7 +86,7 @@ Cài bằng `@remotion/google-fonts` cùng phiên bản Remotion (`4.0.242`).
 | Tập | Đã chốt | Mô tả | Dự phòng |
 |---|---|---|---|
 | 1 | `Thumb-EP01-V2` (06/12/2026, T-EN30) | Áp phích đám đông "The War of Wealth" (1896) toàn khung phủ tối, "10%" vàng + "A WEEK!" + hộp đỏ "1899". Thay N3 vì "520% SWINDLE" khó hiểu, CTR 0,6 % | V1 (BEFORE PONZI, mặt Ponzi gạch X), N3 |
-| 2 | `Thumb-EP02-W1` (09/12/2026, T-EN35, khuôn mới) | Clark Stanley cắt nền sát phải, nền biên bản USDA mờ, nhãn "SNAKE OIL", chữ "WHY / NO SNAKES?" (một từ vàng), mũi tên đỏ | V1 ("0 SNAKES INSIDE!"), N2, V2 |
+| 2 | `Thumb-EP02-C3` (10/12/2026) | Rắn chuông (tranh in 1836–1840) trên mảng đỏ, chân dung Stanley khắc trên nhãn hộp c. 1905, chữ "SNAKE OIL" (trắng) / "WITH NO SNAKE" (đỏ) | W1, C2 |
 | 3 | `Thumb-EP03-C2` (10/12/2026) | Dê và Brinkley cận mặt đối diện, nền bản đồ cổ + mảng tròn đỏ, chữ đóng khung "GOAT DOCTOR" (trắng) / "FOR GOVERNOR?" (đỏ) | — |
 
 **Khuôn C2 (anh Tuấn duyệt 10/12/2026, dùng từ tập 3, thay các luật trên khi mâu thuẫn):**

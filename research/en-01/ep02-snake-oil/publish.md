@@ -1,7 +1,7 @@
 # Tập 2: gói đăng YouTube (B10)
 
 - **Người viết:** Claude Code, 04/12/2026 · **Bản dựng:** v6 (T-EN38, 09/12/2026) · **Anh Tuấn duyệt:** chưa
-- **Video:** `out/en-ep02/en-ep02-v6.mp4` (v6 **10:15**, bỏ S84 câu hứa Ponzi; v5 cũ 10:24) · **Phụ đề:** `out/en-ep02/en-ep02.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP02-W1.png` (anh Tuấn chọn W1 09/12; V1 dự phòng)
+- **Video:** `out/en-ep02/en-ep02-v6.mp4` (v6 **10:15**, bỏ S84 câu hứa Ponzi; v5 cũ 10:24) · **Phụ đề:** `out/en-ep02/en-ep02.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP02-C3.png` (anh Tuấn duyệt 10/12, thay W1)
 - Phần tiếng Anh dưới đây **chép nguyên** vào YouTube Studio.
 - **Lịch:** đăng 12–13/12, sau tập 1 một tuần.
 
@@ -50,6 +50,7 @@ Images and film (all public domain or CC0)
 • "The Great American Fraud," pages 3–6 and 12, 1906 — Internet Archive
 • "Death's Laboratory," E. W. Kemble, Collier's, 1905 — FDA History / Wikimedia Commons
 • Collier's ad for "The Great American Fraud," Public Opinion, Dec. 1905 — Wikimedia Commons
+• Rattlesnake plate, "North American Herpetology," c. 1836–1840 (thumbnail, illustrative) — Wikimedia Commons
 • Midway Plaisance and views of the World's Columbian Exposition, Chicago, 1893 — Wikimedia Commons
 • "The Indian Medicine Show," Puck, and Kickapoo advertisement, c. 1890s — FDA History / Wikimedia Commons
 • Patent medicine trade cards (Hood's Sarsaparilla, Tarrant's Seltzer Aperient, Thorn's Cough Cure), c. 1890s — Boston Public Library / Wikimedia Commons
@@ -95,7 +96,7 @@ snake oil, clark stanley, rattlesnake king, snake oil salesman, patent medicine,
 ## Kiểm trước khi bấm đăng
 
 - [ ] Đã thay `[EP1 LINK]` hoặc đã xóa dòng "Previous episode"
-- [ ] Thumbnail W1 (`out/brand/Thumb-EP02-W1.png`)
+- [ ] Thumbnail C3 (`out/brand/Thumb-EP02-C3.png`)
 - [ ] Chương hiện đúng trên thanh thời gian
 - [ ] Ghim bình luận câu hỏi
 - [ ] Bản 1080p `en-ep02-v6.mp4` + phim `public/en-ep02/film/` đã sao lưu Drive
