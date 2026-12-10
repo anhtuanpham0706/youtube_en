@@ -11,9 +11,10 @@ export const SourceTag: React.FC<{text: string}> = ({text}) => (
     backgroundColor: "rgba(12,10,7,.7)", padding: "6px 14px", borderRadius: 4}}>{text}</div>
 );
 
-/** Place / date stamp, top-left above the source tag area (e.g. "MIAMI · 1925"). Types on letter by letter. `size="lg"` places a larger in-frame stamp. */
-export const DateTag: React.FC<{text: string; at?: number; size?: "sm" | "lg"}> = ({text, at = 0.2, size = "sm"}) => {
+/** Place / date stamp, top-left above the source tag area (e.g. "MIAMI · 1925"). Types on letter by letter. `size="lg"` places a larger in-frame stamp. Pass `hideBeforeAt` to avoid showing an empty red square before `at`. */
+export const DateTag: React.FC<{text: string; at?: number; size?: "sm" | "lg"; hideBeforeAt?: boolean}> = ({text, at = 0.2, size = "sm", hideBeforeAt = false}) => {
   const f = useCurrentFrame();
+  if (hideBeforeAt && f < at * FPS) return null;
   const n = Math.floor(interpolate(f, [at * FPS, at * FPS + text.length * 1.5], [0, text.length], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
   if (size === "lg") {
     return (

@@ -8,9 +8,13 @@ import {SourceTag} from "./type";
 const ap = (f: number, t: number, d = 10) =>
   EASE(interpolate(f, [t * FPS, t * FPS + d], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
 
-export const CardLabel: React.FC<{text?: string}> = ({text = "Illustration"}) => (
-  <div style={{position: "absolute", top: 32, left: 40, fontFamily: FONT.serif, fontStyle: "italic", fontSize: 24, color: C.muted}}>{text}</div>
-);
+export const CardLabel: React.FC<{text?: string; pill?: boolean}> = ({text = "Illustration", pill = false}) =>
+  pill ? (
+    <div style={{position: "absolute", top: 32, left: 40, fontFamily: FONT.serif, fontSize: 24, color: C.paper, letterSpacing: 0.5,
+      backgroundColor: "rgba(12,10,7,.78)", padding: "6px 14px", borderRadius: 4}}>{text}</div>
+  ) : (
+    <div style={{position: "absolute", top: 32, left: 40, fontFamily: FONT.serif, fontStyle: "italic", fontSize: 24, color: C.muted}}>{text}</div>
+  );
 
 export const PaperBg: React.FC<{children?: React.ReactNode}> = ({children}) => (
   <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 40%, ${C.paper} 0%, ${C.paperDim} 100%)`, fontFamily: FONT.serif, color: C.ink}}>
@@ -94,13 +98,14 @@ export const QuestionCard: React.FC<{
   post?: {text: string; at: number};
   bgSrc?: string;
   bgTag?: string;
-}> = ({dur, question, at, iconAt, ruleAt, pre = [], post, bgSrc, bgTag}) => {
+  transparentBg?: boolean;
+}> = ({dur, question, at, iconAt, ruleAt, pre = [], post, bgSrc, bgTag, transparentBg = false}) => {
   const f = useCurrentFrame();
   const qOp = ap(f, at, 12);
   const iOp = ap(f, iconAt ?? at, 10);
   const ruleOp = ap(f, ruleAt ?? (at + 0.15), 14);
   return (
-    <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT.serif, color: "#fff", overflow: "hidden"}}>
+    <AbsoluteFill style={{backgroundColor: transparentBg ? "transparent" : C.ink, fontFamily: FONT.serif, color: "#fff", overflow: "hidden"}}>
       {bgSrc ? (
         <CardDrift dur={dur} to={1.07}>
           <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) blur(8px) brightness(0.25)"}}/>
@@ -147,10 +152,10 @@ export const QuestionCard: React.FC<{
 };
 
 /** Plain text card: lines appear on their words. */
-export const TextCard: React.FC<{dur: number; lines: {text: string; at: number; red?: boolean; small?: boolean}[]; label?: string}> = ({dur, lines, label}) => {
+export const TextCard: React.FC<{dur: number; lines: {text: string; at: number; red?: boolean; small?: boolean}[]; label?: string; labelPill?: boolean}> = ({dur, lines, label, labelPill}) => {
   const f = useCurrentFrame();
   return (
-    <PaperBg>{label ? <CardLabel text={label}/> : null}
+    <PaperBg>{label ? <CardLabel text={label} pill={labelPill}/> : null}
       <CardDrift dur={dur}>
         <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
           {lines.map((l, i) => (
@@ -165,12 +170,12 @@ export const TextCard: React.FC<{dur: number; lines: {text: string; at: number; 
 
 /** Typed transcription of a court/archival record: citation & rule appear immediately so the card is never blank,
  * while each quote line appears cleanly on its exact cue `l.at`. */
-export const CourtQuote: React.FC<{dur: number; lines: {text: string; at: number}[]; cite: string; label?: string}> =
-  ({dur, lines, cite, label = "Court record, transcribed"}) => {
+export const CourtQuote: React.FC<{dur: number; lines: {text: string; at: number}[]; cite: string; label?: string; labelPill?: boolean}> =
+  ({dur, lines, cite, label = "Court record, transcribed", labelPill}) => {
     const f = useCurrentFrame();
     const head = ap(f, 0.05, 10);
     return (
-      <PaperBg><CardLabel text={label}/>
+      <PaperBg><CardLabel text={label} pill={labelPill}/>
         <CardDrift dur={dur}>
           <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
             <div style={{width: 1400, backgroundColor: "#f7f1e2", boxShadow: "0 30px 60px rgba(0,0,0,.25)", padding: "64px 90px", opacity: head}}>

@@ -122,9 +122,9 @@ export const Route: React.FC<{points: [number, number][]; at: number; dur?: numb
     );
   };
 
-/** Rubber stamp that slams onto a document. Optional `hold` (s) fades it out afterwards. */
-export const Stamp: React.FC<{x: number; y: number; at: number; text: string; size?: number; color?: string; angle?: number; hold?: number}> =
-  ({x, y, at, text, size = 60, color = C.red, angle = -12, hold}) => {
+/** Rubber stamp that slams onto a document. Optional `hold` (s) fades it out afterwards. Optional `bg` adds a solid backing (keeps default transparent). */
+export const Stamp: React.FC<{x: number; y: number; at: number; text: string; size?: number; color?: string; angle?: number; hold?: number; bg?: string}> =
+  ({x, y, at, text, size = 60, color = C.red, angle = -12, hold, bg}) => {
     const f = useCurrentFrame();
     const k = interpolate(f, [at * FPS, at * FPS + 5], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
     if (k <= 0) return null;
@@ -134,6 +134,7 @@ export const Stamp: React.FC<{x: number; y: number; at: number; text: string; si
     return (
       <div style={{position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) rotate(${angle}deg) scale(${sc})`, opacity: k * fade,
         border: `${size * 0.1}px solid ${color}`, color, fontFamily: "Georgia, serif", fontWeight: 700, fontSize: size,
-        padding: `${size * 0.1}px ${size * 0.35}px`, letterSpacing: size * 0.06, whiteSpace: "nowrap", mixBlendMode: "multiply"}}>{text}</div>
+        padding: `${size * 0.1}px ${size * 0.35}px`, letterSpacing: size * 0.06, whiteSpace: "nowrap",
+        backgroundColor: bg, mixBlendMode: bg ? "normal" : "multiply"}}>{text}</div>
     );
   };

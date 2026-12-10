@@ -261,11 +261,13 @@ export type WriteInProps = {
   /** Seconds when the misspelling underline appears. */
   errorAt?: number;
   /** Optional red stamp slamming onto the ballot (e.g., "DOESN'T COUNT"). */
-  stamp?: {text: string; at: number; size?: number; angle?: number};
+  stamp?: {text: string; at: number; size?: number; angle?: number; x?: number; y?: number; bg?: string};
   /** Scene duration in seconds for gentle drift. */
   dur?: number;
   /** Top-left label (defaults to "Illustration"). */
   label?: string;
+  /** Optional blur/dim styling for background use (e.g., behind QuestionCard). */
+  bgMode?: boolean;
 };
 
 export const WriteIn: React.FC<WriteInProps> = ({
@@ -279,6 +281,7 @@ export const WriteIn: React.FC<WriteInProps> = ({
   stamp,
   dur = 3,
   label = "Illustration",
+  bgMode = false,
 }) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -290,15 +293,16 @@ export const WriteIn: React.FC<WriteInProps> = ({
   const sheetW = 1380;
   const sheetH = 830;
 
-  // Baseline for active write-in row (plenty of vertical headroom inside its own ballot band)
-  const activeY = previousLine ? 715 : 685;
+  // Baseline for active write-in row; leave generous space below when a stamp is present (P1-3 fix)
+  const activeY = previousLine ? (stamp ? 655 : 700) : 685;
+  const prevOffset = stamp ? 168 : 190;
   const writeStartX = 415;
   const scale = 1.48;
 
   const mainCompiled = React.useMemo(() => compileText(text, writeStartX, activeY, scale, 1), [text, activeY]);
   const prevCompiled = React.useMemo(
-    () => (previousLine ? compileText(previousLine, writeStartX, activeY - 195, scale * 0.92, 7) : null),
-    [previousLine, activeY]
+    () => (previousLine ? compileText(previousLine, writeStartX, activeY - prevOffset, scale * 0.92, 7) : null),
+    [previousLine, activeY, prevOffset]
   );
 
   // Checkbox center on right side of active row
@@ -307,8 +311,8 @@ export const WriteIn: React.FC<WriteInProps> = ({
   const boxSize = 86;
   const xCompiled = React.useMemo(() => compileText("X", boxX + 12, boxY + 75, 1.35, 3), [boxX, boxY]);
   const prevXCompiled = React.useMemo(
-    () => (previousLine ? compileText("X", boxX + 16, activeY - 195 - 70 + 68, 1.15, 9) : null),
-    [previousLine, boxX, activeY]
+    () => (previousLine ? compileText("X", boxX + 16, activeY - prevOffset - 70 + 68, 1.15, 9) : null),
+    [previousLine, boxX, activeY, prevOffset]
   );
 
   // Writing progress
@@ -431,11 +435,11 @@ export const WriteIn: React.FC<WriteInProps> = ({
             ) : (
               <>
                 {/* Reference row 1: correct spelling already written */}
-                <text x={415} y={sheetY + 225} fontFamily={FONT.sans} fontSize={19} letterSpacing={3} fill={C.muted}>
+                <text x={415} y={sheetY + 210} fontFamily={FONT.sans} fontSize={19} letterSpacing={3} fill={C.muted}>
                   ACCEPTED SPELLING
                 </text>
-                <line x1={410} y1={activeY - 190} x2={1360} y2={activeY - 190} stroke={C.ink} strokeWidth={2} strokeDasharray="4 4" opacity={0.45}/>
-                <rect x={boxX} y={activeY - 195 - 74} width={boxSize} height={boxSize} fill="none" stroke={C.ink} strokeWidth={2.5} opacity={0.55}/>
+                <line x1={410} y1={activeY - prevOffset + 5} x2={1360} y2={activeY - prevOffset + 5} stroke={C.ink} strokeWidth={2} strokeDasharray="4 4" opacity={0.45}/>
+                <rect x={boxX} y={activeY - prevOffset - 74} width={boxSize} height={boxSize} fill="none" stroke={C.ink} strokeWidth={2.5} opacity={0.55}/>
                 <g filter="url(#graphite)" opacity={0.45}>
                   {prevCompiled?.strokes.map((st, i) => (
                     <path key={`p${i}`} d={st.d} fill="none" stroke="#2c2721" strokeWidth={5.2} strokeLinecap="round" strokeLinejoin="round"/>
@@ -444,7 +448,7 @@ export const WriteIn: React.FC<WriteInProps> = ({
                     <path key={`px${i}`} d={st.d} fill="none" stroke="#2c2721" strokeWidth={5.5} strokeLinecap="round" strokeLinejoin="round"/>
                   ))}
                 </g>
-                <line x1={sheetX + 52} y1={activeY - 134} x2={sheetX + sheetW - 52} y2={activeY - 134} stroke={C.ink} strokeWidth={2.2}/>
+                <line x1={sheetX + 52} y1={activeY - prevOffset + 54} x2={sheetX + sheetW - 52} y2={activeY - prevOffset + 54} stroke={C.ink} strokeWidth={2.2}/>
               </>
             )}
 
@@ -531,8 +535,18 @@ export const WriteIn: React.FC<WriteInProps> = ({
         </svg>
       </CardDrift>
 
-      {stamp ? <Stamp text={stamp.text} at={stamp.at} x={1110} y={625} size={stamp.size ?? 84} angle={stamp.angle ?? -8}/> : null}
-      <CardLabel text={label}/>
+      {stamp ? (
+        <Stamp
+          text={stamp.text}
+          at={stamp.at}
+          x={stamp.x ?? 1125}
+          y={stamp.y ?? 810}
+          size={stamp.size ?? 72}
+          angle={stamp.angle ?? -7}
+          bg={stamp.bg ?? C.paperCard}
+        />
+      ) : null}
+      {!bgMode ? <CardLabel text={label} pill/> : null}
     </AbsoluteFill>
   );
 };

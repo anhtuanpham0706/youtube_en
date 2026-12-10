@@ -394,7 +394,8 @@ export const BarCompare: React.FC<{
   sourceTag: string;
   dur?: number;
   dark?: boolean;
-}> = ({title, bars, unit = "", prefix = "", max, sourceTag, dur = 6, dark = false}) => {
+  labelPill?: boolean;
+}> = ({title, bars, unit = "", prefix = "", max, sourceTag, dur = 6, dark = false, labelPill = false}) => {
   const f = useCurrentFrame();
   const dataMax = Math.max(1, ...bars.map((b) => b.value));
   const maxVal = max ?? (unit === "%" ? Math.max(100, dataMax) : dataMax);
@@ -447,16 +448,18 @@ export const BarCompare: React.FC<{
   if (dark) {
     return (
       <AbsoluteFill style={{backgroundColor: C.inkDark, fontFamily: FONT.serif, color: C.paper, overflow: "hidden"}}>
-        <div style={{position: "absolute", top: 32, left: 40, fontFamily: FONT.serif, fontStyle: "italic", fontSize: 24, color: C.paperDim}}>
-          Illustration
-        </div>
+        {labelPill ? <CardLabel text="Illustration" pill/> : (
+          <div style={{position: "absolute", top: 32, left: 40, fontFamily: FONT.serif, fontStyle: "italic", fontSize: 24, color: C.paperDim}}>
+            Illustration
+          </div>
+        )}
         {content}
       </AbsoluteFill>
     );
   }
   return (
     <PaperBg>
-      <CardLabel text="Illustration"/>
+      <CardLabel text="Illustration" pill={labelPill}/>
       {content}
     </PaperBg>
   );
