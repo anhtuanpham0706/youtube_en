@@ -25,9 +25,10 @@ export type Line = {id: string; text: string; start: number; dur: number; words?
 type Cue = {t0: number; t1: number; text: string};
 
 /** Split each narration line into caption cues (sentence-ish chunks ≤ ~60 chars, time split by length). */
-export const buildCues = (lines: Line[]): Cue[] =>
+export const buildCues = (lines: Line[], keepQuotes = false): Cue[] =>
   lines.flatMap((l) => {
-    const parts = l.text.match(/[^.?!]+[.?!]+/g)?.map((s) => s.trim()) ?? [l.text];
+    const rx = keepQuotes ? /[^.?!]+[.?!]+["”']*/g : /[^.?!]+[.?!]+/g;
+    const parts = l.text.match(rx)?.map((s) => s.trim()) ?? [l.text];
     const merged: string[] = [];
     for (const p of parts) {
       if (merged.length && merged[merged.length - 1].length + p.length < 60) merged[merged.length - 1] += " " + p;
@@ -65,7 +66,9 @@ export const EpisodeTrack: React.FC<{
   scenes: Scene[]; narration: string; lines?: Line[]; captions?: boolean; film?: boolean; sfxVolume?: number; music?: {src: string; vol: number};
   /** [from, to] seconds where burned-in captions are hidden (e.g. while a PullQuote shows the same words) */
   hideCaptions?: [number, number][];
-}> = ({scenes, narration, lines = [], captions = true, film = true, sfxVolume = 0.35, music, hideCaptions = []}) => {
+  /** Keep closing quotation marks attached to the sentence they close (ep03+). */
+  keepQuotes?: boolean;
+}> = ({scenes, narration, lines = [], captions = true, film = true, sfxVolume = 0.35, music, hideCaptions = [], keepQuotes = false}) => {
   const body = (
     <AbsoluteFill style={{backgroundColor: "#000"}}>
       {scenes.map((s, i) => {
@@ -88,7 +91,7 @@ export const EpisodeTrack: React.FC<{
   return (
     <AbsoluteFill>
       {film ? <FilmLook>{body}</FilmLook> : body}
-      {captions && lines.length ? <Captions cues={buildCues(lines)} hide={hideCaptions}/> : null}
+      {captions && lines.length ? <Captions cues={buildCues(lines, keepQuotes)} hide={hideCaptions}/> : null}
       <Audio src={narration}/>
       {music ? <Audio src={music.src} volume={music.vol}/> : null}
       {scenes.flatMap((s, i) => {

@@ -6,7 +6,7 @@
 import React from "react";
 import {AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {
-  CardDrift, CardLabel, DateTag, Desk, FilmClip, ImageCamera, PaperBg, Pin, Print, Route,
+  CardDrift, CardLabel, DateTag, Desk, FilmClip, Highlight, ImageCamera, PaperBg, Pin, Print, Route,
   SourceTag, Stamp, focus,
 } from "../en-fx";
 import {C, EASE, FONT, FPS} from "../en-fx/theme";
@@ -116,16 +116,17 @@ export const KansasMapScene: React.FC<{
 export const CrowdBigNumber: React.FC<{dur: number; numAt: number; labelAt: number}> = ({dur, numAt, labelAt}) => {
   const f = useCurrentFrame();
   const tSec = f / FPS;
-  const countP = EASE(interpolate(tSec, [numAt, numAt + 1.05], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
+  const countP = EASE(interpolate(tSec, [numAt, numAt + 0.95], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
   const numOp = interpolate(tSec, [numAt, numAt + 0.2], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   const lblOp = interpolate(tSec, [labelAt, labelAt + 0.25], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
-  const val = Math.round(180000 * countP);
+  const val = countP >= 0.99 ? 180000 : Math.min(180000, Math.round((180000 * countP) / 5000) * 5000);
+  const plus = countP >= 0.99 ? "+" : "";
   const drift = interpolate(tSec, [0, dur], [1, 1.06], {extrapolateRight: "clamp"});
 
   return (
     <AbsoluteFill>
-      <FilmClip src={filmFile("kinograms-newsreel-1924.mp4")} from={73.5} rate={0.92} crop={{scale: 1.1, pos: "50% 45%"}} filter="grayscale(1) contrast(1.16) brightness(0.68)"/>
-      <AbsoluteFill style={{background: "radial-gradient(ellipse at center, rgba(12,10,7,0.34) 0%, rgba(12,10,7,0.8) 100%)"}}/>
+      <FilmClip src={filmFile("kinograms-newsreel-1924.mp4")} from={78.5} rate={0.92} crop={{scale: 1.95, pos: "42% 88%"}} filter="grayscale(1) contrast(1.16) brightness(0.68)"/>
+      <AbsoluteFill style={{background: "radial-gradient(ellipse at center, rgba(12,10,7,0.34) 0%, rgba(12,10,7,0.82) 100%)"}}/>
       <AbsoluteFill style={{alignItems: "center", justifyContent: "center", transform: `scale(${drift.toFixed(4)})`}}>
         <div style={{textAlign: "center", fontFamily: FONT.serif}}>
           <div style={{
@@ -133,7 +134,7 @@ export const CrowdBigNumber: React.FC<{dur: number; numAt: number; labelAt: numb
             textShadow: "0 10px 36px rgba(0,0,0,0.9)", opacity: numOp,
             transform: `translateY(${((1 - numOp) * 24).toFixed(1)}px)`,
           }}>
-            {val.toLocaleString("en-US")}+
+            {val.toLocaleString("en-US")}{plus}
           </div>
           <div style={{
             display: "inline-block", marginTop: 12, padding: "10px 28px", backgroundColor: C.red, color: "#fff",
@@ -259,16 +260,18 @@ export const MailStorm: React.FC<{
     );
   }
 
-  // mode === "in": envelopes flying into the broadcast mic -> Prescription #
+  // mode === "in": enlarged (~1.4x) envelopes flying into broadcast mic -> Prescription #
   const titleOp = ap(f, at1, 10);
   const mailOp = ap(f, at2, 10);
-  const rxOp = ap(f, at3, 10);
+  const rxPreview = ap(f, at2 + 0.9, 12) * 0.35;
+  const rxOp = Math.max(rxPreview, ap(f, at3, 10));
+  const rxActive = ap(f, at3, 10);
   const letters = [
-    {y0: 360, delay: 0.0, rot: -8},
+    {y0: 330, delay: 0.0, rot: -8},
     {y0: 500, delay: 0.22, rot: 5},
-    {y0: 640, delay: 0.44, rot: -4},
-    {y0: 430, delay: 0.68, rot: 7},
-    {y0: 580, delay: 0.92, rot: -6},
+    {y0: 660, delay: 0.44, rot: -4},
+    {y0: 410, delay: 0.68, rot: 7},
+    {y0: 585, delay: 0.92, rot: -6},
   ];
   return (
     <PaperBg>
@@ -276,63 +279,63 @@ export const MailStorm: React.FC<{
         <svg width={1920} height={1080} viewBox="0 0 1920 1080">
           {/* Header */}
           <g opacity={titleOp}>
-            <text x={960} y={190} textAnchor="middle" fontFamily={FONT.serif} fontSize={78} fontWeight={700} fill={C.ink}>
+            <text x={960} y={162} textAnchor="middle" fontFamily={FONT.serif} fontSize={84} fontWeight={700} fill={C.ink}>
               The Medical Question Box
             </text>
-            <line x1={520} y1={222} x2={1400} y2={222} stroke={C.red} strokeWidth={5}/>
+            <line x1={460} y1={194} x2={1460} y2={194} stroke={C.red} strokeWidth={6}/>
           </g>
 
-          {/* Left label: SYMPTOM LETTERS */}
+          {/* Left label: LISTENER LETTERS */}
           <g opacity={mailOp}>
-            <text x={320} y={760} textAnchor="middle" fontFamily={FONT.sans} fontSize={28} fontWeight={700} letterSpacing={4} fill={C.muted}>
+            <text x={300} y={805} textAnchor="middle" fontFamily={FONT.sans} fontSize={32} fontWeight={700} letterSpacing={4} fill={C.muted}>
               LISTENER LETTERS
             </text>
             {letters.map((lt, i) => {
               const p = EASE(interpolate(t - (at2 + lt.delay), [0, 1.35], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
-              const lx = 220 + p * 560;
-              const ly = lt.y0 + (510 - lt.y0) * p;
+              const lx = 190 + p * 570;
+              const ly = lt.y0 + (505 - lt.y0) * p;
               const op = p > 0.01 ? (p < 0.85 ? 1 : (1 - p) / 0.15) : 0;
               return (
                 <g key={i} transform={`translate(${lx.toFixed(1)}, ${ly.toFixed(1)}) rotate(${lt.rot})`} opacity={op}>
-                  <rect x={-64} y={-40} width={128} height={80} rx={4} fill={C.paperCard} stroke={C.ink} strokeWidth={3}/>
-                  <polyline points="-64,-40 0,6 64,-40" fill="none" stroke={C.ink} strokeWidth={2.5}/>
-                  <rect x={30} y={-28} width={22} height={24} fill={C.red} opacity={0.8}/>
+                  <rect x={-90} y={-56} width={180} height={112} rx={5} fill={C.paperCard} stroke={C.ink} strokeWidth={4}/>
+                  <polyline points="-90,-56 0,10 90,-56" fill="none" stroke={C.ink} strokeWidth={3}/>
+                  <rect x={42} y={-40} width={30} height={34} fill={C.red} opacity={0.85}/>
                 </g>
               );
             })}
             {/* Arrow 1 */}
-            <line x1={470} y1={510} x2={470 + 270 * mailOp} y2={510} stroke={C.ink} strokeWidth={5} strokeDasharray="12 8"/>
-            <polygon points="755,510 732,496 732,524" fill={C.ink} opacity={mailOp}/>
+            <line x1={450} y1={505} x2={450 + 260 * mailOp} y2={505} stroke={C.ink} strokeWidth={6} strokeDasharray="14 9"/>
+            <polygon points="730,505 702,487 702,523" fill={C.ink} opacity={mailOp}/>
           </g>
 
-          {/* Center: 1920s carbon broadcast microphone */}
-          <g transform="translate(960, 510)" opacity={Math.max(0.25, titleOp)}>
-            <circle cx={0} cy={-30} r={86} fill="none" stroke={C.ink} strokeWidth={7}/>
-            <circle cx={0} cy={-30} r={62} fill={C.paperCard} stroke={C.ink} strokeWidth={4}/>
-            {[-36, -18, 0, 18, 36].map((dy) => (
-              <line key={dy} x1={-46} y1={-30 + dy} x2={46} y2={-30 + dy} stroke={C.muted} strokeWidth={2.5}/>
+          {/* Center: 1920s carbon broadcast microphone (1.4x larger) */}
+          <g transform="translate(945, 505)" opacity={Math.max(0.25, titleOp)}>
+            <circle cx={0} cy={-38} r={120} fill="none" stroke={C.ink} strokeWidth={9}/>
+            <circle cx={0} cy={-38} r={88} fill={C.paperCard} stroke={C.ink} strokeWidth={5}/>
+            {[-52, -26, 0, 26, 52].map((dy) => (
+              <line key={dy} x1={-66} y1={-38 + dy} x2={66} y2={-38 + dy} stroke={C.muted} strokeWidth={3.5}/>
             ))}
             {/* Suspension springs */}
-            <line x1={-86} y1={-30} x2={-62} y2={-30} stroke={C.red} strokeWidth={4}/>
-            <line x1={62} y1={-30} x2={86} y2={-30} stroke={C.red} strokeWidth={4}/>
-            <line x1={0} y1={56} x2={0} y2={150} stroke={C.ink} strokeWidth={8}/>
-            <rect x={-58} y={148} width={116} height={18} rx={4} fill={C.ink}/>
-            <text x={0} y={250} textAnchor="middle" fontFamily={FONT.sans} fontSize={28} fontWeight={700} letterSpacing={4} fill={C.ink}>
+            <line x1={-120} y1={-38} x2={-88} y2={-38} stroke={C.red} strokeWidth={5}/>
+            <line x1={88} y1={-38} x2={120} y2={-38} stroke={C.red} strokeWidth={5}/>
+            <line x1={0} y1={82} x2={0} y2={200} stroke={C.ink} strokeWidth={11}/>
+            <rect x={-82} y={196} width={164} height={24} rx={5} fill={C.ink}/>
+            <text x={0} y={300} textAnchor="middle" fontFamily={FONT.sans} fontSize={32} fontWeight={700} letterSpacing={4} fill={C.ink}>
               KFKB ON THE AIR
             </text>
           </g>
 
-          {/* Right: Arrow -> Prescription Number */}
+          {/* Right: Arrow -> Prescription Number (1.4x larger) */}
           <g opacity={rxOp}>
-            <line x1={1150} y1={510} x2={1150 + 230 * rxOp} y2={510} stroke={C.red} strokeWidth={6}/>
-            <polygon points="1395,510 1370,494 1370,526" fill={C.red}/>
-            <g transform="translate(1570, 510)">
-              <rect x={-140} y={-110} width={280} height={220} rx={6} fill={C.paperCard} stroke={C.ink} strokeWidth={4}/>
-              <text x={0} y={-46} textAnchor="middle" fontFamily={FONT.serif} fontSize={36} fontStyle="italic" fill={C.muted}>Rx</text>
-              <text x={0} y={32} textAnchor="middle" fontFamily={FONT.serif} fontSize={78} fontWeight={700} fill={C.red}>No. __</text>
-              <text x={0} y={82} textAnchor="middle" fontFamily={FONT.sans} fontSize={22} fontWeight={700} letterSpacing={3} fill={C.ink}>NUMBERED FORMULA</text>
+            <line x1={1120} y1={505} x2={1120 + 215 * Math.max(0.4, rxActive)} y2={505} stroke={C.red} strokeWidth={7}/>
+            <polygon points="1352,505 1322,486 1322,524" fill={C.red}/>
+            <g transform="translate(1590, 505)">
+              <rect x={-195} y={-152} width={390} height={304} rx={8} fill={C.paperCard} stroke={rxActive > 0.3 ? C.red : C.ink} strokeWidth={rxActive > 0.3 ? 6 : 4}/>
+              <text x={0} y={-64} textAnchor="middle" fontFamily={FONT.serif} fontSize={48} fontStyle="italic" fill={C.muted}>Rx</text>
+              <text x={0} y={40} textAnchor="middle" fontFamily={FONT.serif} fontSize={106} fontWeight={700} fill={C.red}>No. __</text>
+              <text x={0} y={110} textAnchor="middle" fontFamily={FONT.sans} fontSize={26} fontWeight={700} letterSpacing={3} fill={C.ink}>NUMBERED FORMULA</text>
             </g>
-            <text x={1570} y={760} textAnchor="middle" fontFamily={FONT.sans} fontSize={28} fontWeight={700} letterSpacing={4} fill={C.red}>
+            <text x={1590} y={805} textAnchor="middle" fontFamily={FONT.sans} fontSize={32} fontWeight={700} letterSpacing={4} fill={C.red} opacity={rxActive}>
               WHAT TO TAKE
             </text>
           </g>
@@ -344,7 +347,11 @@ export const MailStorm: React.FC<{
 };
 
 // ---- 5. CodeNameEnvelopes (Scene 26, S26) ------------------------------
-export const CodeNameEnvelopes: React.FC<{dur: number; ats: [number, number, number]}> = ({dur, ats}) => {
+export const CodeNameEnvelopes: React.FC<{
+  dur: number;
+  ats: [number, number, number];
+  faceDownAts?: [number, number, number];
+}> = ({dur, ats, faceDownAts}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const cards = [
@@ -358,28 +365,52 @@ export const CodeNameEnvelopes: React.FC<{dur: number; ats: [number, number, num
       <CardDrift dur={dur} to={1.04}>
         <AbsoluteFill>
           {cards.map((c, i) => {
-            const local = f - ats[i] * FPS;
-            const s = local < 0 ? 0 : spring({frame: local, fps, config: {damping: 14, stiffness: 130}});
-            const op = ap(f, ats[i], 6);
+            const landAt = faceDownAts ? faceDownAts[i] : ats[i];
+            const localLand = f - landAt * FPS;
+            const s = localLand < 0 ? 0 : spring({frame: localLand, fps, config: {damping: 14, stiffness: 130}});
+            const op = ap(f, landAt, 6);
+            // If faceDownAts is provided, envelope lands sealed face-down then flips to front at ats[i]
+            const flipP = faceDownAts
+              ? EASE(interpolate(f, [ats[i] * FPS, ats[i] * FPS + 10], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}))
+              : 1;
+            const scaleX = Math.max(0.06, Math.abs(Math.cos(flipP * Math.PI)));
+            const showFront = flipP >= 0.5;
             return (
               <div key={c.name} style={{
                 position: "absolute", left: c.x - 240, top: c.y - 165, width: 480, height: 310,
-                backgroundColor: C.paperCard, border: `3px solid ${C.ink}`, borderRadius: 4,
+                backgroundColor: showFront ? C.paperCard : "#dfd1b4", border: `3px solid ${C.ink}`, borderRadius: 4,
                 boxShadow: "0 24px 55px rgba(0,0,0,0.6)", padding: "28px 34px",
                 opacity: op,
-                transform: `translateY(${((1 - s) * 140).toFixed(1)}px) rotate(${c.tilt}deg) scale(${(0.92 + 0.08 * s).toFixed(3)})`,
+                transform: `translateY(${((1 - s) * 140).toFixed(1)}px) rotate(${c.tilt}deg) scale(${(0.92 + 0.08 * s).toFixed(3)}) scaleX(${faceDownAts ? scaleX.toFixed(3) : "1"})`,
                 display: "flex", flexDirection: "column", justifyContent: "space-between",
+                overflow: "hidden",
               }}>
-                <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
-                  <span style={{fontFamily: FONT.sans, fontSize: 18, letterSpacing: 4, color: C.muted, fontWeight: 700}}>{c.sub}</span>
-                  <div style={{width: 54, height: 64, border: `2px dashed ${C.red}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT.sans, fontSize: 14, color: C.red, fontWeight: 700}}>2¢</div>
-                </div>
-                <div style={{textAlign: "center", fontFamily: FONT.serif, fontSize: 52, fontWeight: 700, color: C.ink, borderBottom: `2px solid ${C.ink}`, paddingBottom: 14}}>
-                  “{c.name}”
-                </div>
-                <div style={{fontFamily: FONT.serif, fontStyle: "italic", fontSize: 22, color: C.muted, textAlign: "right"}}>
-                  Station KFKB · Milford, Kan.
-                </div>
+                {showFront ? (
+                  <>
+                    <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
+                      <span style={{fontFamily: FONT.sans, fontSize: 18, letterSpacing: 4, color: C.muted, fontWeight: 700}}>{c.sub}</span>
+                      <div style={{width: 54, height: 64, border: `2px dashed ${C.red}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT.sans, fontSize: 14, color: C.red, fontWeight: 700}}>2¢</div>
+                    </div>
+                    <div style={{textAlign: "center", fontFamily: FONT.serif, fontSize: 52, fontWeight: 700, color: C.ink, borderBottom: `2px solid ${C.ink}`, paddingBottom: 14}}>
+                      “{c.name}”
+                    </div>
+                    <div style={{fontFamily: FONT.serif, fontStyle: "italic", fontSize: 22, color: C.muted, textAlign: "right"}}>
+                      Station KFKB · Milford, Kan.
+                    </div>
+                  </>
+                ) : (
+                  <svg width={480} height={310} viewBox="0 0 480 310" style={{position: "absolute", inset: 0}}>
+                    {/* Sealed back of archival envelope */}
+                    <polygon points="0,0 240,162 480,0" fill="#d3c2a1" stroke={C.ink} strokeWidth={2.5}/>
+                    <line x1={0} y1={310} x2={195} y2={132} stroke="rgba(22,18,13,0.35)" strokeWidth={2}/>
+                    <line x1={480} y1={310} x2={285} y2={132} stroke="rgba(22,18,13,0.35)" strokeWidth={2}/>
+                    <circle cx={240} cy={162} r={26} fill={C.red} stroke={C.ink} strokeWidth={2.5}/>
+                    <text x={240} y={170} textAnchor="middle" fontFamily={FONT.serif} fontSize={22} fontWeight={700} fill={C.paper}>?</text>
+                    <text x={240} y={268} textAnchor="middle" fontFamily={FONT.sans} fontSize={18} fontWeight={700} letterSpacing={4} fill={C.muted}>
+                      UNEXAMINED LISTENER
+                    </text>
+                  </svg>
+                )}
               </div>
             );
           })}
@@ -640,10 +671,10 @@ export const WaveMap: React.FC<{
           </svg>
         </ImageCamera>
         <AbsoluteFill style={{backgroundColor: `rgba(10,8,6,${dim.toFixed(3)})`}}/>
-        <AbsoluteFill style={{alignItems: "center", justifyContent: "center", padding: "0 150px"}}>
+        <AbsoluteFill style={{alignItems: "center", justifyContent: "center", padding: "0 140px"}}>
           <div style={{textAlign: "center", fontFamily: FONT.serif, opacity: thOp, transform: `translateY(${((1 - thOp) * 24).toFixed(1)}px)`}}>
-            <div style={{fontSize: 88, fontWeight: 700, color: C.paper, lineHeight: 1.2, textShadow: "0 8px 28px rgba(0,0,0,0.9)"}}>
-              They were voting to keep the voice on.
+            <div style={{fontSize: 76, fontWeight: 700, color: C.paper, lineHeight: 1.24, textShadow: "0 8px 28px rgba(0,0,0,0.9)"}}>
+              They were voting<br/>to keep the voice on.
             </div>
             <div style={{width: 560 * thOp, height: 6, backgroundColor: C.red, margin: "28px auto 0"}}/>
           </div>
@@ -654,8 +685,8 @@ export const WaveMap: React.FC<{
   }
 
   if (mode === "border") {
-    // Scene 69a (S78): Route Milford -> Del Rio / Villa Acuña across Rio Grande, then giant waves reaching Canada!
-    const canOp = ap(f, at3, 10);
+    // Scene 69a (S78a): Route Milford -> Villa Acuña across Rio Grande; keep pin well above captions & no early "Canada" tag (P1-8 fix)
+    const regOp = ap(f, at3, 10);
     return (
       <AbsoluteFill>
         <ImageCamera
@@ -665,8 +696,8 @@ export const WaveMap: React.FC<{
           filter="sepia(.14) contrast(1.08) brightness(.88)"
           keys={[
             {at: 0, rect: focus(1230, 1020, 1420)},
-            {at: Math.max(0.8, at2), rect: focus(1120, 1340, 1280)},
-            {at: dur, rect: focus(1160, 880, 2320)},
+            {at: Math.max(0.8, at2), rect: focus(1120, 1260, 1340)},
+            {at: dur, rect: focus(1160, 1200, 1960)},
           ]}
         >
           <Pin x={1275} y={818} at={0.05} label="Milford, KS" size={32} color={C.ink}/>
@@ -685,10 +716,10 @@ export const WaveMap: React.FC<{
         <div style={{
           position: "absolute", right: 70, top: 96, backgroundColor: "rgba(12,10,7,0.88)",
           padding: "14px 28px", borderLeft: `7px solid ${C.red}`, borderRadius: 4,
-          opacity: canOp, transform: `translateY(${((1 - canOp) * 16).toFixed(1)}px)`,
+          opacity: regOp, transform: `translateY(${((1 - regOp) * 16).toFixed(1)}px)`,
         }}>
           <div style={{fontFamily: FONT.sans, fontSize: 28, fontWeight: 700, letterSpacing: 4, color: C.paper}}>
-            REPORTEDLY HEARD IN CANADA
+            BEYOND U.S. REGULATORS
           </div>
         </div>
         <CardLabel text="Illustration · map: Encyclopaedia Britannica (1911)" pill/>
@@ -696,13 +727,13 @@ export const WaveMap: React.FC<{
     );
   }
 
-  // mode === "border-fade" (Scene 74, S84): multiple border dots extinguishing one by one until 1986
-  const stations: [number, number, number][] = [
-    [880, 1300, at2 - 2.2],  // Juarez / El Paso
-    [1090, 1412, at2 - 1.4], // Villa Acuña (XER/XERA)
-    [1110, 1455, at2 - 0.8], // Piedras Negras
-    [1152, 1525, at2 - 0.3], // Nuevo Laredo
-    [1200, 1575, at2],       // Reynosa / last border blaster (1986)
+  // mode === "border-fade" (Scene 74, S84): stations bloom sequentially from at1 (giant->pouring), then shut down ending with Ciudad Acuña (XERF) LAST at at2 (1986) (P1-13 & P2-7 fix)
+  const stations: {x: number; y: number; onAt: number; offAt: number; label?: string}[] = [
+    {x: 1090, y: 1412, onAt: Math.max(0.1, at1 - 0.5), offAt: at2},       // Ciudad Acuña / XERF (LAST to shut down, 1986!)
+    {x: 820,  y: 1235, onAt: at1 + 0.15, offAt: at2 - 2.1},               // Ciudad Juárez / El Paso (accurate coord!)
+    {x: 1102, y: 1452, onAt: at1 + 0.75, offAt: at2 - 1.4},               // Piedras Negras / Eagle Pass
+    {x: 1148, y: 1522, onAt: at1 + 1.35, offAt: at2 - 0.8},               // Nuevo Laredo / Laredo
+    {x: 1198, y: 1575, onAt: at1 + 1.95, offAt: at2 - 0.35},              // Reynosa / Rio Grande Valley
   ];
   return (
     <AbsoluteFill>
@@ -710,20 +741,23 @@ export const WaveMap: React.FC<{
         src={US_MAP.src}
         w={US_MAP.w}
         h={US_MAP.h}
-        filter="sepia(.2) contrast(1.08) brightness(.72)"
+        filter="sepia(.2) contrast(1.08) brightness(.74)"
         keys={[
-          {at: 0, rect: focus(1140, 1180, 1780)},
-          {at: dur, rect: focus(1120, 1320, 1460)},
+          {at: 0, rect: focus(1090, 1260, 1740)},
+          {at: dur, rect: focus(1070, 1340, 1460)},
         ]}
       >
         <svg width={US_MAP.w} height={US_MAP.h} style={{position: "absolute", left: 0, top: 0}}>
-          {stations.map(([sx, sy, offAt], idx) => {
-            const alive = interpolate(t, [offAt, offAt + 0.45], [1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+          {stations.map((st, idx) => {
+            const onP = interpolate(t, [st.onAt, st.onAt + 0.35], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+            const alive = interpolate(t, [st.offAt, st.offAt + 0.45], [1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+            const strength = onP * alive;
             const cyc = ((t * 0.55 + idx * 0.19) % 1);
+            if (onP <= 0.01) return null;
             return (
               <g key={idx}>
-                <circle cx={sx} cy={sy} r={20 + cyc * 480} fill="none" stroke={C.redOnDark} strokeWidth={4} opacity={(1 - cyc) * 0.7 * alive}/>
-                <circle cx={sx} cy={sy} r={14} fill={alive > 0.2 ? C.red : "#555"} stroke="#fff" strokeWidth={2.5} opacity={0.35 + 0.65 * alive}/>
+                <circle cx={st.x} cy={st.y} r={20 + cyc * 460} fill="none" stroke={C.redOnDark} strokeWidth={4.5} opacity={(1 - cyc) * 0.76 * strength}/>
+                <circle cx={st.x} cy={st.y} r={14 * (0.6 + 0.4 * onP)} fill={alive > 0.2 ? C.red : "#555"} stroke="#fff" strokeWidth={2.5} opacity={(0.35 + 0.65 * alive) * onP}/>
               </g>
             );
           })}
@@ -847,8 +881,8 @@ export const WriteInRuled: React.FC<{dur: number; acceptAt: number; crossAt: num
             width: 1260, backgroundColor: C.paperCard, padding: "54px 86px",
             boxShadow: "0 26px 64px rgba(0,0,0,0.65)", border: `4px solid ${C.ink}`,
           }}>
-            <div style={{fontFamily: FONT.sans, fontSize: 24, fontWeight: 700, letterSpacing: 6, color: C.muted, marginBottom: 26}}>
-              ATTORNEY GENERAL&apos;S RULING · ONE SPELLING ONLY
+            <div style={{fontFamily: FONT.sans, fontSize: 24, fontWeight: 700, letterSpacing: 5, color: C.muted, marginBottom: 26}}>
+              AS HISTORIANS TELL IT · ONE SPELLING ONLY
             </div>
             {/* Accepted row */}
             <div style={{
@@ -889,45 +923,52 @@ export const WriteInRuled: React.FC<{dur: number; acceptAt: number; crossAt: num
   );
 };
 
-// ---- 11. ElectionCalendar (Scene 61b, S68) -----------------------------
+// ---- 11. ElectionCalendar (Scene 61b, S68 — Nov 1, 1930 = SAT, Nov 4 = TUE, Nov 17 = MON — P0-1 fix) ---
 export const ElectionCalendar: React.FC<{dur: number; startAt: number; endAt: number}> = ({dur, startAt, endAt}) => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const dayP = interpolate(t, [startAt, endAt], [4, 17], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   const curDay = Math.round(dayP);
-  const days = Array.from({length: 21}, (_, i) => i + 1);
+  // Real Nov 1930 calendar: Nov 1 was Saturday -> 6 leading blanks, 4 rows covering 1..22
+  const cells: (number | null)[] = [
+    null, null, null, null, null, null, 1,
+    ...Array.from({length: 21}, (_, i) => i + 2),
+  ];
 
   return (
     <AbsoluteFill>
       <Desk kind="wood"/>
-      <CardDrift dur={dur} to={1.05}>
-        <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
+      <CardDrift dur={dur} to={1.04}>
+        <AbsoluteFill style={{alignItems: "center", justifyContent: "center", paddingBottom: 92}}>
           <div style={{
-            width: 1180, backgroundColor: C.paperCard, border: `4px solid ${C.ink}`,
+            width: 1160, backgroundColor: C.paperCard, border: `4px solid ${C.ink}`,
             boxShadow: "0 28px 64px rgba(0,0,0,0.65)", overflow: "hidden",
           }}>
-            <div style={{backgroundColor: C.red, color: "#fff", padding: "22px 44px", display: "flex", justifyContent: "space-between", alignItems: "baseline"}}>
-              <span style={{fontFamily: FONT.serif, fontSize: 54, fontWeight: 700, letterSpacing: 6}}>NOVEMBER 1930</span>
-              <span style={{fontFamily: FONT.sans, fontSize: 26, fontWeight: 700, letterSpacing: 4}}>COUNTING THE VOTES</span>
+            <div style={{backgroundColor: C.red, color: "#fff", padding: "18px 40px", display: "flex", justifyContent: "space-between", alignItems: "baseline"}}>
+              <span style={{fontFamily: FONT.serif, fontSize: 50, fontWeight: 700, letterSpacing: 6}}>NOVEMBER 1930</span>
+              <span style={{fontFamily: FONT.sans, fontSize: 24, fontWeight: 700, letterSpacing: 4}}>COUNTING THE VOTES</span>
             </div>
-            <div style={{display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 10, padding: "28px 36px 36px"}}>
+            <div style={{display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 9, padding: "22px 34px 28px"}}>
               {["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map((d) => (
-                <div key={d} style={{textAlign: "center", fontFamily: FONT.sans, fontSize: 20, fontWeight: 700, color: C.muted, paddingBottom: 8}}>{d}</div>
+                <div key={d} style={{textAlign: "center", fontFamily: FONT.sans, fontSize: 19, fontWeight: 700, color: C.muted, paddingBottom: 6}}>{d}</div>
               ))}
-              {days.map((d) => {
+              {cells.map((d, idx) => {
+                if (d === null) {
+                  return <div key={`b-${idx}`} style={{height: 94, border: "1.5px solid rgba(22,18,13,0.1)", backgroundColor: "rgba(22,18,13,0.03)"}}/>;
+                }
                 const isStart = d === 4;
                 const isEnd = d === 17 && curDay >= 17;
                 const inSpan = d >= 4 && d <= curDay;
                 return (
                   <div key={d} style={{
-                    height: 112, border: `2px solid ${isStart || isEnd ? C.red : "rgba(22,18,13,0.22)"}`,
+                    height: 94, border: `2px solid ${isStart || isEnd ? C.red : "rgba(22,18,13,0.22)"}`,
                     backgroundColor: isEnd ? C.red : (isStart ? "rgba(194,59,46,0.18)" : (inSpan ? "rgba(246,216,74,0.34)" : "transparent")),
                     display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
                     fontFamily: FONT.serif,
                   }}>
-                    <div style={{fontSize: 44, fontWeight: 700, color: isEnd ? "#fff" : C.ink}}>{d}</div>
-                    {isStart ? <div style={{fontFamily: FONT.sans, fontSize: 13, fontWeight: 700, color: C.red, letterSpacing: 1}}>ELECTION</div> : null}
-                    {isEnd ? <div style={{fontFamily: FONT.sans, fontSize: 13, fontWeight: 700, color: "#fff", letterSpacing: 1}}>FINAL</div> : null}
+                    <div style={{fontSize: 40, fontWeight: 700, color: isEnd ? "#fff" : C.ink, lineHeight: 1.05}}>{d}</div>
+                    {isStart ? <div style={{fontFamily: FONT.sans, fontSize: 12, fontWeight: 700, color: C.red, letterSpacing: 1, marginTop: 2}}>ELECTION</div> : null}
+                    {isEnd ? <div style={{fontFamily: FONT.sans, fontSize: 12, fontWeight: 700, color: "#fff", letterSpacing: 1, marginTop: 2}}>FINAL</div> : null}
                   </div>
                 );
               })}
@@ -952,14 +993,15 @@ export const VoteChart: React.FC<{
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const MAX_V = 250000;
-  const chartTop = 250;
-  const chartBot = 790;
+  const chartTop = 264;
+  const chartBot = 768;
   const chartH = chartBot - chartTop;
   const yFor = (v: number) => chartBot - (v / MAX_V) * chartH;
 
   const wP = stage === "top2" ? ap(f, at1, 20) : 1;
   const hP = stage === "top2" ? ap(f, at2, 20) : 1;
   const bP = stage === "with-brinkley" ? ap(f, at1, 22) : (stage === "spoiled-drop" ? 1 : 0);
+  const brinLblOp = stage === "with-brinkley" ? ap(f, at1, 8) : (stage === "spoiled-drop" ? 1 : 0);
   const gapOp = stage === "with-brinkley" ? ap(f, at2, 12) : (stage === "spoiled-drop" ? 1 : 0);
   const dropLocal = f - at1 * FPS;
   const dropS = stage === "spoiled-drop" && dropLocal >= 0
@@ -988,8 +1030,13 @@ export const VoteChart: React.FC<{
             </pattern>
           </defs>
 
-          <text x={960} y={162} textAnchor="middle" fontFamily={FONT.serif} fontSize={54} fontWeight={700} fill={C.ink}>
+          <text x={960} y={146} textAnchor="middle" fontFamily={FONT.serif} fontSize={52} fontWeight={700} fill={C.ink}>
             Kansas Governor&apos;s Race — November 1930
+          </text>
+          <text x={960} y={188} textAnchor="middle" fontFamily={FONT.serif} fontStyle="italic" fontSize={24} fill={C.muted}>
+            {stage === "spoiled-drop"
+              ? "Official count, 1930 · Spoiled-ballot estimate: The New York Times, Nov. 16, 1930"
+              : "Official count, 1930 · Brinkley write-in total reported above 180,000"}
           </text>
 
           {/* Zero-based Y-axis & grid ticks */}
@@ -1025,12 +1072,14 @@ export const VoteChart: React.FC<{
             </text>
           ) : null}
 
-          {/* Bar 3: J. R. Brinkley (Write-in — strictly "180,000+") */}
+          {/* Bar 3: J. R. Brinkley (Write-in — strictly "180,000+", label appears ONLY at at1 per P1-12) */}
           {stage !== "top2" ? (
             <g>
               <rect x={1030} y={brinTopY} width={240} height={brinH} fill={C.red} stroke={C.ink} strokeWidth={3}/>
-              <text x={1150} y={chartBot + 48} textAnchor="middle" fontFamily={FONT.serif} fontSize={35} fontWeight={700} fill={C.red}>J. R. Brinkley</text>
-              <text x={1150} y={chartBot + 82} textAnchor="middle" fontFamily={FONT.sans} fontSize={22} letterSpacing={3} fill={C.red}>WRITE-IN ONLY</text>
+              <g opacity={brinLblOp}>
+                <text x={1150} y={chartBot + 48} textAnchor="middle" fontFamily={FONT.serif} fontSize={35} fontWeight={700} fill={C.red}>J. R. Brinkley</text>
+                <text x={1150} y={chartBot + 82} textAnchor="middle" fontFamily={FONT.sans} fontSize={22} letterSpacing={3} fill={C.red}>WRITE-IN ONLY</text>
+              </g>
               {bP > 0.2 ? (
                 <text x={1150} y={stage === "spoiled-drop" ? brinTopY + 56 : brinTopY - 18} textAnchor="middle" fontFamily={FONT.serif} fontSize={40} fontWeight={700} fill={stage === "spoiled-drop" ? "#fff" : C.red}>
                   180,000+
@@ -1081,11 +1130,6 @@ export const VoteChart: React.FC<{
             </g>
           ) : null}
 
-          <text x={960} y={935} textAnchor="middle" fontFamily={FONT.serif} fontStyle="italic" fontSize={24} fill={C.muted}>
-            {stage === "spoiled-drop"
-              ? "Source: Chicago Daily Tribune (Nov. 18, 1930); spoiled-ballot estimate: The New York Times (Nov. 16, 1930)"
-              : "Source: Official returns / Chicago Daily Tribune (Nov. 18, 1930); Brinkley totals reported above 180,000"}
-          </text>
         </svg>
       </CardDrift>
       <CardLabel text={stage === "spoiled-drop" ? "Illustration · NYT estimate, Nov. 16, 1930" : "Illustration"} pill/>
@@ -1127,13 +1171,21 @@ export const LandonLossesScene: React.FC<{dur: number; twiceAt: number; lostAt: 
   );
 };
 
-// ---- 14. Sworn Statements Stack (Scene 46, S51) ------------------------
-export const SwornStackScene: React.FC<{dur: number; refusedAt: number; fiveAt: number}> = ({dur, refusedAt, fiveAt}) => {
+// ---- 14. Sworn Statements Stack (Scene 46, S51 — P1-6 fixed!) ----------
+export const SwornStackScene: React.FC<{
+  dur: number;
+  happyAt: number;
+  halfAt: number;
+  refusedAt: number;
+  fiveAt: number;
+}> = ({dur, happyAt, halfAt, refusedAt, fiveAt}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
+  const tSec = f / FPS;
   const countP = ap(f, fiveAt, 20);
   const numOp = ap(f, fiveAt, 8);
   const refOp = ap(f, refusedAt, 10);
+  const scrimP = EASE(interpolate(tSec, [refusedAt - 0.55, refusedAt + 0.1], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
   const sheets = Array.from({length: 10}, (_, i) => i);
 
   return (
@@ -1142,15 +1194,21 @@ export const SwornStackScene: React.FC<{dur: number; refusedAt: number; fiveAt: 
         src={raw("newspapers/nyt-1930-11-02-goat-glands-campaign.jpg")}
         w={1661}
         h={2145}
-        filter="sepia(.16) contrast(1.06) brightness(.72)"
+        filter={`sepia(.16) contrast(1.08) brightness(${(0.96 - 0.14 * scrimP).toFixed(3)})`}
         keys={[
-          {at: 0, rect: focus(210, 1410, 620)},
-          {at: dur, rect: focus(210, 1455, 520)},
+          {at: 0, rect: focus(145, 1345, 440)},
+          {at: halfAt + 1.0, rect: focus(145, 1365, 430)},
+          {at: refusedAt, rect: focus(195, 1435, 520)},
+          {at: dur, rect: focus(205, 1455, 490)},
         ]}
-      />
-      <AbsoluteFill style={{background: "linear-gradient(90deg, rgba(12,10,7,0.35) 0%, rgba(12,10,7,0.88) 56%, rgba(12,10,7,0.92) 100%)"}}/>
+      >
+        <Highlight rect={[92, 1341, 92, 13]} at={happyAt} dur={0.45}/>
+        <Highlight rect={[62, 1330, 106, 13]} at={halfAt} dur={0.5}/>
+        <Highlight rect={[82, 1435, 132, 12]} at={refusedAt} dur={0.5}/>
+      </ImageCamera>
+      <AbsoluteFill style={{background: `linear-gradient(90deg, rgba(12,10,7,${(0.08 + 0.24 * scrimP).toFixed(3)}) 0%, rgba(12,10,7,${(0.88 * scrimP).toFixed(3)}) 54%, rgba(12,10,7,${(0.92 * scrimP).toFixed(3)}) 100%)`}}/>
       {/* Animated stack of white affidavits rising on the right */}
-      <div style={{position: "absolute", right: 120, top: 150, width: 700, textAlign: "center"}}>
+      <div style={{position: "absolute", right: 110, top: 140, width: 700, textAlign: "center"}}>
         <div style={{
           fontFamily: FONT.sans, fontSize: 26, fontWeight: 700, letterSpacing: 5, color: C.paperDim,
           marginBottom: 20, opacity: refOp,
@@ -1184,14 +1242,22 @@ export const SwornStackScene: React.FC<{dur: number; refusedAt: number; fiveAt: 
   );
 };
 
-// ---- 15. CostLedgerScene (Scene 72, S81–S82 — quiet, somber, dignified) ----
-export const CostLedgerScene: React.FC<{dur: number; costAt: number; dozenAt: number; diedAt: number; trustedAt: number}> = ({
-  dur, costAt, dozenAt, diedAt, trustedAt,
-}) => {
+// ---- 15. CostLedgerScene (Scene 72, S81–S82 — P0-2 & P1-9 fixed!) ------
+export const CostLedgerScene: React.FC<{
+  dur: number;
+  costAt: number;
+  countedAt: number;
+  suedAt: number;
+  dozenAt: number;
+  diedAt: number;
+  trustedAt: number;
+}> = ({dur, costAt, countedAt, suedAt, dozenAt, diedAt, trustedAt}) => {
   const f = useCurrentFrame();
+  const headOp = ap(f, costAt, 12);
+  const ruleP = ap(f, countedAt, 14);
   const rows = [
-    {label: "WRONGFUL DEATH LAWSUITS (1930–1941)", at: costAt},
-    {label: "MORE THAN A DOZEN SUITS FILED", at: dozenAt},
+    {label: "SUED, 1930–1941", at: suedAt},
+    {label: "MORE THAN A DOZEN TIMES", at: dozenAt},
     {label: "OVER PATIENTS WHO HAD DIED", at: diedAt},
   ];
   const trustOp = ap(f, trustedAt, 14);
@@ -1204,30 +1270,34 @@ export const CostLedgerScene: React.FC<{dur: number; costAt: number; dozenAt: nu
         />
       </CardDrift>
       <CardDrift dur={dur} to={1.03} origin="50% 50%">
-        <AbsoluteFill style={{alignItems: "center", justifyContent: "center", padding: "0 200px"}}>
-          <div style={{width: 1320, borderTop: "2px solid rgba(239,230,210,0.28)", paddingTop: 18}}>
-            <div style={{fontFamily: FONT.sans, fontSize: 22, letterSpacing: 6, color: C.paperDim, marginBottom: 18, opacity: 0.8}}>
-              THE UNCOUNTED COST · COURT RECORD
+        <AbsoluteFill style={{alignItems: "center", justifyContent: "center", padding: "0 160px 64px"}}>
+          <div style={{width: 1440}}>
+            <div style={{
+              fontFamily: FONT.sans, fontSize: 32, fontWeight: 700, letterSpacing: 8, color: C.paper,
+              marginBottom: 16, opacity: headOp,
+            }}>
+              THE COST
             </div>
+            <div style={{width: `${(ruleP * 100).toFixed(1)}%`, height: 3, backgroundColor: "rgba(239,230,210,0.55)", marginBottom: 18}}/>
             {rows.map((r, i) => {
-              const o = ap(f, r.at, 14);
+              const o = ap(f, r.at, 12);
               return (
                 <div key={i} style={{
-                  borderBottom: "1.5px solid rgba(239,230,210,0.3)",
-                  padding: "28px 10px",
+                  borderBottom: "1.5px solid rgba(239,230,210,0.32)",
+                  padding: "22px 6px",
                   display: "flex", justifyContent: "space-between", alignItems: "center",
                   opacity: o, transform: `translateY(${((1 - o) * 14).toFixed(1)}px)`,
                 }}>
-                  <span style={{fontFamily: FONT.sans, fontSize: 28, letterSpacing: 5, color: i === 2 ? C.paper : C.paperDim}}>
+                  <span style={{fontFamily: FONT.serif, fontSize: 48, fontWeight: 700, letterSpacing: 2, color: i === 2 ? "#ffffff" : "#f5efe2"}}>
                     {r.label}
                   </span>
-                  <div style={{width: 180 * o, height: 2, backgroundColor: i === 2 ? C.redOnDark : "rgba(239,230,210,0.4)"}}/>
+                  <div style={{width: 150 * o, height: 3, backgroundColor: i === 2 ? C.redOnDark : "rgba(239,230,210,0.45)"}}/>
                 </div>
               );
             })}
             <div style={{
-              marginTop: 58, textAlign: "center", fontFamily: FONT.serif, fontStyle: "italic",
-              fontSize: 64, color: C.paper, opacity: trustOp,
+              marginTop: 48, textAlign: "center", fontFamily: FONT.serif, fontStyle: "italic",
+              fontSize: 64, color: "#fff", opacity: trustOp,
               transform: `translateY(${((1 - trustOp) * 16).toFixed(1)}px)`,
             }}>
               They&apos;d trusted the voice, too.
@@ -1235,7 +1305,7 @@ export const CostLedgerScene: React.FC<{dur: number; costAt: number; dozenAt: nu
           </div>
         </AbsoluteFill>
       </CardDrift>
-      <CardLabel text="Illustration · background: Brinkley Hospital, c. 1920s" pill/>
+      <CardLabel text="Illustration · per Encyclopedia of Arkansas and other biographies" pill/>
     </AbsoluteFill>
   );
 };

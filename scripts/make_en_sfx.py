@@ -90,4 +90,18 @@ for i in range(n):
     radio_out.append((crackle + whistle) * e[i])
 write("radio", radio_out)
 
+# radio-tail: gentle 4.2s vintage AM radio room tone + soft crackle fading smoothly out (for ep03 tail)
+n = int(4.2 * SR); xs = noise(n)
+lp_hi = onepole(xs, 0.58); lp_lo = onepole(xs, 0.90)
+tail_out = []
+for i in range(n):
+    t = i / SR
+    fade_in = min(1.0, t / 0.55)
+    fade_out = 1.0 if t < 1.35 else max(0.0, 1.0 - (t - 1.35) / 2.85) ** 1.65
+    # warm low vacuum-tube hum (110 Hz + 165 Hz fifth) + gentle AM static bed
+    hum = 0.28 * math.sin(2 * math.pi * 110 * t) + 0.14 * math.sin(2 * math.pi * 165 * t) + 0.06 * math.sin(2 * math.pi * 220 * t)
+    crackle = (lp_hi[i] - lp_lo[i]) * (0.45 + 0.12 * math.sin(2 * math.pi * 7 * t))
+    tail_out.append((hum + crackle) * fade_in * fade_out)
+write("radio-tail", tail_out)
+
 print("wrote", sorted(os.listdir(OUT)))

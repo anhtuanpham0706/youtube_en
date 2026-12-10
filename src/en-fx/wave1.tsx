@@ -50,7 +50,8 @@ export const ExcerptPopout: React.FC<{
   viewRect?: Rect;
   filter?: string;
   pad?: number;
-}> = ({src, imgW, imgH, box, at, dur = 6, viewRect, filter = "sepia(.18) contrast(1.06)", pad = 28}) => {
+  children?: React.ReactNode;
+}> = ({src, imgW, imgH, box, at, dur = 6, viewRect, filter = "sepia(.18) contrast(1.06)", pad = 28, children}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const [bx, by, bw, bh] = box;
@@ -150,6 +151,21 @@ export const ExcerptPopout: React.FC<{
                 filter: "contrast(1.1) brightness(1.03)",
               }}
             />
+            {children ? (
+              <div
+                style={{
+                  position: "absolute",
+                  left: -px * baseScale,
+                  top: -py * baseScale,
+                  width: imgW,
+                  height: imgH,
+                  transform: `scale(${baseScale})`,
+                  transformOrigin: "0 0",
+                }}
+              >
+                {children}
+              </div>
+            ) : null}
           </div>
           {/* Subtle left red accent bar */}
           <div style={{position: "absolute", left: 0, top: 0, bottom: 0, width: 8, backgroundColor: C.red, opacity: lift}}/>

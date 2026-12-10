@@ -170,7 +170,7 @@ export const TextCard: React.FC<{dur: number; lines: {text: string; at: number; 
 
 /** Typed transcription of a court/archival record: citation & rule appear immediately so the card is never blank,
  * while each quote line appears cleanly on its exact cue `l.at`. */
-export const CourtQuote: React.FC<{dur: number; lines: {text: string; at: number}[]; cite: string; label?: string; labelPill?: boolean}> =
+export const CourtQuote: React.FC<{dur: number; lines: {text: string; at: number; quoted?: boolean}[]; cite: string; label?: string; labelPill?: boolean}> =
   ({dur, lines, cite, label = "Court record, transcribed", labelPill}) => {
     const f = useCurrentFrame();
     const head = ap(f, 0.05, 10);
@@ -184,7 +184,9 @@ export const CourtQuote: React.FC<{dur: number; lines: {text: string; at: number
               {lines.map((l, i) => (
                 <div key={i} style={{fontFamily: "Courier New, monospace", fontSize: 50, lineHeight: 1.35, marginBottom: 20, opacity: ap(f, l.at),
                   backgroundImage: `linear-gradient(${C.highlighter}, ${C.highlighter})`, backgroundRepeat: "no-repeat",
-                  backgroundSize: `${ap(f, l.at + 0.2, 14) * 100}% 100%`}}>“…{l.text}…”</div>
+                  backgroundSize: `${ap(f, l.at + 0.2, 14) * 100}% 100%`}}>
+                  {l.quoted === false ? l.text : `“…${l.text}…”`}
+                </div>
               ))}
             </div>
           </AbsoluteFill>

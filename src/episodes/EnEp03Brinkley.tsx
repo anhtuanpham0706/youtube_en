@@ -1,4 +1,4 @@
-// EN-EP03: "Why Kansas Almost Elected a Goat Gland Doctor" (Dr. John R. Brinkley) — Full v1 (T-EN40).
+// EN-EP03: "Why Kansas Almost Elected a Goat Gland Doctor" (Dr. John R. Brinkley) — Full v2 (T-EN41).
 // Covers all 78 shotlist scenes / 90 narration lines (S01–S90, ~10:35).
 // Narration: George via ElevenLabs (`public/en-ep03-brinkley/vo/narration.wav` + `timing.json`).
 // Visuals: verified public-domain scans, photos, NARA/Prelinger films, real PD maps, and labelled illustrations.
@@ -7,8 +7,8 @@ import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentF
 import {
   BarCompare, BigNumber, Box, CardDrift, CardLabel, ChapterCard, Circle, Clipping, CourtQuote,
   DateTag, Desk, DossierCard, EpisodeTrack, ExcerptPopout, FilmClip, FramedFilm, Highlight,
-  ImageCamera, KeywordStack, LowerThird, PaperBg, Print, PrintStack, PullQuote, QuestionCard,
-  SourceTag, SplitCompare, Spotlight, Stamp, Underline, WriteIn, focus,
+  ImageCamera, KeywordStack, LowerThird, PaperBg, Pin, Print, PrintStack, PullQuote, QuestionCard,
+  Route, SourceTag, SplitCompare, Spotlight, Stamp, Underline, WriteIn, focus,
   type Line, type Scene,
 } from "../en-fx";
 import {C, EASE, FONT, FPS} from "../en-fx/theme";
@@ -77,9 +77,10 @@ const FARMER   = {src: raw("radio/farmer-crystal-radio-1922.jpg"), w: 1054, h: 8
 const WOMENRD  = {src: raw("radio/women-listening-radio-1928-loc.jpg"), w: 1920, h: 1487, tag: "Listening to radio at home, 1928 · Library of Congress (illustrative)"};
 const BENWOOD  = {src: raw("radio/benwood-radio-studio-1922.jpg"), w: 584, h: 437, tag: "Radio studio, 1922 · Wikimedia Commons (illustrative)"};
 const ANNST    = {src: raw("radio/radio-announcing-studio-1927.jpg"), w: 3840, h: 2559, tag: "Radio announcing studio, c. 1927 · Flickr Commons (illustrative)"};
-const MICS32   = {src: raw("radio/radio-studio-microphones-1932.jpg"), w: 3840, h: 2339, tag: "Broadcast microphones, c. 1930 · Flickr Commons (illustrative)"};
+const MICS32   = {src: raw("radio/radio-studio-microphones-1932.jpg"), w: 3840, h: 2339, tag: "Broadcast microphones, c. 1932 · Flickr Commons (illustrative)"};
 const OPROOM   = {src: raw("brinkley/brinkley-operating-room-1921.jpg"), w: 988, h: 790, tag: "Brinkley Hospital operating room, 1921 · Flower (1921)"};
 const P1922    = {src: raw("brinkley/brinkley-portrait-1922.jpg"), w: 610, h: 969, tag: "Dr. John R. Brinkley · The Brinkley Operation (1922)"};
+const POSTCARD = {src: raw("brinkley/brinkley-postcard-milford.jpg"), w: 2226, h: 3138, tag: "J. R. Brinkley, M.D., Milford, Kansas, c. 1920s · Wikimedia Commons"};
 const WIFE     = {src: raw("brinkley/brinkley-and-wife-1921.jpg"), w: 1186, h: 1800, tag: "Dr. & Mrs. John R. Brinkley, 1921 · Flower (1921)"};
 const HOSPITAL = {src: raw("brinkley/brinkley-hospital-milford.jpg"), w: 3139, h: 2261, tag: "Brinkley Hospital, Milford, Kansas, c. 1920s · Wikimedia Commons"};
 const BABY20   = {src: raw("brinkley/first-goat-gland-baby-1920.png"), w: 733, h: 716, tag: "Newspaper clipping, Feb. 20, 1920 · Wikimedia Commons"};
@@ -107,15 +108,43 @@ const FISH29   = {src: raw("people/morris-fishbein-1929.png"), w: 333, h: 1357, 
 const FISH_LOC = {src: raw("people/morris-fishbein-loc-harris-ewing.jpg"), w: 3840, h: 4768, tag: "Dr. Morris Fishbein · Harris & Ewing / Library of Congress"};
 const WOOD_LOC = {src: raw("people/harry-woodring-loc-harris-ewing.jpg"), w: 3840, h: 4820, tag: "Harry H. Woodring · Harris & Ewing / Library of Congress"};
 
-const FILM_KINO   = filmFile("kinograms-newsreel-1924.mp4");
-const FILM_RADIO  = filmFile("radio-communication-1924-nara.mp4");
+const FILM_KINO    = filmFile("kinograms-newsreel-1924.mp4");
+const FILM_RADIO   = filmFile("radio-communication-1924-nara.mp4");
 const FILM_WHEAT21 = filmFile("harvesting-wheat-1921-nara.mp4");
+const FILM_CROWD15 = staticFile("stock-pd/crowds/LincolnH1915.mp4");
 
 const radioSfx = (atSec: number, vol = 0.16) => (
   <Sequence from={Math.max(0, Math.round(atSec * FPS))}>
     <Audio src={staticFile("en-fx/sfx/radio.wav")} volume={vol}/>
   </Sequence>
 );
+
+// Helper: progressive quote card for Scene 29 (S30) so "No. 61" and "10 years" NEVER reveal before spoken (P1-7 fix)
+const ProgressiveRxQuote: React.FC<{adviceAt: number; stayAt: number; tenAt: number}> = ({adviceAt, stayAt, tenAt}) => {
+  const f = useCurrentFrame();
+  const fadeIn = (at: number) =>
+    EASE(interpolate(f, [at * FPS, at * FPS + 8], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
+  const boxOp = fadeIn(0.15);
+  const p1 = fadeIn(adviceAt);
+  const p2 = fadeIn(stayAt);
+  const p3 = fadeIn(tenAt);
+  return (
+    <div style={{position: "absolute", left: 860, top: 205, width: 920, opacity: boxOp}}>
+      <div style={{fontFamily: FONT.serif, fontSize: 52, lineHeight: 1.32, color: C.paper, backgroundColor: "rgba(12,10,7,0.82)", padding: "26px 34px", borderRadius: 6, borderLeft: `6px solid ${C.red}`}}>
+        <div style={{fontFamily: FONT.sans, fontSize: 20, fontWeight: 700, letterSpacing: 4, color: C.paperDim, marginBottom: 14}}>
+          KFKB v. FRC (1930), p. 165 · TO THE MOTHER
+        </div>
+        <span style={{opacity: p1}}>
+          <span style={{color: C.redOnDark}}>“</span>My advice is No. 61{" "}
+        </span>
+        <span style={{opacity: p2}}>and stay on it </span>
+        <span style={{opacity: p3, color: "#fff", fontWeight: 700}}>
+          for about 10 years.<span style={{color: C.redOnDark}}>”</span>
+        </span>
+      </div>
+    </div>
+  );
+};
 
 // Helper: small dark pill banner on screen for S29/S30/S37/S54 beats
 const AccentBadge: React.FC<{text: string; sub?: string; at: number; x?: number; y?: number; red?: boolean}> = ({
@@ -145,16 +174,25 @@ const scenes = (): Scene[] => {
   // COLD OPEN (0:00 – 0:29.05, 11 cuts before 30s — ALL 8 P1 & 11 P2 FIXED)
   // ========================================================================
 
-  // 1a. S01a (0.00 -> 2.75): KINO bright crowd line (from=78.5, 7s clear of title cards -> P1-1 & P2-11 fixed!)
+  // 1a. S01a (0.00 -> 2.75): Voter marking paper ballot (replaces White House KINO -> P1-10 fixed!)
   const s01kansas = cue("S01", "Kansas") - 0.04;
   add({
     from: 0,
     to: s01kansas,
     el: (
       <>
-        <FilmClip src={FILM_KINO} from={78.5} rate={0.92} crop={{scale: 1.08, pos: "50% 42%"}} filter="contrast(1.08) brightness(1.12)"/>
+        <ImageCamera
+          src={FRESDAHL.src}
+          w={FRESDAHL.w}
+          h={FRESDAHL.h}
+          filter="contrast(1.1) brightness(1.04)"
+          keys={[
+            {at: 0, rect: focus(1890, 1400, 3560)},
+            {at: s01kansas, rect: focus(1980, 1480, 2900)},
+          ]}
+        />
         <DateTag text="NOVEMBER 1930" at={cue("S01", "November")} size="lg" hideBeforeAt/>
-        <SourceTag text="Kinograms newsreel, 1924 (illustrative)"/>
+        <SourceTag text={FRESDAHL.tag}/>
       </>
     ),
   });
@@ -232,31 +270,31 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 5. S04 (12.20 -> 15.18): WriteIn misspelled "J. R. Brinkly" + Stamp cleanly BELOW line (P1-3 fixed!)
+  // 5. S04 (12.20 -> 15.26): WriteIn misspelled "J. R. Brinkly" + Stamp cleanly BELOW line, holds >= 1.0s (P1-3 & P2-18 fixed!)
   const s04from = t("S04") - 0.06;
+  const s05from = t("S05") + 0.04;
   add({
     from: s04from,
-    to: t("S05") - 0.04,
+    to: s05from,
     sfx: [
       {at: 0.12, name: "pen", vol: 0.5},
-      {at: cue("S04", "count") - s04from, name: "thud", vol: 0.6},
+      {at: cue("S04", "doesn't") - s04from, name: "thud", vol: 0.6},
     ],
     el: (
       <WriteIn
         previousLine="J. R. Brinkley"
         text="J. R. Brinkly"
         startAt={Math.max(0.06, cue("S04", "Spell") - s04from)}
-        writeDur={1.05}
+        writeDur={1.0}
         errorFromChar={9}
-        errorAt={cue("S04", "wrong") - s04from + 0.35}
-        stamp={{text: "DOESN'T COUNT", at: cue("S04", "count") - s04from, size: 70, angle: -7, x: 1120, y: 812, bg: C.paperCard}}
-        dur={t("S05") - 0.04 - s04from}
+        errorAt={cue("S04", "wrong") - s04from + 0.25}
+        stamp={{text: "DOESN'T COUNT", at: cue("S04", "doesn't") - s04from, size: 70, angle: -7, x: 1120, y: 812, bg: C.paperCard}}
+        dur={s05from - s04from}
       />
     ),
   });
 
-  // 6a. S05a (15.18 -> 17.50): Chicago Tribune col 2 ONLY as Clipping on Desk (P1-2 & P1-3 hard cut fixed!)
-  const s05from = t("S05") - 0.04;
+  // 6a. S05a (15.26 -> 17.50): Chicago Tribune col 2 ONLY as Clipping on Desk (P1-2 & P1-3 hard cut fixed!)
   const s05seven = cue("S05", "seven") - 0.05;
   add({
     from: s05from,
@@ -544,7 +582,7 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 13a. S12a (62.32 -> 65.50): Milford Hospital -> cut at "patient" to OpRoom (P1-7 fixed: gap <= 3.1s!)
+  // 13a. S12a (62.32 -> 65.50): Milford postcard portrait (replaces Hospital repeat -> P2-15 fixed!)
   const s12from = t("S12") - 0.06;
   const s12pat = cue("S12", "patient") - 0.06;
   const s12forty = cue("S12", "Forty-six") - 0.28;
@@ -553,39 +591,33 @@ const scenes = (): Scene[] => {
     to: s12pat,
     el: (
       <>
-        <ImageCamera
-          src={HOSPITAL.src}
-          w={HOSPITAL.w}
-          h={HOSPITAL.h}
-          filter="contrast(1.08)"
-          keys={[
-            {at: 0, rect: focus(1570, 1160, 2700)},
-            {at: s12pat - s12from, rect: focus(1640, 1220, 2240)},
-          ]}
-        />
-        <LowerThird title="Brinkley Hospital" sub="by Brinkley's own account" at={cue("S12", "Milford") - s12from} hold={2.8}/>
-        <SourceTag text={HOSPITAL.tag}/>
+        <Desk kind="wood"/>
+        <CardDrift dur={s12pat - s12from} to={1.05} origin="56% 52%">
+          <Print src={POSTCARD.src} h={800} x={1220} y={530} tilt={1.4} at={0} dur={0.35} from="right"/>
+        </CardDrift>
+        <LowerThird title="Milford, Kansas" sub="by Brinkley's own account" at={cue("S12", "Milford") - s12from} hold={2.8}/>
+        <SourceTag text={POSTCARD.tag}/>
       </>
     ),
   });
 
-  // 13a2. S12a2 (65.50 -> 67.25): Quick bridge on operating room table on "patient was a local man"
+  // 13a2. S12a2 (65.50 -> 67.25): Flower 1921 cover bridge into p.32 (replaces OpRoom repeat -> P2-15 fixed!)
   add({
     from: s12pat,
     to: s12forty,
     el: (
       <>
         <ImageCamera
-          src={OPROOM.src}
-          w={OPROOM.w}
-          h={OPROOM.h}
-          filter="contrast(1.1)"
+          src={FLOWERCV.src}
+          w={FLOWERCV.w}
+          h={FLOWERCV.h}
+          filter="sepia(.16) contrast(1.08)"
           keys={[
-            {at: 0, rect: focus(540, 460, 920)},
-            {at: s12forty - s12pat, rect: focus(580, 470, 820)},
+            {at: 0, rect: focus(880, 740, 1480)},
+            {at: s12forty - s12pat, rect: focus(880, 620, 1220)},
           ]}
         />
-        <SourceTag text={OPROOM.tag}/>
+        <SourceTag text={FLOWERCV.tag}/>
       </>
     ),
   });
@@ -801,7 +833,7 @@ const scenes = (): Scene[] => {
         <PrintStack
           dur={t("S19") - 0.06 - s18from}
           items={[
-            {src: OPROOM.src, h: 480, x: 500, y: 500, tilt: -5, at: Math.max(0.05, cue("S18", "operation") - s18from), caption: "An operation"},
+            {src: OPROOM.src, h: 480, x: 500, y: 500, tilt: -5, at: 0.1, caption: "An operation"},
             {src: BABY20.src, h: 520, x: 960, y: 495, tilt: 1.5, at: cue("S18", "baby") - s18from, caption: "A story"},
             {src: BABY20.src, h: 440, x: 1410, y: 450, tilt: 6, at: s18trav - s18from},
             {src: BABY20.src, h: 400, x: 1510, y: 580, tilt: -4, at: cue("S18", "travels") - s18from},
@@ -1057,19 +1089,27 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 26. S26 (158.70 -> 166.11): CodeNameEnvelopes flipping on Desk — Sunflower State, Luella, Pansy (no fake doc page!)
+  // 26. S26 (158.70 -> 166.11): CodeNameEnvelopes — 3 sealed envelopes land on examined/met/knew, flip to code names (P1-5 fixed!)
   const s26from = t("S26") - 0.06;
   add({
     from: s26from,
     to: t("S27") - 0.06,
     sfx: [
-      {at: cue("S26", "Sunflower") - s26from, name: "paper", vol: 0.45},
-      {at: cue("S26", "Luella") - s26from, name: "paper", vol: 0.45},
-      {at: cue("S26", "Pansy") - s26from, name: "paper", vol: 0.45},
+      {at: cue("S26", "examined") - s26from, name: "paper", vol: 0.35},
+      {at: cue("S26", "met") - s26from, name: "paper", vol: 0.35},
+      {at: cue("S26", "knew") - s26from, name: "paper", vol: 0.35},
+      {at: cue("S26", "Sunflower") - s26from, name: "paper", vol: 0.48},
+      {at: cue("S26", "Luella") - s26from, name: "paper", vol: 0.48},
+      {at: cue("S26", "Pansy") - s26from, name: "paper", vol: 0.48},
     ],
     el: (
       <CodeNameEnvelopes
         dur={t("S27") - 0.06 - s26from}
+        faceDownAts={[
+          cue("S26", "examined") - s26from,
+          cue("S26", "met") - s26from,
+          cue("S26", "knew") - s26from,
+        ]}
         ats={[
           cue("S26", "Sunflower") - s26from,
           cue("S26", "Luella") - s26from,
@@ -1127,13 +1167,14 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 28. S29 (179.23 -> 188.41) [GIỮ 2]: p.165 ExcerptPopout "I think she is wormy… eats a lot of peanut butter." + Badge No. 94
+  // 28. S29 (179.23 -> 188.41) [GIỮ 2]: p.165 ExcerptPopout + Highlight "peanut butter" & "Prescription 94" (P1-13 fixed!)
   const s29from = t("S29") - 0.06;
   add({
     from: s29from,
     to: t("S30") - 0.06,
     sfx: [
       {at: cue("S29", "wormy") - s29from, name: "paper", vol: 0.45},
+      {at: cue("S29", "peanut") - s29from, name: "pen", vol: 0.45},
       {at: cue("S29", "ninety-four") - s29from, name: "thud", vol: 0.5},
     ],
     el: (
@@ -1142,19 +1183,23 @@ const scenes = (): Scene[] => {
           src={FRC_P165.src}
           imgW={FRC_P165.w}
           imgH={FRC_P165.h}
-          box={[192, 1218, 1362, 174]}
+          box={[192, 1218, 1362, 178]}
           viewRect={[80, 1020, 1520, 855]}
           at={cue("S29", "wormy") - s29from}
           dur={t("S30") - 0.06 - s29from}
           pad={16}
-        />
-        <AccentBadge text="No. 94" sub="PRESCRIPTION NUMBER" at={cue("S29", "ninety-four") - s29from} x={1280} y={150}/>
+        >
+          <Highlight rect={[1355, 1280, 200, 56]} at={cue("S29", "peanut") - s29from} dur={0.35}/>
+          <Highlight rect={[196, 1336, 172, 56]} at={cue("S29", "butter") - s29from} dur={0.35}/>
+          <Highlight rect={[555, 1336, 400, 56]} at={cue("S29", "ninety-four") - s29from} dur={0.45}/>
+        </ExcerptPopout>
+        <AccentBadge text="No. 94" sub="PRESCRIPTION NUMBER" at={cue("S29", "ninety-four") - s29from} x={1320} y={56}/>
         <SourceTag text={FRC_P165.tag}/>
       </>
     ),
   });
 
-  // 29. S30 (188.41 -> 195.50): Brinkley 1922 Print on Desk (610x969 < 620px!) beside verbatim quote + No. 61 -> 10 YEARS
+  // 29. S30 (188.41 -> 195.50): Brinkley 1922 Print on Desk + progressive verbatim quote timed to words (P1-7 fixed!)
   const s30from = t("S30") - 0.06;
   add({
     from: s30from,
@@ -1169,12 +1214,11 @@ const scenes = (): Scene[] => {
         <CardDrift dur={t("S31") - 0.06 - s30from} to={1.04} origin="34% 50%">
           <Print src={P1922.src} h={790} x={470} y={530} tilt={-2.0} at={0} dur={0.35} from="left"/>
         </CardDrift>
-        <div style={{position: "absolute", left: 860, top: 215, width: 920}}>
-          <div style={{fontFamily: FONT.serif, fontSize: 54, lineHeight: 1.3, color: C.paper, backgroundColor: "rgba(12,10,7,0.78)", padding: "26px 34px", borderRadius: 6}}>
-            <span style={{color: C.redOnDark}}>“</span>My advice is No. 61 and stay on it for about 10 years.<span style={{color: C.redOnDark}}>”</span>
-            <div style={{fontSize: 24, fontStyle: "italic", color: C.paperDim, marginTop: 12}}>— KFKB v. FRC (1930), p. 165</div>
-          </div>
-        </div>
+        <ProgressiveRxQuote
+          adviceAt={cue("S30", "advice") - s30from}
+          stayAt={cue("S30", "stay") - s30from}
+          tenAt={cue("S30", "ten") - s30from}
+        />
         <KeywordStack
           words={["PRESCRIPTION NO. 61", "STAY ON IT · 10 YEARS"]}
           at={[cue("S30", "sixty-one") - s30from, cue("S30", "ten") - s30from]}
@@ -1410,7 +1454,7 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 37a. S40a (254.31 -> 259.60): Radio Digest May 1930 — Highlight "Station KFKB Wins GOLD CUP"
+  // 37a. S40a (254.31 -> 259.60): Radio Digest May 1930 LEFT masthead (no 256,827 spoiler -> P2-12 fixed!)
   const s40from = t("S40") - 0.06;
   const s40coup = cue("S40", "Readers") - 0.08;
   const s40gold = cue("S40", "KFKB") - 0.1;
@@ -1427,11 +1471,12 @@ const scenes = (): Scene[] => {
           h={RD_MAY.h}
           filter="sepia(.12) contrast(1.08)"
           keys={[
-            {at: 0, rect: focus(2180, 560, 1640)},
-            {at: s40coup - s40from, rect: focus(2180, 420, 1460)},
+            {at: 0, rect: focus(820, 480, 1460)},
+            {at: s40coup - s40from, rect: focus(820, 560, 1340)},
           ]}
         >
-          <Highlight rect={[1560, 250, 1260, 204]} at={cue("S40", "favorite-station") - s40from} dur={0.5}/>
+          <Highlight rect={[235, 168, 1255, 165]} at={cue("S40", "Radio") - s40from} dur={0.5}/>
+          <Underline rect={[250, 345, 1230, 88]} at={cue("S40", "favorite-station") - s40from} dur={0.45}/>
         </ImageCamera>
         <DateTag text="MAY 1930" at={cue("S40", "May") - s40from} hideBeforeAt/>
         <SourceTag text={RD_MAY.tag}/>
@@ -1439,7 +1484,7 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 37b. S40b (259.60 -> 263.45): Radio Digest 1930 Final Returns — Highlight "256,827 votes"
+  // 37b. S40b (259.60 -> 263.45): Radio Digest May 1930 bottom-left clip-out coupon (no 256,827 spoiler -> P2-12 fixed!)
   add({
     from: s40coup,
     to: s40gold,
@@ -1447,18 +1492,19 @@ const scenes = (): Scene[] => {
     el: (
       <>
         <ImageCamera
-          src={RD_FIN.src}
-          w={RD_FIN.w}
-          h={RD_FIN.h}
+          src={RD_MAY.src}
+          w={RD_MAY.w}
+          h={RD_MAY.h}
           filter="sepia(.12) contrast(1.08)"
           keys={[
-            {at: 0, rect: focus(680, 1020, 1480)},
-            {at: s40gold - s40coup, rect: focus(680, 1140, 1340)},
+            {at: 0, rect: focus(820, 3250, 1420)},
+            {at: s40gold - s40coup, rect: focus(820, 3360, 1280)},
           ]}
         >
-          <Highlight rect={[115, 1048, 860, 58]} at={cue("S40", "coupons") - s40coup} dur={0.5}/>
+          <Highlight rect={[235, 3055, 535, 62]} at={cue("S40", "coupons") - s40coup} dur={0.5}/>
+          <Highlight rect={[340, 3238, 660, 62]} at={cue("S40", "clipped") - s40coup} dur={0.45}/>
         </ImageCamera>
-        <SourceTag text={RD_FIN.tag}/>
+        <SourceTag text={RD_MAY.tag}/>
       </>
     ),
   });
@@ -1520,29 +1566,12 @@ const scenes = (): Scene[] => {
     el: <ChapterCard n="THREE" title="The Doctors" bgSrc={FISH_LOC.src} bgTag={FISH_LOC.tag} dur={t("S43") - 0.06 - s42chapFrom}/>,
   });
 
-  // 39b. S43a (281.49 -> 285.40): Morris Fishbein 1929 (333x1357 < 620px -> Print on Desk!) + LowerThird
+  // 39b. S43a (281.49 -> 288.20): Straight into high-res LoC Fishbein portrait + LowerThird (P2-2 fixed!)
   const s43from = t("S43") - 0.06;
-  const s43to = cue("S43", "To") - 0.08;
+  const s43brink = cue("S43", "Brinkley") - 0.1;
   add({
     from: s43from,
-    to: s43to,
-    el: (
-      <>
-        <Desk kind="mat"/>
-        <CardDrift dur={s43to - s43from} to={1.05} origin="62% 45%">
-          <Print src={FISH29.src} h={840} x={1280} y={535} tilt={1.5} at={0} dur={0.35} from="right"/>
-        </CardDrift>
-        <LowerThird title="Dr. Morris Fishbein" sub="Editor, Journal of the American Medical Association" at={cue("S43", "Morris") - s43from} hold={3.4}/>
-        <SourceTag text={FISH29.tag}/>
-      </>
-    ),
-  });
-
-  // 39c. S43b (285.40 -> 290.58): High-res LOC Fishbein portrait + Stamp "CHARLATAN"
-  add({
-    from: s43to,
-    to: t("S44") - 0.06,
-    sfx: [{at: cue("S43", "charlatan") - s43to, name: "thud", vol: 0.55}],
+    to: s43brink,
     el: (
       <>
         <ImageCamera
@@ -1551,23 +1580,44 @@ const scenes = (): Scene[] => {
           h={FISH_LOC.h}
           filter="contrast(1.1)"
           keys={[
-            {at: 0, rect: focus(1920, 1780, 3200)},
-            {at: t("S44") - 0.06 - s43to, rect: focus(1920, 1680, 2600)},
+            {at: 0, rect: focus(1920, 1820, 3360)},
+            {at: cue("S43", "American") - s43from, rect: focus(1920, 1740, 2900)},
+            {at: s43brink - s43from, rect: focus(1920, 1680, 2600)},
           ]}
         />
-        <Stamp text="CHARLATAN" at={cue("S43", "charlatan") - s43to} x={1350} y={660} size={86} angle={-9} bg={C.paperCard}/>
+        <LowerThird title="Dr. Morris Fishbein" sub="Editor, Journal of the American Medical Association" at={cue("S43", "Morris") - s43from} hold={5.6}/>
         <SourceTag text={FISH_LOC.tag}/>
       </>
     ),
   });
 
-  // 40. S44 (290.58 -> 295.35): NYT Nov 2, 1930 — Highlight "The Kansas City Star" (no fake KC Star page!)
+  // 39c. S43b (288.20 -> 290.58): Cut to BRINKLEY before slamming "CHARLATAN" (never on Fishbein's face -> P1-1 fixed!)
+  add({
+    from: s43brink,
+    to: t("S44") - 0.06,
+    sfx: [{at: cue("S43", "charlatan") - s43brink, name: "thud", vol: 0.55}],
+    el: (
+      <>
+        <Desk kind="wood"/>
+        <CardDrift dur={t("S44") - 0.06 - s43brink} to={1.06} origin="50% 45%">
+          <Print src={P1922.src} h={760} x={680} y={485} tilt={-1.6} at={0} dur={0.28} from="left"/>
+        </CardDrift>
+        <Stamp text="CHARLATAN" at={cue("S43", "charlatan") - s43brink} x={1280} y={490} size={88} angle={-9} bg={C.paperCard}/>
+        <SourceTag text={P1922.tag}/>
+      </>
+    ),
+  });
+
+  // 40. S44 (290.58 -> 295.35): NYT Nov 2, 1930 — Exact Highlight on "The Kansas City Star" & "dissatisfied patients received wide publicity" (P1-3 fixed!)
   const s44from = t("S44") - 0.06;
   add({
     from: s44from,
     to: t("S45") - 0.06,
     transition: "slide",
-    sfx: [{at: cue("S44", "Star") - s44from, name: "pen", vol: 0.45}],
+    sfx: [
+      {at: cue("S44", "Star") - s44from, name: "pen", vol: 0.45},
+      {at: cue("S44", "unhappy") - s44from, name: "pen", vol: 0.45},
+    ],
     el: (
       <>
         <ImageCamera
@@ -1576,58 +1626,95 @@ const scenes = (): Scene[] => {
           h={NYT1102.h}
           filter="sepia(.16) contrast(1.08)"
           keys={[
-            {at: 0, rect: focus(145, 1110, 480)},
-            {at: t("S45") - 0.06 - s44from, rect: focus(135, 1125, 390)},
+            {at: 0, rect: focus(130, 1118, 430)},
+            {at: t("S45") - 0.06 - s44from, rect: focus(126, 1134, 370)},
           ]}
         >
-          <Highlight rect={[112, 1106, 108, 19]} at={cue("S44", "Star") - s44from} dur={0.45}/>
-          <Underline rect={[36, 1120, 184, 34]} at={cue("S44", "unhappy") - s44from} dur={0.5}/>
+          <Highlight rect={[109, 1106, 108, 13]} at={cue("S44", "Star") - s44from} dur={0.45}/>
+          <Highlight rect={[176, 1127, 42, 11]} at={cue("S44", "unhappy") - s44from} dur={0.25}/>
+          <Highlight rect={[35, 1137, 182, 12]} at={cue("S44", "unhappy") - s44from + 0.16} dur={0.45}/>
         </ImageCamera>
         <SourceTag text={NYT1102.tag}/>
       </>
     ),
   });
 
-  // 41a. S45a (295.35 -> 303.20): SplitCompare "MAY 1930: GOLD CUP" vs "MAY 1930: CALLED TO WASHINGTON"
+  // 41a1. S45a1 (295.35 -> 301.10): Gold Cup Ad on Desk + MAY 1930 top DateTag (replaces static SplitCompare -> P1-4 fixed!)
   const s45from = t("S45") - 0.06;
+  const s45kfkb = cue("S45", "KFKB") - 0.1;
   const s45frc = cue("S45", "Federal") - 0.12;
   add({
     from: s45from,
-    to: s45frc,
-    sfx: [{at: cue("S45", "Washington") - s45from, name: "paper", vol: 0.48}],
+    to: s45kfkb,
+    sfx: [{at: cue("S45", "gold") - s45from, name: "tick", vol: 0.45}],
     el: (
       <>
-        <SplitCompare
-          dur={s45frc - s45from}
-          left={{src: GOLD_AD.src, label: "MAY 1930 · GOLD CUP"}}
-          right={{src: FRC_P03.src, label: "MAY 1930 · CALLED TO WASHINGTON"}}
-        />
-        <SourceTag text="KFKB Gold Cup ad (1930) · KFKB v. FRC Transcript of Record, p. 3"/>
+        <Desk kind="wood"/>
+        <CardDrift dur={s45kfkb - s45from} to={1.06} origin="35% 50%">
+          <Print src={GOLD_AD.src} h={840} x={560} y={535} tilt={-1.4} at={0} dur={0.35} from="left"/>
+        </CardDrift>
+        <DateTag text="MAY 1930 · GOLD CUP" at={cue("S45", "May") - s45from} hideBeforeAt/>
+        <AccentBadge text="GOLD CUP" sub="BARELY OUT OF ITS BOX" at={cue("S45", "gold") - s45from} x={1000} y={360}/>
+        <SourceTag text={GOLD_AD.tag}/>
       </>
     ),
   });
 
-  // 41b. S45b (303.20 -> 308.43): FRC p.3 Appeal — zoom into June 1930 license hearing passage
+  // 41a2. S45a2 (301.10 -> 303.20): Real PD US Map — route Milford, KS -> Washington, D.C. (P1-4 fixed!)
   add({
-    from: s45frc,
-    to: t("S46") - 0.06,
-    sfx: [{at: cue("S45", "license") - s45frc, name: "pen", vol: 0.45}],
+    from: s45kfkb,
+    to: s45frc,
+    sfx: [{at: Math.max(0.08, cue("S45", "Washington") - s45kfkb), name: "pen", vol: 0.45}],
     el: (
       <>
         <ImageCamera
-          src={FRC_P03.src}
-          w={FRC_P03.w}
-          h={FRC_P03.h}
-          filter="sepia(.16) contrast(1.08)"
+          src={US_MAP.src}
+          w={US_MAP.w}
+          h={US_MAP.h}
+          filter="sepia(.14) contrast(1.08) brightness(.9)"
           keys={[
-            {at: 0, rect: focus(880, 960, 1520)},
-            {at: t("S46") - 0.06 - s45frc, rect: focus(880, 1160, 1340)},
+            {at: 0, rect: focus(1660, 810, 1540)},
+            {at: s45frc - s45kfkb, rect: focus(1900, 795, 1480)},
           ]}
         >
-          <Highlight rect={[245, 938, 1145, 58]} at={cue("S45", "Commission") - s45frc} dur={0.5}/>
-          <Underline rect={[196, 1188, 1364, 70]} at={cue("S45", "license") - s45frc} dur={0.5}/>
+          <Pin x={1275} y={818} at={0.05} label="Milford, KS" size={32} color={C.ink}/>
+          <Route points={[[1275, 818], [1740, 790], [2205, 765]]} at={0.1} dur={1.15} width={9} color={C.red}/>
+          <Pin x={2205} y={765} at={Math.max(0.15, cue("S45", "Washington") - s45kfkb)} label="Washington, D.C." size={36} color={C.red}/>
         </ImageCamera>
-        <SourceTag text={FRC_P03.tag}/>
+        <DateTag text="CALLED TO WASHINGTON" at={0.08} hideBeforeAt/>
+        <CardLabel text="Illustration · map: Encyclopaedia Britannica (1911)" pill/>
+      </>
+    ),
+  });
+
+  // 41b. S45b (303.20 -> 308.43): Broadcast studio microphones + "KEEP THE LICENSE?" (breaks 3-paper-pages stretch -> P1-3 & P2-13 fixed!)
+  add({
+    from: s45frc,
+    to: t("S46") - 0.06,
+    sfx: [{at: cue("S45", "license") - s45frc, name: "tick", vol: 0.48}],
+    el: (
+      <>
+        <ImageCamera
+          src={MICS32.src}
+          w={MICS32.w}
+          h={MICS32.h}
+          filter="contrast(1.12) brightness(.84)"
+          keys={[
+            {at: 0, rect: focus(1760, 1180, 2900)},
+            {at: t("S46") - 0.06 - s45frc, rect: focus(1860, 1140, 2320)},
+          ]}
+        />
+        <KeywordStack
+          words={["FEDERAL RADIO COMMISSION", "KEEP THE LICENSE?"]}
+          at={[
+            Math.max(0.08, cue("S45", "Commission") - s45frc),
+            cue("S45", "license") - s45frc,
+          ]}
+          x={110}
+          y={280}
+          size={54}
+        />
+        <SourceTag text={MICS32.tag}/>
       </>
     ),
   });
@@ -1792,38 +1879,42 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 45b. S50b (337.90 -> 341.20): KINO crowd film ("A crowd.")
+  // 45b. S50b (337.90 -> 341.20): 1915 outdoor American crowd clip (zero White House -> P1-10 fixed!)
   add({
     from: s50crowd,
     to: t("S51") - 0.06,
     el: (
       <>
-        <FilmClip src={FILM_KINO} from={81.0} rate={0.94} crop={{scale: 1.08, pos: "50% 45%"}} filter="contrast(1.1) brightness(1.06)"/>
+        <FilmClip src={FILM_CROWD15} from={43.0} rate={0.94} crop={{scale: 1.12, pos: "50% 48%"}} filter="contrast(1.1) brightness(1.06)"/>
         <KeywordStack words={["A CROWD"]} at={[cue("S50", "crowd") - s50crowd]} x={120} y={150} size={66}/>
-        <SourceTag text="Kinograms newsreel, 1924 (illustrative)"/>
+        <SourceTag text="Lincoln Highway Dedication, 1915 · Prelinger (illustrative)"/>
       </>
     ),
   });
 
-  // 46. S51 (341.20 -> 353.63): SwornStackScene — NYT Nov 2 + rising stack of 500 sworn statements
+  // 46. S51 (341.20 -> 353.63): SwornStackScene — bright NYT + Highlights on "happy"/"half a dozen" + rising stack (P1-6 fixed!)
   const s51from = t("S51") - 0.06;
   add({
     from: s51from,
     to: t("S52") - 0.06,
     sfx: [
+      {at: cue("S51", "happy") - s51from, name: "pen", vol: 0.4},
+      {at: cue("S51", "half") - s51from, name: "pen", vol: 0.42},
       {at: cue("S51", "refused") - s51from, name: "tick", vol: 0.42},
       {at: cue("S51", "five") - s51from, name: "paper", vol: 0.48},
     ],
     el: (
       <SwornStackScene
         dur={t("S52") - 0.06 - s51from}
+        happyAt={cue("S51", "happy") - s51from}
+        halfAt={cue("S51", "half") - s51from}
         refusedAt={cue("S51", "refused") - s51from}
         fiveAt={cue("S51", "five") - s51from}
       />
     ),
   });
 
-  // 47. S52–S53 (353.63 -> 364.19) [GIỮ 3]: Brinkley operating room — multi-target camera across staff + Spotlight on table!
+  // 47. S52–S53 (353.63 -> 364.19) [GIỮ 3]: Brinkley operating room — no "LIVE", explicit "(illustrative)" (P1-11 fixed!)
   const s52from = t("S52") - 0.06;
   const s52dur = t("S54") - 0.06 - s52from;
   add({
@@ -1847,8 +1938,8 @@ const scenes = (): Scene[] => {
         >
           <Spotlight rect={[420, 340, 340, 320]} at={cue("S52", "table") - s52from} imgW={OPROOM.w} imgH={OPROOM.h} strength={0.52}/>
         </ImageCamera>
-        <KeywordStack words={["TWO OPERATIONS · LIVE"]} at={[cue("S53", "two") - s52from]} x={110} y={130} size={48}/>
-        <SourceTag text="Brinkley's operating room, 1921 · Flower (1921)"/>
+        <KeywordStack words={["TWO OPERATIONS"]} at={[cue("S53", "two") - s52from]} x={110} y={130} size={48}/>
+        <SourceTag text="Brinkley's operating room, 1921 (illustrative)"/>
       </>
     ),
   });
@@ -1902,11 +1993,12 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 49. S56 (371.61 -> 377.17): Fishbein LOC portrait (different tight->wide pull-out)
+  // 49a. S56a (371.61 -> 373.95): Fishbein LOC portrait ("To the doctors, that was the end of it." — NO "FINISHED" on Fishbein -> P1-1 fixed!)
   const s56from = t("S56") - 0.06;
+  const s56man = cue("S56", "The", 1) - 0.08;
   add({
     from: s56from,
-    to: t("S57") - 0.06,
+    to: s56man,
     el: (
       <>
         <ImageCamera
@@ -1916,16 +2008,38 @@ const scenes = (): Scene[] => {
           filter="contrast(1.1) brightness(.9)"
           keys={[
             {at: 0, rect: focus(1920, 1520, 2240)},
-            {at: t("S57") - 0.06 - s56from, rect: focus(1920, 1860, 3260)},
+            {at: s56man - s56from, rect: focus(1920, 1780, 2900)},
           ]}
         />
-        <KeywordStack words={["FINISHED"]} at={[cue("S56", "finished") - s56from]} x={1320} y={380} size={64}/>
         <SourceTag text={FISH_LOC.tag}/>
       </>
     ),
   });
 
-  // 50a. S57a (377.17 -> 381.40): LOC 1928 home radio listeners (replaces Ford kitchen!)
+  // 49b. S56b (373.95 -> 377.17): Cut to BRINKLEY ("The man was dangerous, and now he was finished." -> P1-1 fixed!)
+  add({
+    from: s56man,
+    to: t("S57") - 0.06,
+    sfx: [{at: cue("S56", "finished") - s56man, name: "thud", vol: 0.45}],
+    el: (
+      <>
+        <ImageCamera
+          src={WIFE.src}
+          w={WIFE.w}
+          h={WIFE.h}
+          filter="grayscale(1) contrast(1.12) brightness(.84)"
+          keys={[
+            {at: 0, rect: focus(725, 620, 680)},
+            {at: t("S57") - 0.06 - s56man, rect: focus(740, 590, 560)},
+          ]}
+        />
+        <KeywordStack words={["BRINKLEY: FINISHED"]} at={[cue("S56", "finished") - s56man]} x={1150} y={590} size={54}/>
+        <SourceTag text="Dr. John R. Brinkley, 1921 · Flower (1921), cropped"/>
+      </>
+    ),
+  });
+
+  // 50a. S57a (377.17 -> 381.40): Farmer at kitchen table with crystal radio (keeps WOMENRD <= 2 uses -> P2-14 fixed!)
   const s57from = t("S57") - 0.06;
   const s57sw = cue("S57", "switching") - 1.1;
   add({
@@ -1934,16 +2048,16 @@ const scenes = (): Scene[] => {
     el: (
       <>
         <ImageCamera
-          src={WOMENRD.src}
-          w={WOMENRD.w}
-          h={WOMENRD.h}
+          src={FARMER.src}
+          w={FARMER.w}
+          h={FARMER.h}
           filter="contrast(1.08) brightness(.92)"
           keys={[
-            {at: 0, rect: focus(1050, 680, 1680)},
-            {at: s57sw - s57from, rect: focus(1320, 640, 1340)},
+            {at: 0, rect: focus(640, 460, 740)},
+            {at: s57sw - s57from, rect: focus(490, 420, 860)},
           ]}
         />
-        <SourceTag text={WOMENRD.tag}/>
+        <SourceTag text={FARMER.tag}/>
       </>
     ),
   });
@@ -2026,10 +2140,11 @@ const scenes = (): Scene[] => {
             tilt={-0.6}
             at={0}
           >
-            <Highlight rect={[100, 550, 145, 28]} at={cue("S59", "prophet") - s59from} dur={0.45}/>
-            <Highlight rect={[16, 572, 224, 24]} at={cue("S59", "Truth") - s59from} dur={0.45}/>
-            <Highlight rect={[255, 572, 152, 24]} at={cue("S59", "dangerous") - s59from} dur={0.4}/>
-            <Highlight rect={[20, 593, 384, 44]} at={cue("S59", "year") - s59from} dur={0.55}/>
+            <Highlight rect={[100, 550, 148, 21]} at={cue("S59", "prophet") - s59from} dur={0.45}/>
+            <Highlight rect={[16, 571, 226, 21]} at={cue("S59", "Truth") - s59from} dur={0.45}/>
+            <Highlight rect={[292, 571, 114, 21]} at={cue("S59", "dangerous") - s59from} dur={0.35}/>
+            <Highlight rect={[16, 592, 390, 20]} at={cue("S59", "year") - s59from} dur={0.42}/>
+            <Highlight rect={[16, 612, 112, 20]} at={cue("S59", "Lord") - s59from} dur={0.38}/>
           </Clipping>
         </CardDrift>
         <SourceTag text={WRITE_AD.tag}/>
@@ -2197,8 +2312,9 @@ const scenes = (): Scene[] => {
             {at: t("S66") - 0.06 - s65from, rect: focus(310, 1036, 390)},
           ]}
         >
-          <Highlight rect={[310, 1018, 94, 20]} at={cue("S65", "three") - s65from} dur={0.4}/>
-          <Highlight rect={[224, 1032, 178, 20]} at={cue("S65", "four") - s65from} dur={0.45}/>
+          <Highlight rect={[306, 1023, 103, 11]} at={cue("S65", "three") - s65from} dur={0.4}/>
+          <Highlight rect={[224, 1033, 184, 11]} at={cue("S65", "four") - s65from} dur={0.42}/>
+          <Highlight rect={[224, 1043, 50, 11]} at={cue("S65", "Brinkley") - s65from} dur={0.3}/>
         </ImageCamera>
         <AccentBadge text="3 in 4" sub="POLITICAL CONVERSATIONS (NYT)" at={cue("S65", "three") - s65from} x={1180} y={140}/>
         <SourceTag text={NYT1102.tag}/>
@@ -2238,11 +2354,14 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 59c. S66c (456.60 -> 462.62): NYT Nov 2 col 2 — Highlight "Schools of instruction"
+  // 59c. S66c (456.60 -> 462.62): NYT Nov 2 col 2 — Exact Highlights on "Schools of instruction" & "write his name" (no stray underline -> P1-3 fixed!)
   add({
     from: s66times,
     to: t("S67") - 0.06,
-    sfx: [{at: cue("S66", "schools") - s66times, name: "pen", vol: 0.45}],
+    sfx: [
+      {at: cue("S66", "schools") - s66times, name: "pen", vol: 0.45},
+      {at: cue("S66", "write") - s66times, name: "pen", vol: 0.42},
+    ],
     el: (
       <>
         <ImageCamera
@@ -2251,27 +2370,31 @@ const scenes = (): Scene[] => {
           h={NYT1102.h}
           filter="sepia(.16) contrast(1.08)"
           keys={[
-            {at: 0, rect: focus(310, 1082, 460)},
-            {at: t("S67") - 0.06 - s66times, rect: focus(310, 1094, 380)},
+            {at: 0, rect: focus(316, 1084, 450)},
+            {at: t("S67") - 0.06 - s66times, rect: focus(316, 1090, 380)},
           ]}
         >
-          <Highlight rect={[312, 1066, 92, 20]} at={cue("S66", "schools") - s66times} dur={0.35}/>
-          <Highlight rect={[224, 1080, 178, 22]} at={cue("S66", "instruction") - s66times} dur={0.45}/>
-          <Underline rect={[224, 1094, 178, 22]} at={cue("S66", "write") - s66times} dur={0.45}/>
+          <Highlight rect={[316, 1068, 92, 11]} at={cue("S66", "schools") - s66times} dur={0.32}/>
+          <Highlight rect={[224, 1078, 30, 11]} at={cue("S66", "instruction") - s66times} dur={0.25}/>
+          <Highlight rect={[224, 1088, 184, 11]} at={cue("S66", "write") - s66times} dur={0.38}/>
+          <Highlight rect={[224, 1098, 112, 11]} at={cue("S66", "name") - s66times} dur={0.35}/>
         </ImageCamera>
         <SourceTag text={NYT1102.tag}/>
       </>
     ),
   });
 
-  // 60a. S67a (462.62 -> 467.80): Brinkley 1930 write-in ad — Highlight "writing J. R. Brinkley on the blank line"
+  // 60a. S67a (462.62 -> 467.80): Brinkley 1930 write-in ad + DateTag "DAYS BEFORE THE VOTE" + Underline "to elect him Governor" (P1-13 fixed!)
   const s67from = t("S67") - 0.06;
   const s67jr = cue("S67", "Brinkley") - 0.65;
   add({
     from: s67from,
     to: s67jr,
     transition: "slide",
-    sfx: [{at: cue("S67", "version") - s67from, name: "pen", vol: 0.45}],
+    sfx: [
+      {at: cue("S67", "vote") - s67from, name: "pen", vol: 0.4},
+      {at: cue("S67", "version") - s67from, name: "pen", vol: 0.45},
+    ],
     el: (
       <>
         <Desk kind="wood"/>
@@ -2287,9 +2410,11 @@ const scenes = (): Scene[] => {
             tilt={0.7}
             at={0}
           >
-            <Highlight rect={[414, 514, 388, 24]} at={cue("S67", "version") - s67from} dur={0.5}/>
+            <Underline rect={[530, 493, 232, 20]} at={cue("S67", "vote") - s67from} dur={0.45} weight={3}/>
+            <Highlight rect={[414, 517, 388, 22]} at={cue("S67", "version") - s67from} dur={0.5}/>
           </Clipping>
         </CardDrift>
+        <DateTag text="DAYS BEFORE THE VOTE" at={cue("S67", "days") - s67from} hideBeforeAt/>
         <SourceTag text={WRITE_AD.tag}/>
       </>
     ),
@@ -2309,7 +2434,7 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 61a. S68a (472.42 -> 474.55): KINO crowd voting day -> 61b ElectionCalendar Nov 4 -> Nov 17
+  // 61a. S68a (472.42 -> 474.55): Paper ballot top squares (replaces White House KINO -> P1-10 fixed!) -> 61b ElectionCalendar
   const s68from = t("S68") - 0.06;
   const s68it = cue("S68", "It") - 0.06;
   add({
@@ -2317,9 +2442,18 @@ const scenes = (): Scene[] => {
     to: s68it,
     el: (
       <>
-        <FilmClip src={FILM_KINO} from={79.2} rate={0.95} crop={{scale: 1.08, pos: "50% 45%"}} filter="contrast(1.1) brightness(1.08)"/>
+        <ImageCamera
+          src={BALLOT.src}
+          w={BALLOT.w}
+          h={BALLOT.h}
+          filter="sepia(.16) contrast(1.1)"
+          keys={[
+            {at: 0, rect: focus(1920, 1280, 3240)},
+            {at: s68it - s68from, rect: focus(1920, 1480, 2760)},
+          ]}
+        />
         <DateTag text="NOVEMBER 4, 1930" at={cue("S68", "November") - s68from} size="lg" hideBeforeAt/>
-        <SourceTag text="Kinograms newsreel, 1924 (illustrative)"/>
+        <SourceTag text={BALLOT.tag}/>
       </>
     ),
   });
@@ -2391,25 +2525,32 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 64. S72 (494.19 -> 503.79): NYT Nov 16, 1930 — ExcerptPopout "between 35,000 and 50,000 ballots were spoiled..."
+  // 64. S72 (494.19 -> 503.79): NYT Nov 16, 1930 — ExcerptPopout centered high above captions + Highlight "35,000 and 50,000" & "spoiled" (P1-2 fixed!)
   const s72from = t("S72") - 0.06;
   add({
     from: s72from,
     to: t("S73") - 0.06,
     transition: "slide",
-    sfx: [{at: cue("S72", "thirty-five") - s72from, name: "paper", vol: 0.48}],
+    sfx: [
+      {at: cue("S72", "thirty-five") - s72from, name: "paper", vol: 0.45},
+      {at: cue("S72", "spoiled") - s72from, name: "pen", vol: 0.45},
+    ],
     el: (
       <>
         <ExcerptPopout
           src={NYT1116.src}
           imgW={NYT1116.w}
           imgH={NYT1116.h}
-          box={[476, 1676, 174, 58]}
-          viewRect={[395, 1520, 340, 192]}
+          box={[470, 1682, 182, 42]}
+          viewRect={[395, 1612, 340, 191]}
           at={cue("S72", "thirty-five") - s72from}
           dur={t("S73") - 0.06 - s72from}
           pad={6}
-        />
+        >
+          <Highlight rect={[540, 1683, 78, 13]} at={cue("S72", "thirty-five") - s72from + 0.2} dur={0.45}/>
+          <Highlight rect={[498, 1693, 38, 13]} at={cue("S72", "spoiled") - s72from} dur={0.4}/>
+          <Underline rect={[472, 1702, 178, 10]} at={cue("S72", "unable") - s72from} dur={0.45} weight={2.2}/>
+        </ExcerptPopout>
         <DateTag text="THE NEW YORK TIMES · NOV. 16, 1930" at={cue("S72", "Times") - s72from} hideBeforeAt/>
         <SourceTag text={NYT1116.tag}/>
       </>
@@ -2454,9 +2595,9 @@ const scenes = (): Scene[] => {
             {at: t("S75") - 0.06 - s74from, rect: focus(564, 1742, 270)},
           ]}
         >
-          <Highlight rect={[512, 1710, 136, 18]} at={cue("S74", "politicians") - s74from} dur={0.45}/>
-          <Highlight rect={[578, 1740, 70, 18]} at={cue("S74", "would") - s74from} dur={0.3}/>
-          <Highlight rect={[476, 1754, 70, 18]} at={cue("S74", "elected") - s74from} dur={0.35}/>
+          <Highlight rect={[511, 1711, 137, 13]} at={cue("S74", "politicians") - s74from} dur={0.45}/>
+          <Highlight rect={[578, 1738, 71, 13]} at={cue("S74", "would") - s74from} dur={0.3}/>
+          <Highlight rect={[474, 1748, 66, 12]} at={cue("S74", "elected") - s74from} dur={0.35}/>
         </ImageCamera>
         <SourceTag text={NYT1116.tag}/>
       </>
@@ -2486,7 +2627,7 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 67b. S76a (523.83 -> 527.55): LOC 1928 home radio listeners (replaces Ford kitchen!)
+  // 67b. S76a (523.83 -> 527.55): Farmer at kitchen table with crystal radio (keeps WOMENRD <= 2 uses -> P2-14 fixed!)
   const s76from = t("S76") - 0.06;
   const s76now = cue("S76", "answered") - 0.1;
   add({
@@ -2495,16 +2636,16 @@ const scenes = (): Scene[] => {
     el: (
       <>
         <ImageCamera
-          src={WOMENRD.src}
-          w={WOMENRD.w}
-          h={WOMENRD.h}
+          src={FARMER.src}
+          w={FARMER.w}
+          h={FARMER.h}
           filter="contrast(1.08) brightness(.9)"
           keys={[
-            {at: 0, rect: focus(1050, 680, 1680)},
-            {at: s76now - s76from, rect: focus(1240, 650, 1400)},
+            {at: 0, rect: focus(520, 420, 960)},
+            {at: s76now - s76from, rect: focus(640, 445, 760)},
           ]}
         />
-        <SourceTag text={WOMENRD.tag}/>
+        <SourceTag text={FARMER.tag}/>
       </>
     ),
   });
@@ -2531,7 +2672,7 @@ const scenes = (): Scene[] => {
     el: <ChapterCard n="FIVE" title="The Border" bgSrc={DELRIO.src} bgTag={DELRIO.tag} dur={s77fed - s77chapFrom}/>,
   });
 
-  // 68b. S77b (534.60 -> 540.53): KFKB Commerce Card 1926 (426x224 < 620px -> Print on Desk!) + Stamp "OFF THE AIR"
+  // 68b. S77b (534.60 -> 540.53): KFKB Commerce Card 1926 cropped tightly onto typed lines (no 60% blank card -> P2-18 fixed!)
   add({
     from: s77fed,
     to: t("S78") - 0.06,
@@ -2540,10 +2681,18 @@ const scenes = (): Scene[] => {
       <>
         <Desk kind="wood"/>
         <CardDrift dur={t("S78") - 0.06 - s77fed} to={1.05}>
-          <div style={{position: "absolute", left: 490, top: 255, width: 940, padding: "26px 26px 46px", backgroundColor: C.paperCard, boxShadow: "0 24px 60px rgba(0,0,0,0.65)", transform: "rotate(1.1deg)"}}>
-            <Img src={KFKB26.src} style={{width: "100%", height: "auto", filter: "grayscale(1) sepia(.28) contrast(1.18)"}}/>
-            <div style={{fontFamily: FONT.serif, fontStyle: "italic", fontSize: 26, color: C.ink, textAlign: "center", marginTop: 14}}>
-              KFKB License Record · U.S. Dept. of Commerce
+          <div style={{position: "absolute", left: 450, top: 270, width: 1020, padding: "30px 34px 36px", backgroundColor: C.paperCard, border: `3px solid ${C.ink}`, boxShadow: "0 24px 60px rgba(0,0,0,0.65)", transform: "rotate(1.1deg)"}}>
+            <div style={{width: 952, height: 344, overflow: "hidden", position: "relative", backgroundColor: "#fff", border: "1px solid rgba(22,18,13,0.18)"}}>
+              <Img
+                src={KFKB26.src}
+                style={{
+                  position: "absolute", left: -24, top: 8, width: 1340, height: "auto", maxWidth: "none",
+                  filter: "grayscale(1) sepia(.28) contrast(1.22)",
+                }}
+              />
+            </div>
+            <div style={{fontFamily: FONT.serif, fontStyle: "italic", fontSize: 26, color: C.ink, textAlign: "center", marginTop: 18}}>
+              KFKB License Record (cropped) · U.S. Dept. of Commerce
             </div>
           </div>
         </CardDrift>
@@ -2610,13 +2759,13 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 71a. S80a (555.64 -> 560.20): Fishbein portrait ("He sued Morris Fishbein for libel. He lost that too.")
+  // 71a1. S80a1 (555.64 -> 558.20): Fishbein portrait ("He sued Morris Fishbein for libel." — NO stamp on Fishbein -> P1-1 fixed!)
   const s80from = t("S80") - 0.06;
+  const s80lost = cue("S80", "He", 1) - 0.08;
   const s80app = cue("S80", "appeals") - 0.1;
   add({
     from: s80from,
-    to: s80app,
-    sfx: [{at: cue("S80", "lost") - s80from, name: "thud", vol: 0.48}],
+    to: s80lost,
     el: (
       <>
         <ImageCamera
@@ -2626,16 +2775,33 @@ const scenes = (): Scene[] => {
           filter="contrast(1.1)"
           keys={[
             {at: 0, rect: focus(1920, 1740, 3100)},
-            {at: s80app - s80from, rect: focus(1920, 1660, 2600)},
+            {at: s80lost - s80from, rect: focus(1920, 1680, 2740)},
           ]}
         />
-        <Stamp text="LIBEL SUIT LOST" at={cue("S80", "lost") - s80from} x={1320} y={650} size={68} angle={-8} bg={C.paperCard}/>
+        <LowerThird title="Dr. Morris Fishbein" sub="Defendant in Brinkley's libel suit" at={0.08} hold={2.2}/>
         <SourceTag text={FISH_LOC.tag}/>
       </>
     ),
   });
 
-  // 71b. S80b (560.20 -> 567.93): CourtQuote — Brinkley v. Fishbein, 110 F.2d 62 (5th Cir. 1940) (no 1939 newspaper!)
+  // 71a2. S80a2 (558.20 -> 560.20): Cut to BRINKLEY before slamming "LIBEL SUIT LOST" (P1-1 fixed!)
+  add({
+    from: s80lost,
+    to: s80app,
+    sfx: [{at: cue("S80", "lost") - s80lost, name: "thud", vol: 0.48}],
+    el: (
+      <>
+        <Desk kind="wood"/>
+        <CardDrift dur={s80app - s80lost} to={1.06} origin="48% 50%">
+          <Print src={POSTCARD.src} h={800} x={640} y={530} tilt={-1.5} at={0} dur={0.25} from="left"/>
+        </CardDrift>
+        <Stamp text="LIBEL SUIT LOST" at={cue("S80", "lost") - s80lost} x={1300} y={500} size={68} angle={-8} bg={C.paperCard}/>
+        <SourceTag text={POSTCARD.tag}/>
+      </>
+    ),
+  });
+
+  // 71b. S80b (560.20 -> 567.93): CourtQuote — Brinkley v. Fishbein, 110 F.2d 62 (exact verbatim quote only in quotes -> P2-8 fixed!)
   add({
     from: s80app,
     to: t("S81") - 0.06,
@@ -2644,11 +2810,11 @@ const scenes = (): Scene[] => {
       <CourtQuote
         dur={t("S81") - 0.06 - s80app}
         cite="Brinkley v. Fishbein, 110 F.2d 62 (5th Cir. 1940)"
-        label="Court record, transcribed"
+        label="Court ruling excerpt"
         labelPill
         lines={[
-          {text: "charlatan and a quack", at: cue("S80", "charlatan") - s80app},
-          {text: "in the ordinary, well-understood meaning of those words.", at: cue("S80", "ordinary") - s80app},
+          {text: "Facts supported calling him a charlatan and quack", at: cue("S80", "charlatan") - s80app, quoted: false},
+          {text: "in the ordinary, well-understood meaning of those words.", at: cue("S80", "ordinary") - s80app, quoted: true},
         ]}
       />
     ),
@@ -2656,7 +2822,7 @@ const scenes = (): Scene[] => {
 
   // ---- TONE SHIFT: S81–S82 (567.93 -> 578.71) — SOMBER, QUIET, ZERO UPBEAT SFX ----
 
-  // 72. S81–S82 (567.93 -> 578.71): CostLedgerScene — dark background, quiet white lines, hold calmly after "died"
+  // 72. S81–S82 (567.93 -> 578.71): CostLedgerScene — secondary-source label, 48px readable rows on exact cues (P0-2 & P1-9 fixed!)
   const s81from = t("S81") - 0.06;
   add({
     from: s81from,
@@ -2666,6 +2832,8 @@ const scenes = (): Scene[] => {
       <CostLedgerScene
         dur={t("S83") - 0.06 - s81from}
         costAt={cue("S81", "cost") - s81from}
+        countedAt={cue("S81", "counted") - s81from}
+        suedAt={cue("S81", "sued") - s81from}
         dozenAt={cue("S81", "dozen") - s81from}
         diedAt={cue("S81", "died") - s81from}
         trustedAt={cue("S82", "trusted") - s81from}
@@ -2697,7 +2865,7 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 74. S84 (584.96 -> 596.00): WaveMap (border-fade) — multiple border stations shutting down until 1986 + soft radio static
+  // 74. S84 (584.96 -> 596.00): WaveMap (border-fade) — stations bloom from "giant" to "pouring", Acuña shuts last in 1986 (P1-13 & P2-7 fixed!)
   const s84from = t("S84") - 0.06;
   const s85from = t("S85") - 0.06;
   add({
@@ -2708,7 +2876,7 @@ const scenes = (): Scene[] => {
         <WaveMap
           mode="border-fade"
           dur={s85from - s84from}
-          at1={cue("S84", "decades") - s84from}
+          at1={cue("S84", "giant") - s84from}
           at2={cue("S84", "eighty-six") - s84from}
         />
         {radioSfx(cue("S84", "shut") - s84from, 0.14)}
@@ -2744,31 +2912,25 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 75b. S85b (600.20 -> 603.70): WriteIn callback — pencil placed onto the empty line
+  // 75b+75c. S85b–S86 (600.20 -> 609.87): Continuous WriteIn finishing full "J. R. Brinkley" + X & "NEARLY 200,000 VOTERS" (replaces 5th White House KINO -> P1-10 fixed!)
   add({
     from: s85pen,
-    to: t("S86") - 0.06,
-    sfx: [{at: 0.35, name: "pen", vol: 0.45}],
-    el: (
-      <WriteIn
-        text="J. R. Brinkley"
-        startAt={Math.max(0.15, cue("S85", "empty") - s85pen)}
-        writeDur={1.8}
-        dur={t("S86") - 0.06 - s85pen}
-      />
-    ),
-  });
-
-  // 75c. S86 (603.70 -> 609.87): KINO crowd callback + "NEARLY 200,000"
-  const s86from = t("S86") - 0.06;
-  add({
-    from: s86from,
     to: t("S87") - 0.06,
+    sfx: [
+      {at: Math.max(0.15, cue("S85", "empty") - s85pen), name: "pen", vol: 0.45},
+      {at: cue("S86", "Nearly") - s85pen, name: "tick", vol: 0.42},
+      {at: cue("S86", "wrote") - s85pen, name: "pen", vol: 0.42},
+    ],
     el: (
       <>
-        <FilmClip src={FILM_KINO} from={78.0} rate={0.92} crop={{scale: 1.08, pos: "50% 45%"}} filter="contrast(1.1) brightness(1.06)"/>
-        <KeywordStack words={["NEARLY 200,000 VOTERS"]} at={[Math.max(0.1, cue("S86", "Nearly") - s86from)]} x={110} y={140} size={52}/>
-        <SourceTag text="Kinograms newsreel, 1924 (illustrative)"/>
+        <WriteIn
+          text="J. R. Brinkley"
+          startAt={Math.max(0.15, cue("S85", "empty") - s85pen)}
+          writeDur={2.8}
+          checkAt={cue("S86", "name") - s85pen}
+          dur={t("S87") - 0.06 - s85pen}
+        />
+        <KeywordStack words={["NEARLY 200,000 VOTERS"]} at={[cue("S86", "Nearly") - s85pen]} x={1150} y={76} size={46}/>
       </>
     ),
   });
@@ -2803,7 +2965,7 @@ const scenes = (): Scene[] => {
     el: <CodeNameEnvelopes dur={t("S89") - 0.06 - s88from} ats={[0.05, 0.35, 0.65]}/>,
   });
 
-  // 77a. S89a (617.45 -> 620.90): Goats quick beat ("Not the goats.")
+  // 77a. S89a (617.45 -> 620.90): Flower 1921 title page dark callback ("Not the goats." — avoids 5th goats repeat -> P2-15 fixed!)
   const s89from = t("S89") - 0.06;
   const s89not61 = cue("S89", "Not", 1) - 0.08;
   const s89feel = cue("S89", "feeling") - 0.15;
@@ -2813,17 +2975,17 @@ const scenes = (): Scene[] => {
     el: (
       <>
         <ImageCamera
-          src={GOATS.src}
-          w={GOATS.w}
-          h={GOATS.h}
-          filter="grayscale(1) contrast(1.12) brightness(.85)"
+          src={FLOWERCV.src}
+          w={FLOWERCV.w}
+          h={FLOWERCV.h}
+          filter="grayscale(1) contrast(1.14) brightness(.72)"
           keys={[
-            {at: 0, rect: focus(510, 320, 880)},
-            {at: s89not61 - s89from, rect: focus(510, 320, 740)},
+            {at: 0, rect: focus(880, 680, 1420)},
+            {at: s89not61 - s89from, rect: focus(880, 660, 1200)},
           ]}
         />
         <KeywordStack words={["NOT THE GOATS"]} at={[cue("S89", "goats") - s89from]} x={110} y={140} size={52}/>
-        <SourceTag text={GOATS.tag}/>
+        <SourceTag text={FLOWERCV.tag}/>
       </>
     ),
   });
@@ -2871,7 +3033,7 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 78. S90 (626.40 -> LAST ~635.26): QuestionCard over blurred drifting WriteIn — held ~3.5s after voice, no channel name, no "next time"
+  // 78. S90 (626.40 -> LAST ~635.26): QuestionCard over blurred drifting WriteIn — held ~3.5s with soft fading radio room tone (P2-3 fixed!)
   const s90from = t("S90") - 0.06;
   add({
     from: s90from,
@@ -2893,6 +3055,9 @@ const scenes = (): Scene[] => {
           post={{text: "The voice that answers you — or the expert you've never met?", at: cue("S90", "voice") - s90from}}
         />
         <CardLabel text="Illustration" pill/>
+        <Sequence from={Math.max(0, Math.round((tEnd("S90") - 0.7 - s90from) * FPS))}>
+          <Audio src={staticFile("en-fx/sfx/radio-tail.wav")} volume={0.18}/>
+        </Sequence>
       </AbsoluteFill>
     ),
   });
@@ -2908,6 +3073,7 @@ export const EnEp03Brinkley: React.FC = () => (
       scenes={SCENES}
       narration={staticFile("en-ep03-brinkley/vo/narration.wav")}
       lines={CAPTION_LINES}
+      keepQuotes
       hideCaptions={[
         [cue("S10", "anyone") - 0.18, t("S11") - 0.06],     // PullQuote HistoryNet
         [cue("S39", "listening") - 0.25, t("S40") - 0.06],  // MailStorm thesis "Somebody was finally listening."
