@@ -1,4 +1,4 @@
-// EN-EP03: "Why Kansas Almost Elected a Goat Gland Doctor" (Dr. John R. Brinkley) — Full v2 (T-EN41).
+// EN-EP03: "Why Kansas Almost Elected a Goat Gland Doctor" (Dr. John R. Brinkley) — Full v3 (T-EN42).
 // Covers all 78 shotlist scenes / 90 narration lines (S01–S90, ~10:35).
 // Narration: George via ElevenLabs (`public/en-ep03-brinkley/vo/narration.wav` + `timing.json`).
 // Visuals: verified public-domain scans, photos, NARA/Prelinger films, real PD maps, and labelled illustrations.
@@ -69,20 +69,19 @@ const CAPTION_LINES: Line[] = LINES.flatMap((l) => {
 
 // ---- verified image & film assets (measured px) ------------------------
 const BALLOT   = {src: raw("context/ballot-1920-dpla.jpg"), w: 3840, h: 8007, tag: "1920 sample ballot · DPLA (illustrative)"};
-const FRESDAHL = {src: raw("context/mrs-fresdahl-ballot.jpg"), w: 3781, h: 2816, tag: "Voter marking paper ballot, c. 1920s · Wikimedia Commons (illustrative)"};
 const TRIB0918 = {src: raw("newspapers/chicago-tribune-1930-09-18-license-revoked.jpg"), w: 1811, h: 2314, tag: "Chicago Daily Tribune, Sept. 18, 1930"};
 const BAIN     = {src: raw("brinkley/brinkley-portrait-loc-bain.jpg"), w: 3840, h: 5232, tag: "Dr. J. R. Brinkley · Bain News Service / Library of Congress"};
 const GOATS    = {src: raw("brinkley/brinkley-toggenburg-goats-1921.jpg"), w: 990, h: 591, tag: "Toggenburg goats, Milford, Kansas · Flower (1921)"};
-const FARMER   = {src: raw("radio/farmer-crystal-radio-1922.jpg"), w: 1054, h: 822, tag: "Farmer with crystal radio, c. 1922 · USDA (illustrative)"};
+const FARMER   = {src: raw("radio/farmer-crystal-radio-1922.jpg"), w: 1054, h: 822, tag: "Farmer with crystal radio, 1922 · The Complete Radio Book (illustrative)"};
 const WOMENRD  = {src: raw("radio/women-listening-radio-1928-loc.jpg"), w: 1920, h: 1487, tag: "Listening to radio at home, 1928 · Library of Congress (illustrative)"};
 const BENWOOD  = {src: raw("radio/benwood-radio-studio-1922.jpg"), w: 584, h: 437, tag: "Radio studio, 1922 · Wikimedia Commons (illustrative)"};
-const ANNST    = {src: raw("radio/radio-announcing-studio-1927.jpg"), w: 3840, h: 2559, tag: "Radio announcing studio, c. 1927 · Flickr Commons (illustrative)"};
-const MICS32   = {src: raw("radio/radio-studio-microphones-1932.jpg"), w: 3840, h: 2339, tag: "Broadcast microphones, c. 1932 · Flickr Commons (illustrative)"};
+const RADIO29  = {src: raw("radio/radio-broadcasters-1929-loc.jpg"), w: 3840, h: 3054, tag: "AT&T radio broadcasters, Feb. 1929 · Library of Congress (illustrative)"};
+const MIC25    = {src: raw("radio/radio-microphone-1925-bain.jpg"), w: 3840, h: 5313, tag: "Broadcast microphone, 1925 · Bain News Service / Library of Congress (illustrative)"};
 const OPROOM   = {src: raw("brinkley/brinkley-operating-room-1921.jpg"), w: 988, h: 790, tag: "Brinkley Hospital operating room, 1921 · Flower (1921)"};
 const P1922    = {src: raw("brinkley/brinkley-portrait-1922.jpg"), w: 610, h: 969, tag: "Dr. John R. Brinkley · The Brinkley Operation (1922)"};
-const POSTCARD = {src: raw("brinkley/brinkley-postcard-milford.jpg"), w: 2226, h: 3138, tag: "J. R. Brinkley, M.D., Milford, Kansas, c. 1920s · Wikimedia Commons"};
+const POSTCARD = {src: raw("brinkley/brinkley-postcard-milford.jpg"), w: 2226, h: 3138, tag: "J. R. Brinkley, M.D., Milford, Kansas · Flower (c. 1921) / NLM"};
 const WIFE     = {src: raw("brinkley/brinkley-and-wife-1921.jpg"), w: 1186, h: 1800, tag: "Dr. & Mrs. John R. Brinkley, 1921 · Flower (1921)"};
-const HOSPITAL = {src: raw("brinkley/brinkley-hospital-milford.jpg"), w: 3139, h: 2261, tag: "Brinkley Hospital, Milford, Kansas, c. 1920s · Wikimedia Commons"};
+const HOSPITAL = {src: raw("brinkley/brinkley-hospital-milford.jpg"), w: 3139, h: 2261, tag: "Brinkley Hospital, Milford, Kansas · Flower (c. 1921) / NLM"};
 const BABY20   = {src: raw("brinkley/first-goat-gland-baby-1920.png"), w: 733, h: 716, tag: "Newspaper clipping, Feb. 20, 1920 · Wikimedia Commons"};
 const RD_INTRO = {src: raw("brinkley/radio-digest-1930-introducing-brinkley.jpg"), w: 2771, h: 3968, tag: "Radio Digest, 1930, p. 73 · Internet Archive"};
 const FLOWER32 = {src: raw("docs/flower-1921-billy-page.jpg"), w: 1762, h: 2584, tag: "Sydney B. Flower, The Goat-Gland Transplantation (1921), p. 32"};
@@ -105,8 +104,8 @@ const ADAMS_RX = {src: raw("context/adams-drug-store-1915.jpg"), w: 2068, h: 149
 const AMMED_RX = {src: raw("context/american-medicine-co-1920.jpg"), w: 1900, h: 1552, tag: "American Medicine Co., 1920 · Wikimedia Commons (illustrative)"};
 const DELRIO   = {src: raw("context/del-rio-texas-1910-1930.jpg"), w: 819, h: 497, tag: "Del Rio, Texas, c. 1910–1930 · Wikimedia Commons"};
 const FISH29   = {src: raw("people/morris-fishbein-1929.png"), w: 333, h: 1357, tag: "Dr. Morris Fishbein, 1929 · Wikimedia Commons"};
-const FISH_LOC = {src: raw("people/morris-fishbein-loc-harris-ewing.jpg"), w: 3840, h: 4768, tag: "Dr. Morris Fishbein · Harris & Ewing / Library of Congress"};
-const WOOD_LOC = {src: raw("people/harry-woodring-loc-harris-ewing.jpg"), w: 3840, h: 4820, tag: "Harry H. Woodring · Harris & Ewing / Library of Congress"};
+const FISH_LOC = {src: raw("people/morris-fishbein-loc-harris-ewing.jpg"), w: 3840, h: 4768, tag: "Dr. Morris Fishbein, c. 1938 · Harris & Ewing / Library of Congress"};
+const WOOD_LOC = {src: raw("people/harry-woodring-loc-harris-ewing.jpg"), w: 3840, h: 4820, tag: "Harry H. Woodring, 1939 · Harris & Ewing / Library of Congress"};
 
 const FILM_KINO    = filmFile("kinograms-newsreel-1924.mp4");
 const FILM_RADIO   = filmFile("radio-communication-1924-nara.mp4");
@@ -174,39 +173,18 @@ const scenes = (): Scene[] => {
   // COLD OPEN (0:00 – 0:29.05, 11 cuts before 30s — ALL 8 P1 & 11 P2 FIXED)
   // ========================================================================
 
-  // 1a. S01a (0.00 -> 2.75): Voter marking paper ballot (replaces White House KINO -> P1-10 fixed!)
-  const s01kansas = cue("S01", "Kansas") - 0.04;
+  // 1. S01 (0.00 -> 5.05): Real PD 1925 Kansas GLO Map zooming live from frame 0 + NOVEMBER 1930 + KANSAS (P0 fixed!)
   add({
     from: 0,
-    to: s01kansas,
-    el: (
-      <>
-        <ImageCamera
-          src={FRESDAHL.src}
-          w={FRESDAHL.w}
-          h={FRESDAHL.h}
-          filter="contrast(1.1) brightness(1.04)"
-          keys={[
-            {at: 0, rect: focus(1890, 1400, 3560)},
-            {at: s01kansas, rect: focus(1980, 1480, 2900)},
-          ]}
-        />
-        <DateTag text="NOVEMBER 1930" at={cue("S01", "November")} size="lg" hideBeforeAt/>
-        <SourceTag text={FRESDAHL.tag}/>
-      </>
-    ),
-  });
-
-  // 1b. S01b (2.75 -> 5.05): Real PD 1925 Kansas GLO Map (P0 & P2-7 fixed!)
-  add({
-    from: s01kansas,
     to: t("S02") - 0.04,
     el: (
       <KansasMapScene
-        dur={t("S02") - 0.04 - s01kansas}
+        dur={t("S02") - 0.04}
         mode="state"
-        titleAt={Math.max(0.04, cue("S01", "Kansas") - s01kansas)}
-        subAt={cue("S01", "governor") - s01kansas}
+        dateText="NOVEMBER 1930"
+        dateAt={cue("S01", "November")}
+        titleAt={cue("S01", "Kansas")}
+        subAt={cue("S01", "governor")}
       />
     ),
   });
@@ -984,7 +962,7 @@ const scenes = (): Scene[] => {
     to: s22in,
     transition: "dip",
     sfx: [{at: 0.1, name: "whoosh", vol: 0.4}],
-    el: <ChapterCard n="TWO" title="The Radio" bgSrc={ANNST.src} bgTag={ANNST.tag} dur={s22in - s22chapFrom}/>,
+    el: <ChapterCard n="TWO" title="The Radio" bgSrc={RADIO29.src} bgTag={RADIO29.tag} dur={s22in - s22chapFrom}/>,
   });
 
   // 22b. S22 (134.05 -> 139.23): KFKB Commerce Card 1923 (424x233 < 620px -> Print on Desk, desaturated archival card!) + radio SFX
@@ -1183,15 +1161,15 @@ const scenes = (): Scene[] => {
           src={FRC_P165.src}
           imgW={FRC_P165.w}
           imgH={FRC_P165.h}
-          box={[192, 1218, 1362, 178]}
+          box={[192, 1218, 1362, 160]}
           viewRect={[80, 1020, 1520, 855]}
           at={cue("S29", "wormy") - s29from}
           dur={t("S30") - 0.06 - s29from}
           pad={16}
         >
-          <Highlight rect={[1355, 1280, 200, 56]} at={cue("S29", "peanut") - s29from} dur={0.35}/>
-          <Highlight rect={[196, 1336, 172, 56]} at={cue("S29", "butter") - s29from} dur={0.35}/>
-          <Highlight rect={[555, 1336, 400, 56]} at={cue("S29", "ninety-four") - s29from} dur={0.45}/>
+          <Highlight rect={[1366, 1278, 188, 52]} at={cue("S29", "peanut") - s29from} dur={0.35}/>
+          <Highlight rect={[196, 1332, 172, 46]} at={cue("S29", "butter") - s29from} dur={0.35}/>
+          <Highlight rect={[574, 1332, 398, 46]} at={cue("S29", "ninety-four") - s29from} dur={0.45}/>
         </ExcerptPopout>
         <AccentBadge text="No. 94" sub="PRESCRIPTION NUMBER" at={cue("S29", "ninety-four") - s29from} x={1320} y={56}/>
         <SourceTag text={FRC_P165.tag}/>
@@ -1476,7 +1454,6 @@ const scenes = (): Scene[] => {
           ]}
         >
           <Highlight rect={[235, 168, 1255, 165]} at={cue("S40", "Radio") - s40from} dur={0.5}/>
-          <Underline rect={[250, 345, 1230, 88]} at={cue("S40", "favorite-station") - s40from} dur={0.45}/>
         </ImageCamera>
         <DateTag text="MAY 1930" at={cue("S40", "May") - s40from} hideBeforeAt/>
         <SourceTag text={RD_MAY.tag}/>
@@ -1484,11 +1461,11 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 37b. S40b (259.60 -> 263.45): Radio Digest May 1930 bottom-left clip-out coupon (no 256,827 spoiler -> P2-12 fixed!)
+  // 37b. S40b (259.60 -> 263.45): Radio Digest May 1930 right column ("heavy ballot-ing", strictly below 256,827 -> P1-1 fixed!)
   add({
     from: s40coup,
     to: s40gold,
-    sfx: [{at: cue("S40", "coupons") - s40coup, name: "paper", vol: 0.42}],
+    sfx: [{at: cue("S40", "coupons") - s40coup, name: "pen", vol: 0.42}],
     el: (
       <>
         <ImageCamera
@@ -1497,12 +1474,12 @@ const scenes = (): Scene[] => {
           h={RD_MAY.h}
           filter="sepia(.12) contrast(1.08)"
           keys={[
-            {at: 0, rect: focus(820, 3250, 1420)},
-            {at: s40gold - s40coup, rect: focus(820, 3360, 1280)},
+            {at: 0, rect: focus(2175, 1530, 1280)},
+            {at: s40gold - s40coup, rect: focus(2175, 1535, 1240)},
           ]}
         >
-          <Highlight rect={[235, 3055, 535, 62]} at={cue("S40", "coupons") - s40coup} dur={0.5}/>
-          <Highlight rect={[340, 3238, 660, 62]} at={cue("S40", "clipped") - s40coup} dur={0.45}/>
+          <Highlight rect={[2405, 1208, 395, 52]} at={cue("S40", "coupons") - s40coup} dur={0.45}/>
+          <Highlight rect={[1568, 1258, 108, 52]} at={cue("S40", "clipped") - s40coup} dur={0.3}/>
         </ImageCamera>
         <SourceTag text={RD_MAY.tag}/>
       </>
@@ -1681,13 +1658,13 @@ const scenes = (): Scene[] => {
           <Route points={[[1275, 818], [1740, 790], [2205, 765]]} at={0.1} dur={1.15} width={9} color={C.red}/>
           <Pin x={2205} y={765} at={Math.max(0.15, cue("S45", "Washington") - s45kfkb)} label="Washington, D.C." size={36} color={C.red}/>
         </ImageCamera>
-        <DateTag text="CALLED TO WASHINGTON" at={0.08} hideBeforeAt/>
+        <DateTag text="CALLED TO WASHINGTON" at={Math.max(0.15, cue("S45", "Washington") - s45kfkb)} hideBeforeAt/>
         <CardLabel text="Illustration · map: Encyclopaedia Britannica (1911)" pill/>
       </>
     ),
   });
 
-  // 41b. S45b (303.20 -> 308.43): Broadcast studio microphones + "KEEP THE LICENSE?" (breaks 3-paper-pages stretch -> P1-3 & P2-13 fixed!)
+  // 41b. S45b (303.20 -> 308.43): Verified 1925 Bain News Service broadcast microphone + "KEEP THE LICENSE?"
   add({
     from: s45frc,
     to: t("S46") - 0.06,
@@ -1695,13 +1672,13 @@ const scenes = (): Scene[] => {
     el: (
       <>
         <ImageCamera
-          src={MICS32.src}
-          w={MICS32.w}
-          h={MICS32.h}
+          src={MIC25.src}
+          w={MIC25.w}
+          h={MIC25.h}
           filter="contrast(1.12) brightness(.84)"
           keys={[
-            {at: 0, rect: focus(1760, 1180, 2900)},
-            {at: t("S46") - 0.06 - s45frc, rect: focus(1860, 1140, 2320)},
+            {at: 0, rect: focus(1880, 1780, 3100)},
+            {at: t("S46") - 0.06 - s45frc, rect: focus(2120, 1520, 2400)},
           ]}
         />
         <KeywordStack
@@ -1714,7 +1691,7 @@ const scenes = (): Scene[] => {
           y={280}
           size={54}
         />
-        <SourceTag text={MICS32.tag}/>
+        <SourceTag text={MIC25.tag}/>
       </>
     ),
   });
@@ -1815,7 +1792,7 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 44. S49 (325.47 -> 333.87): Radio announcing studio 1927 + KeywordStack "APPEALED" -> "STILL ON THE AIR"
+  // 44. S49 (325.47 -> 333.87): Verified 1929 US AT&T radio broadcasters + KeywordStack "APPEALED" -> "STILL ON THE AIR"
   const s49from = t("S49") - 0.06;
   add({
     from: s49from,
@@ -1824,14 +1801,14 @@ const scenes = (): Scene[] => {
     el: (
       <>
         <ImageCamera
-          src={ANNST.src}
-          w={ANNST.w}
-          h={ANNST.h}
-          filter="contrast(1.08) brightness(.88)"
+          src={RADIO29.src}
+          w={RADIO29.w}
+          h={RADIO29.h}
+          filter="contrast(1.08) brightness(.86)"
           keys={[
-            {at: 0, rect: focus(1920, 1280, 3600)},
-            {at: cue("S49", "air") - s49from, rect: focus(1960, 1260, 2900)},
-            {at: t("S50") - 0.06 - s49from, rect: focus(2020, 1250, 2500)},
+            {at: 0, rect: focus(1910, 1490, 3100)},
+            {at: cue("S49", "air") - s49from, rect: focus(1820, 1420, 2600)},
+            {at: t("S50") - 0.06 - s49from, rect: focus(1740, 1380, 2300)},
           ]}
         />
         <KeywordStack
@@ -1845,7 +1822,7 @@ const scenes = (): Scene[] => {
           y={280}
           size={56}
         />
-        <SourceTag text={ANNST.tag}/>
+        <SourceTag text={RADIO29.tag}/>
       </>
     ),
   });
@@ -1879,15 +1856,15 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 45b. S50b (337.90 -> 341.20): 1915 outdoor American crowd clip (zero White House -> P1-10 fixed!)
+  // 45b. S50b (337.90 -> 341.20): 1915 outdoor American crowd clip cropped below highway sign (P2-10 fixed!)
   add({
     from: s50crowd,
     to: t("S51") - 0.06,
     el: (
       <>
-        <FilmClip src={FILM_CROWD15} from={43.0} rate={0.94} crop={{scale: 1.12, pos: "50% 48%"}} filter="contrast(1.1) brightness(1.06)"/>
+        <FilmClip src={FILM_CROWD15} from={43.0} rate={0.94} crop={{scale: 1.25, pos: "50% 100%", origin: "50% 100%"}} filter="contrast(1.1) brightness(1.06)"/>
         <KeywordStack words={["A CROWD"]} at={[cue("S50", "crowd") - s50crowd]} x={120} y={150} size={66}/>
-        <SourceTag text="Lincoln Highway Dedication, 1915 · Prelinger (illustrative)"/>
+        <SourceTag text="Lincoln Highway Dedication, San Francisco, 1915 · Prelinger (illustrative)"/>
       </>
     ),
   });
@@ -2016,7 +1993,7 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 49b. S56b (373.95 -> 377.17): Cut to BRINKLEY ("The man was dangerous, and now he was finished." -> P1-1 fixed!)
+  // 49b. S56b (373.95 -> 377.17): Cut to BRINKLEY solo (crop right, Minnie out, badge below chin -> P2-5 fixed!)
   add({
     from: s56man,
     to: t("S57") - 0.06,
@@ -2029,11 +2006,11 @@ const scenes = (): Scene[] => {
           h={WIFE.h}
           filter="grayscale(1) contrast(1.12) brightness(.84)"
           keys={[
-            {at: 0, rect: focus(725, 620, 680)},
-            {at: t("S57") - 0.06 - s56man, rect: focus(740, 590, 560)},
+            {at: 0, rect: focus(875, 620, 480)},
+            {at: t("S57") - 0.06 - s56man, rect: focus(885, 600, 420)},
           ]}
         />
-        <KeywordStack words={["BRINKLEY: FINISHED"]} at={[cue("S56", "finished") - s56man]} x={1150} y={590} size={54}/>
+        <KeywordStack words={["BRINKLEY: FINISHED"]} at={[cue("S56", "finished") - s56man]} x={1150} y={800} size={54}/>
         <SourceTag text="Dr. John R. Brinkley, 1921 · Flower (1921), cropped"/>
       </>
     ),
@@ -2218,7 +2195,7 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 55. S62 (425.07 -> 427.80): Broadcast studio microphones 1930s push-in ("But Brinkley still had a radio station.")
+  // 55. S62 (425.07 -> 427.80): Verified 1925 Bain News Service broadcast microphone push-in ("But Brinkley still had a radio station.")
   const s62from = t("S62") - 0.06;
   add({
     from: s62from,
@@ -2227,16 +2204,16 @@ const scenes = (): Scene[] => {
     el: (
       <>
         <ImageCamera
-          src={MICS32.src}
-          w={MICS32.w}
-          h={MICS32.h}
+          src={MIC25.src}
+          w={MIC25.w}
+          h={MIC25.h}
           filter="contrast(1.12)"
           keys={[
-            {at: 0, rect: focus(1920, 1180, 3400)},
-            {at: t("S63") - 0.06 - s62from, rect: focus(1960, 1120, 2400)},
+            {at: 0, rect: focus(2420, 1560, 2200)},
+            {at: t("S63") - 0.06 - s62from, rect: focus(2500, 1360, 1500)},
           ]}
         />
-        <SourceTag text={MICS32.tag}/>
+        <SourceTag text={MIC25.tag}/>
       </>
     ),
   });
@@ -2322,35 +2299,27 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 59a. S66a (448.10 -> 453.15): WriteInPractice — writing "J. R. Brinkley" line after line
+  // 59a. S66a (448.10 -> 456.06): WriteInPractice held cleanly to 456.06 (removes 1948 FRESDAHL -> P0 fixed!)
   const s66from = t("S66") - 0.06;
-  const s66school = cue("S66", "back") - 0.12;
   const s66times = cue("S66", "Times") - 0.12;
   add({
     from: s66from,
-    to: s66school,
-    sfx: [{at: cue("S66", "hand") - s66from, name: "pen", vol: 0.45}],
-    el: <WriteInPractice dur={s66school - s66from} startAt={Math.max(0.1, cue("S66", "Every") - s66from)}/>,
-  });
-
-  // 59b. S66b (453.15 -> 456.60): Mrs. Fresdahl marking her paper ballot with pencil
-  add({
-    from: s66school,
     to: s66times,
+    sfx: [
+      {at: cue("S66", "hand") - s66from, name: "pen", vol: 0.45},
+      {at: cue("S66", "Kansas") - s66from, name: "pen", vol: 0.42},
+    ],
     el: (
-      <>
-        <ImageCamera
-          src={FRESDAHL.src}
-          w={FRESDAHL.w}
-          h={FRESDAHL.h}
-          filter="contrast(1.08)"
-          keys={[
-            {at: 0, rect: focus(1890, 1400, 3400)},
-            {at: s66times - s66school, rect: focus(1960, 1480, 2600)},
-          ]}
-        />
-        <SourceTag text={FRESDAHL.tag}/>
-      </>
+      <WriteInPractice
+        dur={s66times - s66from}
+        startAt={Math.max(0.1, cue("S66", "Every") - s66from)}
+        rowAts={[
+          cue("S66", "Every") - s66from,
+          cue("S66", "hand") - s66from,
+          cue("S66", "Kansas") - s66from,
+          cue("S66", "back") - s66from,
+        ]}
+      />
     ),
   });
 
@@ -2810,7 +2779,7 @@ const scenes = (): Scene[] => {
       <CourtQuote
         dur={t("S81") - 0.06 - s80app}
         cite="Brinkley v. Fishbein, 110 F.2d 62 (5th Cir. 1940)"
-        label="Court ruling excerpt"
+        label="Paraphrase and excerpt"
         labelPill
         lines={[
           {text: "Facts supported calling him a charlatan and quack", at: cue("S80", "charlatan") - s80app, quoted: false},
@@ -2912,25 +2881,26 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 75b+75c. S85b–S86 (600.20 -> 609.87): Continuous WriteIn finishing full "J. R. Brinkley" + X & "NEARLY 200,000 VOTERS" (replaces 5th White House KINO -> P1-10 fixed!)
+  // 75b+75c. S85b–S86 (601.45 -> 609.87): Pencil waits on empty line until "wrote" (606.45), badge cleanly at y=20 (P2-1 & P2-2 fixed!)
+  const s86wrote = cue("S86", "wrote") - s85pen;
   add({
     from: s85pen,
     to: t("S87") - 0.06,
     sfx: [
-      {at: Math.max(0.15, cue("S85", "empty") - s85pen), name: "pen", vol: 0.45},
       {at: cue("S86", "Nearly") - s85pen, name: "tick", vol: 0.42},
-      {at: cue("S86", "wrote") - s85pen, name: "pen", vol: 0.42},
+      {at: s86wrote, name: "pen", vol: 0.45},
+      {at: s86wrote + 1.7, name: "pen", vol: 0.42},
     ],
     el: (
       <>
         <WriteIn
           text="J. R. Brinkley"
-          startAt={Math.max(0.15, cue("S85", "empty") - s85pen)}
-          writeDur={2.8}
-          checkAt={cue("S86", "name") - s85pen}
+          startAt={s86wrote}
+          writeDur={1.6}
+          checkAt={s86wrote + 1.7}
           dur={t("S87") - 0.06 - s85pen}
         />
-        <KeywordStack words={["NEARLY 200,000 VOTERS"]} at={[cue("S86", "Nearly") - s85pen]} x={1150} y={76} size={46}/>
+        <KeywordStack words={["NEARLY 200,000 VOTERS"]} at={[cue("S86", "Nearly") - s85pen]} x={1130} y={20} size={42}/>
       </>
     ),
   });

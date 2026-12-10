@@ -181,13 +181,25 @@ export const CourtQuote: React.FC<{dur: number; lines: {text: string; at: number
             <div style={{width: 1400, backgroundColor: "#f7f1e2", boxShadow: "0 30px 60px rgba(0,0,0,.25)", padding: "64px 90px", opacity: head}}>
               <div style={{fontFamily: "Courier New, monospace", fontSize: 30, fontWeight: 700, color: C.ink, marginBottom: 14}}>{cite}</div>
               <div style={{width: 360 * ap(f, 0.12, 14), height: 4, backgroundColor: C.red, marginBottom: 30}}/>
-              {lines.map((l, i) => (
-                <div key={i} style={{fontFamily: "Courier New, monospace", fontSize: 50, lineHeight: 1.35, marginBottom: 20, opacity: ap(f, l.at),
-                  backgroundImage: `linear-gradient(${C.highlighter}, ${C.highlighter})`, backgroundRepeat: "no-repeat",
-                  backgroundSize: `${ap(f, l.at + 0.2, 14) * 100}% 100%`}}>
-                  {l.quoted === false ? l.text : `“…${l.text}…”`}
-                </div>
-              ))}
+              {lines.map((l, i) => {
+                const isPara = l.quoted === false;
+                return (
+                  <div key={i} style={{
+                    fontFamily: isPara ? FONT.serif : "Courier New, monospace",
+                    fontStyle: isPara ? "italic" : "normal",
+                    fontSize: isPara ? 46 : 50,
+                    lineHeight: 1.35,
+                    marginBottom: 20,
+                    opacity: ap(f, l.at),
+                    color: isPara ? C.muted : C.ink,
+                    backgroundImage: isPara ? undefined : `linear-gradient(${C.highlighter}, ${C.highlighter})`,
+                    backgroundRepeat: "no-repeat",
+                    backgroundSize: isPara ? undefined : `${ap(f, l.at + 0.2, 14) * 100}% 100%`,
+                  }}>
+                    {isPara ? l.text : `“…${l.text}…”`}
+                  </div>
+                );
+              })}
             </div>
           </AbsoluteFill>
         </CardDrift>

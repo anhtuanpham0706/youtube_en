@@ -9,7 +9,7 @@ export const FilmClip: React.FC<{
   from?: number;
   to?: number;
   rate?: number;
-  crop?: {scale?: number; pos?: string};
+  crop?: {scale?: number; pos?: string; origin?: string};
   filter?: string;
 }> = ({src, from = 0, to, rate = 0.8, crop, filter = "grayscale(1) contrast(1.18) brightness(0.92)"}) => (
   <AbsoluteFill style={{backgroundColor: "#0e0b08", overflow: "hidden"}}>
@@ -25,6 +25,7 @@ export const FilmClip: React.FC<{
         objectFit: "cover",
         objectPosition: crop?.pos ?? "50% 50%",
         transform: crop?.scale ? `scale(${crop.scale})` : undefined,
+        transformOrigin: crop?.origin ?? "50% 50%",
         filter,
       }}
     />

@@ -38,7 +38,9 @@ export const KansasMapScene: React.FC<{
   titleAt: number;
   subAt: number;
   pinAt?: number;
-}> = ({dur, mode, titleAt, subAt, pinAt = 0.2}) => {
+  dateText?: string;
+  dateAt?: number;
+}> = ({dur, mode, titleAt, subAt, pinAt = 0.2, dateText, dateAt = 0.6}) => {
   const f = useCurrentFrame();
   const titleOp = ap(f, titleAt, 9);
   const subOp = ap(f, subAt, 10);
@@ -53,10 +55,11 @@ export const KansasMapScene: React.FC<{
           filter="sepia(.12) contrast(1.06) brightness(.92)"
           keys={[
             {at: 0, rect: focus(1920, 1380, 3660)},
-            {at: dur, rect: focus(1920, 1340, 3180)},
+            {at: dur, rect: focus(1920, 1340, 2940)},
           ]}
         />
         <AbsoluteFill style={{background: "radial-gradient(ellipse at center, rgba(14,10,6,0.48) 0%, rgba(14,10,6,0.18) 60%, rgba(14,10,6,0.55) 100%)"}}/>
+        {dateText ? <DateTag text={dateText} at={dateAt} size="lg" hideBeforeAt/> : null}
         <AbsoluteFill style={{alignItems: "center", justifyContent: "center"}}>
           <div style={{textAlign: "center", fontFamily: FONT.serif}}>
             <div style={{
@@ -125,7 +128,7 @@ export const CrowdBigNumber: React.FC<{dur: number; numAt: number; labelAt: numb
 
   return (
     <AbsoluteFill>
-      <FilmClip src={filmFile("kinograms-newsreel-1924.mp4")} from={78.5} rate={0.92} crop={{scale: 1.95, pos: "42% 88%"}} filter="grayscale(1) contrast(1.16) brightness(0.68)"/>
+      <FilmClip src={filmFile("kinograms-newsreel-1924.mp4")} from={78.5} rate={0.92} crop={{scale: 2.1, pos: "42% 100%", origin: "50% 100%"}} filter="grayscale(1) contrast(1.16) brightness(0.68)"/>
       <AbsoluteFill style={{background: "radial-gradient(ellipse at center, rgba(12,10,7,0.34) 0%, rgba(12,10,7,0.82) 100%)"}}/>
       <AbsoluteFill style={{alignItems: "center", justifyContent: "center", transform: `scale(${drift.toFixed(4)})`}}>
         <div style={{textAlign: "center", fontFamily: FONT.serif}}>
@@ -406,9 +409,6 @@ export const CodeNameEnvelopes: React.FC<{
                     <line x1={480} y1={310} x2={285} y2={132} stroke="rgba(22,18,13,0.35)" strokeWidth={2}/>
                     <circle cx={240} cy={162} r={26} fill={C.red} stroke={C.ink} strokeWidth={2.5}/>
                     <text x={240} y={170} textAnchor="middle" fontFamily={FONT.serif} fontSize={22} fontWeight={700} fill={C.paper}>?</text>
-                    <text x={240} y={268} textAnchor="middle" fontFamily={FONT.sans} fontSize={18} fontWeight={700} letterSpacing={4} fill={C.muted}>
-                      UNEXAMINED LISTENER
-                    </text>
                   </svg>
                 )}
               </div>
@@ -665,9 +665,9 @@ export const WaveMap: React.FC<{
           <svg width={US_MAP.w} height={US_MAP.h} style={{position: "absolute", left: 0, top: 0}}>
             {[0, 1, 2, 3].map((k) => {
               const cyc = ((t * 0.55 + k * 0.25) % 1);
-              return <circle key={k} cx={1275} cy={818} r={24 + cyc * 450} fill="none" stroke={C.paper} strokeWidth={4} opacity={(1 - cyc) * 0.7}/>;
+              return <circle key={k} cx={1275} cy={818} r={24 + cyc * 450} fill="none" stroke={C.paper} strokeWidth={4} opacity={(1 - cyc) * 0.7 * (1 - thOp * 0.85)}/>;
             })}
-            <circle cx={1275} cy={818} r={14} fill={C.red}/>
+            <circle cx={1275} cy={818} r={14} fill={C.red} opacity={1 - thOp}/>
           </svg>
         </ImageCamera>
         <AbsoluteFill style={{backgroundColor: `rgba(10,8,6,${dim.toFixed(3)})`}}/>
@@ -826,7 +826,7 @@ export const BedroomMicCard: React.FC<{dur: number; officeAt: number; bedAt: num
 };
 
 // ---- 9. WriteInPractice (Scene 59a, S66) -------------------------------
-export const WriteInPractice: React.FC<{dur: number; startAt: number}> = ({dur, startAt}) => {
+export const WriteInPractice: React.FC<{dur: number; startAt: number; rowAts?: number[]}> = ({dur, startAt, rowAts}) => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const rows = [0, 1, 2, 3];
@@ -844,7 +844,9 @@ export const WriteInPractice: React.FC<{dur: number; startAt: number}> = ({dur, 
               WRITE-IN PRACTICE SHEET
             </div>
             {rows.map((r) => {
-              const p = EASE(interpolate(t - (startAt + r * 0.55), [0, 0.7], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
+              const rStart = rowAts?.[r] ?? (startAt + r * 0.55);
+              const rDur = rowAts ? 1.05 : 0.7;
+              const p = EASE(interpolate(t - rStart, [0, rDur], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
               return (
                 <div key={r} style={{
                   borderBottom: `2.5px solid rgba(22,18,13,0.45)`, height: 132,
@@ -1033,11 +1035,24 @@ export const VoteChart: React.FC<{
           <text x={960} y={146} textAnchor="middle" fontFamily={FONT.serif} fontSize={52} fontWeight={700} fill={C.ink}>
             Kansas Governor&apos;s Race — November 1930
           </text>
-          <text x={960} y={188} textAnchor="middle" fontFamily={FONT.serif} fontStyle="italic" fontSize={24} fill={C.muted}>
-            {stage === "spoiled-drop"
-              ? "Official count, 1930 · Spoiled-ballot estimate: The New York Times, Nov. 16, 1930"
-              : "Official count, 1930 · Brinkley write-in total reported above 180,000"}
-          </text>
+          {stage === "spoiled-drop" ? (
+            <text x={960} y={188} textAnchor="middle" fontFamily={FONT.serif} fontStyle="italic" fontSize={24} fill={C.muted}>
+              Official count, 1930 · Spoiled-ballot estimate: The New York Times, Nov. 16, 1930
+            </text>
+          ) : stage === "top2" ? (
+            <text x={960} y={188} textAnchor="middle" fontFamily={FONT.serif} fontStyle="italic" fontSize={24} fill={C.muted}>
+              Official count, 1930
+            </text>
+          ) : (
+            <>
+              <text x={960} y={188} textAnchor="middle" fontFamily={FONT.serif} fontStyle="italic" fontSize={24} fill={C.muted} opacity={1 - brinLblOp}>
+                Official count, 1930
+              </text>
+              <text x={960} y={188} textAnchor="middle" fontFamily={FONT.serif} fontStyle="italic" fontSize={24} fill={C.muted} opacity={brinLblOp}>
+                Official count, 1930 · Brinkley write-in total reported above 180,000
+              </text>
+            </>
+          )}
 
           {/* Zero-based Y-axis & grid ticks */}
           {[0, 50000, 100000, 150000, 200000, 250000].map((v) => {
@@ -1138,7 +1153,7 @@ export const VoteChart: React.FC<{
 };
 
 // ---- 13. Landon & 1932/1934 Losses (Scene 70, S79) ---------------------
-// Alf Landon photo is 500x399 (< 620px) -> Print on Desk + compact 1932/1934 lost stamps!
+// Verified LoC Harris & Ewing photo (1936, Gov. Alf Landon by console radio at Kansas State Capitol Library).
 export const LandonLossesScene: React.FC<{dur: number; twiceAt: number; lostAt: number}> = ({dur, twiceAt, lostAt}) => {
   const f = useCurrentFrame();
   const r1 = ap(f, twiceAt, 8);
@@ -1147,7 +1162,24 @@ export const LandonLossesScene: React.FC<{dur: number; twiceAt: number; lostAt: 
     <AbsoluteFill>
       <Desk kind="wood"/>
       <CardDrift dur={dur} to={1.04} origin="48% 50%">
-        <Print src={raw("people/alf-landon-portrait.jpg")} h={540} x={560} y={530} tilt={-2.2} at={0} dur={0.35} from="left" caption="Alf Landon, Kansas Governor"/>
+        <div style={{
+          position: "absolute", left: 165, top: 215, width: 760,
+          backgroundColor: C.paperCard, padding: "22px 22px 32px",
+          boxShadow: "0 24px 60px rgba(0,0,0,0.62)", transform: "rotate(-2.0deg)",
+        }}>
+          <div style={{width: 716, height: 530, overflow: "hidden", backgroundColor: "#14110e"}}>
+            <Img
+              src={raw("people/alf-landon-1936-loc.jpg")}
+              style={{
+                width: "100%", height: "100%", objectFit: "cover", objectPosition: "54% 46%",
+                transform: "scale(1.12)", filter: "contrast(1.08)",
+              }}
+            />
+          </div>
+          <div style={{fontFamily: FONT.serif, fontStyle: "italic", fontSize: 28, color: C.ink, textAlign: "center", marginTop: 14}}>
+            Alf Landon, Kansas Governor (1936)
+          </div>
+        </div>
         <div style={{
           position: "absolute", left: 1030, top: 285, width: 730,
           backgroundColor: C.paperCard, border: `4px solid ${C.ink}`, padding: "40px 48px",
@@ -1166,7 +1198,7 @@ export const LandonLossesScene: React.FC<{dur: number; twiceAt: number; lostAt: 
           </div>
         </div>
       </CardDrift>
-      <SourceTag text="Alf Landon, c. 1930s · Wikimedia Commons (chart: Illustration)"/>
+      <SourceTag text="Gov. Alf Landon, 1936 · Harris & Ewing / Library of Congress (chart: Illustration)"/>
     </AbsoluteFill>
   );
 };
@@ -1202,9 +1234,8 @@ export const SwornStackScene: React.FC<{
           {at: dur, rect: focus(205, 1455, 490)},
         ]}
       >
-        <Highlight rect={[92, 1341, 92, 13]} at={happyAt} dur={0.45}/>
-        <Highlight rect={[62, 1330, 106, 13]} at={halfAt} dur={0.5}/>
-        <Highlight rect={[82, 1435, 132, 12]} at={refusedAt} dur={0.5}/>
+        <Highlight rect={[85, 1338, 92, 9]} at={happyAt} dur={0.45}/>
+        <Highlight rect={[62, 1328, 104, 9]} at={halfAt} dur={0.5}/>
       </ImageCamera>
       <AbsoluteFill style={{background: `linear-gradient(90deg, rgba(12,10,7,${(0.08 + 0.24 * scrimP).toFixed(3)}) 0%, rgba(12,10,7,${(0.88 * scrimP).toFixed(3)}) 54%, rgba(12,10,7,${(0.92 * scrimP).toFixed(3)}) 100%)`}}/>
       {/* Animated stack of white affidavits rising on the right */}
@@ -1305,7 +1336,7 @@ export const CostLedgerScene: React.FC<{
           </div>
         </AbsoluteFill>
       </CardDrift>
-      <CardLabel text="Illustration · per Encyclopedia of Arkansas and other biographies" pill/>
+      <CardLabel text="Illustration · per later biographies" pill/>
     </AbsoluteFill>
   );
 };
