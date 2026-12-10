@@ -2155,6 +2155,189 @@ export const ThumbEp03B2: React.FC = () => (
   </AbsoluteFill>
 );
 
+/** EP03-B4/B5: B2 layout, headline readable without the title (anh Tuấn: WHY HIM? khó hiểu). */
+export const ThumbEp03B4: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0c0907", overflow: "hidden"}}>
+    {/* Layer 1: Dark blurred 1925 State of Kansas GLO map background */}
+    <LayeredArchivalBg
+      imageSrc="en-ep03-brinkley/raw/maps/kansas-state-glo-1925-nara.jpg"
+      objectPosition="52% 46%"
+      transform="scale(1.14) rotate(-1.5deg)"
+      blurPx={1.6}
+      brightness={0.60}
+      opacity={0.86}
+      warmSpotX="52%"
+      warmSpotY="54%"
+    />
+
+    {/* Layer 2: Cutout Dr. John R. Brinkley portrait flush right (~43% frame width) */}
+    <BrinkleyCutoutRight right={-26} bottom={-18} width={572} height={734} />
+
+    {/* Layer 3: Cutout real 1922 Harris & Ewing white horned goat bottom-left, facing right toward Brinkley */}
+    <div
+      style={{
+        position: "absolute",
+        left: 60,
+        bottom: -34,
+        width: 470,
+        height: 400,
+        display: "flex",
+        alignItems: "flex-end",
+        justifyContent: "flex-start",
+      }}
+    >
+      <Img
+        src={staticFile("brand/cutouts/goat-1922-cutout.png")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "contain",
+          objectPosition: "left bottom",
+          transform: "scaleX(-1)",
+          filter:
+            "drop-shadow(2px -2px 0px rgba(255,244,218,0.88)) " +
+            "drop-shadow(0px 10px 26px rgba(0,0,0,0.96)) " +
+            "contrast(1.22) brightness(1.06)",
+        }}
+      />
+    </div>
+
+    <TimestampSafeCorner />
+
+    {/* Layer 4: Bold curved red arrow sweeping cleanly from in front of the horned goat toward Brinkley */}
+    <svg
+      style={{position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none"}}
+      viewBox="0 0 1280 720"
+    >
+      <defs>
+        <filter id="ThumbEp03B4Arrow" x="-25%" y="-25%" width="150%" height="150%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#000" floodOpacity="0.96" />
+        </filter>
+      </defs>
+      <g filter="url(#ThumbEp03B4Arrow)">
+        <path
+          d="M 552 520 Q 640 556 716 462"
+          fill="none"
+          stroke="#0b0806"
+          strokeWidth={36}
+          strokeLinecap="round"
+        />
+        <path
+          d="M 552 520 Q 640 556 716 462"
+          fill="none"
+          stroke={RED_POP}
+          strokeWidth={22}
+          strokeLinecap="round"
+        />
+        <polygon
+          points="750,412 668,448 740,502"
+          fill={RED_POP}
+          stroke="#0b0806"
+          strokeWidth={7}
+          strokeLinejoin="round"
+        />
+      </g>
+    </svg>
+
+    {/* Layer 5: two-line headline that tells the story on its own */}
+    <div style={{position: "absolute", left: 40, top: 22}}>
+      <div style={{...NEW_THUMB_STROKE, fontSize: 142, lineHeight: 1.06, color: "#ffffff", letterSpacing: -2, whiteSpace: "nowrap"}}>GOAT DOCTOR</div>
+      <div style={{...NEW_THUMB_STROKE, fontSize: 142, lineHeight: 1.06, color: YELLOW, letterSpacing: -2, whiteSpace: "nowrap"}}>GOVERNOR?</div>
+    </div>
+  </AbsoluteFill>
+);
+
+export const ThumbEp03B5: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#0c0907", overflow: "hidden"}}>
+    {/* Layer 1: Dark blurred 1925 State of Kansas GLO map background */}
+    <LayeredArchivalBg
+      imageSrc="en-ep03-brinkley/raw/maps/kansas-state-glo-1925-nara.jpg"
+      objectPosition="52% 46%"
+      transform="scale(1.14) rotate(-1.5deg)"
+      blurPx={1.6}
+      brightness={0.60}
+      opacity={0.86}
+      warmSpotX="52%"
+      warmSpotY="54%"
+    />
+
+    {/* Layer 2: Cutout Dr. John R. Brinkley portrait flush right (~43% frame width) */}
+    <BrinkleyCutoutRight right={-26} bottom={-18} width={572} height={734} />
+
+    {/* Layer 3: Cutout real 1922 Harris & Ewing white horned goat bottom-left, facing right toward Brinkley */}
+    <div
+      style={{
+        position: "absolute",
+        left: 60,
+        bottom: -34,
+        width: 470,
+        height: 400,
+        display: "flex",
+        alignItems: "flex-end",
+        justifyContent: "flex-start",
+      }}
+    >
+      <Img
+        src={staticFile("brand/cutouts/goat-1922-cutout.png")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "contain",
+          objectPosition: "left bottom",
+          transform: "scaleX(-1)",
+          filter:
+            "drop-shadow(2px -2px 0px rgba(255,244,218,0.88)) " +
+            "drop-shadow(0px 10px 26px rgba(0,0,0,0.96)) " +
+            "contrast(1.22) brightness(1.06)",
+        }}
+      />
+    </div>
+
+    <TimestampSafeCorner />
+
+    {/* Layer 4: Bold curved red arrow sweeping cleanly from in front of the horned goat toward Brinkley */}
+    <svg
+      style={{position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none"}}
+      viewBox="0 0 1280 720"
+    >
+      <defs>
+        <filter id="ThumbEp03B5Arrow" x="-25%" y="-25%" width="150%" height="150%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#000" floodOpacity="0.96" />
+        </filter>
+      </defs>
+      <g filter="url(#ThumbEp03B5Arrow)">
+        <path
+          d="M 552 520 Q 640 556 716 462"
+          fill="none"
+          stroke="#0b0806"
+          strokeWidth={36}
+          strokeLinecap="round"
+        />
+        <path
+          d="M 552 520 Q 640 556 716 462"
+          fill="none"
+          stroke={RED_POP}
+          strokeWidth={22}
+          strokeLinecap="round"
+        />
+        <polygon
+          points="750,412 668,448 740,502"
+          fill={RED_POP}
+          stroke="#0b0806"
+          strokeWidth={7}
+          strokeLinejoin="round"
+        />
+      </g>
+    </svg>
+
+    {/* Layer 5: two-line headline that tells the story on its own */}
+    <div style={{position: "absolute", left: 40, top: 22}}>
+      <div style={{...NEW_THUMB_STROKE, fontSize: 142, lineHeight: 1.06, color: "#ffffff", letterSpacing: -2, whiteSpace: "nowrap"}}>GOAT DOCTOR</div>
+      <div style={{...NEW_THUMB_STROKE, fontSize: 142, lineHeight: 1.06, color: YELLOW, letterSpacing: -2, whiteSpace: "nowrap"}}>ALMOST WON!</div>
+    </div>
+  </AbsoluteFill>
+);
+
 /** EP03-B3: Cutout Brinkley right + cutout 1925 vintage carbon radio microphone left + dark blurred 1911 US map bg + glowing red radio wave rings + "THEY TRUSTED / HIM" (yellow: TRUSTED). */
 export const ThumbEp03B3: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: "#0c0907", overflow: "hidden"}}>
