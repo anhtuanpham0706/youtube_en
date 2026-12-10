@@ -7,3 +7,4 @@ export * from "./film";
 export * from "./episode";
 export * from "./cards";
 export * from "./wave1";
+export * from "./WriteIn";

@@ -74,4 +74,20 @@ write("tick", [math.sin(2 * math.pi * 2200 * i / SR) * math.exp(-i / SR * 120) +
 n = int(0.25 * SR)
 write("pop", [math.sin(2 * math.pi * (300 + 500 * math.exp(-i / SR * 30)) * i / SR) * math.exp(-i / SR * 18) for i in range(n)])
 
+# radio: gentle AM radio tuning sweep + soft static crackle (for ep03 KFKB cues)
+n = int(0.85 * SR); xs = noise(n)
+lp_hi = onepole(xs, 0.52); lp_lo = onepole(xs, 0.88)
+e = env(n, 0.08, 1.8)
+radio_out = []
+phase = 0.0
+for i in range(n):
+    t = i / SR
+    # faint heterodyne whistle sweeping across AM band + gentle crackle
+    f_het = 1450 - 780 * math.sin(math.pi * min(1.0, t / 0.62))
+    phase += 2 * math.pi * f_het / SR
+    whistle = 0.22 * math.sin(phase) * math.sin(math.pi * min(1.0, t / 0.65)) ** 2
+    crackle = (lp_hi[i] - lp_lo[i]) * (0.75 + 0.25 * math.sin(2 * math.pi * 19 * t))
+    radio_out.append((crackle + whistle) * e[i])
+write("radio", radio_out)
+
 print("wrote", sorted(os.listdir(OUT)))
