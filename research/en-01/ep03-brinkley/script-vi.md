@@ -25,6 +25,7 @@ Bản tiếng Anh nháp của đoạn này nằm ở cuối file, đã chạy `v
 
 - **S09:** Tên ông là John Romulus Brinkley. Năm 1917, ông tới Milford, Kansas, một thị trấn vài trăm dân, vì báo đăng tin ở đây cần bác sĩ. [W; dân số cần kiểm]
 - **S10:** Bằng bác sĩ của ông đến từ một trường ở Kansas City. Một nhà báo về sau viết: trường ấy cấp bằng cho bất kỳ ai trả một trăm đô. [H, W]
+- **S10b:** Đời tư của ông cũng lộn xộn y như tấm bằng. Năm 1913, quen một cô gái tên Minnie mới bốn ngày, ông cưới luôn. Chỉ có điều, trên giấy tờ, ông vẫn đang có một người vợ khác. [W, H: "bốn ngày"; vợ đầu Sally, ly hôn 02/1916 theo W; cần kiểm]
 - **S11:** Một ngày, một nông dân tới phòng khám than đã mất sức đàn ông. Ngoài sân là đàn dê. [H tên Bill Stittsworth; chi tiết đàn dê cần kiểm]
 - **S12:** Brinkley đùa một câu. Người nông dân lại không coi đó là chuyện đùa. [W: "a pair of those buck glands in you"]
 - **S13:** Ông cấy tuyến dê cho người nông dân. Không lâu sau, vợ người này sinh con trai. Báo đặt tên cậu bé là "em bé tuyến dê đầu tiên". Cậu tên Billy. [W, báo 1920] · *Hình: trang báo 1920 nếu B1 tìm được*
@@ -64,7 +65,7 @@ Bản tiếng Anh nháp của đoạn này nằm ở cuối file, đã chạy `v
 - **S38:** Ba ngày sau khi mất giấy phép, Brinkley tuyên bố ra tranh cử thống đốc. [H, W-S]
 - **S39:** Đã quá hạn ghi tên lên lá phiếu. Người muốn bầu ông phải tự tay viết tên ông vào. [cần kiểm thể thức]
 - **S40:** Ba ngày trước bầu cử, Tổng chưởng lý bang ra một quy định: chỉ phiếu viết đúng "J. R. Brinkley" mới được tính. [H, W-S] · *Hình: chữ "J. R. Brinkley" viết tay, các biến thể bị gạch*
-- **S41:** Một nông dân viết "Doc Brinkley". Một bà nội trợ viết "John Brinkley". Phiếu của họ không còn. [minh họa, ghi rõ là ví dụ; cần kiểm có biến thể thật được báo đăng không]
+- **S41:** Theo quy định đó, chỉ cần viết "Doc Brinkley", hay viết sai một chữ trong họ của ông, là phiếu bỏ đi. [suy từ quy định ở S40, không dựng nhân vật; thay bằng biến thể thật nếu B1 tìm được báo in; cần kiểm]
 - **S42:** Đếm phiếu mất mười hai ngày. [H]
 - **S43:** Người thắng, Harry Woodring, được hai trăm mười bảy nghìn phiếu. Brinkley, người không có tên trên lá phiếu, được một trăm tám mươi ba nghìn phiếu được tính. [H] · *Hình: biểu đồ cột tự dựng*
 - **S44:** Một tờ báo ở Iowa ước tính ba mươi đến năm mươi nghìn phiếu cho ông đã bị loại. [W-S, Des Moines Register: cần bản gốc]
@@ -92,8 +93,8 @@ Bản tiếng Anh nháp của đoạn này nằm ở cuối file, đã chạy `v
 
 > November, nineteen thirty. Kansas is choosing a governor. One name isn't printed on the ballot. Voters write it in anyway. More than a hundred and eighty thousand of them. Spell it wrong, and your vote is thrown out. The man they want lost his medical license two months earlier. He got rich putting goat glands into men. So why did a whole state almost make him governor? The answer starts with a radio. In their kitchen.
 
-## Câu hỏi mở cho anh Tuấn
+## Anh Tuấn đã chốt (10/12/2026)
 
-1. S41 (ví dụ "Doc Brinkley") là minh họa, không phải dữ kiện. Giữ (có nói rõ "imagine") hay bỏ?
-2. S37 trích lời liên quan tôn giáo: giữ (cho thấy cách ông chuyển công kích thành "dân thường vs quyền lực") hay bỏ cho an toàn?
-3. Có nhắc chuyện ông lấy vợ hai lần cùng lúc (W) không? Em đề xuất **bỏ**, không phục vụ góc đám đông.
+1. S41: Claude quyết → bỏ hai nhân vật minh họa, chỉ nói hệ quả của quy định; có biến thể thật thì thay.
+2. S37 (lời nhắc Chúa Jesus): **giữ**.
+3. Chuyện hai vợ: **giữ** → thêm S10b.
