@@ -8,9 +8,9 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | **T-EN43**: 3 thumbnail tập 3 (giao 10/12) | `docs/tasks/T-EN43-antigravity-thumb-ep03.md` | Xong T-EN43, chờ Claude |
-| **Claude Code** | Soát thumbnail T-EN43 rồi gửi anh Tuấn chọn, điền vào `publish.md` tập 3. Theo dõi CTR tập 1 với V2 → `docs/learnings.md` | `research/en-01/ep03-brinkley/publish.md` | Chờ T-EN43 |
-| **Anh Tuấn** | Duyệt tập 2 **v6** (T-EN38 bỏ câu hứa Ponzi) thay v5. **Tập 3 v3 đã duyệt 10/12**, đăng 19–20/12 theo `research/en-01/ep03-brinkley/publish.md` (chờ chọn thumbnail). **Đăng Short 1 đã xong; Short 2 sáng 11/12.** **Xem 2 Shorts** `out/shorts/ep01-s{1,2}-v2.mp4`, đăng theo `out/shorts/ep01-publish.md`. **Thay thumbnail tập 1 sang V2 trong Studio** (`out/brand/Thumb-EP01-V2.png`), ghi lại giờ đổi. Gửi số liệu tập 1 sau khi đổi V2 vài ngày. Đăng tập 2 **v6** 12–13/12 theo `research/en-01/ep02-snake-oil/publish.md`, thumbnail **W1** (`out/brand/Thumb-EP02-W1.png`, chốt 09/12). (Tùy) quay video 6 giây mở tính năng nâng cao (A/B thumbnail); sao lưu `out/en-ep01/en-ep01-v5c.mp4`, `out/en-ep02/en-ep02-v5.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep02-snake-oil/publish.md` | Đang làm |
+| **Antigravity** | Không có việc đang giao (T-EN43 xong) | — | Chờ Claude |
+| **Claude Code** | Anh Tuấn chọn thumbnail (đề xuất B2) → điền `publish.md` tập 3 + `BRAND.md` mục 6. Theo dõi CTR tập 1 với V2 → `docs/learnings.md` | `research/en-01/ep03-brinkley/publish.md` | Chờ anh Tuấn |
+| **Anh Tuấn** | Duyệt tập 2 **v6** (T-EN38 bỏ câu hứa Ponzi) thay v5. **Tập 3 v3 đã duyệt 10/12**, đăng 19–20/12 theo `research/en-01/ep03-brinkley/publish.md` (**chọn thumbnail B1/B2/B3**, `out/brand/Thumb-EP03-B-compare.jpg`). **Đăng Short 1 đã xong; Short 2 sáng 11/12.** **Xem 2 Shorts** `out/shorts/ep01-s{1,2}-v2.mp4`, đăng theo `out/shorts/ep01-publish.md`. **Thay thumbnail tập 1 sang V2 trong Studio** (`out/brand/Thumb-EP01-V2.png`), ghi lại giờ đổi. Gửi số liệu tập 1 sau khi đổi V2 vài ngày. Đăng tập 2 **v6** 12–13/12 theo `research/en-01/ep02-snake-oil/publish.md`, thumbnail **W1** (`out/brand/Thumb-EP02-W1.png`, chốt 09/12). (Tùy) quay video 6 giây mở tính năng nâng cao (A/B thumbnail); sao lưu `out/en-ep01/en-ep01-v5c.mp4`, `out/en-ep02/en-ep02-v6.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep02-snake-oil/publish.md` | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
 
@@ -39,6 +39,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 
 ## Nhật ký gần nhất
 
+- **10/12/2026:** anh Tuấn duyệt xóa file thừa: bản dựng cũ (chỉ còn tập 1 v5c, tập 2 v6, tập 3 v3, Shorts v2), rác Remotion trong thư mục tạm, giọng thử. Ổ trống 17 → 40 GB.
 - **10/12/2026:** anh Tuấn đề nghị soát khung trước khi render → thêm cổng B6b/B6c (`docs/WORKFLOW.md` mục 2e), `en_stills.mjs` xuất 3 khung/câu. Áp dụng từ lượt render sau T-EN42.
 - **07/12/2026:** T-EN32c xong (~55 phút): v5 sửa 5 P1 + 6 P2, khóa mark `nj_title` (`locked` trong `marks-spec.json`). cut-reviewer soát hẹp: **Đạt**, 2 P2 tùy chọn. `publish.md` trỏ v5.
 - **06/12/2026 (đêm):** T-EN32b xong (~49 phút): v4 10:24, `soat.mjs` 0 lỗi. cut-reviewer cả tập: không đạt, 5 P1 (mark `nj_title` bị `ocr_rects.py` ghi đè, nguồn S71b ghi như nguyên văn, S49 cắt chữ, 2 khoảng trống hình > 5 s) + 6 P2 → giao T-EN32c.
