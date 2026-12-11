@@ -7,6 +7,7 @@ import {EnEp01Short2v3, EN_EP01_S2V3_DURATION} from "./shorts/EnEp01Short2v3";
 import {EnEp01Short1, EnEp01Short2, EN_EP01_S1_DURATION, EN_EP01_S2_DURATION} from "./shorts/EnEp01Shorts";
 import {EnEp02SnakeOil, EN_EP02_DURATION} from "./episodes/EnEp02SnakeOil";
 import {EnEp03Brinkley, EN_EP03_DURATION} from "./episodes/EnEp03Brinkley";
+import {EnEp04Sears, EN_EP04_DURATION} from "./episodes/EnEp04Sears";
 import {FxLab, FX_LAB_DURATION} from "./episodes/FxLab";
 import {
   BrandAvatarA,
@@ -60,6 +61,10 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Folder name="EN-EP03">
       <Composition id="EN-EP03-Brinkley" component={EnEp03Brinkley} durationInFrames={EN_EP03_DURATION}
+        fps={30} width={1920} height={1080}/>
+    </Folder>
+    <Folder name="EN-EP04">
+      <Composition id="EN-EP04-Sears" component={EnEp04Sears} durationInFrames={EN_EP04_DURATION}
         fps={30} width={1920} height={1080}/>
     </Folder>
     <Folder name="FX">

@@ -8,3 +8,4 @@ export * from "./episode";
 export * from "./cards";
 export * from "./wave1";
 export * from "./WriteIn";
+export * from "./HouseKey";

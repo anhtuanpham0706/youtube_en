@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": ["Read(.env*)", "Read(**/.env*)", "Write(.env*)", "Write(**/.env*)", "Shell(git push)", "Shell(git commit)", "Shell(rm)"]
+  }
+}
