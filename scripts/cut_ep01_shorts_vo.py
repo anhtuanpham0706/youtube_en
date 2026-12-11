@@ -24,6 +24,16 @@ SPECS = {
             (664.650, 667.080, 20, 35, 0.000),   # S97("The clerk ... behind him?")
         ],
     },
+    "s2v3": {
+        "tail_s": 0.50,
+        "segments": [
+            (414.120, 429.850, 25, 25, 0.220),   # S61("Billy...")..S63
+            (435.150, 439.320, 20, 25, 0.300),   # S64("In all...")
+            (501.170, 507.560, 15, 25, 0.350),   # S73("And the only man...")
+            (629.040, 634.600, 20, 25, 0.300),   # S93("So the man who kept...")
+            (664.650, 667.080, 20, 35, 0.000),   # S97
+        ],
+    },
 }
 
 
@@ -121,6 +131,12 @@ def build_short(name, spec, sr, src_samples, src_lines):
                 # Special exact punctuation slices matching ep01 script
                 if l["id"] == "S61":
                     text = "Billy, I think you'll have to make a run for it. The best thing for you is to go to Canada."
+                elif l["id"] == "S64":
+                    text = "In all, about a quarter of a million dollars, moved into the lawyer's name."
+                elif l["id"] == "S73":
+                    text = "And the only man who could prove the money was stolen was in Canada, in the custody of Ammon's own man."
+                elif l["id"] == "S93":
+                    text = "So the man who kept the money got at least four years. The man who handed it to him had got ten."
                 elif l["id"] == "S97":
                     text = "The clerk at the desk, or the lawyer behind him?"
                 else:

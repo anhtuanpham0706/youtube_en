@@ -10,7 +10,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 |---|---|---|---|
 | **Antigravity** | Không có việc đang giao (T-EN43 xong) | — | Chờ Claude |
 | **Claude Code** | Tập 3 đóng gói xong. Việc kế: B0 tập 4 (radar, `docs/so-khac-biet.md`, `docs/learnings.md`, `docs/so-tay-youtube.md`); theo dõi CTR tập 1 với V2 | `docs/learnings.md` | Sẵn sàng |
-| **Anh Tuấn** | Duyệt tập 2 **v6** (T-EN38 bỏ câu hứa Ponzi) thay v5. **Tập 3 v3 đã duyệt 10/12**, đăng 19–20/12 theo `research/en-01/ep03-brinkley/publish.md` với thumbnail C2 (`out/brand/Thumb-EP03-C2.png`, đã duyệt). **Đăng Short 1 đã xong; Short 2 sáng 11/12.** **Xem 2 Shorts** `out/shorts/ep01-s{1,2}-v2.mp4`, đăng theo `out/shorts/ep01-publish.md`. **Thay thumbnail tập 1 sang V2 trong Studio** (`out/brand/Thumb-EP01-V2.png`), ghi lại giờ đổi. Gửi số liệu tập 1 sau khi đổi V2 vài ngày. Đăng tập 2 **v6** 12–13/12 theo `research/en-01/ep02-snake-oil/publish.md`, thumbnail **C3** (`out/brand/Thumb-EP02-C3.png`, duyệt 10/12). (Tùy) quay video 6 giây mở tính năng nâng cao (A/B thumbnail); sao lưu `out/en-ep01/en-ep01-v5c.mp4`, `out/en-ep02/en-ep02-v6.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep02-snake-oil/publish.md` | Đang làm |
+| **Anh Tuấn** | Duyệt tập 2 **v6** (T-EN38 bỏ câu hứa Ponzi) thay v5. **Tập 3 v3 đã duyệt 10/12**, đăng 19–20/12 theo `research/en-01/ep03-brinkley/publish.md` với thumbnail C2 (`out/brand/Thumb-EP03-C2.png`, đã duyệt). **Đăng Short 1 đã xong; Short 2 sáng 11/12.** **Xem Short 2 bản mới** `out/shorts/ep01-s2-v3.mp4` (thay v2), đăng theo `out/shorts/ep01-publish.md`. **Thay thumbnail tập 1 sang V2 trong Studio** (`out/brand/Thumb-EP01-V2.png`), ghi lại giờ đổi. Gửi số liệu tập 1 sau khi đổi V2 vài ngày. Đăng tập 2 **v6** 12–13/12 theo `research/en-01/ep02-snake-oil/publish.md`, thumbnail **C3** (`out/brand/Thumb-EP02-C3.png`, duyệt 10/12). (Tùy) quay video 6 giây mở tính năng nâng cao (A/B thumbnail); sao lưu `out/en-ep01/en-ep01-v5c.mp4`, `out/en-ep02/en-ep02-v6.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep02-snake-oil/publish.md` | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
 
@@ -39,6 +39,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 
 ## Nhật ký gần nhất
 
+- **11/12/2026:** Short 2 dựng lại (v3, 36 s): mở bằng phim 1904 người chạy + chữ "HIS LAWYER SAID: RUN.", thêm đoạn án tù, kết bằng câu hỏi nối vòng. Mã `src/shorts/EnEp01Short2v3.tsx`. Chờ anh Tuấn duyệt.
 - **10/12/2026:** lập sổ tay YouTube `docs/so-tay-youtube.md` (xử lý 0–1 view). Kết luận: để yên tập 1, dồn sức tập 2–3.
 - **10/12/2026:** anh Tuấn duyệt xóa file thừa: bản dựng cũ (chỉ còn tập 1 v5c, tập 2 v6, tập 3 v3, Shorts v2), rác Remotion trong thư mục tạm, giọng thử. Ổ trống 17 → 40 GB.
 - **10/12/2026:** anh Tuấn đề nghị soát khung trước khi render → thêm cổng B6b/B6c (`docs/WORKFLOW.md` mục 2e), `en_stills.mjs` xuất 3 khung/câu. Áp dụng từ lượt render sau T-EN42.
