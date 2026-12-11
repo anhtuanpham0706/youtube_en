@@ -28,14 +28,18 @@ export const HouseKey: React.FC<{
   dur: number;
   /** Several copies of the same cut-out (scene 6). */
   row?: boolean;
-  /** Open the front as shelves. Hook does not use this; scene 24 will. */
+  /** Open the front as shelves (scene 24). Hook leaves this off. */
   shelf?: boolean;
+  shelfAt?: number;
+  /** Catalog pages drop onto the shelves. Hidden until this time. */
+  fillAt?: number;
+  goods?: string[];
   rentAt?: number;
   soldAt?: number;
   takenAt?: number;
   /** Starting scale, so a second shot continues the push of the first. */
   zoomFrom?: number;
-}> = ({src, dur, row = false, shelf = false, rentAt, soldAt, takenAt, zoomFrom = 1.22}) => {
+}> = ({src, dur, row = false, shelf = false, shelfAt = 0.2, fillAt, goods, rentAt, soldAt, takenAt, zoomFrom = 1.22}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const maskId = useId().replace(/:/g, "");
@@ -85,7 +89,8 @@ export const HouseKey: React.FC<{
           );
         })}
       </AbsoluteFill>
-      {shelf ? <Shelves at={0.2}/> : null}
+      {shelf ? <Shelves at={shelfAt}/> : null}
+      {shelf && fillAt !== undefined && goods ? <ShelfGoods at={fillAt} srcs={goods}/> : null}
       {rentAt !== undefined && rentLocal >= 0 ? (
         <div style={{
           position: "absolute", left: 980, top: 640 + (1 - rent) * -480, transform: `translate(-50%, 0) rotate(${-4 + 3 * rent}deg)`,
@@ -103,6 +108,35 @@ export const HouseKey: React.FC<{
       {takenAt !== undefined ? <Stamp x={1240} y={560} at={takenAt} text="TAKEN BACK" size={64} angle={-8} bg={C.paperCard}/> : null}
       <CardLabel text="Illustration · Sears catalog, 1928" pill/>
     </AbsoluteFill>
+  );
+};
+
+const ShelfGoods: React.FC<{at: number; srcs: string[]}> = ({at, srcs}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const slots = [
+    {x: 760, y: 430},
+    {x: 980, y: 540},
+    {x: 820, y: 650},
+  ];
+  return (
+    <>
+      {srcs.slice(0, 3).map((src, i) => {
+        const local = f - (at + i * 0.16) * FPS;
+        if (local < 0) return null;
+        const s = spring({frame: local, fps, config: {damping: 13, stiffness: 150}});
+        const p = slots[i];
+        return (
+          <div key={i} style={{
+            position: "absolute", left: p.x, top: p.y + (1 - s) * -640, width: 148, height: 108,
+            background: "#f4ecd9", padding: 6, boxShadow: "0 10px 18px rgba(0,0,0,.35)",
+            transform: `rotate(${[-4, 3, -2][i]}deg)`,
+          }}>
+            <Img src={src} style={{width: "100%", height: "100%", objectFit: "cover", display: "block"}}/>
+          </div>
+        );
+      })}
+    </>
   );
 };
 
