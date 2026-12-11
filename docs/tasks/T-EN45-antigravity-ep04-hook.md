@@ -17,6 +17,12 @@
 4. Mở trang gốc từng tệp: năm, nơi, quyền → thêm vào `sources.md` (`manifest.json` + `scripts/en_ep04_docs.py`, hoặc ghi tay; script đang ghi đè file nên **sửa script cho khớp**, nhớ bỏ dòng phim FDR không tải). Không rõ quyền thì không dùng. `humboldt` và `housing-in-our-time` chưa rõ quyền: kiểm, không rõ thì thay.
 5. `refs.md`: 5 dòng là đủ.
 
+### Đã có sau lượt 3 (11/12, hết hạn mức giữa chừng): làm tiếp từ đây, không tải lại
+
+12 ảnh mới trong `public/en-ep04-sears/raw/`: `catalogs/` 1930-catalog-stop-paying-rent, 1918-catalog-good-will, 1922-general-{garden,shirts,stoves,violins}, 1919-seeds-catalog-cover, 1906-catalog-tombstones-monuments; `photos/` 1915-metlife-tower-madison-square, 1915-farm-family-georgia-hine; `people/` 1929-crowd-nyse, 1931-chicago-soup-kitchen-line. **Chưa kiểm** năm/nơi/quyền, chưa vào `sources.md`. Chưa có: hình HOLC, `refs.md`, sửa script, toàn bộ Phần B.
+
+Tiết kiệm hạn mức: không đọc lại cả `src/en-fx/*`; chỉ mở component sẽ dùng.
+
 ## Phần B. Dựng 60 giây đầu
 
 1. `src/episodes/EnEp04Sears.tsx` (id `EN-EP04-Sears`, 1920×1080, 30 fps); cảnh 1–13 (S01 → hết S13, ~68 s). Đăng ký trong `Root.tsx`.
