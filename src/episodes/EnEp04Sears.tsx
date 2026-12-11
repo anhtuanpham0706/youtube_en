@@ -505,7 +505,6 @@ const scenes = (): Scene[] => {
           {at: cue("S14", "already") - s14, rect: focus(1080, 720, 640)},
           {at: s15 - s14, rect: focus(1100, 760, 600)},
         ]}>
-          <Highlight rect={[30, 100, 690, 190]} at={cue("S14", "Letters") - s14}/>
         </ImageCamera>
         <SourceTag text={LETTERS.tag}/>
       </>
@@ -533,7 +532,7 @@ const scenes = (): Scene[] => {
     to: cue("S15", "seven") - 0.7,
     el: (
       <>
-        <FilmClip src={TRAIN} from={90} crop={{scale: 1.15, pos: "50% 60%"}}/>
+        <FilmClip src={TRAIN} from={10.5} filter="grayscale(1) contrast(1.05) brightness(1.4)" crop={{scale: 1.1, pos: "50% 50%"}}/>
         <SourceTag text="Detroit, Toledo and Ironton Railroad, 1923 (illustrative)"/>
       </>
     ),
@@ -1597,17 +1596,17 @@ const scenes = (): Scene[] => {
     to: LAST,
     el: (
       <>
-        <AbsoluteFill style={{transform: "translateY(180px)"}}>
-          <HouseKey src={HOUSE} dur={LAST - s70} zoomFrom={1.05}/>
+        <HouseKey src={HOUSE} dur={LAST - s70} zoomFrom={0.82} dy={140}/>
+        <AbsoluteFill style={{transform: "translateY(-300px)"}}>
+          <QuestionCard
+            transparentBg
+            ink
+            dur={LAST - s70}
+            question="Is your house a Sears house?"
+            at={cue("S70", "house", 1) - s70}
+            post={{text: "Tell me where it is.", at: cue("S70", "where") - s70}}
+          />
         </AbsoluteFill>
-        <QuestionCard
-          transparentBg
-          ink
-          dur={LAST - s70}
-          question="Is your house a Sears house?"
-          at={cue("S70", "house", 1) - s70}
-          post={{text: "Tell me where it is.", at: cue("S70", "where") - s70}}
-        />
       </>
     ),
   });

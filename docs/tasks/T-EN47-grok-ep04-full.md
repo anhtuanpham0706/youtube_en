@@ -26,3 +26,5 @@
 ## Đầu ra
 
 Code, `npx tsc --noEmit -p .` 0 lỗi; báo cáo `docs/reports/T-EN47-grok-report.md` (≤ 40 dòng): chỗ khác shotlist, chữ không tìm thấy trên ảnh, "Cần Claude quyết". Lượt B viết nối vào báo cáo.
+
+**Được render** (bản nháp v1, Claude, 11/12): `docs/reviews/T-EN47-khung-r1-review.md`.

@@ -39,7 +39,9 @@ export const HouseKey: React.FC<{
   takenAt?: number;
   /** Starting scale, so a second shot continues the push of the first. */
   zoomFrom?: number;
-}> = ({src, dur, row = false, shelf = false, shelfAt = 0.2, fillAt, goods, rentAt, soldAt, takenAt, zoomFrom = 1.22}) => {
+  /** Pixels to lower the single house (room for a title above). */
+  dy?: number;
+}> = ({src, dur, row = false, shelf = false, shelfAt = 0.2, fillAt, goods, rentAt, soldAt, takenAt, dy = 0, zoomFrom = 1.22}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const maskId = useId().replace(/:/g, "");
@@ -56,7 +58,7 @@ export const HouseKey: React.FC<{
       ]
     : low
       ? [{x: 960, y: 645, s: 1.0 + 0.04 * p, rot: 0}]
-      : [{x: 980, y: 580, s: zoomFrom + 0.05 * p, rot: 0}];
+      : [{x: 980, y: 580 + dy, s: zoomFrom + 0.05 * p, rot: 0}];
 
   const rentLocal = rentAt === undefined ? -1 : f - rentAt * FPS;
   const rent = rentAt === undefined ? 0 : spring({frame: Math.max(0, rentLocal), fps, config: {damping: 11, stiffness: 140}});

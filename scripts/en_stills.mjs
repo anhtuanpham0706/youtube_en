@@ -33,5 +33,7 @@ try {
   }));
 } finally {
   await browser.close({silent: true});
+  // The bundle copies all of public/ (about 3 GB); drop this run's copy.
+  fs.rmSync(serveUrl, {recursive: true, force: true});
 }
 console.log("done", frames.length, "stills");

@@ -60,3 +60,7 @@
 ## Claude quyết (11/12)
 - **P0 xong:** đã soi ảnh, thư có chữ ký. Cắt câu khỏi giọng, `timing.json`, `script-en.md` (−2,10 s từ 269,6 s; bản gốc ở `vo/goc/`). **Mọi giây sau 270 trong bảng trên phải trừ 2,1**; code dùng `cue()` nên tự khớp. Trang thư: không tô và không che chữ ký.
 - Grok sửa hết P1 và P2. Phim: mở khung thật bằng `ffmpeg` trước khi chọn `from`.
+
+## Vòng 2–3: ĐẠT
+
+Đã xem đủ 171 khung vòng 2: P0/P1 hết. Claude tự sửa nốt cảnh 14, 15, 34, 62 (`sheet-khung-b3`). Đoạn phim tàu ở cảnh 15 mới xem trên phim gốc, chưa xem trong khung dựng (đóng gói treo do ổ đĩa gần đầy): soát ở B7. Tập 1–3 không đổi. **Được render** bản nháp v1; bản đăng chờ kiểm quyền ảnh mới (T-EN45 Phần A).
