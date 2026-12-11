@@ -33,7 +33,9 @@ export const HouseKey: React.FC<{
   rentAt?: number;
   soldAt?: number;
   takenAt?: number;
-}> = ({src, dur, row = false, shelf = false, rentAt, soldAt, takenAt}) => {
+  /** Starting scale, so a second shot continues the push of the first. */
+  zoomFrom?: number;
+}> = ({src, dur, row = false, shelf = false, rentAt, soldAt, takenAt, zoomFrom = 1.22}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const maskId = useId().replace(/:/g, "");
@@ -43,14 +45,14 @@ export const HouseKey: React.FC<{
   const low = !row && (soldAt !== undefined || takenAt !== undefined);
   const spots = row
     ? [
-        {x: 300, y: 580, s: 0.56, rot: -3.5},
-        {x: 760, y: 530, s: 0.64, rot: 2},
-        {x: 1220, y: 560, s: 0.6, rot: -1.5},
-        {x: 1660, y: 520, s: 0.52, rot: 3},
+        {x: 270, y: 580, s: 0.5, rot: -3.5},
+        {x: 748, y: 545, s: 0.52, rot: 2},
+        {x: 1165, y: 570, s: 0.5, rot: -1.5},
+        {x: 1650, y: 545, s: 0.5, rot: 3},
       ]
     : low
       ? [{x: 960, y: 645, s: 1.0 + 0.04 * p, rot: 0}]
-      : [{x: 980, y: 580, s: 1.22 + 0.05 * p, rot: 0}];
+      : [{x: 980, y: 580, s: zoomFrom + 0.05 * p, rot: 0}];
 
   const rentLocal = rentAt === undefined ? -1 : f - rentAt * FPS;
   const rent = rentAt === undefined ? 0 : spring({frame: Math.max(0, rentLocal), fps, config: {damping: 11, stiffness: 140}});

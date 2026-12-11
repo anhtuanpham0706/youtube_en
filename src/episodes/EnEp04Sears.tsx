@@ -48,7 +48,6 @@ const TOMB = {src: raw("catalogs/1906-catalog-tombstones-monuments.jpg"), w: 326
 const COVER11 = {src: raw("catalogs/1911-catalog-cover.jpg"), w: 1705, h: 1214, tag: "Sears Modern Homes catalog, 1911"};
 const CHICORA = {src: raw("catalogs/1918-catalog-chicora-543.jpg"), w: 1452, h: 2000, tag: "Sears Honor Bilt catalog, 1918 · The Chicora"};
 const VALLONIA = {src: raw("catalogs/1925-catalog-vallonia.jpg"), w: 1426, h: 2000, tag: "Sears Honor Bilt catalog, 1925 · The Vallonia"};
-// dti-railroad is 60 fps. FilmClip multiplies `from` by 30, so pass seconds × 2.
 const TRAIN = film("dti-railroad-trip-1923.mp4");
 
 const MailStamp: React.FC<{at: number}> = ({at}) => {
@@ -82,7 +81,7 @@ const scenes = (): Scene[] => {
   const s06 = t("S06") - 0.04;
   const takeAt = cue("S06", "take");
   const s07 = t("S07") - 0.04;
-  const chap = tEnd("S07") + 0.05;
+  const chap = tEnd("S07") + 0.25;
   const farmAt = cue("S08", "farmhouse");
   const bookAt = cue("S08", "book");
   const s09 = t("S09") - 0.04;
@@ -115,13 +114,13 @@ const scenes = (): Scene[] => {
     ),
   });
 
-  // 2. S02a — freight cars (illustrative). Film is 60 fps; see TRAIN note.
+  // 2. S02a — freight cars (illustrative).
   add({
     from: s02,
     to: cutAt,
     el: (
       <>
-        <FilmClip src={TRAIN} from={90} rate={0.85} crop={{scale: 1.15, pos: "50% 55%"}}/>
+        <FilmClip src={TRAIN} from={7.3} rate={1} crop={{scale: 1.08, pos: "50% 50%"}} filter="grayscale(1) contrast(1.05) brightness(1.3)"/>
         <SourceTag text="Detroit, Toledo & Ironton Railroad, 1923 · NARA (illustrative)"/>
       </>
     ),
@@ -152,10 +151,10 @@ const scenes = (): Scene[] => {
     el: (
       <>
         <ImageCamera src={COVER30.src} w={COVER30.w} h={COVER30.h} keys={[
-          {at: 0, rect: focus(300, 390, 640)},
-          {at: stopAt - s03, rect: focus(290, 380, 540)},
+          {at: 0, rect: focus(300, 390, 900)},
+          {at: stopAt - s03, rect: focus(295, 385, 800)},
         ]}>
-          <Circle rect={[78, 188, 420, 390]} at={Math.max(0.05, cue("S03", "lend") - s03)}/>
+          <Circle rect={[105, 362, 330, 136]} at={Math.max(0.05, cue("S03", "lend") - s03)}/>
         </ImageCamera>
         <SourceTag text={COVER30.tag}/>
       </>
@@ -166,7 +165,6 @@ const scenes = (): Scene[] => {
   add({
     from: stopAt,
     to: s04,
-    transition: "slide",
     el: (
       <>
         <ExcerptPopout
@@ -191,7 +189,7 @@ const scenes = (): Scene[] => {
     from: bizAt,
     to: s05,
     sfx: [{at: cue("S04", "Renting") - bizAt, name: "thud", vol: 0.55}],
-    el: <HouseKey src={HOUSE} dur={s05 - bizAt} rentAt={cue("S04", "Renting") - bizAt}/>,
+    el: <HouseKey src={HOUSE} dur={s05 - bizAt} zoomFrom={1.27} rentAt={cue("S04", "Renting") - bizAt}/>,
   });
 
   // 5. S05 — SOLD, then TAKEN BACK and the house goes gray
@@ -243,7 +241,7 @@ const scenes = (): Scene[] => {
       <>
         <LightTable/>
         <Nudge at={cue("S07", "kitchen") - s07} dur={chap - s07}>
-          <Print src={COVER25.src} h={720} x={980} y={490} tilt={-2.2} at={0.05} dur={chap - s07} from="right"/>
+          <Print src={COVER25.src} h={720} x={980} y={490} tilt={-2.2} at={-0.3} dur={chap - s07} from="right"/>
         </Nudge>
         <SourceTag text={COVER25.tag}/>
       </>
@@ -277,12 +275,11 @@ const scenes = (): Scene[] => {
   add({
     from: bookAt,
     to: s09,
-    transition: "slide",
     el: (
       <>
         <LightTable/>
         <Nudge at={cue("S08", "Sears") - bookAt} dur={s09 - bookAt}>
-          <Print src={SEEDS.src} h={800} x={960} y={470} tilt={-1} at={0.04} dur={s09 - bookAt} from="bottom"/>
+          <Print src={SEEDS.src} h={800} x={960} y={470} tilt={-1} at={-0.35} dur={s09 - bookAt} from="bottom"/>
         </Nudge>
         <SourceTag text={SEEDS.tag}/>
       </>
