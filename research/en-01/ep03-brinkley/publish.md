@@ -3,7 +3,7 @@
 - **Người viết:** Claude Code, 10/12/2026 · **Bản dựng:** v3 · **Anh Tuấn duyệt:** rồi (10/12)
 - **Video:** `out/en-ep03/en-ep03-v3.mp4` (10:35) · **Phụ đề:** `out/en-ep03/en-ep03-v3.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP03-C2.png` (anh Tuấn duyệt 10/12)
 - Phần tiếng Anh **chép nguyên** vào YouTube Studio.
-- **Lịch:** 19–20/12, sau tập 2 một tuần.
+- **Lịch:** 18/12 lúc 21:00, sau tập 2 năm ngày.
 
 ## Tiêu đề (chốt 09/12)
 

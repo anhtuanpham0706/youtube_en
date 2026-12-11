@@ -10,7 +10,7 @@ Gộp từ `docs/archive/en-channel-concept.md` và `docs/archive/context-en-cha
   - A, khoảng 60%: cơn sốt tiền bạc, bong bóng, lừa đảo, MLM.
   - B, khoảng 40%: quảng cáo và tiêu dùng xưa.
 - **Vì sao:** điểm cao nhất trong khảo sát (80/100, `research/en-01/R1_bao_cao.md` §8–9). Kênh lớn cùng mảng không làm chuyện tiền bạc trước 1990.
-- **Tên:** **The Crowd Ledger**, handle @TheCrowdLedger (anh Tuấn chốt 02/12/2026, trước đó là "Sold to the Crowd"). Tagline: *Manias, swindles and the ads that sold them.* Lịch đăng: 1 tập/tuần. Chi tiết nhận diện: `docs/BRAND.md`.
+- **Tên:** **The Crowd Ledger**, handle @TheCrowdLedger (anh Tuấn chốt 02/12/2026, trước đó là "Sold to the Crowd"). Tagline: *Manias, swindles and the ads that sold them.* Lịch đăng: 5 ngày/tập (chốt 11/12/2026). Chi tiết nhận diện: `docs/BRAND.md`.
 - **Giọng kể:** kể sử, không tư vấn tài chính (chính sách YouTube về AI persona).
 - **Kênh YouTube:** chưa tạo.
 
@@ -41,7 +41,7 @@ Gộp từ `docs/archive/en-channel-concept.md` và `docs/archive/context-en-cha
 
 ## Lịch tập
 
-`research/en-01/ep-lineup-4.md`: 1 Miller (520%), 2 Snake oil (Clark Stanley), 3 Ponzi, 4 "Send a Dime", 5 Florida land boom.
+`research/en-01/ep-lineup-4.md`: 1 Miller (520%), 2 Snake oil (Clark Stanley), 3 Brinkley, 4 nhà Sears qua catalog. Dự phòng: Ponzi, Florida land boom.
 
 ## Nguồn tư liệu
 

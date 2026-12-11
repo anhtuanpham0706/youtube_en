@@ -59,7 +59,7 @@ Tải lên ở chế độ **Riêng tư (Private)** trước. Kiểm xong mới 
 
 - [ ] 48 giờ sau: YouTube Studio → Analytics → **Chế độ nâng cao → Xuất → CSV** (file zip), lưu vào `~/Downloads/youtube-machine/channels/crowd-ledger/kenh/so-lieu/`, kèm ảnh chụp đồ thị giữ chân → báo Claude. Claude ghi vào `docs/learnings.md`. Lặp lại ở mốc 7 ngày.
 - [ ] Trả lời vài bình luận đầu tiên bằng tài khoản kênh. Không dùng tương tác giả, không nhờ người bấm hàng loạt.
-- [ ] Khi tập 2 lên (12–13/12): sửa màn hình kết thúc tập 1, trỏ sang tập 2.
+- [ ] Khi tập 2 lên (13/12): sửa màn hình kết thúc tập 1, trỏ sang tập 2.
 
 ## Nếu gặp sự cố
 

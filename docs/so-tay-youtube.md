@@ -35,7 +35,7 @@ Nhìn **số hiển thị (impressions)** trước, không nhìn view. Ngưỡng
 
 ## 4. Điều nhiều người hiểu sai
 
-- **Đăng nhiều mới lên:** YouTube không thấy tương quan giữa nhịp đăng và tăng view [YT]. Giữ 1 tập/tuần.
+- **Đăng nhiều mới lên:** YouTube không thấy tương quan giữa nhịp đăng và tăng view [YT]. Mình chọn 5 ngày/tập để có số liệu nhanh hơn, không phải để "nuôi thuật toán".
 - **Giờ vàng:** không rõ có ảnh hưởng lâu dài [YT]. 21:00 VN chỉ là thói quen tiện.
 - **Một video yếu kéo chìm kênh:** YouTube không nêu hình phạt kiểu đó [YT].
 - **Dùng AI bị bóp đề xuất:** không, video có AI vẫn được đề xuất rộng như video khác [YT].

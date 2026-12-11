@@ -3,7 +3,7 @@
 - **Người viết:** Claude Code, 04/12/2026 · **Bản dựng:** v6 (T-EN38, 09/12/2026) · **Anh Tuấn duyệt:** chưa
 - **Video:** `out/en-ep02/en-ep02-v6.mp4` (v6 **10:15**, bỏ S84 câu hứa Ponzi; v5 cũ 10:24) · **Phụ đề:** `out/en-ep02/en-ep02.srt` (tiếng Anh) · **Thumbnail:** `out/brand/Thumb-EP02-C3.png` (anh Tuấn duyệt 10/12, thay W1)
 - Phần tiếng Anh dưới đây **chép nguyên** vào YouTube Studio.
-- **Lịch:** đăng 12–13/12, sau tập 1 một tuần.
+- **Lịch:** đăng 13/12 lúc 21:00.
 
 ## Tiêu đề
 

@@ -1,6 +1,6 @@
 # Brief tập 4: "Why Sears Took Back the Houses It Sold by Mail"
 
-- **Người viết:** Claude Code · **Ngày:** 11/12/2026 · **Trạng thái:** chờ anh Tuấn chốt đề, tiêu đề, ý thumbnail
+- **Người viết:** Claude Code · **Ngày:** 11/12/2026 · **Trạng thái:** **anh Tuấn chốt 11/12**; đăng 23/12
 - **Nhóm:** B (quảng cáo, tiêu dùng xưa) nối A (tiền, nợ) · **Thời lượng:** 10–12 phút
 - **Thay** "Send a Dime" (lý do ở mục Bằng chứng). Dữ kiện dưới đây mới tra sơ bộ, **chưa qua `fact-checker`**.
 

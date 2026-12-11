@@ -37,7 +37,7 @@ Mỗi tập một thư mục `research/en-01/epNN-<slug>/`. Mỗi bước sinh r
 
 ### 2a. Nghiên cứu sâu (anh Tuấn chốt 05/12/2026, áp dụng từ tập 3)
 
-Giữa hai tập có cả tuần, nên ưu tiên tập kỹ hơn tập nhanh. Người xem hiểu rõ sự kiện thì ở lại lâu hơn.
+Nhịp 5 ngày/tập (từ 11/12/2026), nhưng vẫn ưu tiên kỹ hơn nhanh: chưa qua cổng soát thì lùi ngày đăng. Người xem hiểu rõ sự kiện thì ở lại lâu hơn.
 
 - **B1 tìm rộng, không chỉ đủ dùng:**
   - Nguồn gốc: sách, **nhiều tờ báo** (ít nhất 3 tờ, nhiều ngày khác nhau), hồ sơ tòa / chính phủ, quảng cáo, thư từ.
@@ -46,7 +46,7 @@ Giữa hai tập có cả tuần, nên ưu tiên tập kỹ hơn tập nhanh. Ng
   - Nguồn thứ cấp để **hiểu** sự kiện: sách sử, bài học thuật, phim tài liệu, video YouTube khác về sự kiện. Mục đích là tìm góc kể, chi tiết bất ngờ, câu hỏi người xem hay thắc mắc. Ghi link vào `refs.md`, **không dùng hình hay lời của họ**.
 - **Mức tối thiểu trước B2:** ≥ 30 tư liệu hình dùng được, ≥ 3 đoạn phim (ưu tiên đúng sự kiện), ≥ 3 loại nguồn gốc độc lập. Trong `notes.md` có mục "Chi tiết đắt": 5–10 chi tiết lạ, cụ thể, có nguồn, để dùng làm móc giữ chân.
 - **Cổng mới:** trước khi viết kịch bản, Claude soát `notes.md` + `sources.md` + `refs.md`. Thiếu thì giao Anti tìm thêm (B1 lượt 2), không viết khi tư liệu còn mỏng.
-- **Lịch:** bắt đầu B0 của tập sau khi tập trước còn ít nhất 2 tuần nữa mới tới ngày đăng.
+- **Lịch:** bắt đầu B0 của tập sau ít nhất 10 ngày trước ngày đăng của chính nó.
 
 ### 2b. Chọn đề bằng radar (từ tập 4)
 
