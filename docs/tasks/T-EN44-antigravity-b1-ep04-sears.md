@@ -28,6 +28,12 @@ Tìm **nguồn gốc**, chép nguyên văn + ngày + trang + URL vào `notes.md`
 10. `notes.md`: mốc thời gian, "Chi tiết đắt" 5–10 mục có nguồn gốc (thư khách, số mảnh gỗ, giá, câu quảng cáo lạ), nhân vật thật nào kể được cả vòng đời căn nhà không?
 11. `refs.md`: 5–8 video/bài/sách (có 3 video trong brief): họ kể gì, **bỏ sót gì**, người xem hỏi gì trong bình luận. Không dùng hình/lời.
 
+## Claude đã tra trước cho Phần A (11/12, đừng tra lại, chỉ lấp chỗ thiếu)
+
+- Nguồn thứ cấp: Richmond Fed 2019 ghi Sears phải siết nhà của nhiều khách (không có số). "396 căn" chỉ ở một blog (sears-homes.com 2013), gộp cả siết nợ lẫn tự giao nhà, không dẫn nguồn. "11 triệu USD" năm 1934 là nợ **thanh lý** (liquidated), không phải "siết"; chưa thấy bản gốc báo cáo.
+- Vụ cụ thể: thông báo siết nhà ở Massapequa Park, NY (trustee William C. Reed; kithousehunters.blogspot.com 2017). Tên trustee để tìm hồ sơ: Walker O. Lewis (1911–1929), E. Harrison Powell (1929–1933).
+- **Còn thiếu:** bản gốc báo cáo Sears 1932–1934; một gia đình có tên; báo đăng thông báo đấu giá.
+
 ## Đầu ra (bắt buộc đủ)
 
 - `public/en-ep04-sears/raw/`, `film/`, `contact-sheet-raw.jpg` (≤ 1600 px)

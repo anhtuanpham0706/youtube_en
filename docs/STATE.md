@@ -8,7 +8,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | T-EN44: B1 tư liệu tập 4 nhà Sears (làm Phần A trước) | `docs/tasks/T-EN44-antigravity-b1-ep04-sears.md` | Đang giao |
+| **Antigravity** | T-EN44: B1 tư liệu tập 4 nhà Sears (làm Phần A trước) | `docs/tasks/T-EN44-antigravity-b1-ep04-sears.md` | Chạy lại 11/12 15:00 bằng `claude-sonnet-5-5-high` (hạn mức tuần Gemini hết tới 13/12 10:30) |
 | **Claude Code** | Chờ T-EN44 → soát B1, quyết tiêu đề "Took Back" theo Phần A, viết `script-vi.md` (B2) | `docs/reports/T-EN44-antigravity-report.md` | Chờ Antigravity |
 | **Anh Tuấn** | Duyệt tập 2 **v6** (T-EN38 bỏ câu hứa Ponzi) thay v5. **Tập 3 v3 đã duyệt 10/12**, đăng 18/12 theo `research/en-01/ep03-brinkley/publish.md` với thumbnail C2 (`out/brand/Thumb-EP03-C2.png`, đã duyệt). **Đăng Short 1 đã xong; Short 2 sáng 11/12.** **Xem Short 2 bản mới** `out/shorts/ep01-s2-v3.mp4` (thay v2), đăng theo `out/shorts/ep01-publish.md`. **Thay thumbnail tập 1 sang V2 trong Studio** (`out/brand/Thumb-EP01-V2.png`), ghi lại giờ đổi. Gửi số liệu tập 1 sau khi đổi V2 vài ngày. Đăng tập 2 **v6** 13/12 theo `research/en-01/ep02-snake-oil/publish.md`, thumbnail **C3** (`out/brand/Thumb-EP02-C3.png`, duyệt 10/12). (Tùy) quay video 6 giây mở tính năng nâng cao (A/B thumbnail); sao lưu `out/en-ep01/en-ep01-v5c.mp4`, `out/en-ep02/en-ep02-v6.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep02-snake-oil/publish.md` | Đang làm |
 
