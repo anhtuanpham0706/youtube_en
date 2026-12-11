@@ -53,7 +53,7 @@
 | 33 | S36–S37 | **[MỚI trang "Stop Paying Rent"]** | Đẩy vào câu hỏi, bung chữ | "question", "throwing" | |
 | 34 | S38 | **RentReceipts**: xấp biên lai rơi | Chữ "RENT RECEIPT" lặp, đếm năm 1 → 15 | "fifteen", "receipts" | Illustration |
 | 35 | S39 | `cat/1930-catalog-75-percent-first-mortgage` | Tô "$105,000,000 organization" | "hundred" | |
-| 36 | S40 | `cat/1930-catalog-testimonial-financing` | Tô "plan of financing" ; "they would all be Sears-Roebuck" | "letter", "financing", "dozen" | Dòng tên bị che trên bản gốc: giữ nguyên |
+| 36 | S40 | `cat/1930-catalog-testimonial-financing` | Tô "plan of financing" ; "they would all be Sears-Roebuck" | "letter", "financing", "dozen" | Thư có chữ ký đọc được (đã bỏ câu "name was left off" 11/12) |
 | 37 | S41 | Cuốn catalog chung cạnh bìa 1930 trên `Desk` | Phiếu mua áo và phiếu mua nhà xếp cạnh nhau | "mortgage", "order" | |
 | 38 | S42 | `SplitCompare` áo ↔ nhà | Áo trượt về hộp thư; nhà bị kéo khỏi khung ở "house" | "shirt", "house" | Illustration. Lặng 1,2 s sau câu |
 | **Phần 4: Reacquired (4:57–6:24)** ||||||

@@ -54,7 +54,7 @@ S36 | Then the catalog asked a question that still works today. [C30]
 S37 | "How much money am I throwing away," it said, "by not owning a home of my own?" [C30]
 S38 | Keep renting for fifteen years, it warned, and you'd have nothing to show for it "except the rent receipts." [C30]
 S39 | And don't worry. Behind these houses stood a hundred-and-five-million-dollar company. [C30]
-S40 | And it worked. That same catalog printed one last letter. The customer's name was left off. Your plan of financing, he wrote, "is far superior to any that I was able to consider." If he built a dozen more homes, they'd all be Sears. [C30]
+S40 | And it worked. That same catalog printed one last letter. Your plan of financing, he wrote, "is far superior to any that I was able to consider." If he built a dozen more homes, they'd all be Sears. [C30]
 S41 | For people like him, it probably didn't feel like a mortgage. It felt like one more order, from a store the family already knew.
 S42 | But there was one difference. If the shirt didn't fit, you sent it back to Sears. If the loan didn't fit, Sears came for the house.
 
