@@ -19,3 +19,13 @@ Khác shotlist: cột 1930 $12.0M và 1932 $7.5M không có trong lời, lên c�
 Không có ảnh HOLC: phim Better Housing 1935 rồi thẻ chữ, không tìm ảnh thay. Không đưa `raw/reports/` lên hình.
 
 Cần Claude quyết: `1929-crowd-nyse` và `1931-chicago-soup-kitchen-line` không có trong sources.md — nhãn chỉ "(illustrative)", không ghi năm. MetLife cùng vậy. Nhãn vận đơn là CC BY-SA, không phải public domain. Phim 1935 sources ghi "Claude kiểm". Ảnh Magnolia / cột / gỗ đóng dấu là ảnh đời sau, không đóng năm. Hộp số 7883 trên nhãn ước theo lưới.
+
+## Vòng 2
+
+`npx tsc --noEmit -p .` = 0. Không đụng timing, giọng, cảnh 1–13. Không stills, không render.
+
+Đã sửa hết P1 và P2 trong mã: tô/gạch, LoanClock, phiếu, ShirtHouse, biểu đồ, SpanBars, HouseGrid, PaperTrail (ra khỏi Drain, dây đỏ), CoverShut, Flashlight, phụ đề S68, CardDrift.
+
+Phim đã xem khung: file tàu 60fps, `FilmClip` nhân 30, nên `from={24}` mới là giây 12 (tàu vào ga, sáng). `from={12}` ra khung đen ở giây 6. BETTER ~30fps: S61 `from={75}` nhà đang dựng; `lendAt` `from={246}` nhà mẫu, trước biển giá 255–262.
+
+Chưa đóng đúng chữ review: nhãn vận đơn ghi "Rosethornil, CC BY-SA" — sổ nguồn không xác nhận Rosemary Thornton. Thẻ phòng 8px ảnh (khoảng 24px màn), không phải 45% thẻ cũ, vì 45% còn ~13px.

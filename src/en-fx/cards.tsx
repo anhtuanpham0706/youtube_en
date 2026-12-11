@@ -99,7 +99,11 @@ export const QuestionCard: React.FC<{
   bgSrc?: string;
   bgTag?: string;
   transparentBg?: boolean;
-}> = ({dur, question, at, iconAt, ruleAt, pre = [], post, bgSrc, bgTag, transparentBg = false}) => {
+  /** Dark ink, for a card sitting on a light picture. Default stays white. */
+  ink?: boolean;
+  /** Brightness of `bgSrc`. Default 0.25 keeps other episodes unchanged. */
+  bgBrightness?: number;
+}> = ({dur, question, at, iconAt, ruleAt, pre = [], post, bgSrc, bgTag, transparentBg = false, ink = false, bgBrightness = 0.25}) => {
   const f = useCurrentFrame();
   const qOp = ap(f, at, 12);
   const iOp = ap(f, iconAt ?? at, 10);
@@ -108,7 +112,7 @@ export const QuestionCard: React.FC<{
     <AbsoluteFill style={{backgroundColor: transparentBg ? "transparent" : C.ink, fontFamily: FONT.serif, color: "#fff", overflow: "hidden"}}>
       {bgSrc ? (
         <CardDrift dur={dur} to={1.07}>
-          <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) blur(8px) brightness(0.25)"}}/>
+          <Img src={bgSrc} style={{width: "100%", height: "100%", objectFit: "cover", filter: `grayscale(1) blur(8px) brightness(${bgBrightness})`}}/>
         </CardDrift>
       ) : null}
       <CardDrift dur={dur} to={1.05}>
@@ -117,15 +121,15 @@ export const QuestionCard: React.FC<{
             <svg width={88} height={80} viewBox="0 0 88 80" style={{marginBottom: 30, opacity: iOp, transform: `scale(${0.85 + 0.15 * iOp})`}}>
               <path d="M12 14 H76 Q82 14 82 20 V52 Q82 58 76 58 H36 L18 72 V58 H12 Q6 58 6 52 V20 Q6 14 12 14 Z"
                 fill="none" stroke={C.red} strokeWidth={4.5} strokeLinejoin="round"/>
-              <line x1={22} y1={31} x2={66} y2={31} stroke={C.paper} strokeWidth={3.5} strokeLinecap="round" opacity={0.9}/>
-              <line x1={22} y1={43} x2={52} y2={43} stroke={C.paper} strokeWidth={3.5} strokeLinecap="round" opacity={0.9}/>
+              <line x1={22} y1={31} x2={66} y2={31} stroke={ink ? C.ink : C.paper} strokeWidth={3.5} strokeLinecap="round" opacity={0.9}/>
+              <line x1={22} y1={43} x2={52} y2={43} stroke={ink ? C.ink : C.paper} strokeWidth={3.5} strokeLinecap="round" opacity={0.9}/>
             </svg>
             {pre.length > 0 ? (
               <div style={{display: "flex", gap: 44, marginBottom: 40, flexWrap: "wrap", justifyContent: "center"}}>
                 {pre.map((item, i) => {
                   const p = ap(f, item.at, 10);
                   return (
-                    <div key={i} style={{fontSize: 46, color: C.paper, fontStyle: "italic", opacity: p * (1 - 0.12 * qOp),
+                    <div key={i} style={{fontSize: 46, color: ink ? C.ink : C.paper, fontStyle: "italic", opacity: p * (1 - 0.12 * qOp),
                       transform: `translateY(${(1 - p) * 16}px)`}}>
                       {item.text}
                     </div>
@@ -133,13 +137,13 @@ export const QuestionCard: React.FC<{
                 })}
               </div>
             ) : null}
-            <div style={{fontSize: 88, fontWeight: 700, lineHeight: 1.2, maxWidth: 1460, color: C.paper, opacity: qOp,
+            <div style={{fontSize: 88, fontWeight: 700, lineHeight: 1.2, maxWidth: 1460, color: ink ? C.ink : C.paper, opacity: qOp,
               transform: `translateY(${(1 - qOp) * 20}px)`}}>
               {question}
             </div>
             <div style={{width: 420 * ruleOp, height: 5, backgroundColor: C.red, marginTop: 34}}/>
             {post ? (
-              <div style={{fontSize: 40, fontStyle: "italic", color: C.paperDim, marginTop: 28, opacity: ap(f, post.at, 10)}}>
+              <div style={{fontSize: 40, fontStyle: "italic", color: ink ? C.muted : C.paperDim, marginTop: 28, opacity: ap(f, post.at, 10)}}>
                 {post.text}
               </div>
             ) : null}

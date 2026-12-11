@@ -403,7 +403,7 @@ export const DualQuote: React.FC<{
 /** 4. BarCompare: standardized horizontal comparison bar chart (0.8s animated bars + accurate max scale + single source line). */
 export const BarCompare: React.FC<{
   title?: string;
-  bars: {label: string; value: number; at: number; accent?: boolean; display?: string}[];
+  bars: {label: string; value: number; at: number; accent?: boolean; display?: string; lightAt?: number}[];
   unit?: string;
   prefix?: string;
   max?: number;
@@ -411,7 +411,9 @@ export const BarCompare: React.FC<{
   dur?: number;
   dark?: boolean;
   labelPill?: boolean;
-}> = ({title, bars, unit = "", prefix = "", max, sourceTag, dur = 6, dark = false, labelPill = false}) => {
+  /** Year labels and empty tracks show from the first frame. Dollars still wait for `at`. */
+  tracksFromStart?: boolean;
+}> = ({title, bars, unit = "", prefix = "", max, sourceTag, dur = 6, dark = false, labelPill = false, tracksFromStart = false}) => {
   const f = useCurrentFrame();
   const dataMax = Math.max(1, ...bars.map((b) => b.value));
   const maxVal = max ?? (unit === "%" ? Math.max(100, dataMax) : dataMax);
@@ -429,7 +431,8 @@ export const BarCompare: React.FC<{
           ) : null}
           {bars.map((b, i) => {
             const p = EASE(interpolate(f, [b.at * FPS, (b.at + 0.8) * FPS], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
-            const rowOp = ap(f, b.at, 6);
+            const rowOp = tracksFromStart ? 1 : ap(f, b.at, 6);
+            const lit = b.lightAt !== undefined && f >= b.lightAt * FPS;
             const pct = Math.min(100, (b.value / Math.max(1e-6, maxVal)) * 100 * p);
             const decimals = Number.isInteger(b.value) ? 0 : (String(b.value).split(".")[1]?.length ?? 1);
             const curVal = Math.min(b.value, b.value * p);
@@ -447,7 +450,7 @@ export const BarCompare: React.FC<{
                     {valText}
                   </div>
                 </div>
-                <div style={{width: "100%", height: 54, backgroundColor: trackBg, border: `3px solid ${dark ? "rgba(239,230,210,0.35)" : C.ink}`, overflow: "hidden"}}>
+                <div style={{width: "100%", height: 54, backgroundColor: trackBg, border: `3px solid ${lit ? (dark ? C.redOnDark : C.red) : dark ? "rgba(239,230,210,0.35)" : C.ink}`, overflow: "hidden"}}>
                   <div style={{width: `${pct}%`, height: "100%", backgroundColor: b.accent ? C.red : (dark ? C.barCool : C.ink)}}/>
                 </div>
               </div>

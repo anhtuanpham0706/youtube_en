@@ -146,7 +146,7 @@ const Shelves: React.FC<{at: number}> = ({at}) => {
   return (
     <div style={{position: "absolute", left: 690, top: 430, width: 560, opacity: o}}>
       {[0, 1, 2].map((i) => (
-        <div key={i} style={{height: 16, marginTop: i === 0 ? 80 : 110, background: "#6b5340", boxShadow: "0 8px 0 rgba(0,0,0,.15)"}}/>
+        <div key={i} style={{height: 5, width: 400, marginLeft: 80, marginTop: i === 0 ? 86 : 121, background: "#a68462", boxShadow: "0 2px 0 rgba(255,236,210,.45)"}}/>
       ))}
     </div>
   );

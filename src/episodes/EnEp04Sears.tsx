@@ -3,7 +3,7 @@
 import React from "react";
 import {AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {
-  BarCompare, BigNumber, ChapterCard, Circle, DateTag, Desk, EpisodeTrack, ExcerptPopout, FilmClip,
+  BarCompare, BigNumber, CardDrift, ChapterCard, Circle, DateTag, Desk, EpisodeTrack, ExcerptPopout, FilmClip,
   Flashlight, Highlight, HouseGrid, HouseKey,
   ImageCamera, KitBuild, LoanClock, LowerThird, PaperTrail, Print, PrintStack, PullQuote, QuestionCard,
   RentReceipts, SourceTag, Stamp, ThesisCard, Underline, focus,
@@ -75,7 +75,7 @@ const SOUP = {src: raw("people/soup-kitchen-depression-1936.jpg"), w: 1920, h: 1
 const IOWA = {src: raw("people/farm-foreclosure-sale-iowa-1933.jpg"), w: 1920, h: 1562, tag: "Iowa, 1933 (illustrative)"};
 const MET = {src: raw("photos/1915-metlife-tower-madison-square.jpg"), w: 3840, h: 6319, tag: "Metropolitan Life tower (illustrative)"};
 const MAG = {src: raw("photos/sears-magnolia-benson-nc.jpg"), w: 2000, h: 1338, tag: "Sears Magnolia, Benson, North Carolina · Rosemary Thornton"};
-const LABEL = {src: raw("photos/shipping-label-sears-house.jpg"), w: 799, h: 386, tag: "Shipping label, Sears catalog house"};
+const LABEL = {src: raw("photos/shipping-label-sears-house.jpg"), w: 799, h: 386, tag: "Shipping label · Rosethornil, CC BY-SA"};
 const COLUMN = {src: raw("photos/sears-vallonia-column-detail.jpg"), w: 1445, h: 1985, tag: "Sears Vallonia column · Rosemary Thornton"};
 const BETTER = film("better-housing-news-flashes-7-1935.mp4");
 
@@ -498,13 +498,14 @@ const scenes = (): Scene[] => {
       <>
         <ImageCamera src={LETTERS.src} w={LETTERS.w} h={LETTERS.h} keys={[
           {at: 0, rect: focus(700, 520, 1280)},
-          {at: cue("S14", "Letters") - s14, rect: focus(340, 200, 760)},
+          {at: cue("S14", "Letters") - s14, rect: focus(400, 230, 820)},
+          {at: cue("S14", "Letters") - s14 + 0.7, rect: focus(400, 230, 820)},
           {at: 4.55, rect: focus(1050, 280, 680)},
           {at: 5.55, rect: focus(380, 680, 680)},
           {at: cue("S14", "already") - s14, rect: focus(1080, 720, 640)},
           {at: s15 - s14, rect: focus(1100, 760, 600)},
         ]}>
-          <Highlight rect={[40, 80, 500, 150]} at={cue("S14", "Letters") - s14}/>
+          <Highlight rect={[30, 100, 690, 190]} at={cue("S14", "Letters") - s14}/>
         </ImageCamera>
         <SourceTag text={LETTERS.tag}/>
       </>
@@ -518,10 +519,10 @@ const scenes = (): Scene[] => {
     el: (
       <>
         <ImageCamera src={CARLOAD.src} w={CARLOAD.w} h={CARLOAD.h} keys={[
-          {at: 0, rect: focus(860, 820, 700)},
-          {at: cue("S15", "lumber") - s15, rect: focus(820, 780, 620)},
+          {at: 0, rect: focus(680, 830, 640)},
+          {at: cue("S15", "lumber") - s15, rect: focus(670, 820, 600)},
         ]}>
-          <Underline rect={[690, 728, 210, 22]} at={cue("S15", "Cheyenne") - s15}/>
+          <Underline rect={[746, 742, 112, 20]} at={cue("S15", "Cheyenne") - s15}/>
         </ImageCamera>
         <SourceTag text={CARLOAD.tag}/>
       </>
@@ -544,10 +545,10 @@ const scenes = (): Scene[] => {
     el: (
       <>
         <ImageCamera src={CARLOAD.src} w={CARLOAD.w} h={CARLOAD.h} keys={[
-          {at: 0, rect: focus(820, 750, 600)},
-          {at: s16 - (cue("S15", "seven") - 0.7), rect: focus(800, 730, 540)},
+          {at: 0, rect: focus(680, 830, 640)},
+          {at: s16 - (cue("S15", "seven") - 0.7), rect: focus(670, 820, 600)},
         ]}>
-          <Highlight rect={[500, 698, 330, 32]} at={0.7}/>
+          <Highlight rect={[488, 710, 272, 25]} at={0.7}/>
         </ImageCamera>
         <SourceTag text={CARLOAD.tag}/>
       </>
@@ -583,6 +584,7 @@ const scenes = (): Scene[] => {
         pre={[{text: "Would you buy a house you'd never seen,", at: cue("S17", "house") - s17}]}
         bgSrc={COMMONS.src}
         bgTag={COMMONS.tag}
+        bgBrightness={0.48}
       />
     ),
   });
@@ -594,7 +596,7 @@ const scenes = (): Scene[] => {
     to: cue("S18", "forty"),
     el: (
       <>
-        <FilmClip src={TRAIN} from={420} crop={{scale: 1.2, pos: "50% 55%"}}/>
+        <FilmClip src={TRAIN} from={24} filter="grayscale(1) contrast(1.05) brightness(1.5)" crop={{scale: 1.2, pos: "50% 55%"}}/>
         <SourceTag text="Detroit, Toledo and Ironton Railroad, 1923 (illustrative)"/>
       </>
     ),
@@ -606,7 +608,7 @@ const scenes = (): Scene[] => {
       <>
         <ImageCamera src={SHED.src} w={SHED.w} h={SHED.h} keys={[
           {at: 0, rect: focus(1000, 600, 1700)},
-          {at: s19 - cue("S18", "forty"), rect: focus(1100, 620, 1500)},
+          {at: s19 - cue("S18", "forty"), rect: focus(700, 760, 1000)},
         ]}/>
         <Forty at={0.02}/>
         <SourceTag text={SHED.tag}/>
@@ -654,49 +656,36 @@ const scenes = (): Scene[] => {
           {at: cue("S20", "two") - s20, rect: focus(820, 1800, 720)},
           {at: s21 - s20, rect: focus(830, 1805, 680)},
         ]}>
-          <Highlight rect={[860, 1900, 480, 36]} at={cue("S20", "Fischer") - s20}/>
-          <Highlight rect={[700, 1784, 300, 30]} at={cue("S20", "two") - s20}/>
+          <Highlight rect={[902, 1912, 354, 27]} at={cue("S20", "Fischer") - s20}/>
+          <Highlight rect={[545, 1791, 276, 26]} at={cue("S20", "two") - s20}/>
         </ImageCamera>
         <SourceTag text={FISCHER.tag}/>
       </>
     ),
   });
 
-  // 21. The same page's rooms, then another Vallonia page. Tags are drawn, not his house.
+  // 21. One page: the letter, then one room chip at a time. Drawn tags, not his house.
   add({
     from: s21,
-    to: curtAt,
-    el: (
-      <>
-        <ImageCamera src={FISCHER.src} w={FISCHER.w} h={FISCHER.h} keys={[
-          {at: 0, rect: focus(480, 420, 860)},
-          {at: rugsAt - s21, rect: focus(980, 380, 720)},
-          {at: furnAt - s21, rect: focus(560, 620, 780)},
-          {at: curtAt - s21, rect: focus(700, 500, 900)},
-        ]}/>
-        <SearsChip at={rugsAt - s21} x={420} item="rugs"/>
-        <SearsChip at={furnAt - s21} x={760} item="furniture"/>
-        <SourceTag text={FISCHER.tag}/>
-      </>
-    ),
-  });
-  add({
-    from: curtAt,
     to: s22,
     el: (
       <>
-        <ImageCamera src={VALLB.src} w={VALLB.w} h={VALLB.h} keys={[
-          {at: 0, rect: focus(700, 520, 1200)},
-          {at: wallAt - curtAt, rect: focus(760, 640, 1000)},
-          {at: fixAt - curtAt, rect: focus(700, 780, 860)},
-          {at: s22 - curtAt, rect: focus(720, 820, 800)},
-        ]}/>
-        <SearsChip at={0} x={420} item="rugs"/>
-        <SearsChip at={0} x={760} item="furniture"/>
-        <SearsChip at={0} x={1120} item="curtains"/>
-        <SearsChip at={wallAt - curtAt} x={420} y={250} item="wallpaper"/>
-        <SearsChip at={fixAt - curtAt} x={820} y={250} item="fixtures"/>
-        <SourceTag text={VALLB.tag}/>
+        <ImageCamera src={FISCHER.src} w={FISCHER.w} h={FISCHER.h} keys={[
+          {at: 0, rect: focus(1085, 1864, 980)},
+          {at: rugsAt - s21, rect: focus(880, 640, 640)},
+          {at: furnAt - s21, rect: focus(760, 540, 600)},
+          {at: curtAt - s21, rect: focus(300, 900, 600)},
+          {at: wallAt - s21, rect: focus(1080, 330, 600)},
+          {at: fixAt - s21, rect: focus(914, 330, 480)},
+        ]}>
+          <Highlight rect={[877, 1852, 416, 24]} at={0.1}/>
+          <RoomChip at={rugsAt - s21} until={furnAt - s21} x={880} y={660} item="rugs"/>
+          <RoomChip at={furnAt - s21} until={curtAt - s21} x={750} y={545} item="furniture"/>
+          <RoomChip at={curtAt - s21} until={wallAt - s21} x={160} y={850} item="curtains"/>
+          <RoomChip at={wallAt - s21} until={fixAt - s21} x={1125} y={320} item="wallpaper"/>
+          <RoomChip at={fixAt - s21} until={s22 - s21} x={914} y={340} item="fixtures"/>
+        </ImageCamera>
+        <SourceTag text="1925 · The Puritan interiors"/>
       </>
     ),
   });
@@ -732,7 +721,7 @@ const scenes = (): Scene[] => {
         text="to afford an outlet for the sale of general merchandise."
         who="Sears annual report, fiscal 1932"
         at={0.04}
-        perWord={0.13}
+        perWord={0.22}
       >
         <Img src={SALES.src} style={{width: "100%", height: "100%", objectFit: "cover"}}/>
       </PullQuote>
@@ -774,8 +763,8 @@ const scenes = (): Scene[] => {
           {at: cue("S25", "ever") - s25, rect: focus(1550, 2440, 1000)},
           {at: s26 - s25, rect: focus(1580, 2445, 920)},
         ]}>
-          <Highlight rect={[1460, 2470, 620, 26]} at={cue("S25", "clothing") - s25}/>
-          <Highlight rect={[1320, 2426, 420, 26]} at={cue("S25", "ever") - s25}/>
+          <Highlight rect={[1342, 2473, 700, 25]} at={cue("S25", "clothing") - s25}/>
+          <Highlight rect={[1450, 2424, 234, 24]} at={cue("S25", "ever") - s25}/>
         </ImageCamera>
         <SourceTag text={WILL.tag}/>
       </>
@@ -811,6 +800,7 @@ const scenes = (): Scene[] => {
       <>
         <ImageCamera src={COVER18.src} w={COVER18.w} h={COVER18.h} keys={[
           {at: 0, rect: focus(716, 900, 1200)},
+          {at: (s28 - loanPage) * 0.45, rect: focus(860, 1100, 860)},
           {at: s28 - loanPage, rect: focus(740, 980, 1040)},
         ]}/>
         <YearStrike at1911={cue("S27", "eleven") - loanPage} strikeAt={cue("S27", "stopped") - loanPage}/>
@@ -825,6 +815,7 @@ const scenes = (): Scene[] => {
       <>
         <ImageCamera src={COVER18.src} w={COVER18.w} h={COVER18.h} keys={[
           {at: 0, rect: focus(740, 980, 1040)},
+          {at: (s29 - s28) * 0.5, rect: focus(900, 1120, 780)},
           {at: s29 - s28, rect: focus(760, 1040, 920)},
         ]}/>
         <YearStrike at1911={0} strikeAt={-1} at1918={cue("S28", "eighteen") - s28}/>
@@ -841,7 +832,9 @@ const scenes = (): Scene[] => {
       <>
         <ExcerptPopout
           src={WILL.src} imgW={WILL.w} imgH={WILL.h}
-          box={[1120, 2188, 500, 34]}
+          box={[768, 2199, 990, 27]}
+          pad={4}
+          viewRect={[700, 1950, 1150, 647]}
           at={cue("S29", "trust") - s29}
           dur={s30 - s29}
         />
@@ -854,7 +847,7 @@ const scenes = (): Scene[] => {
   add({
     from: s30,
     to: s32,
-    sfx: [{at: cue("S31", "each") - s30, name: "pen", vol: 0.5}],
+    sfx: [{at: cue("S31", "fill") - s30, name: "pen", vol: 0.5}],
     el: (
       <>
         <ImageCamera src={FORM.src} w={FORM.w} h={FORM.h} keys={[
@@ -867,11 +860,11 @@ const scenes = (): Scene[] => {
           {at: cue("S31", "each") - s30, rect: focus(560, 1380, 900)},
           {at: s32 - s30, rect: focus(580, 1388, 820)},
         ]}>
-          <Underline rect={[140, 852, 760, 26]} at={cue("S30", "own") - s30}/>
-          <Underline rect={[140, 984, 500, 24]} at={cue("S30", "debt") - s30}/>
-          <Underline rect={[140, 1024, 720, 24]} at={cue("S30", "Which") - s30}/>
-          <Underline rect={[150, 1366, 540, 24]} at={cue("S31", "each") - s30}/>
-          <PencilFill at={cue("S31", "each") - s30}/>
+          <Underline rect={[180, 868, 605, 26]} at={cue("S30", "own") - s30}/>
+          <Underline rect={[180, 988, 310, 24]} at={cue("S30", "debt") - s30}/>
+          <Underline rect={[180, 1028, 560, 24]} at={cue("S30", "Which") - s30}/>
+          <Underline rect={[178, 1380, 375, 24]} at={cue("S31", "each") - s30}/>
+          <PencilFill at={cue("S31", "fill") - s30}/>
         </ImageCamera>
         <SourceTag text={FORM.tag}/>
         <YearChip at={cue("S31", "each") - s30} text="Pencil · Illustration"/>
@@ -891,12 +884,12 @@ const scenes = (): Scene[] => {
           {at: 2, rect: focus(760, 480, 1000)},
           {at: cue("S32", "forty-five-hundred-dollar") - s32, rect: focus(700, 430, 980)},
           {at: cue("S32", "Thirty") - s32, rect: focus(520, 830, 860)},
-          {at: cue("S32", "rent") - s32, rect: focus(980, 690, 760)},
-          {at: s33 - s32, rect: focus(1000, 700, 700)},
+          {at: cue("S32", "rent") - s32, rect: focus(710, 695, 700)},
+          {at: s33 - s32, rect: focus(710, 695, 700)},
         ]}>
-          <Highlight rect={[540, 406, 200, 28]} at={cue("S32", "forty-five-hundred-dollar") - s32}/>
-          <Highlight rect={[300, 814, 280, 28]} at={cue("S32", "Thirty") - s32}/>
-          <Highlight rect={[880, 666, 360, 28]} at={cue("S32", "rent") - s32}/>
+          <Highlight rect={[518, 421, 92, 25]} at={cue("S32", "forty-five-hundred-dollar") - s32}/>
+          <Highlight rect={[418, 831, 150, 25]} at={cue("S32", "Thirty") - s32}/>
+          <Highlight rect={[626, 668, 238, 25]} at={cue("S32", "rent") - s32}/>
         </ImageCamera>
         <SourceTag text={PAY25.tag}/>
       </>
@@ -979,7 +972,7 @@ const scenes = (): Scene[] => {
     from: s38,
     to: s39,
     sfx: [{at: cue("S38", "fifteen") - s38, name: "paper", vol: 0.4}],
-    el: <RentReceipts fromAt={cue("S38", "fifteen") - s38} toAt={cue("S38", "receipts") - s38}/>,
+    el: <RentReceipts firstAt={cue("S38", "renting") - s38} fromAt={cue("S38", "fifteen") - s38} toAt={cue("S38", "receipts") - s38}/>,
   });
 
   // 39. The $105,000,000 line, on the word.
@@ -991,10 +984,10 @@ const scenes = (): Scene[] => {
       <>
         <ImageCamera src={ORG.src} w={ORG.w} h={ORG.h} keys={[
           {at: 0, rect: focus(720, 700, 1300)},
-          {at: cue("S39", "hundred-and-five-million-dollar") - s39, rect: focus(1000, 1280, 900)},
-          {at: s40 - s39, rect: focus(1020, 1300, 820)},
+          {at: cue("S39", "hundred-and-five-million-dollar") - s39, rect: focus(960, 1300, 820)},
+          {at: s40 - s39, rect: focus(960, 1300, 820)},
         ]}>
-          <Highlight rect={[748, 1294, 430, 30]} at={cue("S39", "hundred-and-five-million-dollar") - s39}/>
+          <Highlight rect={[734, 1308, 304, 32]} at={cue("S39", "hundred-and-five-million-dollar") - s39}/>
         </ImageCamera>
         <SourceTag text={ORG.tag}/>
       </>
@@ -1008,15 +1001,14 @@ const scenes = (): Scene[] => {
     el: (
       <>
         <ImageCamera src={FINLET.src} w={FINLET.w} h={FINLET.h} keys={[
-          {at: 0, rect: focus(720, 900, 1300)},
-          {at: 3.4, rect: focus(680, 1400, 1000)},
-          {at: cue("S40", "financing") - s40, rect: focus(700, 1660, 820)},
-          {at: 9.6, rect: focus(640, 1700, 860)},
-          {at: cue("S40", "dozen") - s40, rect: focus(560, 1735, 720)},
-          {at: s41 - s40, rect: focus(560, 1740, 680)},
+          {at: 0, rect: focus(720, 1380, 1300)},
+          {at: cue("S40", "financing") - s40, rect: focus(872, 1672, 700)},
+          {at: cue("S40", "all") - s40, rect: focus(680, 1740, 720)},
+          {at: s41 - s40, rect: focus(680, 1740, 720)},
         ]}>
-          <Highlight rect={[620, 1654, 380, 28]} at={cue("S40", "financing") - s40}/>
-          <Highlight rect={[380, 1728, 280, 28]} at={cue("S40", "dozen") - s40}/>
+          <Highlight rect={[750, 1661, 244, 22]} at={cue("S40", "financing") - s40}/>
+          <Highlight rect={[842, 1724, 162, 21]} at={cue("S40", "all") - s40}/>
+          <Highlight rect={[380, 1741, 162, 20]} at={cue("S40", "all") - s40}/>
         </ImageCamera>
         <SourceTag text={FINLET.tag}/>
       </>
@@ -1032,9 +1024,9 @@ const scenes = (): Scene[] => {
       <>
         <Desk kind="paper"/>
         <Print src={COVER30.src} h={520} x={620} y={500} tilt={-3} at={0.06} dur={s42 - s41} from="left" caption="Sears catalog, 1930"/>
-        <Print src={SHIRTS.src} h={460} x={1280} y={520} tilt={3} at={0.06} dur={s42 - s41} from="right" caption="Sears catalog · shirts (illustrative)"/>
-        <OrderSlip at={cue("S41", "mortgage") - s41} x={700} y={780} text="SHIRT ORDER"/>
-        <OrderSlip at={cue("S41", "order") - s41} x={1180} y={800} text="HOUSE ORDER"/>
+        <Print src={SHIRTS.src} h={460} x={1280} y={520} tilt={3} at={0.06} dur={s42 - s41} from="right" caption="Sears catalog, shirts"/>
+        <OrderSlip at={cue("S41", "mortgage") - s41} x={620} y={560} text="HOUSE ORDER"/>
+        <OrderSlip at={cue("S41", "order") - s41} x={1280} y={560} text="SHIRT ORDER"/>
       </>
     ),
   });
@@ -1043,7 +1035,11 @@ const scenes = (): Scene[] => {
   add({
     from: s42,
     to: t("S43"),
-    el: <ShirtHouse shirtAt={cue("S42", "shirt") - s42} houseAt={cue("S42", "house") - s42} shirt={SHIRTS.src} house={COVER30.src}/>,
+    el: (
+      <Nudge at={cue("S42", "loan") - s42} dur={t("S43") - s42}>
+        <ShirtHouse shirtAt={cue("S42", "shirt") - s42} houseAt={cue("S42", "house") - s42} shirt={SHIRTS.src} house={COVER30.src}/>
+      </Nudge>
+    ),
   });
 
   const s43 = t("S43");
@@ -1124,13 +1120,14 @@ const scenes = (): Scene[] => {
       <Drain k={0.55}>
         <BarCompare
           dark
-          title="Homes department"
+          tracksFromStart
+          title="Modern Homes sales"
           max={16}
           dur={s45 - s44}
           sourceTag="Sears annual report"
           bars={[
             {label: "1930", value: 12, display: "$12.0M", at: cue("S44", "thirteen") - s44},
-            {label: "1931", value: 12.7, display: "$12.7M", at: cue("S44", "thirteen") - s44, accent: true},
+            {label: "1931", value: 12.7, display: "$12.7M", at: cue("S44", "thirteen") - s44, lightAt: cue("S44", "thirty-one") - s44, accent: true},
             {label: "1932", value: 7.5, display: "$7.5M", at: cue("S44", "Three") - s44},
             {label: "1933", value: 3.6, display: "$3.6M", at: cue("S44", "Three") - s44, accent: true},
           ]}
@@ -1160,17 +1157,19 @@ const scenes = (): Scene[] => {
   add({
     from: s46,
     to: s47,
-    sfx: [{at: cue("S46", "letters") - s46, name: "paper", vol: 0.4}],
+    sfx: [{at: cue("S46", "watch") - s46, name: "paper", vol: 0.4}],
     el: (
       <Drain k={0.65}>
-        <Desk kind="paper"/>
-        <div style={{
-          position: "absolute", left: 460, top: 250, width: 1000, height: 420, background: "#f7f1e4",
-          border: `2px solid ${C.ink}`, boxShadow: "0 16px 36px rgba(0,0,0,.2)",
-        }}/>
-        <TypeLine at={cue("S46", "letters") - s46} text="to the stockholders" y={310}/>
-        <TypeLine at={cue("S46", "tidy") - s46} text="a tidy word" y={390}/>
-        <TypeLine at={cue("S46", "Reacquired") - s46} text="REACQUIRED" y={480} big/>
+        <CardDrift dur={s47 - s46} to={1.05}>
+          <Desk kind="paper"/>
+          <div style={{
+            position: "absolute", left: 460, top: 250, width: 1000, height: 420, background: "#f7f1e4",
+            border: `2px solid ${C.ink}`, boxShadow: "0 16px 36px rgba(0,0,0,.2)",
+          }}/>
+          <TypeLine at={cue("S46", "watch") - s46} text="to the stockholders" y={310}/>
+          <TypeLine at={cue("S46", "tidy") - s46} text="a tidy word" y={390}/>
+          <TypeLine at={cue("S46", "Reacquired") - s46} text="REACQUIRED" y={480} big/>
+        </CardDrift>
       </Drain>
     ),
   });
@@ -1194,7 +1193,7 @@ const scenes = (): Scene[] => {
     el: (
       <Drain k={0.72}>
         <HouseGrid mode="grid" zoomFrom={3.15} zoomTo={3.05} zoomEnd={s49 - s48} darkAt={cue("S48", "eighty-one") - s48}/>
-        <CountLabel at={cue("S48", "eighty-one") - s48} text="1,081 reacquired or in process"/>
+        <CountLabel at={cue("S48", "eighty-one") - s48} text="1,081 reacquired or in process" y={820}/>
       </Drain>
     ),
   });
@@ -1206,8 +1205,8 @@ const scenes = (): Scene[] => {
     el: (
       <Drain k={0.75}>
         <HouseGrid mode="grid" zoomFrom={3.05} zoomTo={1} zoomEnd={cue("S49", "twelve") - s49} darkAt={0}/>
-        <CountLabel at={cue("S49", "twelve") - s49} text="about 12,000 home loans"/>
-        <CountLabel at={cue("S49", "kept") - s49} text="most kept their houses" y={250}/>
+        <CountLabel at={cue("S49", "twelve") - s49} text="about 12,000 home loans" y={740}/>
+        <CountLabel at={cue("S49", "kept") - s49} text="most kept their houses" y={820}/>
       </Drain>
     ),
   });
@@ -1233,7 +1232,7 @@ const scenes = (): Scene[] => {
     el: (
       <Drain k={0.8}>
         <HouseGrid mode="grid" zoomFrom={2.2} zoomTo={1.7} zoomEnd={s51 - twoHundred} darkAt={0} soldAt={cue("S50", "eighty-four") - twoHundred}/>
-        <CountLabel at={cue("S50", "eighty-four") - twoHundred} text="219 sold · 84¢ on the dollar"/>
+        <CountLabel at={cue("S50", "eighty-four") - twoHundred} text="219 sold · 84¢ on the dollar" y={820}/>
       </Drain>
     ),
   });
@@ -1290,7 +1289,7 @@ const scenes = (): Scene[] => {
     el: (
       <Drain k={0.85}>
         <HouseGrid mode="grid" zoomFrom={1.8} zoomTo={1.45} zoomEnd={twentyOne - s54} darkAt={0} soldAt={-1} rentAt={0.08}/>
-        <CountLabel at={0.05} text="503"/>
+        <CountLabel at={0.05} text="503" y={820}/>
       </Drain>
     ),
   });
@@ -1310,11 +1309,13 @@ const scenes = (): Scene[] => {
     to: s56,
     el: (
       <Drain k={0.9}>
-        <LandlordSplit
-          cover={COVER30.src}
-          leftAt={cue("S55", "owners") - s55}
-          rightAt={cue("S55", "landlord") - s55}
-        />
+        <CardDrift dur={s56 - s55} to={1.05}>
+          <LandlordSplit
+            cover={COVER30.src}
+            leftAt={cue("S55", "owners") - s55}
+            rightAt={cue("S55", "landlord") - s55}
+          />
+        </CardDrift>
       </Drain>
     ),
   });
@@ -1325,7 +1326,7 @@ const scenes = (): Scene[] => {
     from: paperAt,
     to: s58,
     el: (
-      <Drain k={0.9}>
+      <>
         <Nudge at={cue("S57", "mortgages") - paperAt} dur={s58 - paperAt}>
           <PaperTrail
             tower={MET.src}
@@ -1334,9 +1335,10 @@ const scenes = (): Scene[] => {
             ofAt={cue("S57", "twenty-nine") - paperAt}
           />
         </Nudge>
+        <div style={{position: "absolute", left: 40, bottom: 156, fontFamily: FONT.serif, fontSize: 26, color: C.ink, background: "rgba(239,230,210,.92)", padding: "6px 14px"}}>Illustration</div>
         <LowerThird title="Metropolitan Life" at={Math.max(0.1, cue("S57", "Metropolitan") - paperAt)}/>
-        <SourceTag text={MET.tag}/>
-      </Drain>
+        <SourceTag text="New York (illustrative)"/>
+      </>
     ),
   });
 
@@ -1345,7 +1347,7 @@ const scenes = (): Scene[] => {
     from: s58,
     to: s59,
     el: (
-      <Drain k={0.92}>
+      <>
         <PaperTrail
           tower={MET.src}
           placed
@@ -1353,10 +1355,11 @@ const scenes = (): Scene[] => {
           figureAt={0}
           tieAt={cue("S58", "problem") - s58}
           contractAt={cue("S58", "repurchase") - s58}
-          tugAt={cue("S58", "along") - s58}
+          tugAt={cue("S58", "quite") - s58}
         />
+        <div style={{position: "absolute", left: 40, bottom: 156, fontFamily: FONT.serif, fontSize: 26, color: C.ink, background: "rgba(239,230,210,.92)", padding: "6px 14px"}}>Illustration</div>
         <SourceTag text={MET.tag}/>
-      </Drain>
+      </>
     ),
   });
 
@@ -1422,7 +1425,7 @@ const scenes = (): Scene[] => {
     to: lendAt,
     el: (
       <Drain k={0.9}>
-        <FilmClip src={BETTER} from={110} crop={{scale: 1.08, pos: "50% 55%"}}/>
+        <FilmClip src={BETTER} from={75} crop={{scale: 1.08, pos: "50% 55%"}}/>
         <DateTag text="1935" at={cue("S61", "thirty-five") - s61} hideBeforeAt size="lg"/>
         <SourceTag text="Better Housing News Flashes, 1935 (illustrative)"/>
       </Drain>
@@ -1433,7 +1436,7 @@ const scenes = (): Scene[] => {
     to: s62,
     el: (
       <Drain k={0.9}>
-        <FilmClip src={BETTER} from={114} crop={{scale: 1.25, pos: "40% 50%"}}/>
+        <FilmClip src={BETTER} from={246} crop={{scale: 1.15, pos: "50% 45%"}}/>
         <SourceTag text="Better Housing News Flashes, 1935 (illustrative)"/>
       </Drain>
     ),
@@ -1444,7 +1447,7 @@ const scenes = (): Scene[] => {
     el: (
       <Drain k={0.85}>
         <CoverShut src={COVER30.src} at={cue("S62", "forty") - s62}/>
-        <DateTag text="1940" at={cue("S62", "forty") - s62} hideBeforeAt size="lg"/>
+        <DateTag text="c. 1940" at={cue("S62", "forty") - s62} hideBeforeAt size="lg"/>
         <SourceTag text={COVER30.tag}/>
       </Drain>
     ),
@@ -1497,7 +1500,7 @@ const scenes = (): Scene[] => {
           src={LUMBER.src} w={LUMBER.w} h={LUMBER.h}
           aimAt={cue("S65", "flashlight") - s65}
           hitAt={cue("S65", "number") - s65}
-          tx={670} ty={530}
+          tx={700} ty={560}
         />
         <SourceTag text={LUMBER.tag}/>
       </>
@@ -1507,7 +1510,7 @@ const scenes = (): Scene[] => {
   // 59. The label, then the pieces go back to their places.
   add({
     from: s66,
-    to: belongedAt + 0.5,
+    to: belongedAt + 1.3,
     el: (
       <Drain k={0.75}>
         <ImageCamera src={LABEL.src} w={LABEL.w} h={LABEL.h} fit="contain" keys={[
@@ -1521,17 +1524,17 @@ const scenes = (): Scene[] => {
     ),
   });
   add({
-    from: belongedAt + 0.5,
+    from: belongedAt + 1.3,
     to: s67,
     el: (
       <Drain k={0.75}>
-        <Nudge at={cue("S66", "loan") - (belongedAt + 0.5)} dur={s67 - belongedAt - 0.5}>
+        <Nudge at={cue("S66", "loan") - (belongedAt + 1.3)} dur={s67 - belongedAt - 1.3}>
           <KitBuild
             src={VALLONIA.src} imgW={VALLONIA.w} imgH={VALLONIA.h}
             region={[160, 80, 1100, 680]}
             cutAt={0}
             numberedAt={0.15}
-            togetherAt={cue("S66", "yes") - (belongedAt + 0.5)}
+            togetherAt={cue("S66", "yes") - (belongedAt + 1.3)}
             startOpen
           />
         </Nudge>
@@ -1578,9 +1581,9 @@ const scenes = (): Scene[] => {
           <ImageCamera src={WILL.src} w={WILL.w} h={WILL.h} keys={[
             {at: 0, rect: focus(1400, 2200, 1400)},
             {at: cue("S68", "trust") - s68, rect: focus(1400, 2210, 1100)},
-            {at: s70 - s68, rect: focus(1400, 2220, 1000)},
+            {at: s70 - s68, rect: focus(1400, 2212, 1000)},
           ]}>
-            <Highlight rect={[1120, 2188, 500, 34]} at={cue("S68", "trust") - s68}/>
+            <Highlight rect={[1300, 2199, 456, 27]} at={cue("S68", "trust") - s68}/>
           </ImageCamera>
           <SourceTag text={WILL.tag}/>
         </FadeAt>
@@ -1594,10 +1597,12 @@ const scenes = (): Scene[] => {
     to: LAST,
     el: (
       <>
-        <HouseKey src={HOUSE} dur={LAST - s70} zoomFrom={1.05}/>
-        <AbsoluteFill style={{background: "radial-gradient(ellipse at 50% 46%, rgba(14,11,8,.62) 0%, rgba(14,11,8,.2) 72%)"}}/>
+        <AbsoluteFill style={{transform: "translateY(180px)"}}>
+          <HouseKey src={HOUSE} dur={LAST - s70} zoomFrom={1.05}/>
+        </AbsoluteFill>
         <QuestionCard
           transparentBg
+          ink
           dur={LAST - s70}
           question="Is your house a Sears house?"
           at={cue("S70", "house", 1) - s70}
@@ -1668,18 +1673,16 @@ const YearStrike: React.FC<{at1911: number; strikeAt: number; at1918?: number}> 
   );
 };
 
-const SearsChip: React.FC<{at: number; x: number; y?: number; item: string}> = ({at, x, y = 148, item}) => {
+/** One room tag at a time, in image pixels, about half the old screen chip. */
+const RoomChip: React.FC<{at: number; until: number; x: number; y: number; item: string}> = ({at, until, x, y, item}) => {
   const f = useCurrentFrame();
-  const p = at <= 0 ? 1 : interpolate(f, [at * FPS, at * FPS + 8], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
-  if (p <= 0) return null;
+  if (f < at * FPS || f >= until * FPS) return null;
   return (
     <div style={{
-      position: "absolute", left: x, top: y, opacity: p, background: C.paper, color: C.ink,
-      fontFamily: FONT.serif, padding: "8px 14px", boxShadow: "0 8px 16px rgba(0,0,0,.3)",
-    }}>
-      <div style={{fontSize: 28, fontWeight: 700}}>{item}</div>
-      <div style={{fontSize: 18, letterSpacing: 2, color: C.red}}>SEARS · Illustration</div>
-    </div>
+      position: "absolute", left: x, top: y, transform: "translate(-50%, -140%)",
+      background: C.paper, color: C.ink, fontFamily: FONT.serif, fontSize: 8, lineHeight: 1.1,
+      padding: "2px 4px", boxShadow: "0 2px 4px rgba(0,0,0,.35)",
+    }}>{item}</div>
   );
 };
 
@@ -1702,7 +1705,8 @@ const Forty: React.FC<{at: number}> = ({at}) => {
   return (
     <div style={{
       position: "absolute", right: 72, top: 140, textAlign: "right", opacity: p,
-      fontFamily: FONT.serif, fontWeight: 700, fontSize: 150, color: "#fff", textShadow: "0 6px 18px rgba(0,0,0,.85)",
+      fontFamily: FONT.serif, fontWeight: 700, fontSize: 150, color: "#fff",
+      background: "rgba(12,10,7,.78)", padding: "8px 18px",
     }}>
       {Math.round(40 * p)}
       <div style={{fontSize: 40, letterSpacing: 4}}>cars</div>
@@ -1714,11 +1718,8 @@ const Forty: React.FC<{at: number}> = ({at}) => {
 const PencilFill: React.FC<{at: number}> = ({at}) => {
   const f = useCurrentFrame();
   if (f < at * FPS) return null;
-  const n = Math.floor(interpolate(f, [at * FPS, at * FPS + 12], [0, 5], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
   return (
-    <div style={{position: "absolute", left: 730, top: 1362, fontFamily: FONT.serif, fontStyle: "italic", fontSize: 26, color: "#1a3a6b"}}>
-      {"___".slice(0, n)}
-    </div>
+    <div style={{position: "absolute", left: 590, top: 1352, fontFamily: FONT.serif, fontWeight: 700, fontSize: 44, color: "#1a3a6b"}}>?</div>
   );
 };
 
@@ -1749,7 +1750,7 @@ const ShirtHouse: React.FC<{shirtAt: number; houseAt: number; shirt: string; hou
   return (
     <AbsoluteFill style={{background: C.paper, overflow: "hidden"}}>
       <div style={{position: "absolute", left: 0, top: 0, width: 960, height: 1080, overflow: "hidden"}}>
-        <Img src={shirt} style={{width: "100%", height: "100%", objectFit: "cover", transform: `translateX(${-240 * slide}px)`}}/>
+        <Img src={shirt} style={{width: "100%", height: "100%", objectFit: "cover", transform: `translateX(${-240 * slide}px) scale(1.5)`, transformOrigin: "72% 50%"}}/>
       </div>
       <div style={{position: "absolute", left: 960, top: 0, width: 960, height: 1080, overflow: "hidden"}}>
         <Img src={house} style={{width: "100%", height: "100%", objectFit: "cover", transform: `translateX(${1200 * yank}px)`}}/>
@@ -1781,10 +1782,12 @@ const TypeLine: React.FC<{at: number; text: string; y: number; big?: boolean}> =
   );
 };
 
-const TypeCard: React.FC<{lines: {text: string; at: number}[]}> = ({lines}) => (
-  <AbsoluteFill style={{background: C.paper, fontFamily: FONT.serif, color: C.ink, alignItems: "center", justifyContent: "center"}}>
-    {lines.map((ln) => <TypeLine key={ln.text} at={ln.at} text={ln.text} y={ln.at < 1 ? 460 : 560}/>)}
-  </AbsoluteFill>
+const TypeCard: React.FC<{lines: {text: string; at: number}[]; dur?: number}> = ({lines, dur = 6}) => (
+  <CardDrift dur={dur} to={1.05}>
+    <AbsoluteFill style={{background: C.paper, fontFamily: FONT.serif, color: C.ink, alignItems: "center", justifyContent: "center"}}>
+      {lines.map((ln) => <TypeLine key={ln.text} at={ln.at} text={ln.text} y={ln.at < 1 ? 460 : 560}/>)}
+    </AbsoluteFill>
+  </CardDrift>
 );
 
 const CountLabel: React.FC<{at: number; text: string; y?: number}> = ({at, text, y = 150}) => {
@@ -1835,7 +1838,7 @@ const CoverShut: React.FC<{src: string; at: number}> = ({src, at}) => {
   const p = interpolate(f, [at * FPS, at * FPS + 16], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   return (
     <AbsoluteFill style={{background: "#1a120c", overflow: "hidden"}}>
-      <Img src={src} style={{width: "100%", height: "100%", objectFit: "cover", transformOrigin: "left center", transform: `perspective(1400px) rotateY(${p * 78}deg)`}}/>
+      <Img src={src} style={{width: "100%", height: "100%", objectFit: "contain", transform: `scale(${1 - 0.2 * p})`, opacity: 1 - 0.65 * p}}/>
     </AbsoluteFill>
   );
 };
@@ -1848,6 +1851,7 @@ const CoverFlip: React.FC<{at: number[]; srcs: string[]}> = ({at, srcs}) => {
   return (
     <AbsoluteFill style={{background: C.paper}}>
       <Img src={srcs[i]} style={{width: "100%", height: "100%", objectFit: "contain"}}/>
+      <SourceTag text="Sears Modern Homes catalogs, 1911–1930"/>
     </AbsoluteFill>
   );
 };
@@ -1857,17 +1861,19 @@ const Estimate: React.FC<{at: number; recordsAt: number}> = ({at, recordsAt}) =>
   const o = interpolate(f, [at * FPS, at * FPS + 8], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   const r = interpolate(f, [recordsAt * FPS, recordsAt * FPS + 8], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   return (
-    <AbsoluteFill style={{background: C.paper, fontFamily: FONT.serif, color: C.ink, alignItems: "center", justifyContent: "center"}}>
-      <div style={{fontSize: 92, fontWeight: 700, opacity: o}}>70,000–75,000</div>
-      <div style={{fontSize: 36, marginTop: 12, opacity: o}}>(estimate)</div>
-      <div style={{fontSize: 40, marginTop: 28, opacity: r}}>no sales records</div>
-    </AbsoluteFill>
+    <CardDrift dur={6} to={1.05}>
+      <AbsoluteFill style={{background: C.paper, fontFamily: FONT.serif, color: C.ink, alignItems: "center", justifyContent: "center"}}>
+        <div style={{fontSize: 92, fontWeight: 700, opacity: o}}>70,000–75,000</div>
+        <div style={{fontSize: 36, marginTop: 12, opacity: o}}>(estimate)</div>
+        <div style={{fontSize: 40, marginTop: 28, opacity: r}}>no sales records</div>
+      </AbsoluteFill>
+    </CardDrift>
   );
 };
 
 const FadeAt: React.FC<{at: number; children: React.ReactNode}> = ({at, children}) => {
   const f = useCurrentFrame();
-  const o = interpolate(f, [at * FPS, at * FPS + 24], [1, 0.18], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+  const o = interpolate(f, [at * FPS, at * FPS + 24], [1, 0.4], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   return <AbsoluteFill style={{opacity: o}}>{children}</AbsoluteFill>;
 };
 
@@ -1883,7 +1889,7 @@ export const EnEp04Sears: React.FC = () => (
       [cue("S29", "trust"), t("S30")],
       [cue("S37", "throwing"), t("S38")],
       [cue("S60", "discount"), t("S61")],
-      [cue("S68", "trust"), t("S70")],
+      [cue("S68", "trust"), cue("S68", "And")],
     ]}
   />
 );
