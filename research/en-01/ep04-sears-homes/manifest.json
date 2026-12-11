@@ -1,0 +1,558 @@
+{
+ "catalogs/1911-catalog-cover.jpg": {
+  "kind": "catalog",
+  "item": "modernhomes00sear",
+  "leaf": 0,
+  "year": 1911,
+  "title": "Sears, Roebuck and Co. \"Modern Homes\" catalog",
+  "desc": "Cover",
+  "size": [
+   1705,
+   1214
+  ],
+  "url": "https://archive.org/details/modernhomes00sear/page/n0/mode/1up"
+ },
+ "catalogs/1911-catalog-testimonial-carload-saved-700.jpg": {
+  "kind": "catalog",
+  "item": "modernhomes00sear",
+  "leaf": 35,
+  "year": 1911,
+  "title": "Sears, Roebuck and Co. \"Modern Homes\" catalog",
+  "desc": "Customer letter: carload of mill work saved $700 on an eight-room house",
+  "size": [
+   1684,
+   1222
+  ],
+  "url": "https://archive.org/details/modernhomes00sear/page/n35/mode/1up"
+ },
+ "catalogs/1911-catalog-modern-home-no24-836.jpg": {
+  "kind": "catalog",
+  "item": "modernhomes00sear",
+  "leaf": 69,
+  "year": 1911,
+  "title": "Sears, Roebuck and Co. \"Modern Homes\" catalog",
+  "desc": "Modern Home No. 24, $836 materials, floor plans",
+  "size": [
+   1684,
+   1222
+  ],
+  "url": "https://archive.org/details/modernhomes00sear/page/n69/mode/1up"
+ },
+ "photos/1914-visit-merchandise-building.jpg": {
+  "kind": "catalog",
+  "item": "visittosearsroeb00sear",
+  "leaf": 11,
+  "year": 1914,
+  "title": "Sears, Roebuck and Co. \"A Visit to Sears, Roebuck and Co.\" booklet",
+  "desc": "Merchandise building, 9 stories",
+  "size": [
+   2000,
+   1206
+  ],
+  "url": "https://archive.org/details/visittosearsroeb00sear/page/n11/mode/1up"
+ },
+ "photos/1914-visit-house-sales-department.jpg": {
+  "kind": "catalog",
+  "item": "visittosearsroeb00sear",
+  "leaf": 12,
+  "year": 1914,
+  "title": "Sears, Roebuck and Co. \"A Visit to Sears, Roebuck and Co.\" booklet",
+  "desc": "House Sales Department",
+  "size": [
+   2000,
+   1206
+  ],
+  "url": "https://archive.org/details/visittosearsroeb00sear/page/n12/mode/1up"
+ },
+ "photos/1914-visit-mill-work-building-material-dept.jpg": {
+  "kind": "catalog",
+  "item": "visittosearsroeb00sear",
+  "leaf": 13,
+  "year": 1914,
+  "title": "Sears, Roebuck and Co. \"A Visit to Sears, Roebuck and Co.\" booklet",
+  "desc": "Mill Work and Building Material Department",
+  "size": [
+   2000,
+   1206
+  ],
+  "url": "https://archive.org/details/visittosearsroeb00sear/page/n13/mode/1up"
+ },
+ "photos/1914-visit-modern-bungalow-interior.jpg": {
+  "kind": "catalog",
+  "item": "visittosearsroeb00sear",
+  "leaf": 14,
+  "year": 1914,
+  "title": "Sears, Roebuck and Co. \"A Visit to Sears, Roebuck and Co.\" booklet",
+  "desc": "Interior views of modern bungalow, mill work dept",
+  "size": [
+   2000,
+   1206
+  ],
+  "url": "https://archive.org/details/visittosearsroeb00sear/page/n14/mode/1up"
+ },
+ "photos/1914-visit-freight-shed-forty-cars.jpg": {
+  "kind": "catalog",
+  "item": "visittosearsroeb00sear",
+  "leaf": 32,
+  "year": 1914,
+  "title": "Sears, Roebuck and Co. \"A Visit to Sears, Roebuck and Co.\" booklet",
+  "desc": "Glass covered freight shed, forty cars loaded at one time",
+  "size": [
+   2000,
+   1217
+  ],
+  "url": "https://archive.org/details/visittosearsroeb00sear/page/n32/mode/1up"
+ },
+ "catalogs/1918-catalog-cover.jpg": {
+  "kind": "catalog",
+  "item": "honorbilt.modernhomes.sears.1918",
+  "leaf": 0,
+  "year": 1918,
+  "title": "Sears, Roebuck and Co. \"Honor Bilt Modern Homes\" catalog",
+  "desc": "Cover",
+  "size": [
+   1432,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbilt.modernhomes.sears.1918/page/n0/mode/1up"
+ },
+ "catalogs/1918-catalog-magnolia-interiors.jpg": {
+  "kind": "catalog",
+  "item": "honorbilt.modernhomes.sears.1918",
+  "leaf": 2,
+  "year": 1918,
+  "title": "Sears, Roebuck and Co. \"Honor Bilt Modern Homes\" catalog",
+  "desc": "Magnolia interiors (bathroom, kitchen)",
+  "size": [
+   1986,
+   1593
+  ],
+  "url": "https://archive.org/details/honorbilt.modernhomes.sears.1918/page/n2/mode/1up"
+ },
+ "catalogs/1918-catalog-carlton.jpg": {
+  "kind": "catalog",
+  "item": "honorbilt.modernhomes.sears.1918",
+  "leaf": 3,
+  "year": 1918,
+  "title": "Sears, Roebuck and Co. \"Honor Bilt Modern Homes\" catalog",
+  "desc": "The Carlton (mislabelled Magnolia, fixed)",
+  "size": [
+   1948,
+   1595
+  ],
+  "url": "https://archive.org/details/honorbilt.modernhomes.sears.1918/page/n3/mode/1up"
+ },
+ "catalogs/1918-catalog-chicora-543.jpg": {
+  "kind": "catalog",
+  "item": "honorbilt.modernhomes.sears.1918",
+  "leaf": 46,
+  "year": 1918,
+  "title": "Sears, Roebuck and Co. \"Honor Bilt Modern Homes\" catalog",
+  "desc": "The Chicora, $543 already cut",
+  "size": [
+   1452,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbilt.modernhomes.sears.1918/page/n46/mode/1up"
+ },
+ "catalogs/1918-catalog-lumber-yard-loading-platforms.jpg": {
+  "kind": "catalog",
+  "item": "honorbilt.modernhomes.sears.1918",
+  "leaf": 147,
+  "year": 1918,
+  "title": "Sears, Roebuck and Co. \"Honor Bilt Modern Homes\" catalog",
+  "desc": "Loading platforms, lumber yards in Illinois",
+  "size": [
+   1442,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbilt.modernhomes.sears.1918/page/n147/mode/1up"
+ },
+ "catalogs/1918-catalog-order-blank.jpg": {
+  "kind": "catalog",
+  "item": "honorbilt.modernhomes.sears.1918",
+  "leaf": 152,
+  "year": 1918,
+  "title": "Sears, Roebuck and Co. \"Honor Bilt Modern Homes\" catalog",
+  "desc": "Order blank, three methods of payment",
+  "size": [
+   1436,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbilt.modernhomes.sears.1918/page/n152/mode/1up"
+ },
+ "catalogs/1918-catalog-easy-payment-plan-6-percent.jpg": {
+  "kind": "catalog",
+  "item": "honorbilt.modernhomes.sears.1918",
+  "leaf": 153,
+  "year": 1918,
+  "title": "Sears, Roebuck and Co. \"Honor Bilt Modern Homes\" catalog",
+  "desc": "Easy Payment Plan: 6 percent, five years, information blank",
+  "size": [
+   1442,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbilt.modernhomes.sears.1918/page/n153/mode/1up"
+ },
+ "catalogs/1925-catalog-cover.jpg": {
+  "kind": "catalog",
+  "item": "SearsRoebuckandCoHonorbiltmodernhomes0001",
+  "leaf": 0,
+  "year": 1925,
+  "title": "Sears, Roebuck and Co. \"Honor-bilt modern homes\" catalog",
+  "desc": "Cover",
+  "size": [
+   1426,
+   2000
+  ],
+  "url": "https://archive.org/details/SearsRoebuckandCoHonorbiltmodernhomes0001/page/n0/mode/1up"
+ },
+ "catalogs/1925-catalog-testimonial-mortgage-larger-than-cost.jpg": {
+  "kind": "catalog",
+  "item": "SearsRoebuckandCoHonorbiltmodernhomes0001",
+  "leaf": 28,
+  "year": 1925,
+  "title": "Sears, Roebuck and Co. \"Honor-bilt modern homes\" catalog",
+  "desc": "Customer letter Aug 11 1924: mortgage larger than construction cost",
+  "size": [
+   1426,
+   2000
+  ],
+  "url": "https://archive.org/details/SearsRoebuckandCoHonorbiltmodernhomes0001/page/n28/mode/1up"
+ },
+ "catalogs/1925-catalog-vallonia.jpg": {
+  "kind": "catalog",
+  "item": "SearsRoebuckandCoHonorbiltmodernhomes0001",
+  "leaf": 34,
+  "year": 1925,
+  "title": "Sears, Roebuck and Co. \"Honor-bilt modern homes\" catalog",
+  "desc": "Vallonia page",
+  "size": [
+   1426,
+   2000
+  ],
+  "url": "https://archive.org/details/SearsRoebuckandCoHonorbiltmodernhomes0001/page/n34/mode/1up"
+ },
+ "catalogs/1925-catalog-testimonials.jpg": {
+  "kind": "catalog",
+  "item": "SearsRoebuckandCoHonorbiltmodernhomes0001",
+  "leaf": 90,
+  "year": 1925,
+  "title": "Sears, Roebuck and Co. \"Honor-bilt modern homes\" catalog",
+  "desc": "Customer testimonials page",
+  "size": [
+   1426,
+   2000
+  ],
+  "url": "https://archive.org/details/SearsRoebuckandCoHonorbiltmodernhomes0001/page/n90/mode/1up"
+ },
+ "catalogs/1925-catalog-order-blank-four-payment-methods.jpg": {
+  "kind": "catalog",
+  "item": "SearsRoebuckandCoHonorbiltmodernhomes0001",
+  "leaf": 118,
+  "year": 1925,
+  "title": "Sears, Roebuck and Co. \"Honor-bilt modern homes\" catalog",
+  "desc": "Order blank: four methods of payment",
+  "size": [
+   1426,
+   2000
+  ],
+  "url": "https://archive.org/details/SearsRoebuckandCoHonorbiltmodernhomes0001/page/n118/mode/1up"
+ },
+ "catalogs/1925-catalog-easy-payment-plan.jpg": {
+  "kind": "catalog",
+  "item": "SearsRoebuckandCoHonorbiltmodernhomes0001",
+  "leaf": 119,
+  "year": 1925,
+  "title": "Sears, Roebuck and Co. \"Honor-bilt modern homes\" catalog",
+  "desc": "Easy Payment Plan worked example $4,500 house",
+  "size": [
+   1426,
+   2000
+  ],
+  "url": "https://archive.org/details/SearsRoebuckandCoHonorbiltmodernhomes0001/page/n119/mode/1up"
+ },
+ "catalogs/1928-catalog-cover.jpg": {
+  "kind": "catalog",
+  "item": "honorbiltmodernh00sear_4",
+  "leaf": 0,
+  "year": 1928,
+  "title": "Sears, Roebuck and Co. \"Honor bilt modern homes\" catalog",
+  "desc": "Cover",
+  "size": [
+   1495,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbiltmodernh00sear_4/page/n0/mode/1up"
+ },
+ "catalogs/1928-catalog-vallonia-a.jpg": {
+  "kind": "catalog",
+  "item": "honorbiltmodernh00sear_4",
+  "leaf": 47,
+  "year": 1928,
+  "title": "Sears, Roebuck and Co. \"Honor bilt modern homes\" catalog",
+  "desc": "Vallonia page",
+  "size": [
+   1423,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbiltmodernh00sear_4/page/n47/mode/1up"
+ },
+ "catalogs/1928-catalog-vallonia-b.jpg": {
+  "kind": "catalog",
+  "item": "honorbiltmodernh00sear_4",
+  "leaf": 48,
+  "year": 1928,
+  "title": "Sears, Roebuck and Co. \"Honor bilt modern homes\" catalog",
+  "desc": "Vallonia page (plan)",
+  "size": [
+   1421,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbiltmodernh00sear_4/page/n48/mode/1up"
+ },
+ "catalogs/1930-catalog-cover.jpg": {
+  "kind": "catalog",
+  "item": "honorbiltmodernh00sear_5",
+  "leaf": 0,
+  "year": 1930,
+  "title": "Sears, Roebuck and Co. \"Honor bilt modern homes\" catalog",
+  "desc": "Cover",
+  "size": [
+   1518,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbiltmodernh00sear_5/page/n0/mode/1up"
+ },
+ "catalogs/1930-catalog-how-do-you-wish-to-finance.jpg": {
+  "kind": "catalog",
+  "item": "honorbiltmodernh00sear_5",
+  "leaf": 5,
+  "year": 1930,
+  "title": "Sears, Roebuck and Co. \"Honor bilt modern homes\" catalog",
+  "desc": "How do you wish to finance your home: five plans",
+  "size": [
+   1463,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbiltmodernh00sear_5/page/n5/mode/1up"
+ },
+ "catalogs/1930-catalog-75-percent-first-mortgage.jpg": {
+  "kind": "catalog",
+  "item": "honorbiltmodernh00sear_5",
+  "leaf": 13,
+  "year": 1930,
+  "title": "Sears, Roebuck and Co. \"Honor bilt modern homes\" catalog",
+  "desc": "75% first mortgage, monthly payment plan",
+  "size": [
+   1455,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbiltmodernh00sear_5/page/n13/mode/1up"
+ },
+ "catalogs/1930-catalog-vallonia-a.jpg": {
+  "kind": "catalog",
+  "item": "honorbiltmodernh00sear_5",
+  "leaf": 69,
+  "year": 1930,
+  "title": "Sears, Roebuck and Co. \"Honor bilt modern homes\" catalog",
+  "desc": "Vallonia page",
+  "size": [
+   1429,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbiltmodernh00sear_5/page/n69/mode/1up"
+ },
+ "catalogs/1930-catalog-vallonia-b.jpg": {
+  "kind": "catalog",
+  "item": "honorbiltmodernh00sear_5",
+  "leaf": 70,
+  "year": 1930,
+  "title": "Sears, Roebuck and Co. \"Honor bilt modern homes\" catalog",
+  "desc": "Vallonia page",
+  "size": [
+   1436,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbiltmodernh00sear_5/page/n70/mode/1up"
+ },
+ "catalogs/1930-catalog-mansfield-testimonial.jpg": {
+  "kind": "catalog",
+  "item": "honorbiltmodernh00sear_5",
+  "leaf": 121,
+  "year": 1930,
+  "title": "Sears, Roebuck and Co. \"Honor bilt modern homes\" catalog",
+  "desc": "Mansfield + customer letter on financing",
+  "size": [
+   1429,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbiltmodernh00sear_5/page/n121/mode/1up"
+ },
+ "catalogs/1930-catalog-information-blank-loan.jpg": {
+  "kind": "catalog",
+  "item": "honorbiltmodernh00sear_5",
+  "leaf": 132,
+  "year": 1930,
+  "title": "Sears, Roebuck and Co. \"Honor bilt modern homes\" catalog",
+  "desc": "Information blank: loan percent, years, farm loan plan",
+  "size": [
+   1436,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbiltmodernh00sear_5/page/n132/mode/1up"
+ },
+ "catalogs/1930-catalog-testimonial-financing.jpg": {
+  "kind": "catalog",
+  "item": "honorbiltmodernh00sear_5",
+  "leaf": 133,
+  "year": 1930,
+  "title": "Sears, Roebuck and Co. \"Honor bilt modern homes\" catalog",
+  "desc": "Customer letter praising financing",
+  "size": [
+   1449,
+   2000
+  ],
+  "url": "https://archive.org/details/honorbiltmodernh00sear_5/page/n133/mode/1up"
+ },
+ "catalogs/1918-catalog-cover-commons.jpg": {
+  "kind": "commons",
+  "title": "File:1918 Sears Modern Homes Catalog.jpg",
+  "desc": "Cover 1918",
+  "size": [
+   697,
+   960
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File%3A1918_Sears_Modern_Homes_Catalog.jpg",
+  "license": "Public domain",
+  "author": "Sears Modern Homes\n\n(Life time: 1918)",
+  "date": "1918",
+  "credit": "Original publication: 1918\n\nImmediate source: Original publication"
+ },
+ "catalogs/1922-catalog-cover-commons.jpg": {
+  "kind": "commons",
+  "title": "File:1922 Sears Modern Homes Catalog.jpg",
+  "desc": "Cover 1922",
+  "size": [
+   717,
+   960
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File%3A1922_Sears_Modern_Homes_Catalog.jpg",
+  "license": "Public domain",
+  "author": "Sears, Roebuck and Company",
+  "date": "1922",
+  "credit": "Original publication: Sears Modern Homes catalog \n\nImmediate source: Original publication; from the collection of Rachel Shoemaker, Oklahoma Houses By Mail"
+ },
+ "photos/stamped-lumber-sears-house.jpg": {
+  "kind": "commons",
+  "title": "File:Photo of stamped lumber found in a Sears catalog house.jpg",
+  "desc": "Stamped lumber found in a Sears house",
+  "size": [
+   2000,
+   1500
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File%3APhoto_of_stamped_lumber_found_in_a_Sears_catalog_house.jpg",
+  "license": "Public domain",
+  "author": "Rosemary Thornton",
+  "date": "21 September 2013 (original upload date)",
+  "credit": "Owner e-mailed the photo directly to me."
+ },
+ "photos/sears-magnolia-benson-nc.jpg": {
+  "kind": "commons",
+  "title": "File:Sears Magnolia in Benson, North Carolina.jpg",
+  "desc": "Surviving Sears Magnolia, Benson NC",
+  "size": [
+   2000,
+   1338
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File%3ASears_Magnolia_in_Benson%2C_North_Carolina.jpg",
+  "license": "Public domain",
+  "author": "Rosemary Thornton",
+  "date": "21 September 2013 (original upload date)",
+  "credit": "Sent to me personally"
+ },
+ "photos/sears-vallonia-column-detail.jpg": {
+  "kind": "commons",
+  "title": "File:Image of the column detail of a Sears Vallonia.jpg",
+  "desc": "Column detail of a Sears Vallonia",
+  "size": [
+   1445,
+   1985
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File%3AImage_of_the_column_detail_of_a_Sears_Vallonia.jpg",
+  "license": "Public domain",
+  "author": "Rosemary Thornton",
+  "date": "21 September 2013 (original upload date)",
+  "credit": "E-mailed to me personally"
+ },
+ "photos/shipping-label-sears-house.jpg": {
+  "kind": "commons",
+  "title": "File:Shipping Label for Sears Catalog House.jpg",
+  "desc": "Shipping label for Sears catalog house",
+  "size": [
+   799,
+   386
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File%3AShipping_Label_for_Sears_Catalog_House.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Rosethornil",
+  "date": "2013-06-08",
+  "credit": "Photograph\n\nPreviously published: http://searshomes.org"
+ },
+ "catalogs/1925-newspaper-ad-honor-bilt.jpg": {
+  "kind": "commons",
+  "title": "File:Sears Honor Bilt Homes ad 11 15 1925.jpg",
+  "desc": "Newspaper ad 15 Nov 1925",
+  "size": [
+   987,
+   2000
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File%3ASears_Honor_Bilt_Homes_ad_11_15_1925.jpg",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author",
+  "date": "1925-11-15",
+  "credit": "https://www.newspapers.com/image/104690657/?clipping_id=195127610"
+ },
+ "photos/sears-craftsman-home.jpg": {
+  "kind": "commons",
+  "title": "File:Sears & Roebuck Craftsman home.JPG",
+  "desc": "Craftsman home labelled Sears (verify)",
+  "size": [
+   2000,
+   1494
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File%3ASears_%26_Roebuck_Craftsman_home.JPG",
+  "license": "CC0",
+  "author": "Nancycolier",
+  "date": "2011-12-14",
+  "credit": "Own work"
+ },
+ "people/farm-foreclosure-sale-iowa-1933.jpg": {
+  "kind": "commons",
+  "title": "File:Farm foreclosure sale in Iowa - NARA - 196314.tif",
+  "desc": "Farm foreclosure sale in Iowa c.1933",
+  "size": [
+   1920,
+   1562
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File%3AFarm_foreclosure_sale_in_Iowa_-_NARA_-_196314.tif",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author or not provided",
+  "date": "circa 1933date QS:P571,+1933-00-00T00:00",
+  "credit": "U.S. National Archives and Records Administration"
+ },
+ "people/soup-kitchen-depression-1936.jpg": {
+  "kind": "commons",
+  "title": "File:Photograph of a Soup Kitchen during the Depression - NARA - 196174.tif",
+  "desc": "Soup kitchen 1936",
+  "size": [
+   1920,
+   1510
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File%3APhotograph_of_a_Soup_Kitchen_during_the_Depression_-_NARA_-_196174.tif",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author or not provided",
+  "date": "June 1936date QS:P571,+1936-06-00T00:00:",
+  "credit": "U.S. National Archives and Records Administration"
+ }
+}

@@ -1,6 +1,6 @@
 # STATE: The Crowd Ledger (tên làm việc cũ: Sold to the Crowd)
 
-Cập nhật: 10/12/2026. Đọc file này đầu tiên. Quy trình: `docs/WORKFLOW.md`. Giữ file ≤ 60 dòng; nhật ký ghi ở `docs/LOG.md`.
+Cập nhật: 11/12/2026. Đọc file này đầu tiên. Quy trình: `docs/WORKFLOW.md`. Giữ file ≤ 60 dòng; nhật ký ghi ở `docs/LOG.md`.
 
 ## Việc đang giao
 
@@ -8,9 +8,9 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
-| **Antigravity** | T-EN44: B1 tư liệu tập 4 nhà Sears (làm Phần A trước) | `docs/tasks/T-EN44-antigravity-b1-ep04-sears.md` | **Xong một phần 11/12:** Phần A xong (\"Took Back\" đứng vững, ~1.081 căn lấy lại theo báo cáo gốc), `notes.md` xong; còn tải hình/phim, `sources.md`, `refs.md`, contact sheet: xem mục \"Còn phải làm\" trong báo cáo, mở phiên mới làm tiếp |
-| **Claude Code** | Chờ T-EN44 → soát B1, quyết tiêu đề "Took Back" theo Phần A, viết `script-vi.md` (B2) | `docs/reports/T-EN44-antigravity-report.md` | Chờ Antigravity |
-| **Anh Tuấn** | Duyệt tập 2 **v6** (T-EN38 bỏ câu hứa Ponzi) thay v5. **Tập 3 v3 đã duyệt 10/12**, đăng 18/12 theo `research/en-01/ep03-brinkley/publish.md` với thumbnail C2 (`out/brand/Thumb-EP03-C2.png`, đã duyệt). **Đăng Short 1 đã xong; Short 2 sáng 11/12.** **Xem Short 2 bản mới** `out/shorts/ep01-s2-v3.mp4` (thay v2), đăng theo `out/shorts/ep01-publish.md`. **Thay thumbnail tập 1 sang V2 trong Studio** (`out/brand/Thumb-EP01-V2.png`), ghi lại giờ đổi. Gửi số liệu tập 1 sau khi đổi V2 vài ngày. Đăng tập 2 **v6** 13/12 theo `research/en-01/ep02-snake-oil/publish.md`, thumbnail **C3** (`out/brand/Thumb-EP02-C3.png`, duyệt 10/12). (Tùy) quay video 6 giây mở tính năng nâng cao (A/B thumbnail); sao lưu `out/en-ep01/en-ep01-v5c.mp4`, `out/en-ep02/en-ep02-v6.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep02-snake-oil/publish.md` | Đang làm |
+| **Antigravity** | Chờ kịch bản tập 4 được duyệt (T-EN44 đủ dùng cho B2; hạn mức Gemini hết tới 13/12 10:30, Claude Sonnet trong agy còn 59% tuần) | `docs/reports/T-EN44-antigravity-report.md` | Rảnh |
+| **Claude Code** | Chờ anh Tuấn duyệt kịch bản tập 4 → B3 `fact-checker` | `research/en-01/ep04-sears-homes/script-vi.md` | Chờ anh Tuấn |
+| **Anh Tuấn** | **Duyệt kịch bản tập 4** `research/en-01/ep04-sears-homes/script-vi.md`. Duyệt tập 2 **v6** (T-EN38 bỏ câu hứa Ponzi) thay v5. **Tập 3 v3 đã duyệt 10/12**, đăng 18/12 theo `research/en-01/ep03-brinkley/publish.md` với thumbnail C2 (`out/brand/Thumb-EP03-C2.png`, đã duyệt). **Đăng Short 1 đã xong; Short 2 sáng 11/12.** **Xem Short 2 bản mới** `out/shorts/ep01-s2-v3.mp4` (thay v2), đăng theo `out/shorts/ep01-publish.md`. **Thay thumbnail tập 1 sang V2 trong Studio** (`out/brand/Thumb-EP01-V2.png`), ghi lại giờ đổi. Gửi số liệu tập 1 sau khi đổi V2 vài ngày. Đăng tập 2 **v6** 13/12 theo `research/en-01/ep02-snake-oil/publish.md`, thumbnail **C3** (`out/brand/Thumb-EP02-C3.png`, duyệt 10/12). (Tùy) quay video 6 giây mở tính năng nâng cao (A/B thumbnail); sao lưu `out/en-ep01/en-ep01-v5c.mp4`, `out/en-ep02/en-ep02-v6.mp4` + phim `public/en-ep01/film/`, `public/en-ep02/film/` lên Drive; (tùy) tải tay LoC/Chronicling America (T-EN07, T-EN09); dọn project cũ; nhạc nền | `research/en-01/ep02-snake-oil/publish.md` | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
 
@@ -34,7 +34,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 | 1 | 520% Miller, "The Ponzi Scheme Before Ponzi" | `research/en-01/ep01-miller/` | ✅ Đã đăng 05–06/12. CTR 0,6 % với N3 → đổi thumbnail V2 (06/12) | Giọng George, 12:38. Cut-review v5c đạt (`docs/reviews/T-EN16-…`); P2 còn lại sửa trong T-EN17 |
 | 2 | Snake oil (Clark Stanley), "The Real Snake Oil Salesman" | `research/en-01/ep02-snake-oil/` | B10: **v5 đạt cut-review** (07/12; mở đầu mới đạt luật 30 s, 10:24); thumbnail V1; `publish.md` trỏ v5 → anh Tuấn duyệt + đăng 13/12 | 2 P2 tùy chọn: S61 7:38 nền trống 2,7 s; S41 4:44 trang báo nhỏ |
 | 3 | **Brinkley** (bác sĩ tuyến dê, KFKB), đổi từ Ponzi 09/12 | `research/en-01/ep03-brinkley/` | **Tiêu đề A chốt 09/12.** B3 xong 10/12: `fact-check.md`, `script-en.md` v1 (1.730 từ, ~11 phút, 30 s đầu 0 LỖI) → B4 xong 10/12: giọng ElevenLabs `public/en-ep03-brinkley/vo/` (10:33, 90 câu). B5 xong: `shotlist.md` (78 cảnh). T-EN39 xong, hook đạt có điều kiện. T-EN40 xong: v1 10:35, cut-review chưa đạt (2 P0, 13 P1) → v2 hết lỗi cũ, còn 1 P0 (ảnh 1948 ghi nhầm 1920s) + 2 P1 → T-EN42: v3 sửa hết, Claude xem 28 khung đạt, **anh Tuấn duyệt v3 10/12** → B10: `publish.md` xong, thumbnail **C2** đã duyệt; chờ đăng. P2 còn lại: khung mở đầu là bản đồ, hơi êm. Chờ anh Tuấn nghe 4:43 (Fishbein) xem có đọc lại S43.  Radar 09/12: tín hiệu mạnh nhất là đài biên giới (XERF 275 nghìn view), riêng Brinkley yếu. Ponzi dời lại, hồ sơ ở `research/en-01/ep01-ponzi/` (clip AI minh họa `public/en-ep03/ai-clips/` dùng được cho Short/ tập sau; hết hạn credit 24/12) |
-| 4 | **Nhà Sears bán qua catalog**, "Why Sears Took Back the Houses It Sold by Mail" (chốt 11/12, thay "Send a Dime") | `research/en-01/ep04-sears-homes/` | B0 xong → B1: T-EN44 | Đăng 23/12. Tiêu đề chỉ giữ nếu có nguồn gốc vụ siết nhà |
+| 4 | **Nhà Sears bán qua catalog**, "Why Sears Took Back the Houses It Sold by Mail" (chốt 11/12, thay "Send a Dime") | `research/en-01/ep04-sears-homes/` | B2: `script-vi.md` v1 **chờ duyệt** | Đăng 23/12. Tiêu đề giữ: báo cáo Sears ghi 1.081 căn lấy lại |
 | 5 | Florida land boom | `research/en-01/pilot-kokoro/` | Pilot 2 phút | Bản mẫu dựng |
 
 ## Nhật ký gần nhất

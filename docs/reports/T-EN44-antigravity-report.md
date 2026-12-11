@@ -27,3 +27,8 @@
 2. Vụ siết nhà có tên: George J. Schock (Glen Ellyn IL, vay 5.800 USD 4/1928) chỉ có nguồn blog; cần hồ sơ quận DuPage (anh Tuấn tải tay) để thành nguồn gốc.
 3. Chưa có báo đăng thông báo đấu giá: Chronicling America bị Cloudflare chặn, không vượt. Anh Tuấn tải tay: https://www.loc.gov/collections/chronicling-america/ ("Sears, Roebuck" + foreclosure, 1932–1935).
 4. Cảnh trong phim FDR newsreel có thể thuộc hãng tin: cần kiểm từng cảnh.
+
+## Claude soát (11/12)
+- Số trong báo cáo Sears: đã đọc lại bản chữ gốc, **khớp**. Riêng 420 là "reacquired **or in process**".
+- Trả lời mục "Cần Claude quyết": (1) không đưa ảnh quét ProQuest lên hình, chỉ dựng lại chữ trích ngắn; (2) không dùng chuyện Schock; (3) bỏ qua báo đấu giá, không chặn kịch bản; (4) không tải phim FDR.
+- Đã tạo `sources.md`, contact sheet (47 hình, 4 phim); đổi tên ảnh Magnolia gắn sai (thật ra là mẫu Carlton); loại `sears-craftsman-home`. `refs.md` chưa có, gộp vào lượt tư liệu sau khi duyệt kịch bản.
