@@ -68,7 +68,23 @@ Previously published: http://searshomes.org |
 | File | Phim | Năm | URL | Giấy phép / lý do PD | Đúng sự kiện? |
 |---|---|---|---|---|---|
 | `better-housing-news-flashes-7-1935.mp4` | Better Housing News Flashes No. 7 (FHA, Luật Nhà ở Quốc gia) | 1935 | https://archive.org/details/BetterHo1935 | Prelinger/PD (archive.org ghi publicdomain); phim quảng bá của chính phủ liên bang. 1935 > 1930: lý do = tài liệu chính phủ, **Claude kiểm** | Minh họa 1935 (FHA thay Sears làm bên cho vay) |
-| `fdr-great-depression-newsreels.mp4` | FDR Compilation 2: Great Depression/New Deal (newsreel) | 1933 | https://archive.org/details/gov.fdr.257 | FDR Presidential Library (NARA), CC0/PD ghi trên archive.org. Cảnh newsreel gốc có thể của hãng tin: **kiểm từng cảnh trước khi dùng** | (illustrative) Đại Suy thoái |
 | `dti-railroad-trip-1923.mp4` | A Trip on the Detroit, Toledo, and Ironton Railroad (Ford Motor Co. Collection, NARA) | 1923 | https://archive.org/details/fc-fc-2946 | Đăng bởi National Archives; 1923 < 1931 nên PD theo năm | (illustrative) ga, toa hàng, đầu máy |
 | `humboldt-lumber-mill-1926.mp4` | Gould can 5370: Humboldt County CA lumber mill (cảnh quay 1915 và 1926) | 1915–26 | https://archive.org/details/0202_Gould_can_5370_Humboldt_County_California_Lumber_Mill_21_32_36_00 | Prelinger Archives, trước 1931; chưa rõ xuất bản hay chưa: **Claude kiểm** | (illustrative) xưởng gỗ, không phải xưởng Sears |
 | `housing-in-our-time-1930s.mp4` | Housing in Our Time (nhà ở công, khu ổ chuột) | ~1930s | https://archive.org/details/housing_in_our_time | Prelinger; nhiều khả năng phim của chính phủ (Housing Authority), **cần xác nhận** | (illustrative) nhà ở thời Suy thoái |
+
+
+## Bổ sung 12/12/2026 (Claude kiểm metadata gốc; Antigravity tải 11/12)
+
+| Tệp (`raw/`) | Mô tả | Năm | Nguồn | Quyền |
+|---|---|---|---|---|
+| `catalogs/1930-catalog-stop-paying-rent.jpg` | "Stop Paying Rent / Ask Yourself the Question" | 1930 | https://archive.org/details/honorbiltmodernh00sear_5/page/n6/mode/1up | PD: xuất bản ở Mỹ 1930 (cùng cuốn với bìa 1930) |
+| `catalogs/1918-catalog-good-will.jpg` | "Rent Receipts or a House of Your Own? / We Need Your Good Will" | 1918 | https://archive.org/details/honorbilt.modernhomes.sears.1918/page/n6/mode/1up | PD: xuất bản ở Mỹ 1918 (Clatsop County Historical Society) |
+| `catalogs/1922-general-{shirts,stoves,violins,garden}.jpg` | Catalog chung No. 144, các trang n249, n725, n516, n932 | 1922 | https://archive.org/details/SearsRoebuckAndCoCatalog1922 | Public Domain Mark 1.0 (archive.org) |
+| `catalogs/1919-seeds-catalog-cover.jpg` | Bìa catalog hạt giống Sears | 1919 | https://archive.org/details/CAT31302939 | USDA National Agricultural Library: "not in copyright" |
+| `catalogs/1906-catalog-tombstones-monuments.jpg` | Catalog bia mộ Sears | 1906 | https://archive.org/details/SearsRoebuckCo.TombstonesMonuments1906 | Public Domain Mark 1.0 (Angelo State University) |
+| `photos/1915-metlife-tower-madison-square.jpg` | Madison Square, tháp MetLife | c. 1910–15 | https://commons.wikimedia.org/wiki/File:Panorama_of_Madison_Square,_New_York_City_(Met_Life_Tower)_c1910-1915.jpg (LoC 2016802505) | PD, Detroit Publishing Co. |
+| `photos/1915-farm-family-georgia-hine.jpg` | Gia đình nông dân John Paulk, Nam Georgia, Lewis Hine | 3/1915 | https://commons.wikimedia.org/wiki/File:2_%27yearlings%27_belonging_to_a_South_Georgia_farmer._The_former_usually_gets_more_attention_than_the_child._John_Paulk_family._See_report_of_Lewis_W._Hine_on_Georgia,_March_1915._LOC_nclc.00252.jpg | PD (LoC, NCLC) · dùng "(illustrative)" |
+| `people/1929-crowd-nyse.jpg` | Đám đông trước Sở Giao dịch New York | 24/10/1929 | https://commons.wikimedia.org/wiki/File:Crowds_gathering_outside_New_York_Stock_Exchange.jpg | PD (Associated Press 1929; xuất bản 1929 vào PD từ 2025) |
+| `people/1931-chicago-soup-kitchen-line.jpg` | Hàng người thất nghiệp trước bếp súp, Chicago | 2/1931 | https://commons.wikimedia.org/wiki/File:Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone,_02-1931_-_NARA_-_541927.jpg | PD (NARA 541927) |
+
+Bỏ dòng phim FDR (không tải). `humboldt-lumber-mill-1926.mp4`: Prelinger Archives, quay 1915 và 1926, archive.org không ghi giấy phép; Prelinger cho dùng tự do, phim trước 1931 → rủi ro thấp, giữ. `housing-in-our-time-1930s.mp4`: không dùng trong tập 4.
