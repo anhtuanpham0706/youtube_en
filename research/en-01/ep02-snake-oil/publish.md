@@ -15,7 +15,7 @@ Dự phòng:
 
 ## Mô tả
 
-Có một chỗ cần sửa **sau khi tập 1 lên sóng**: thay `[EP1 LINK]` bằng link tập 1. Nếu đăng tập 2 trước khi có link thì xóa dòng "Previous episode" đi.
+Link tập 1 đã điền sẵn (12/12, lấy từ zip Studio).
 
 ```
 "Snake oil" was a real product. By his own account, a self-proclaimed Texas cowboy named Clark Stanley — the Rattlesnake King — killed rattlesnakes in front of the crowds at the 1893 Chicago World's Fair and turned them into medicine, at fifty cents a bottle. More than twenty years later, the U.S. government finally tested what was inside. They found all sorts of things. Except snake.
@@ -32,7 +32,7 @@ Chapters
 8:06 Stanley's Turn
 9:18 What He Left Behind
 
-Previous episode — the Ponzi scheme before Ponzi: [EP1 LINK]
+Previous episode — the Ponzi scheme before Ponzi: https://youtu.be/6B7K4mczTL4
 
 Sources
 • Clark Stanley, "The Life and Adventures of the American Cow-Boy" (Providence, R.I., 1897), incl. the Boston Transcript article reprinted on p. 27 — Amon Carter Museum / Internet Archive (F596S822CowboyImages)
@@ -95,7 +95,7 @@ snake oil, clark stanley, rattlesnake king, snake oil salesman, patent medicine,
 
 ## Kiểm trước khi bấm đăng
 
-- [ ] Đã thay `[EP1 LINK]` hoặc đã xóa dòng "Previous episode"
+- [x] Link tập 1 đã điền trong mô tả
 - [ ] Thumbnail C3 (`out/brand/Thumb-EP02-C3.png`)
 - [ ] Chương hiện đúng trên thanh thời gian
 - [ ] Ghim bình luận câu hỏi
