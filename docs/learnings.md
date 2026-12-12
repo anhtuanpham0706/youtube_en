@@ -25,5 +25,6 @@
 - **07/12/2026, tập 1 (khoảng 2 ngày, thumbnail V2):** 188 hiển thị, CTR 0,5% (1 view từ video đề xuất), xem trung bình 1:28. Từ lúc zip 06/12 (166 hiển thị) mới thêm khoảng 22 → **chưa đủ để đánh giá V2** hay giữ chân.
 
 - **09/12/2026, Short 1 tập 1 (ngày đầu):** 9 view, ở lại xem 57,1 % / vuốt qua 42,9 %, 0 like, 0 sub. Mẫu quá nhỏ, chưa kết luận; xem lại khoảng 11/12.
+- **12/12/2026, Short 2 v3 (12 giờ đầu, đăng 21:47 11/12):** 54 view, 13 view tương tác, ở lại 20,6 % / vuốt 79,4 %, xem TB 0:08/0:37, 0 like, 0 sub. View đứng yên sau ~2 giờ: YouTube thử một lô rồi ngừng đẩy. Mở bằng phim 1904 + chữ "HIS LAWYER SAID: RUN." không giữ được người lướt. Short sau: đổi câu và hình mở. Xem đường giữ chân sau 2 ngày.
   - Thêm cùng ngày: thời gian xem TB 0:37/0:46 (~80 %), 4 engaged views, 77,8 % từ Shorts feed. Retention chưa xử lý xong.
 - **09/12/2026, zip Studio 11/11–09/12:** kênh 10 view. Tập 1: 1 view, 193 hiển thị (chỉ +5 so với 07/12), CTR 0,52 %, 0,0245 giờ xem. Short 1: 9 view, 0,0437 giờ, 0 sub. Short chưa kéo được view sang tập 1; V2 vẫn chưa đủ hiển thị để đánh giá.
