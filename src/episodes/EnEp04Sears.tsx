@@ -1117,20 +1117,24 @@ const scenes = (): Scene[] => {
     to: s45,
     el: (
       <Drain k={0.55}>
+        <Nudge at={cue("S44", "thirteen") - s44} dur={s45 - s44}>
+        <AbsoluteFill style={{transform: "translateY(-70px)"}}>
         <BarCompare
           dark
           tracksFromStart
           title="Modern Homes sales"
           max={16}
           dur={s45 - s44}
-          sourceTag="Sears annual report"
+          sourceTag="Sears annual reports"
           bars={[
-            {label: "1930", value: 12, display: "$12.0M", at: cue("S44", "thirteen") - s44},
+            {label: "1930", value: 12, display: "$12.0M", at: cue("S44", "tell") - s44},
             {label: "1931", value: 12.7, display: "$12.7M", at: cue("S44", "thirteen") - s44, lightAt: cue("S44", "thirty-one") - s44, accent: true},
             {label: "1932", value: 7.5, display: "$7.5M", at: cue("S44", "Three") - s44},
             {label: "1933", value: 3.6, display: "$3.6M", at: cue("S44", "Three") - s44, accent: true},
           ]}
         />
+        </AbsoluteFill>
+        </Nudge>
         <DateTag text="1931" at={cue("S44", "thirty-one") - s44} hideBeforeAt/>
       </Drain>
     ),
@@ -1445,7 +1449,9 @@ const scenes = (): Scene[] => {
     to: s63,
     el: (
       <Drain k={0.85}>
-        <CoverShut src={COVER30.src} at={cue("S62", "forty") - s62}/>
+        <Nudge at={cue("S62", "forty") - s62} dur={s63 - s62}>
+          <CoverShut src={COVER30.src} at={cue("S62", "forty") - s62}/>
+        </Nudge>
         <DateTag text="c. 1940" at={cue("S62", "forty") - s62} hideBeforeAt size="lg"/>
         <SourceTag text={COVER30.tag}/>
       </Drain>
