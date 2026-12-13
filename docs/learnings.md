@@ -15,8 +15,11 @@
 | 1 Miller | ~14 giờ (06/12 sáng) | 165 | 0,6 % (1 lượt bấm) | 1 | 1:28 (11 %) | chưa đủ | Video đề xuất | chưa kết luận (mẫu quá nhỏ) | Thumbnail N3. Mốc quyết: 48 giờ hoặc ≥ 1.000 hiển thị |
 | 1 Miller | ~24 giờ (06/12 tối, zip Studio) | 166 | 0,6 % | 1 | — | chưa đủ | — | Ít bấm (tầng thumbnail/tiêu đề) | Anh Tuấn quyết đổi sớm: N3 "520% SWINDLE" khó hiểu → T-EN30 làm V1–V3; anh chọn **V2** (10% A WEEK!). Đo lại CTR từ lúc đổi |
 | 2 Snake oil | ~10 giờ (zip 13/12 06:42) | 120 | 0,83 % (1 lượt bấm) | 1 | ~2:26 (0,0406 giờ) | chưa đủ | — | chưa kết luận (mẫu quá nhỏ) | Thumbnail C3, v6. Mốc quyết: 48 giờ (tối 14/12) hoặc ≥ 1.000 hiển thị |
+| 2 Snake oil | ~24 giờ (ảnh Studio 13/12 21:49) | 129 | 0,8 % | 2 | 2:26 (23 %) | chưa đủ | 1 tìm kiếm YouTube, 1 đề xuất | Ít hiển thị (15 giờ chỉ +9) rồi mới tới ít bấm | Giống tập 1: YouTube thử ~120–190 hiển thị rồi ngừng đẩy |
 
 ## Điều rút ra (mới nhất lên đầu)
+
+- **13/12/2026 21:49, tập 2 (~24 giờ, ảnh Studio):** 129 hiển thị (từ 06:42 chỉ thêm 9), CTR 0,8 %, 2 view (1 từ tìm kiếm YouTube, 1 từ đề xuất), xem TB 2:26 (23 %), 0 sub. Lặp lại kiểu tập 1: lô thử ~120–190 hiển thị rồi YouTube ngừng đẩy. Nghẽn chính là **ít hiển thị**; đổi thumbnail lúc này tác dụng nhỏ vì gần như không còn ai thấy nó. Có 1 view từ tìm kiếm: tiêu đề chứa từ người ta gõ (snake oil) có ích → giữ tiêu đề kiểu từ khóa quen cho tập 3–4.
 
 - **13/12/2026, tập 2 (zip Studio 13/12 06:42, khoảng 10 giờ sau khi đăng tối 12/12):** 120 hiển thị, CTR 0,83 %, 1 view, 0,04 giờ xem (khoảng 2:26), 0 sub. Lô thử đầu đã cao hơn tập 1 (CTR 0,6 %) nhưng mẫu quá nhỏ. Chờ mốc 48 giờ (tối 14/12); cần thêm "nguồn lưu lượng" và "giữ chân" (zip theo video, chế độ nâng cao).
 
