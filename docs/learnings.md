@@ -14,8 +14,11 @@
 |---|---|---|---|---|---|---|---|---|---|
 | 1 Miller | ~14 giờ (06/12 sáng) | 165 | 0,6 % (1 lượt bấm) | 1 | 1:28 (11 %) | chưa đủ | Video đề xuất | chưa kết luận (mẫu quá nhỏ) | Thumbnail N3. Mốc quyết: 48 giờ hoặc ≥ 1.000 hiển thị |
 | 1 Miller | ~24 giờ (06/12 tối, zip Studio) | 166 | 0,6 % | 1 | — | chưa đủ | — | Ít bấm (tầng thumbnail/tiêu đề) | Anh Tuấn quyết đổi sớm: N3 "520% SWINDLE" khó hiểu → T-EN30 làm V1–V3; anh chọn **V2** (10% A WEEK!). Đo lại CTR từ lúc đổi |
+| 2 Snake oil | ~10 giờ (zip 13/12 06:42) | 120 | 0,83 % (1 lượt bấm) | 1 | ~2:26 (0,0406 giờ) | chưa đủ | — | chưa kết luận (mẫu quá nhỏ) | Thumbnail C3, v6. Mốc quyết: 48 giờ (tối 14/12) hoặc ≥ 1.000 hiển thị |
 
 ## Điều rút ra (mới nhất lên đầu)
+
+- **13/12/2026, tập 2 (zip Studio 13/12 06:42, khoảng 10 giờ sau khi đăng tối 12/12):** 120 hiển thị, CTR 0,83 %, 1 view, 0,04 giờ xem (khoảng 2:26), 0 sub. Lô thử đầu đã cao hơn tập 1 (CTR 0,6 %) nhưng mẫu quá nhỏ. Chờ mốc 48 giờ (tối 14/12); cần thêm "nguồn lưu lượng" và "giữ chân" (zip theo video, chế độ nâng cao).
 
 - **06/12/2026:** tập 1 sau ~14 giờ: 165 hiển thị, 1 lượt bấm. Chưa đổi thumbnail vì mẫu quá nhỏ. Luật đổi: tới mốc 48 giờ hoặc ≥ 1.000 hiển thị mà CTR vẫn < 2 % → đổi sang N1 (`out/brand/Thumb-EP01-N1.png`), **giữ nguyên tiêu đề**, mỗi lần chỉ đổi một thứ để biết cái gì có tác dụng.
 - **05/12/2026 (trước khi đăng):** tập 1 và 2 đều trượt luật 30 giây đầu (mỗi tập 2 câu dài, chưa có câu hỏi trong 75 từ đầu). Nếu số 48 giờ cho thấy giữ 30 s thấp, đây là nghi phạm đầu tiên. Từ tập 3 phải 0 LỖI.
