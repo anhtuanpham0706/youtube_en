@@ -19,6 +19,8 @@
 
 ## Điều rút ra (mới nhất lên đầu)
 
+- **14/12/2026, zip Studio kênh 16/11–13/12:** kênh 285 view, 0 sub; ngày 13/12 cả kênh chỉ 2 view. Tập 2: 140 hiển thị, CTR 0,71 %, 3 view (1 ngày 12/12, 2 ngày 13/12), 0,04 giờ. Tập 1: 199 hiển thị, CTR 0,5 %, 1 view (đứng yên từ 09/12). Short 2: 272 view nhưng **0 view từ 13/12**, chỉ 3 hiển thị thumbnail, không kéo sang video dài. Short 1: 9 view. Kết luận: cả 4 video đều bị YouTube thử một lô rồi ngừng; kênh chưa có tín hiệu người xem nào giữ được đề xuất. Việc cần làm là tăng lượt bấm trong lô thử đầu (thumbnail/tiêu đề) và giữ chân 30 s; tập 3 (18/12) là lần thử tiếp.
+
 - **13/12/2026 21:49, tập 2 (~24 giờ, ảnh Studio):** 129 hiển thị (từ 06:42 chỉ thêm 9), CTR 0,8 %, 2 view (1 từ tìm kiếm YouTube, 1 từ đề xuất), xem TB 2:26 (23 %), 0 sub. Lặp lại kiểu tập 1: lô thử ~120–190 hiển thị rồi YouTube ngừng đẩy. Nghẽn chính là **ít hiển thị**; đổi thumbnail lúc này tác dụng nhỏ vì gần như không còn ai thấy nó. Có 1 view từ tìm kiếm: tiêu đề chứa từ người ta gõ (snake oil) có ích → giữ tiêu đề kiểu từ khóa quen cho tập 3–4.
 
 - **13/12/2026, tập 2 (zip Studio 13/12 06:42, khoảng 10 giờ sau khi đăng tối 12/12):** 120 hiển thị, CTR 0,83 %, 1 view, 0,04 giờ xem (khoảng 2:26), 0 sub. Lô thử đầu đã cao hơn tập 1 (CTR 0,6 %) nhưng mẫu quá nhỏ. Chờ mốc 48 giờ (tối 14/12); cần thêm "nguồn lưu lượng" và "giữ chân" (zip theo video, chế độ nâng cao).
