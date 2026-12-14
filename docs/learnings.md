@@ -16,8 +16,11 @@
 | 1 Miller | ~24 giờ (06/12 tối, zip Studio) | 166 | 0,6 % | 1 | — | chưa đủ | — | Ít bấm (tầng thumbnail/tiêu đề) | Anh Tuấn quyết đổi sớm: N3 "520% SWINDLE" khó hiểu → T-EN30 làm V1–V3; anh chọn **V2** (10% A WEEK!). Đo lại CTR từ lúc đổi |
 | 2 Snake oil | ~10 giờ (zip 13/12 06:42) | 120 | 0,83 % (1 lượt bấm) | 1 | ~2:26 (0,0406 giờ) | chưa đủ | — | chưa kết luận (mẫu quá nhỏ) | Thumbnail C3, v6. Mốc quyết: 48 giờ (tối 14/12) hoặc ≥ 1.000 hiển thị |
 | 2 Snake oil | ~24 giờ (ảnh Studio 13/12 21:49) | 129 | 0,8 % | 2 | 2:26 (23 %) | chưa đủ | 1 tìm kiếm YouTube, 1 đề xuất | Ít hiển thị (15 giờ chỉ +9) rồi mới tới ít bấm | Giống tập 1: YouTube thử ~120–190 hiển thị rồi ngừng đẩy |
+| 2 Snake oil | 48 giờ (ảnh Studio 14/12 21:04) | 141 | 0,7 % | 3 | 2:26 (23 %) | chưa đủ | Tìm kiếm 66 % (2), đề xuất 33 % (1) | Ít hiển thị | 24 giờ cuối chỉ +12 hiển thị |
 
 ## Điều rút ra (mới nhất lên đầu)
+
+- **14/12/2026 21:04, tập 2 mốc 48 giờ:** 141 hiển thị, CTR 0,7 %, 3 view (2 từ tìm kiếm YouTube, 1 từ đề xuất), xem TB 2:26 (23 %), 0 sub, giữ chân "chưa đủ dữ liệu". Trượt luật CTR 2 % nhưng hiển thị gần như đứng (24 giờ thêm 12) nên **không đổi thumbnail** (tập 1 đổi V2 không đổi được gì). Tìm kiếm là nguồn duy nhất còn chạy → từ tập 3: tiêu đề + 2 dòng đầu mô tả chứa đúng cụm người ta gõ (goat gland doctor, Sears kit homes).
 
 - **14/12/2026, zip Studio kênh 16/11–13/12:** kênh 285 view, 0 sub; ngày 13/12 cả kênh chỉ 2 view. Tập 2: 140 hiển thị, CTR 0,71 %, 3 view (1 ngày 12/12, 2 ngày 13/12), 0,04 giờ. Tập 1: 199 hiển thị, CTR 0,5 %, 1 view (đứng yên từ 09/12). Short 2: 272 view nhưng **0 view từ 13/12**, chỉ 3 hiển thị thumbnail, không kéo sang video dài. Short 1: 9 view. Kết luận: cả 4 video đều bị YouTube thử một lô rồi ngừng; kênh chưa có tín hiệu người xem nào giữ được đề xuất. Việc cần làm là tăng lượt bấm trong lô thử đầu (thumbnail/tiêu đề) và giữ chân 30 s; tập 3 (18/12) là lần thử tiếp.
 
