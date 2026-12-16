@@ -11,10 +11,10 @@
 
 ## Mô tả
 
-Thay `[EP2 LINK]` bằng link tập 2; chưa có thì xóa dòng đó.
+Link tập 2 đã điền (17/12).
 
 ```
-In November 1930, more than 180,000 people in Kansas voted for a man whose name wasn't on the ballot. Dr. John R. Brinkley had made his fortune putting goat glands into men. He had lost his medical license seven weeks before. So why did a whole state almost make him governor? The answer starts with a radio.
+In November 1930, more than 180,000 people in Kansas voted for a man whose name wasn't on the ballot. Dr. John R. Brinkley, the "goat gland doctor," had made his fortune putting goat glands into men. He had lost his medical license seven weeks before. So why did a whole state almost make him governor? The answer starts with a radio.
 
 This is the story of station KFKB, the Medical Question Box, prescriptions sold by number, and the write-in campaign of 1930 — told from the 1930 court record, the New York Times and Brinkley's own campaign ad.
 
@@ -27,7 +27,7 @@ Chapters
 8:53 The Border
 9:57 What the crowd was really buying
 
-Previous episode — the real snake oil salesman: [EP2 LINK]
+Previous episode — the real snake oil salesman: https://youtu.be/lVGhYfphSGE
 
 Sources
 • The New York Times, Nov. 2, 1930, p. 6E, and Nov. 16, 1930, p. E5 (W. G. Clugston) — Internet Archive
@@ -86,7 +86,7 @@ goat gland doctor, john r brinkley, dr brinkley, goat gland, kfkb, border radio,
 
 ## Kiểm trước khi bấm đăng
 
-- [ ] Đã thay hoặc xóa dòng `[EP2 LINK]`
+- [x] Link tập 2 đã điền
 - [ ] Thumbnail C2 (`out/brand/Thumb-EP03-C2.png`)
 - [ ] Chương hiện đúng trên thanh thời gian
 - [ ] Ghim bình luận

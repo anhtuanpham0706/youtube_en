@@ -20,6 +20,8 @@
 
 ## Điều rút ra (mới nhất lên đầu)
 
+- **17/12/2026, ảnh Studio kênh (28 ngày):** 285 view, 0,4 giờ, 0 sub, 1 view trong 48 giờ gần nhất. Tập 2 sau 4 ngày 2 giờ: 4 view. Đo thị trường: Sears mạnh, Florida land boom gần như không ai xem (trung vị 39 view). Đề xuất thu hẹp tập 4–6 vào catalog/cửa hàng xưa: `docs/huong-di-2026-12.md`.
+
 - **14/12/2026 21:04, tập 2 mốc 48 giờ:** 141 hiển thị, CTR 0,7 %, 3 view (2 từ tìm kiếm YouTube, 1 từ đề xuất), xem TB 2:26 (23 %), 0 sub, giữ chân "chưa đủ dữ liệu". Trượt luật CTR 2 % nhưng hiển thị gần như đứng (24 giờ thêm 12) nên **không đổi thumbnail** (tập 1 đổi V2 không đổi được gì). Tìm kiếm là nguồn duy nhất còn chạy → từ tập 3: tiêu đề + 2 dòng đầu mô tả chứa đúng cụm người ta gõ (goat gland doctor, Sears kit homes).
 
 - **14/12/2026, zip Studio kênh 16/11–13/12:** kênh 285 view, 0 sub; ngày 13/12 cả kênh chỉ 2 view. Tập 2: 140 hiển thị, CTR 0,71 %, 3 view (1 ngày 12/12, 2 ngày 13/12), 0,04 giờ. Tập 1: 199 hiển thị, CTR 0,5 %, 1 view (đứng yên từ 09/12). Short 2: 272 view nhưng **0 view từ 13/12**, chỉ 3 hiển thị thumbnail, không kéo sang video dài. Short 1: 9 view. Kết luận: cả 4 video đều bị YouTube thử một lô rồi ngừng; kênh chưa có tín hiệu người xem nào giữ được đề xuất. Việc cần làm là tăng lượt bấm trong lô thử đầu (thumbnail/tiêu đề) và giữ chân 30 s; tập 3 (18/12) là lần thử tiếp.
