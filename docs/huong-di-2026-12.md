@@ -38,7 +38,7 @@ Video nổi ở kênh nhỏ, đăng từ 06/2025 (sub là số hiện tại):
 |---|---|---|
 | 3 | 18/12 | Brinkley, đăng như đã duyệt. Đề ít người tìm, không lấy làm thước đo hướng mới |
 | 4 | 23/12 | Sears kit homes. Đề xuất tiêu đề: **Why Sears Took Back the Kit Homes It Sold by Mail** (thêm cụm người ta gõ) |
-| 5 | 28/12, trễ thì lùi | **The Car You Could Order From the Sears Catalog**, thay Florida. Sears từng bán ô tô qua catalog; vì sao bỏ: **chưa kiểm, làm ở B1/B3** |
+| 5 | 28/12, trễ thì lùi | **Ô tô Sears bán qua catalog**, thay Florida (tiêu đề và dữ kiện: `research/en-01/ep05-sears-car/brief.md`) |
 | 6 | sau tập 5 | **Montgomery Ward**: hãng làm catalog trước Sears, vì sao thua. archive.org có catalog 1878, 1922, 1926 |
 
 Dự phòng: tem thưởng (trading stamps), five-and-dime Woolworth.
