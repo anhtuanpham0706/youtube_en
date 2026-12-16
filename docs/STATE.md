@@ -9,8 +9,8 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
 | **Antigravity** | Rảnh. T-EN45 Phần A xong (Claude kiểm quyền 11 ảnh + phim, ghi `sources.md` 12/12) | `docs/tasks/T-EN45-antigravity-ep04-hook.md` | Gemini có lại 13/12 10:30; Claude/GPT 9% tuần đến 18/12 |
-| **Claude Code** | Đã đề xuất hướng mới (thu hẹp tập 4–6 vào catalog/cửa hàng xưa, thay đề Florida). Chốt rồi thì viết brief tập 5 (ô tô Sears). Tập 4: bản **v2** `out/en-ep04/en-ep04-v2.mp4` chờ duyệt; lỗi nhỏ tiêu đề biểu đồ lẹm mép ở 5:09; thumbnail chưa làm | `docs/huong-di-2026-12.md` | Chờ anh Tuấn chốt hướng + duyệt v2 |
-| **Anh Tuấn** | 1) Chốt hướng mới. 2) **Đăng tập 3 v3 ngày 18/12** theo `research/en-01/ep03-brinkley/publish.md`, thumbnail C2. 3) Xem tập 4 v2, duyệt ý thumbnail + tiêu đề. (Tùy) mở tính năng nâng cao để A/B thumbnail; sao lưu mp4 + phim các tập lên Drive | `docs/huong-di-2026-12.md` | Đang làm |
+| **Claude Code** | Hướng mới **đã chốt 17/12** (`docs/huong-di-2026-12.md`). Brief tập 5 (ô tô Sears) xong; duyệt rồi thì viết task B1 giao Antigravity. Tập 4: **v2** `out/en-ep04/en-ep04-v2.mp4` chờ duyệt; lỗi nhỏ tiêu đề biểu đồ lẹm mép 5:09; thumbnail chưa làm | `research/en-01/ep05-sears-car/brief.md` | Chờ anh Tuấn duyệt brief 5 + v2 tập 4 |
+| **Anh Tuấn** | 1) Duyệt tiêu đề + ý thumbnail tập 5. 2) **Đăng tập 3 v3 ngày 18/12** theo `research/en-01/ep03-brinkley/publish.md`, thumbnail C2. 3) Xem tập 4 v2, duyệt ý thumbnail + tiêu đề. (Tùy) mở tính năng nâng cao để A/B thumbnail; sao lưu mp4 + phim các tập lên Drive | `research/en-01/ep05-sears-car/brief.md` | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
 
@@ -35,7 +35,7 @@ Bước theo `docs/WORKFLOW.md` (B0 brief … B10 đóng gói). Kênh YouTube đ
 | 2 | Snake oil (Clark Stanley), "The Real Snake Oil Salesman" | `research/en-01/ep02-snake-oil/` | ✅ Đã đăng 12/12 (v6, thumbnail C3) | https://youtu.be/lVGhYfphSGE · 4 ngày: 4 view |
 | 3 | **Brinkley** (bác sĩ tuyến dê, KFKB), đổi từ Ponzi 09/12 | `research/en-01/ep03-brinkley/` | **Tiêu đề A chốt 09/12.** B3 xong 10/12: `fact-check.md`, `script-en.md` v1 (1.730 từ, ~11 phút, 30 s đầu 0 LỖI) → B4 xong 10/12: giọng ElevenLabs `public/en-ep03-brinkley/vo/` (10:33, 90 câu). B5 xong: `shotlist.md` (78 cảnh). T-EN39 xong, hook đạt có điều kiện. T-EN40 xong: v1 10:35, cut-review chưa đạt (2 P0, 13 P1) → v2 hết lỗi cũ, còn 1 P0 (ảnh 1948 ghi nhầm 1920s) + 2 P1 → T-EN42: v3 sửa hết, Claude xem 28 khung đạt, **anh Tuấn duyệt v3 10/12** → B10: `publish.md` xong, thumbnail **C2** đã duyệt; chờ đăng. P2 còn lại: khung mở đầu là bản đồ, hơi êm. Chờ anh Tuấn nghe 4:43 (Fishbein) xem có đọc lại S43.  Radar 09/12: tín hiệu mạnh nhất là đài biên giới (XERF 275 nghìn view), riêng Brinkley yếu. Ponzi dời lại, hồ sơ ở `research/en-01/ep01-ponzi/` (clip AI minh họa `public/en-ep03/ai-clips/` dùng được cho Short/ tập sau; hết hạn credit 24/12) |
 | 4 | **Nhà Sears bán qua catalog**, "Why Sears Took Back Houses It Sold by Mail" (chốt 11/12, thay "Send a Dime") | `research/en-01/ep04-sears-homes/` | B4 giọng xong 11/12 (8:21, 3.083 credit), B5 shotlist xong → B6a/B7a hook v2 đạt 11/12 (T-EN46) → B6c khung cả tập đạt (T-EN47) | Đăng 23/12. Tiêu đề giữ: báo cáo Sears ghi 1.081 căn lấy lại |
-| 5 | Florida land boom (đề xuất thay bằng ô tô Sears, chờ chốt) | `research/en-01/pilot-kokoro/` | Pilot 2 phút | Bản mẫu dựng |
+| 5 | **Ô tô Sears**, "The Car You Could Order From the Sears Catalog" (chốt đề 17/12, thay Florida) | `research/en-01/ep05-sears-car/` | B0: brief xong, chờ duyệt tiêu đề + thumbnail | Đăng 28/12, trễ thì lùi. Tập 6: Montgomery Ward |
 
 ## Nhật ký gần nhất
 

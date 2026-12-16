@@ -1,4 +1,4 @@
-# Hướng đi kênh, 17/12/2026 (đề xuất, chờ anh Tuấn chốt)
+# Hướng đi kênh, 17/12/2026 (anh Tuấn chốt 17/12)
 
 ## Đang ở đâu (Studio 17/12)
 
