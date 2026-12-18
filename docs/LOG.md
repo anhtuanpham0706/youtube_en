@@ -2,6 +2,7 @@
 
 Mới nhất ở trên. STATE chỉ giữ dòng gần nhất.
 
+- **18/12/2026:** anh Tuấn duyệt sao lưu Drive rồi xóa trên máy sau khi đối chiếu. Đợt 1: 2.883 file (3,9 GB) lên `My Drive/The Crowd Ledger - Backup`, 2.872/2.872 file Drive báo đã tải lên; xóa 2.570 file tập 1–2 và bản thử; 313 file tập 3 chờ xóa sau khi tập 3 lên sóng (`docs/sao-luu-drive.md`). Lập trang lịch đăng `docs/lich-dang/index.html`.
 - **05/12/2026 (đêm):** anh Tuấn duyệt áp cả 5 điều học từ YouTube Machine: WORKFLOW thêm B6a/B7a (dựng 60 s đầu trước), B11 (học số liệu), mục 2b radar, 2c luật đo (30 s đầu, nhịp cảnh, `soat.mjs`, chống lặp), 2d công cụ; mẫu brief/shotlist/task/report cập nhật; tạo `docs/learnings.md`, `docs/so-khac-biet.md`, `scripts/script_to_voice.py`. Tập 1–2 đều trượt luật 30 s (ghi trong learnings).
 
 - **05/12/2026 (đêm):** đọc YouTube Machine 1.4.0 (README, CHANGELOG, đầu các tool) → đề xuất 5 thay đổi quy trình `docs/reports/2026-12-05-hoc-tu-youtube-machine.md`; chờ anh Tuấn chọn áp mục nào.

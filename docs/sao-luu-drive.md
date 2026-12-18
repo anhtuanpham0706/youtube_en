@@ -32,3 +32,9 @@ Tổng giải phóng khoảng **3,8 GB**. File trong git (timing, marks, json nh
 
 - Media của dự án chỉ khoảng 7 GB, nên dọn xong ổ vẫn không dư nhiều. Ổ còn **14 GB** (18/12) chủ yếu do thứ khác ngoài dự án (ví dụ `~/Library/Caches` 5,9 GB); muốn dọn phần đó thì hỏi anh Tuấn riêng.
 - Cần chép ngược: lấy từ thư mục Backup về đúng đường dẫn cũ.
+
+## Đã làm
+
+- **18/12/2026 (đợt 1):** chép 2.883 file (3,9 GB) lên `The Crowd Ledger - Backup`. Đối chiếu: ứng dụng Drive báo 2.872/2.872 file đã tải lên (11 file `.DS_Store` Drive bỏ qua); ba video chính khớp dung lượng qua Drive. Đã xóa trên máy 2.570 file (tập 1–2, pilot, Shorts, FX-Lab, clip AI Ponzi). Bản cục bộ của Drive được giải phóng bằng `evictUbiquitousItem` (file vẫn còn trên Drive).
+- **Còn lại:** 313 file tập 3 (`out/en-ep03/`, file ngoài git của `public/en-ep03-brinkley/`), danh sách ở `docs/sao-luu-dot1-tap3.txt`. Xóa **sau khi tập 3 lên sóng** (anh Tuấn đã duyệt 18/12): `tr '\n' '\0' < docs/sao-luu-dot1-tap3.txt | xargs -0 rm -f`.
+- Cách giải phóng bản cục bộ Drive: Swift `FileManager.default.evictUbiquitousItem(at:)` cho từng file; kiểm đã tải lên bằng khóa `ubiquitousItemIsUploaded`.
