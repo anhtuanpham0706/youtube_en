@@ -1,6 +1,6 @@
 # STATE: The Crowd Ledger (tên làm việc cũ: Sold to the Crowd)
 
-Cập nhật: 17/12/2026. Đọc file này đầu tiên. Quy trình: `docs/WORKFLOW.md`. Giữ file ≤ 60 dòng; nhật ký ghi ở `docs/LOG.md`.
+Cập nhật: 18/12/2026. Đọc file này đầu tiên. Quy trình: `docs/WORKFLOW.md`. Giữ file ≤ 60 dòng; nhật ký ghi ở `docs/LOG.md`.
 
 ## Việc đang giao
 
@@ -9,8 +9,8 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
 | **Antigravity** | T-EN49 xong (phản biện brief tập 5). Chờ task B1 tập 5 sau khi anh Tuấn duyệt brief | `docs/reviews/T-EN49-brief-ep05-antigravity.md` | Rảnh. Gemini còn 49 % tuần (17/12) |
-| **Claude Code** | Hướng mới **đã chốt 17/12** (`docs/huong-di-2026-12.md`). Brief tập 5 **v2** (ô tô Sears, đã phản biện chéo với Antigravity) xong; duyệt rồi thì viết task B1 giao Antigravity. Tập 4: **v2** `out/en-ep04/en-ep04-v2.mp4` chờ duyệt; lỗi nhỏ tiêu đề biểu đồ lẹm mép 5:09; thumbnail chưa làm | `research/en-01/ep05-sears-car/brief.md` | Chờ anh Tuấn duyệt brief 5 + v2 tập 4 |
-| **Anh Tuấn** | 1) Duyệt tiêu đề + ý thumbnail tập 5. 2) **Đăng tập 3 v3 ngày 18/12** theo `research/en-01/ep03-brinkley/publish.md`, thumbnail C2. 3) Xem tập 4 v2, duyệt ý thumbnail + tiêu đề. (Tùy) mở tính năng nâng cao để A/B thumbnail; sao lưu mp4 + phim các tập lên Drive | `research/en-01/ep05-sears-car/brief.md` | Đang làm |
+| **Claude Code** | Hướng mới **đã chốt 17/12** (`docs/huong-di-2026-12.md`). Brief tập 5 **v2** (ô tô Sears, đã phản biện chéo với Antigravity) xong; duyệt rồi thì viết task B1 giao Antigravity. Tập 4: **v2** `out/en-ep04/en-ep04-v2.mp4` chờ duyệt; lỗi nhỏ tiêu đề biểu đồ lẹm mép 5:09; thumbnail chưa làm | `research/en-01/ep05-sears-car/brief.md` | Chờ anh Tuấn duyệt brief 5 + v2 tập 4. **18/12:** lịch đăng dạng trang `docs/lich-dang/index.html` (artifact https://claude.ai/artifact/HotRfA4JZVAWBmrKP9au8D; tập mới có gói đăng thì cập nhật). **Sau khi tập 3 lên sóng:** sao lưu Drive + dọn máy theo `docs/sao-luu-drive.md` (~3,8 GB) |
+| **Anh Tuấn** | 1) Duyệt tiêu đề + ý thumbnail tập 5. 2) **Đăng tập 3 v3 ngày 18/12** theo `research/en-01/ep03-brinkley/publish.md`, thumbnail C2. 3) Xem tập 4 v2, duyệt ý thumbnail + tiêu đề. (Tùy) mở tính năng nâng cao để A/B thumbnail. Đăng theo trang lịch đăng | `research/en-01/ep05-sears-car/brief.md` | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
 
