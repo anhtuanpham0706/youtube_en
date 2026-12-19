@@ -11,7 +11,7 @@
 
 ## Mô tả
 
-Thay `[EP3 LINK]` bằng link tập 3; chưa có thì xóa dòng đó.
+Link tập 3 đã điền (19/12).
 
 ```
 In 1930, Sears would sell you a whole house by mail — and lend you the money to build it. "Stop paying rent," the catalog said. Within two years, Sears was renting out houses it had sold and taken back. Why did the world's largest store take homes from its own customers?
@@ -27,7 +27,7 @@ Chapters
 6:23 The Paper
 7:22 Is your house a Sears house?
 
-Previous episode — the goat gland doctor who almost became governor: [EP3 LINK]
+Previous episode — the goat gland doctor who almost became governor: https://youtu.be/5gHljo3CDUo
 
 Sources
 • Sears, Roebuck and Co., annual reports to stockholders, fiscal 1932–1935 — Internet Archive (searsannualreports)
@@ -80,7 +80,7 @@ sears catalog homes, sears kit homes, sears modern homes, honor bilt, sears hous
 ## Kiểm trước khi bấm đăng
 
 - [ ] Bản dựng anh Tuấn đã duyệt; chương khớp bản cuối
-- [ ] Đã thay hoặc xóa dòng `[EP3 LINK]`
+- [x] Link tập 3 đã điền
 - [ ] Thumbnail C2 đã duyệt
 - [ ] Ghim bình luận
 - [ ] Sao lưu mp4 + `public/en-ep04-sears/` lên Drive
