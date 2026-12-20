@@ -1,5 +1,7 @@
 # Hướng đi kênh, 17/12/2026 (anh Tuấn chốt 17/12)
 
+> **Hết hiệu lực 20/12/2026:** kênh tạm dừng, xem `danh-gia-kenh-2026-12-20.md`.
+
 ## Đang ở đâu (Studio 17/12)
 
 - 28 ngày: 285 view (271 từ Short 2), 0,4 giờ xem, 0 sub. Tập 2 sau 4 ngày: 4 view. Tập 1: 1 view.

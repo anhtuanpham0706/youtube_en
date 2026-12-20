@@ -2,6 +2,7 @@
 
 Mới nhất ở trên. STATE chỉ giữ dòng gần nhất.
 
+- **20/12/2026:** anh Tuấn quyết dừng kênh luôn, ẩn các video (Private), chờ một thời gian rồi xây nội dung mới. Không đăng tập 4, không làm tập 5–6. Căn cứ: `docs/danh-gia-kenh-2026-12-20.md`.
 - **19/12/2026:** tập 3 đã đăng (https://youtu.be/5gHljo3CDUo). 12 giờ: 324 hiển thị, CTR 0,3 %, 1 view. Xóa 313 file tập 3 trên máy sau khi kiểm lại Drive.
 - **18/12/2026:** anh Tuấn duyệt sao lưu Drive rồi xóa trên máy sau khi đối chiếu. Đợt 1: 2.883 file (3,9 GB) lên `My Drive/The Crowd Ledger - Backup`, 2.872/2.872 file Drive báo đã tải lên; xóa 2.570 file tập 1–2 và bản thử; 313 file tập 3 chờ xóa sau khi tập 3 lên sóng (`docs/sao-luu-drive.md`). Lập trang lịch đăng `docs/lich-dang/index.html`.
 - **05/12/2026 (đêm):** anh Tuấn duyệt áp cả 5 điều học từ YouTube Machine: WORKFLOW thêm B6a/B7a (dựng 60 s đầu trước), B11 (học số liệu), mục 2b radar, 2c luật đo (30 s đầu, nhịp cảnh, `soat.mjs`, chống lặp), 2d công cụ; mẫu brief/shotlist/task/report cập nhật; tạo `docs/learnings.md`, `docs/so-khac-biet.md`, `scripts/script_to_voice.py`. Tập 1–2 đều trượt luật 30 s (ghi trong learnings).

@@ -1,4 +1,6 @@
-# Đánh giá lại kênh, 20/12/2026 (đề xuất, chờ anh Tuấn quyết)
+# Đánh giá lại kênh, 20/12/2026 
+
+**Anh Tuấn quyết 20/12: dừng luôn, ẩn các video, chờ một thời gian rồi xây nội dung mới.** Không đăng tập 4. Mục "Đề xuất" bên dưới là ý kiến của Claude trước quyết định này, giữ để tham khảo.
 
 ## Số của kênh (Studio, 28 ngày)
 
