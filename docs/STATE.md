@@ -1,6 +1,6 @@
 # STATE: The Crowd Ledger (tên làm việc cũ: Sold to the Crowd)
 
-Cập nhật: 19/12/2026. Đọc file này đầu tiên. Quy trình: `docs/WORKFLOW.md`. Giữ file ≤ 60 dòng; nhật ký ghi ở `docs/LOG.md`.
+Cập nhật: 20/12/2026. Đọc file này đầu tiên. Quy trình: `docs/WORKFLOW.md`. Giữ file ≤ 60 dòng; nhật ký ghi ở `docs/LOG.md`.
 
 ## Việc đang giao
 
@@ -9,8 +9,8 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
 | **Antigravity** | T-EN49 xong (phản biện brief tập 5). Chờ task B1 tập 5 sau khi anh Tuấn duyệt brief | `docs/reviews/T-EN49-brief-ep05-antigravity.md` | Rảnh. Gemini còn 49 % tuần (17/12) |
-| **Claude Code** | Hướng mới **đã chốt 17/12** (`docs/huong-di-2026-12.md`). Brief tập 5 **v2** (ô tô Sears, đã phản biện chéo với Antigravity) xong; duyệt rồi thì viết task B1 giao Antigravity. Tập 4: **v2** `out/en-ep04/en-ep04-v2.mp4` chờ duyệt; lỗi nhỏ tiêu đề biểu đồ lẹm mép 5:09; thumbnail chưa làm | `research/en-01/ep05-sears-car/brief.md` | Chờ anh Tuấn duyệt brief 5 + v2 tập 4. **18/12:** lịch đăng dạng trang `docs/lich-dang/index.html` (artifact https://claude.ai/artifact/HotRfA4JZVAWBmrKP9au8D; tập mới có gói đăng thì cập nhật). Sao lưu Drive đợt 1 xong 18/12 (tập 1–2 đã xóa trên máy). Tập 3 cũng đã xóa trên máy 19/12 (`docs/sao-luu-drive.md`). Ghi số liệu tập 3 ở mốc 48 giờ (20/12) |
-| **Anh Tuấn** | 1) Duyệt tiêu đề + ý thumbnail tập 5. 2) Gửi ảnh số liệu tập 3 tối 20/12 (mốc 48 giờ); trỏ màn hình kết thúc tập 2 sang tập 3. 3) Xem tập 4 v2, duyệt ý thumbnail + tiêu đề. (Tùy) mở tính năng nâng cao để A/B thumbnail. Đăng theo trang lịch đăng | `research/en-01/ep05-sears-car/brief.md` | Đang làm |
+| **Claude Code** | Hướng mới **đã chốt 17/12** (`docs/huong-di-2026-12.md`). Brief tập 5 **v2** (ô tô Sears, đã phản biện chéo với Antigravity) xong; duyệt rồi thì viết task B1 giao Antigravity. Tập 4: **v2** `out/en-ep04/en-ep04-v2.mp4` chờ duyệt; lỗi nhỏ tiêu đề biểu đồ lẹm mép 5:09; thumbnail chưa làm | `research/en-01/ep05-sears-car/brief.md` | Chờ anh Tuấn duyệt brief 5 + v2 tập 4. **18/12:** lịch đăng dạng trang `docs/lich-dang/index.html` (artifact https://claude.ai/artifact/HotRfA4JZVAWBmrKP9au8D; tập mới có gói đăng thì cập nhật). Sao lưu Drive đợt 1 xong 18/12 (tập 1–2 đã xóa trên máy). Tập 3 cũng đã xóa trên máy 19/12 (`docs/sao-luu-drive.md`). **20/12: đề xuất dừng sau tập 4** (`docs/danh-gia-kenh-2026-12-20.md`), chờ anh Tuấn quyết; chưa quyết thì không làm tập 5 |
+| **Anh Tuấn** | 1) Duyệt tiêu đề + ý thumbnail tập 5. 2) **Quyết dừng hay tiếp tục kênh** (`docs/danh-gia-kenh-2026-12-20.md`); trỏ màn hình kết thúc tập 2 sang tập 3. 3) Xem tập 4 v2, duyệt ý thumbnail + tiêu đề. (Tùy) mở tính năng nâng cao để A/B thumbnail. Đăng theo trang lịch đăng | `research/en-01/ep05-sears-car/brief.md` | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
 
