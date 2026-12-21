@@ -2,6 +2,7 @@
 
 Mới nhất ở trên. STATE chỉ giữ dòng gần nhất.
 
+- **21/12/2026:** anh Tuấn duyệt sao lưu rồi xóa dữ liệu tập 4 (cất kho). Đợt 2: 1.022 file (1,9 GB: `out/en-ep04`, `out/ep04-narration.mp3`, `public/en-ep04-sears`) lên `The Crowd Ledger - Backup`; khớp dung lượng 1.022/1.022, Drive báo đã tải lên 1.022/1.022, video chính 342.199.118 byte khớp qua connector. Đã xóa trên máy và giải phóng bản cục bộ Drive. Danh sách: `docs/sao-luu-dot2-tap4.txt`.
 - **20/12/2026:** anh Tuấn quyết dừng kênh luôn, ẩn các video (Private), chờ một thời gian rồi xây nội dung mới. Không đăng tập 4, không làm tập 5–6. Căn cứ: `docs/danh-gia-kenh-2026-12-20.md`.
 - **19/12/2026:** tập 3 đã đăng (https://youtu.be/5gHljo3CDUo). 12 giờ: 324 hiển thị, CTR 0,3 %, 1 view. Xóa 313 file tập 3 trên máy sau khi kiểm lại Drive.
 - **18/12/2026:** anh Tuấn duyệt sao lưu Drive rồi xóa trên máy sau khi đối chiếu. Đợt 1: 2.883 file (3,9 GB) lên `My Drive/The Crowd Ledger - Backup`, 2.872/2.872 file Drive báo đã tải lên; xóa 2.570 file tập 1–2 và bản thử; 313 file tập 3 chờ xóa sau khi tập 3 lên sóng (`docs/sao-luu-drive.md`). Lập trang lịch đăng `docs/lich-dang/index.html`.

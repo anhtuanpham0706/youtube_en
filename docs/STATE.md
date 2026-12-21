@@ -9,7 +9,7 @@ Câu giao việc: "Làm việc tiếp theo của em trong docs/STATE.md."
 | Agent | Việc tiếp theo | File | Trạng thái |
 |---|---|---|---|
 | **Antigravity** | **Kênh tạm dừng 20/12/2026.** Không có việc, không tự nhận task cũ | - | Nghỉ |
-| **Claude Code** | **Kênh tạm dừng 20/12/2026** (anh Tuấn quyết). Không làm tập 5–6, không đăng tập 4, không chi tiền giọng. Khi anh muốn làm lại: bắt đầu từ chọn nội dung mới, đọc `docs/danh-gia-kenh-2026-12-20.md`. Tập 4 v2 cất kho: `out/en-ep04/en-ep04-v2.mp4` (chưa duyệt, chưa có thumbnail; chỉ nằm trên máy, chưa có trong thư mục Backup đợt 1) | `docs/danh-gia-kenh-2026-12-20.md` | Chờ anh Tuấn |
+| **Claude Code** | **Kênh tạm dừng 20/12/2026** (anh Tuấn quyết). Không làm tập 5–6, không đăng tập 4, không chi tiền giọng. Khi anh muốn làm lại: bắt đầu từ chọn nội dung mới, đọc `docs/danh-gia-kenh-2026-12-20.md`. Tập 4 v2 cất kho trên Drive (đợt 2, 21/12): `My Drive/The Crowd Ledger - Backup/out/en-ep04/en-ep04-v2.mp4` (chưa duyệt, chưa có thumbnail); đã xóa trên máy | `docs/danh-gia-kenh-2026-12-20.md` | Chờ anh Tuấn |
 | **Anh Tuấn** | Ẩn video trong Studio: 3 tập dài + 2 Short → Private (không xóa). Nghĩ nội dung mới, không hạn | - | Đang làm |
 
 ## Giọng và chi phí (chốt 02–03/12/2026)
